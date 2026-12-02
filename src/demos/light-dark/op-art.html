@@ -1,0 +1,78 @@
+<style>
+  /*
+   * Registered <color> properties resolve light-dark() where they are declared: here, on :root with the page theme.
+   * So the page theme picks the palette, and each ring's own color-scheme picks the color from it.
+   */
+  @property --pale {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #f7f1e3;
+  }
+
+  @property --deep {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #2b1f6b;
+  }
+
+  :root {
+    --gap: 14px;
+    --twist: 4deg;
+    --light-ink: #2b1f6b;
+    --dark-gold: #ffd23f;
+    --pale: light-dark(#f7f1e3, var(--dark-gold));
+    --deep: light-dark(var(--light-ink), #0f3d3e);
+  }
+
+  .ring {
+    padding: var(--gap);
+    border-radius: calc(var(--gap) * 0.6);
+    background: light-dark(var(--pale), var(--deep));
+    color: light-dark(var(--deep), var(--pale));
+  }
+
+  .ring .ring {
+    rotate: var(--twist);
+  }
+
+  .outer {
+    inline-size: min(80vw, 22rem);
+    aspect-ratio: 1;
+  }
+
+  .ring:not(.core) {
+    display: grid;
+  }
+
+  .light { color-scheme: light; }
+  .dark { color-scheme: dark; }
+
+  .core {
+    display: grid;
+    place-items: center;
+    font: 700 0.9rem/1.2 ui-monospace, monospace;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ring {
+      transition: background-color 0.6s ease, color 0.6s ease;
+    }
+  }
+</style>
+
+<div class="ring outer dark">
+  <div class="ring light">
+    <div class="ring dark">
+      <div class="ring light">
+        <div class="ring dark">
+          <div class="ring light">
+            <div class="ring dark">
+              <div class="ring light core">one rule</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

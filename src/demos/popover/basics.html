@@ -1,0 +1,73 @@
+<style>
+  :root {
+    --dim: 0.25;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  [popover] {
+    max-inline-size: min(22rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: light-dark(#ffffff, #23242b);
+    color: inherit;
+    box-shadow: 8px 8px 0 light-dark(#1d1e24, #f4f2ec);
+  }
+
+  [popover] h2 {
+    margin-block-start: 0;
+  }
+
+  /* ::backdrop inherits from its popover, so it can read --dim. */
+  [popover]::backdrop {
+    background: rgb(0 0 0 / var(--dim));
+  }
+</style>
+
+<div class="buttons">
+  <button type="button" popovertarget="auto-pop">Auto popover</button>
+  <button type="button" popovertarget="manual-pop">Manual popover</button>
+</div>
+
+<div id="auto-pop" popover>
+  <h2>I'm an auto popover</h2>
+  <p>I sit in the top layer, above everything else. Press <kbd>Esc</kbd> or click outside me to close me.</p>
+</div>
+
+<div id="manual-pop" popover="manual">
+  <h2>I'm a manual popover</h2>
+  <p>Clicking outside does nothing. I stay open until a button closes me.</p>
+  <button type="button" popovertarget="manual-pop" popovertargetaction="hide">Close</button>
+</div>
+
+<script>
+  // A close button inside the popover disappears with it, so send focus back to the opener.
+  const manual = document.getElementById('manual-pop');
+  manual.addEventListener('beforetoggle', (event) => {
+    if (event.newState === 'closed' && manual.contains(document.activeElement)) {
+      document.querySelector('[popovertarget="manual-pop"]').focus();
+    }
+  });
+</script>

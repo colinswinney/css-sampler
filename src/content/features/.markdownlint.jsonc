@@ -1,0 +1,6 @@
+{
+  // Feature bodies render under the page's "How it works" h2, so their sections start at h3.
+  "MD001": false,
+  // Prose keeps one paragraph per line so diffs show whole-sentence changes.
+  "MD013": false
+}

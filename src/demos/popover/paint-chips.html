@@ -1,0 +1,92 @@
+<style>
+  :root {
+    --spread: 20deg;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  #palette {
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  #palette::backdrop {
+    background: none;
+  }
+
+  .chips {
+    position: relative;
+    inline-size: 8.5rem;
+    block-size: 13rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: start;
+    padding: 0.75rem;
+    border: 3px solid #1d1e24;
+    border-radius: 1rem;
+    background: var(--paint);
+    color: #1d1e24;
+    font-weight: 700;
+    line-height: 1.2;
+    transform-origin: 50% 120%;
+    rotate: var(--angle);
+  }
+
+  .chip small {
+    font: 500 0.8rem ui-monospace, monospace;
+  }
+
+  .chip:nth-child(1) { --angle: calc(var(--spread) * -2); --delay: 0ms;   --paint: oklch(82% 0.13 25); }
+  .chip:nth-child(2) { --angle: calc(var(--spread) * -1); --delay: 60ms;  --paint: oklch(88% 0.14 80); }
+  .chip:nth-child(3) { --angle: 0deg;                     --delay: 120ms; --paint: oklch(86% 0.13 150); }
+  .chip:nth-child(4) { --angle: var(--spread);            --delay: 180ms; --paint: oklch(84% 0.1 230); }
+  .chip:nth-child(5) { --angle: calc(var(--spread) * 2);  --delay: 240ms; --paint: oklch(82% 0.12 310); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip {
+      transition: rotate 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) var(--delay);
+    }
+
+    #palette:popover-open .chip {
+      @starting-style {
+        rotate: 0deg;
+      }
+    }
+  }
+</style>
+
+<button type="button" popovertarget="palette">Fan out the palette</button>
+
+<div id="palette" popover>
+  <ul class="chips" aria-label="Paint chips">
+    <li class="chip">Coral <small>oklch 82% 25</small></li>
+    <li class="chip">Butter <small>oklch 88% 80</small></li>
+    <li class="chip">Mint <small>oklch 86% 150</small></li>
+    <li class="chip">Sky <small>oklch 84% 230</small></li>
+    <li class="chip">Lilac <small>oklch 82% 310</small></li>
+  </ul>
+</div>

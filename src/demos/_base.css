@@ -1,0 +1,36 @@
+/* Shared by every demo. The site sets the meta tag to pick a theme. */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 4vw, 24px);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: #fbfaf7;
+  background: light-dark(#fbfaf7, #17181d);
+  color: #1d1e24;
+  color: light-dark(#1d1e24, #f4f2ec);
+}
+
+/* The site's pause button sets this attribute. */
+:root[data-paused] *,
+:root[data-paused] *::before,
+:root[data-paused] *::after {
+  animation-play-state: paused !important;
+}

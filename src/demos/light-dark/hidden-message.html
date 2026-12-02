@@ -1,0 +1,74 @@
+<style>
+  :root {
+    --morning: #1d1e24;
+    --night: #ffd76a;
+  }
+
+  .poster {
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 30rem);
+    aspect-ratio: 4 / 3;
+    margin: 0 auto;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#fff3c4, #1b1740);
+  }
+
+  /* Both words share one grid cell. */
+  .poster p {
+    grid-area: 1 / 1;
+    margin: 0;
+    font: 900 clamp(2.25rem, 10vw, 4.25rem)/0.95 system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    text-align: center;
+  }
+
+  .day {
+    color: light-dark(var(--morning), transparent);
+  }
+
+  .night {
+    color: light-dark(transparent, var(--night));
+  }
+
+  /*
+   * light-dark() only returns colors, and a transparent word is still read aloud.
+   * visibility: hidden removes a word from the accessibility tree, so it follows the same theme signal.
+   */
+  .night {
+    visibility: hidden;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    .day { visibility: hidden; }
+    .night { visibility: visible; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      .day { visibility: hidden; }
+      .night { visibility: visible; }
+    }
+  }
+
+  .caption {
+    margin: 1rem 0 0;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .poster p,
+    .poster {
+      transition: color 0.8s ease, background-color 0.8s ease, visibility 0.8s;
+    }
+  }
+</style>
+
+<figure class="poster-wrap">
+  <div class="poster">
+    <p class="day">Good<br>morning</p>
+    <p class="night">Good<br>night</p>
+  </div>
+  <figcaption class="caption">Switch the theme to change the message. A screen reader only hears the word you can see.</figcaption>
+</figure>

@@ -1,0 +1,178 @@
+<style>
+  /* Registered so the spotlight glides between steps instead of jumping. */
+  @property --x {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 20%;
+  }
+
+  @property --y {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 28%;
+  }
+
+  :root {
+    --hole: 2.7rem;
+  }
+
+  body {
+    display: block;
+    place-items: normal;
+    padding: 0;
+  }
+
+  .app {
+    position: relative;
+    min-block-size: 100svh;
+  }
+
+  .target {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: light-dark(#ffffff, #23242b);
+    font-size: 1.4rem;
+    translate: -50% -50%;
+  }
+
+  .t1 { inset-inline-start: 20%; inset-block-start: 28%; }
+  .t2 { inset-inline-start: 78%; inset-block-start: 28%; }
+  .t3 { inset-inline-start: 50%; inset-block-start: 78%; }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .start {
+    position: absolute;
+    inset-block-start: 52%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+  }
+
+  #tour {
+    --x: 20%;
+    --y: 28%;
+    inset: auto;
+    inset-block-start: calc(var(--y) + 3rem);
+    inset-inline-start: clamp(1rem, var(--x) - 8rem, 100% - 17rem);
+    inline-size: 16rem;
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    border: 0;
+    border-radius: 0.9rem;
+    background: light-dark(#ffffff, #23242b);
+    color: inherit;
+    box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.5);
+  }
+
+  #tour[data-step="2"] { --x: 78%; --y: 28%; }
+  #tour[data-step="3"] { --x: 50%; --y: 78%; inset-block-start: calc(var(--y) - 13rem); }
+
+  /* The backdrop is a dark sheet with a transparent hole over the current target. */
+  #tour::backdrop {
+    background: radial-gradient(circle at var(--x) var(--y), transparent var(--hole), rgb(0 0 0 / 0.72) calc(var(--hole) + 0.2rem));
+  }
+
+  #tour section {
+    display: none;
+  }
+
+  #tour[data-step="1"] section:nth-of-type(1),
+  #tour[data-step="2"] section:nth-of-type(2),
+  #tour[data-step="3"] section:nth-of-type(3) {
+    display: block;
+  }
+
+  #tour h2 {
+    margin: 0.25rem 0;
+    font-size: 1.2rem;
+  }
+
+  #tour p {
+    margin: 0 0 0.9rem;
+  }
+
+  .count {
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #tour,
+    #tour::backdrop {
+      transition: --x 0.5s cubic-bezier(0.23, 1, 0.32, 1), --y 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+        inset-block-start 0.5s cubic-bezier(0.23, 1, 0.32, 1), inset-inline-start 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+</style>
+
+<div class="app">
+  <span class="target t1" aria-hidden="true">🔍</span>
+  <span class="target t2" aria-hidden="true">★</span>
+  <span class="target t3" aria-hidden="true">↗</span>
+  <button class="start" type="button" popovertarget="tour">Start the tour</button>
+</div>
+
+<div id="tour" popover data-step="1" role="dialog" aria-label="Tour">
+  <section>
+    <p class="count">1 of 3</p>
+    <h2>Search</h2>
+    <p>Find any demo by name. Press Esc or click the dark area to leave the tour.</p>
+    <button type="button" data-go="2">Next</button>
+  </section>
+  <section>
+    <p class="count">2 of 3</p>
+    <h2>Favorites</h2>
+    <p>Star a demo to keep it close.</p>
+    <button type="button" data-go="3">Next</button>
+  </section>
+  <section>
+    <p class="count">3 of 3</p>
+    <h2>Share</h2>
+    <p>Send a demo to a teammate.</p>
+    <button type="button" popovertarget="tour" popovertargetaction="hide">Done</button>
+  </section>
+</div>
+
+<script>
+  const tour = document.getElementById('tour');
+  const start = document.querySelector('.start');
+
+  tour.addEventListener('click', (event) => {
+    const next = event.target.closest('[data-go]');
+    if (!next) return;
+    tour.dataset.step = next.dataset.go;
+    tour.querySelector(`section:nth-of-type(${next.dataset.go}) button`).focus();
+  });
+
+  tour.addEventListener('beforetoggle', (event) => {
+    if (event.newState === 'open') tour.dataset.step = '1';
+    // The Done button disappears with the tour, so focus goes back to the start button.
+    if (event.newState === 'closed' && tour.contains(document.activeElement)) start.focus();
+  });
+
+  // Card previews open the tour while the parent page has focus; only a person opening it moves focus into it.
+  tour.addEventListener('toggle', (event) => {
+    if (event.newState === 'open' && document.hasFocus()) tour.querySelector('section button').focus();
+  });
+</script>

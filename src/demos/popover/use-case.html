@@ -1,0 +1,141 @@
+<style>
+  :root {
+    --drawer: 18rem;
+  }
+
+  body {
+    place-items: start stretch;
+    padding: 0;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-block-end: 3px solid;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .content {
+    padding: 1.25rem;
+  }
+
+  /* The drawer: a popover pinned to the right edge. */
+  #menu {
+    inset: 0 0 0 auto;
+    inline-size: min(var(--drawer), 85vw);
+    block-size: 100%;
+    max-block-size: none;
+    margin: 0;
+    padding: 1.25rem;
+    border: 0;
+    border-inline-start: 3px solid;
+    background: light-dark(#ffffff, #23242b);
+    color: inherit;
+
+    transition-property: opacity, translate, display, overlay;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  /* Browsers without popover support drop this rule, so the menu stays visible as a plain list. */
+  #menu:not(:popover-open) {
+    opacity: 0;
+  }
+
+  #menu:popover-open {
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #menu:not(:popover-open) {
+      translate: 100% 0;
+    }
+
+    #menu:popover-open {
+      @starting-style {
+        translate: 100% 0;
+      }
+    }
+  }
+
+  #menu::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.3s;
+    transition-behavior: allow-discrete;
+  }
+
+  #menu:popover-open::backdrop {
+    background: rgb(0 0 0 / 0.4);
+
+    @starting-style {
+      background: rgb(0 0 0 / 0);
+    }
+  }
+
+  #menu ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #menu a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    color: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  #menu a:hover {
+    background: light-dark(#eeece6, #33343d);
+  }
+</style>
+
+<header class="bar">
+  <strong class="logo">Trailhead</strong>
+  <button type="button" popovertarget="menu">Menu</button>
+</header>
+
+<nav id="menu" popover aria-label="Main">
+  <button type="button" popovertarget="menu" popovertargetaction="hide">Close menu</button>
+  <ul>
+    <li><a href="#routes">Routes</a></li>
+    <li><a href="#maps">Maps</a></li>
+    <li><a href="#gear">Gear</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+<main class="content">
+  <p>Open the menu. Press <kbd>Esc</kbd>, click the dimmed page, or use the close button to shut it.</p>
+</main>

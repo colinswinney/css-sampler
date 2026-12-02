@@ -1,0 +1,60 @@
+<button class="theme-toggle button" type="button" hidden>
+  <span class="when-light">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+      </g>
+    </svg>
+    <span class="visually-hidden">Switch to dark theme</span>
+  </span>
+  <span class="when-dark">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" />
+    </svg>
+    <span class="visually-hidden">Switch to light theme</span>
+  </span>
+</button>
+
+<script>
+  import { toggleColorScheme } from '../scripts/color-scheme';
+
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', toggleColorScheme);
+  }
+</script>
+
+<style>
+  .theme-toggle {
+    inline-size: 2.75rem;
+    padding: 0;
+  }
+
+  .when-light,
+  .when-dark {
+    display: inline-flex;
+  }
+
+  .when-dark {
+    display: none;
+  }
+
+  /* Show the icon for the theme on screen now: the stored override, else the system setting. */
+  :global(:root:has(> head > meta[name="color-scheme"][content="dark"])) .when-light {
+    display: none;
+  }
+  :global(:root:has(> head > meta[name="color-scheme"][content="dark"])) .when-dark {
+    display: inline-flex;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not(:has(> head > meta[name="color-scheme"][content="light"]))) .when-light {
+      display: none;
+    }
+    :global(:root:not(:has(> head > meta[name="color-scheme"][content="light"]))) .when-dark {
+      display: inline-flex;
+    }
+  }
+</style>

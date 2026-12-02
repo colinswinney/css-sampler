@@ -1,0 +1,114 @@
+<style>
+  :root {
+    --surface: light-dark(#ffffff, #202128);
+    --text: light-dark(#1d1e24, #f4f2ec);
+    --muted: light-dark(#4a4c57, #c9c6bd);
+    --line: light-dark(#6b6d78, #8d8a82);
+    --brand-light: #4338ca;
+    --brand-dark: #a5b4fc;
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --on-brand: light-dark(#ffffff, #14151a);
+
+    accent-color: var(--brand);
+  }
+
+  /* contrast-color() picks black or white text for any brand color. */
+  @supports (color: contrast-color(red)) {
+    :root {
+      --on-brand: contrast-color(var(--brand));
+    }
+  }
+
+  .panel {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 22rem);
+    padding: 1.5rem;
+    border: 3px solid var(--text);
+    border-radius: 1.25rem;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .panel h2 {
+    margin: 0;
+  }
+
+  .panel p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+  }
+
+  .check input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.3rem;
+    font-weight: 600;
+  }
+
+  .field input[type="range"] {
+    min-block-size: 2.75rem;
+    margin: 0;
+  }
+
+  .field select,
+  .field input[type="email"] {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.6rem;
+    border: 2px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+  }
+
+  .save {
+    min-block-size: 2.75rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--brand);
+    color: var(--on-brand);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+  }
+</style>
+
+<form class="panel">
+  <h2>Notifications</h2>
+  <p>Every color here is a token set with <code>light-dark()</code>. The checkbox, slider and select pick up the theme for free.</p>
+  <label class="check"><input type="checkbox" checked> Email me about new demos</label>
+  <label class="check"><input type="checkbox"> Send a weekly digest</label>
+  <label class="field">Volume <input type="range" value="60"></label>
+  <label class="field">How often
+    <select>
+      <option>Daily</option>
+      <option selected>Weekly</option>
+      <option>Monthly</option>
+    </select>
+  </label>
+  <label class="field">Email <input type="email" autocomplete="email" placeholder="you@example.com"></label>
+  <button class="save" type="button">Save settings</button>
+</form>

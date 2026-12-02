@@ -1,0 +1,47 @@
+<style>
+  :root {
+    --radius: 32px;
+    --k: 0.5;
+  }
+
+  .shapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 1.25rem;
+    inline-size: min(100%, 46rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shape {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0.5rem;
+    border: 3px solid #1d1e24;
+    border-radius: var(--radius);
+    background: oklch(85% 0.12 var(--hue));
+    color: #1d1e24;
+    font: 600 0.9rem/1.2 ui-monospace, monospace;
+    text-align: center;
+  }
+
+  .square   { --hue: 250; corner-shape: square; }
+  .squircle { --hue: 200; corner-shape: squircle; }
+  .round    { --hue: 150; corner-shape: round; }
+  .bevel    { --hue: 90;  corner-shape: bevel; }
+  .scoop    { --hue: 50;  corner-shape: scoop; }
+  .notch    { --hue: 10;  corner-shape: notch; }
+  .custom   { --hue: 320; corner-shape: superellipse(var(--k)); }
+</style>
+
+<ul class="shapes">
+  <li class="shape square">square</li>
+  <li class="shape squircle">squircle</li>
+  <li class="shape round">round</li>
+  <li class="shape bevel">bevel</li>
+  <li class="shape scoop">scoop</li>
+  <li class="shape notch">notch</li>
+  <li class="shape custom">custom</li>
+</ul>

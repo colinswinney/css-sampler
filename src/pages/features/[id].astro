@@ -1,0 +1,177 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BaselineStatus from '../../components/BaselineStatus.astro';
+import SupportCheck from '../../components/SupportCheck.astro';
+import ChapterRail from '../../components/ChapterRail.astro';
+import Demo from '../../components/Demo.astro';
+import RelatedFeatures from '../../components/RelatedFeatures.astro';
+import { getBaseline } from '../../lib/baseline';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const features = await getCollection('features');
+  return features.map((feature) => ({ params: { id: feature.id }, props: { feature } }));
+}
+
+interface Props {
+  feature: CollectionEntry<'features'>;
+}
+
+const { feature } = Astro.props;
+const { title, syntax, summary, webFeature, mdn, supports, demos, further, related } = feature.data;
+const pages = new Map((await getCollection('features')).map((entry) => [entry.data.webFeature, entry.id]));
+const { Content } = await render(feature);
+const { level } = getBaseline(webFeature);
+
+const kindLabels = { basics: 'Basics', 'use-case': 'Use case', creative: 'Creative' } as const;
+const creativeCount = demos.filter((demo) => demo.kind === 'creative').length;
+let creativeIndex = 0;
+const demoLabels = demos.map((demo) =>
+  demo.kind === 'creative' && creativeCount > 1 ? `Creative ${++creativeIndex}` : kindLabels[demo.kind],
+);
+const chapters = [
+  { id: 'overview', label: 'Overview' },
+  ...demos.map((demo, i) => ({ id: demo.slug, label: demoLabels[i], detail: demo.title })),
+  { id: 'how-it-works', label: 'How it works' },
+  ...(related.length ? [{ id: 'related-features', label: 'Related' }] : []),
+  ...(further.length ? [{ id: 'further-reading', label: 'Further reading' }] : []),
+];
+---
+
+<Base title={title} description={summary}>
+  <div class="feature" data-status={level}>
+    <header class="intro" id="overview">
+      <div class="wrap">
+        <p class="back"><a href={url('/#features')}>← All features</a></p>
+        <h1>
+          <span class="visually-hidden">{title}</span>
+          <code class="syntax" aria-hidden="true">{syntax.map((token) => <span class={token.kind}>{token.text}</span>)}</code>
+        </h1>
+        <p class="summary">{summary}</p>
+        <BaselineStatus id={webFeature} />
+        <SupportCheck id={feature.id} condition={supports} />
+        <p class="refs">
+          <a class="button" href={mdn}>MDN reference</a>
+        </p>
+      </div>
+    </header>
+
+    <ChapterRail chapters={chapters} />
+
+    <div class="wrap">
+      {demos.map((demo, i) => <Demo feature={feature.id} demo={demo} label={demoLabels[i]} />)}
+
+      <section class="notes prose" id="how-it-works" aria-labelledby="notes-title">
+        <h2 id="notes-title">How it works</h2>
+        <Content />
+      </section>
+
+      {related.length > 0 && <RelatedFeatures ids={related} pages={pages} />}
+
+      {
+        further.length > 0 && (
+          <section class="further" id="further-reading" aria-labelledby="further-title">
+            <h2 id="further-title">Further reading</h2>
+            <ul>
+              {further.map((link) => (
+                <li>
+                  <a href={link.url}>{link.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    padding-block: 2.5rem 3rem;
+    border-block-start: var(--hero-rule) solid var(--status);
+    border-block-end: 1px solid var(--line);
+    background: var(--hero-bg);
+  }
+
+  .intro .wrap {
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .back a {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 1rem + 4.5vw, 4.5rem);
+  }
+
+  /* The title is written as real syntax, colored like code. */
+  .syntax {
+    padding: 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    white-space: pre-wrap;
+  }
+
+  .syntax .punctuation {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .syntax :is(.value, .attribute) {
+    color: var(--accent);
+  }
+
+  .syntax .function {
+    font-style: italic;
+  }
+
+  .syntax .tag {
+    color: var(--muted);
+  }
+
+  .summary {
+    max-inline-size: 55ch;
+    color: var(--muted);
+    font-size: 1.25rem;
+  }
+
+  .notes {
+    padding-block-start: 3rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .notes > h2,
+  .further h2 {
+    margin-block-start: 0;
+    font-size: 2rem;
+  }
+
+  .further {
+    margin-block-start: 3rem;
+  }
+
+  .further li + li {
+    margin-block-start: 0.5rem;
+  }
+
+  /* Leave room for the chapter rail at the inline end. */
+  @media (min-width: 64rem) {
+    .feature .wrap {
+      inline-size: min(100% - 2 * var(--gutter) - 8rem, 74rem);
+    }
+  }
+</style>

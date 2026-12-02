@@ -1,0 +1,60 @@
+<style>
+  :root {
+    --card-light: #ffffff;
+    --card-dark: #23242b;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .card {
+    inline-size: 13rem;
+    padding: 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: light-dark(var(--card-light), var(--card-dark));
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  .card code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.3em;
+    background: light-dark(#eeece6, #33343d);
+  }
+
+  .always-light {
+    color-scheme: light;
+  }
+
+  .always-dark {
+    color-scheme: dark;
+  }
+</style>
+
+<div class="cards">
+  <section class="card">
+    <h2>Follows the theme</h2>
+    <p>No <code>color-scheme</code> here, so it inherits the page's.</p>
+  </section>
+  <section class="card always-light">
+    <h2>Always light</h2>
+    <p>Same CSS, plus <code>color-scheme: light</code>.</p>
+  </section>
+  <section class="card always-dark">
+    <h2>Always dark</h2>
+    <p>Same CSS, plus <code>color-scheme: dark</code>.</p>
+  </section>
+</div>

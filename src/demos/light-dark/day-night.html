@@ -1,0 +1,122 @@
+<style>
+  :root {
+    --fade: 1.2s;
+    --day-sky: #7cc8ff;
+    --night-sky: #0d1238;
+    --sky: light-dark(var(--day-sky), var(--night-sky));
+    --star: light-dark(transparent, #ffffff);
+  }
+
+  .scene {
+    position: relative;
+    inline-size: min(100%, 40rem);
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    overflow: hidden;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.5rem;
+    background-color: var(--sky);
+    background-image: linear-gradient(transparent 30%, light-dark(rgb(255 255 255 / 0.6), rgb(90 80 170 / 0.5)));
+  }
+
+  .scene > * {
+    position: absolute;
+  }
+
+  .stars {
+    inset: 0;
+    background:
+      radial-gradient(2px 2px at 12% 18%, var(--star), transparent),
+      radial-gradient(2px 2px at 28% 8%, var(--star), transparent),
+      radial-gradient(3px 3px at 44% 22%, var(--star), transparent),
+      radial-gradient(2px 2px at 63% 12%, var(--star), transparent),
+      radial-gradient(2px 2px at 86% 30%, var(--star), transparent),
+      radial-gradient(3px 3px at 92% 10%, var(--star), transparent),
+      radial-gradient(2px 2px at 54% 40%, var(--star), transparent);
+  }
+
+  .orb {
+    inset-block-start: 12%;
+    inset-inline-end: 14%;
+    inline-size: 16%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: light-dark(#ffd23f, #f2efe6);
+    box-shadow: 0 0 0 0.75rem light-dark(rgb(255 210 63 / 0.35), rgb(242 239 230 / 0.1));
+  }
+
+  /* A sky-colored circle bites the orb into a crescent. By day it is transparent. */
+  .orb::after {
+    content: "";
+    position: absolute;
+    inset: -8% -8% 8% 8%;
+    border-radius: 50%;
+    background: light-dark(transparent, var(--sky));
+  }
+
+  .hill {
+    border-radius: 50% 50% 0 0;
+  }
+
+  .hill.back {
+    inset: 55% -10% -40% 30%;
+    background: light-dark(#6cc46c, #1f3d33);
+  }
+
+  .hill.front {
+    inset: 68% 25% -50% -20%;
+    background: light-dark(#3a9a4a, #142a22);
+  }
+
+  .house {
+    inset-block-end: 22%;
+    inset-inline-start: 18%;
+    inline-size: 12%;
+    aspect-ratio: 1;
+    background: light-dark(#f4ede0, #3b3630);
+  }
+
+  .house::before {
+    content: "";
+    position: absolute;
+    inset: -60% -15% 100%;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: light-dark(#c4473a, #5a2620);
+  }
+
+  .window {
+    position: absolute;
+    inset: 30% 35% 35%;
+    background: light-dark(#6b8aa3, #ffd76a);
+    box-shadow: 0 0 1.25rem light-dark(transparent, rgb(255 215 106 / 0.8));
+  }
+
+  .caption {
+    max-inline-size: 40rem;
+    margin: 1rem auto 0;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scene,
+    .orb,
+    .orb::after,
+    .hill,
+    .house,
+    .house::before,
+    .window {
+      transition: background-color var(--fade) ease, box-shadow var(--fade) ease;
+    }
+  }
+</style>
+
+<figure class="scene-wrap">
+  <div class="scene" role="img" aria-label="A house on a green hill under the sun. In the dark theme it becomes night, with a crescent moon, stars and a lit window.">
+    <div class="stars"></div>
+    <div class="orb"></div>
+    <div class="hill back"></div>
+    <div class="hill front"></div>
+    <div class="house"><div class="window"></div></div>
+  </div>
+  <figcaption class="caption">Every color in this scene uses <code>light-dark()</code>. Switch the theme to change the time of day.</figcaption>
+</figure>

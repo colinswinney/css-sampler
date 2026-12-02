@@ -1,0 +1,160 @@
+---
+import { features } from 'web-features';
+import BaselineBadge from './BaselineBadge.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  ids: string[];
+  /** web-features ID → this site's feature page ID, for features that have a page here. */
+  pages: Map<string, string>;
+}
+
+const { ids, pages } = Astro.props;
+
+const items = ids.map((id) => {
+  const feature = features[id];
+  if (!feature || feature.kind !== 'feature') {
+    throw new Error(`Unknown web-features ID "${id}" in related features`);
+  }
+  const page = pages.get(id);
+  return {
+    id,
+    name: feature.name,
+    description: feature.description,
+    href: page ? url(`/features/${page}/`) : `https://webstatus.dev/features/${id}`,
+    local: Boolean(page),
+  };
+});
+---
+
+<section class="related" id="related-features" aria-labelledby="related-title">
+  <h2 id="related-title">Related features</h2>
+  <ul>
+    {
+      items.map((item) => (
+        <li class="item">
+          <BaselineBadge id={item.id} compact />
+          <h3>
+            <a href={item.href}>
+              <code>{item.name}</code>
+              {!item.local && <span class="visually-hidden"> on webstatus.dev</span>}
+            </a>
+          </h3>
+          <p>{item.description}</p>
+          <p class="where">
+            {item.local ? (
+              'Demos on CSS Sampler'
+            ) : (
+              <>
+                webstatus.dev
+                <svg viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M.75 11.25 11.25.75M3.75.75h7.5v7.5" />
+                </svg>
+              </>
+            )}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .related {
+    margin-block-start: 3rem;
+  }
+
+  h2 {
+    margin-block: 0 1.25rem;
+    font-size: 2rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .item:hover {
+    border-color: var(--control-line);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  h3 code {
+    padding: 0;
+    background: none;
+    font-size: 1em;
+  }
+
+  /* The heading link covers the whole card. */
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .item:has(a:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .item a:focus-visible {
+    outline: none;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* 1cap tall with its bottom on the baseline, so it spans the same height as the capital letters beside it. */
+  .where svg {
+    flex: none;
+    inline-size: 0.7em;
+    inline-size: 1cap;
+    block-size: 0.7em;
+    block-size: 1cap;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .where {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+    margin-block-start: auto;
+    padding-block-start: 0.25rem;
+    color: var(--accent);
+    font-family: var(--label-font);
+    font-size: 0.75rem;
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-case);
+  }
+</style>

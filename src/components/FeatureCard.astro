@@ -1,0 +1,124 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaselineBadge from './BaselineBadge.astro';
+import { getBaseline } from '../lib/baseline';
+import { url } from '../lib/url';
+
+interface Props {
+  feature: CollectionEntry<'features'>;
+}
+
+const { feature } = Astro.props;
+const { title, summary, webFeature, tags, demos } = feature.data;
+const preview = demos.find((demo) => demo.kind === 'creative') ?? demos[0];
+const { level } = getBaseline(webFeature);
+---
+
+<article class="card panel lift" data-status={level}>
+  <div class="preview" aria-hidden="true">
+    <iframe
+      src={url(`/demos/${feature.id}/${preview.slug}.html`)}
+      title=""
+      loading="lazy"
+      tabindex="-1"
+      inert
+      data-demo-frame
+      data-preview></iframe>
+  </div>
+  <div class="body">
+    <BaselineBadge id={webFeature} compact />
+    <h3><a href={url(`/features/${feature.id}/`)}>{title}</a></h3>
+    <p>{summary}</p>
+    <ul class="tags" aria-label="Tags">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+  }
+
+  .preview {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-block-end: var(--border-width) solid var(--border-color);
+    border-block-start: var(--hero-rule) solid var(--status);
+  }
+
+  /* Render the demo at double size, then scale it down to a thumbnail. */
+  .preview iframe {
+    inline-size: 200%;
+    block-size: 200%;
+    border: 0;
+    transform: scale(0.5);
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+
+  .body {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+    background: var(--card-body-bg);
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+  }
+
+  /* The heading link covers the whole card, so the card is one click target. */
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .body p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--label-font);
+    font-size: 0.75rem;
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-case);
+  }
+
+  .tags li {
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+
+  .card:has(a:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  .card a:focus-visible {
+    outline: none;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} · CSS Sampler` : 'CSS Sampler: new CSS and HTML, shown off';
+const fonts = ['--font-geist', '--font-geist-mono'] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch {}
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    {fonts.map((cssVariable) => <Font cssVariable={cssVariable} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <p>
+        Support data comes from the <a href="https://github.com/web-platform-dx/web-features">web-features</a> project.
+        Reference links go to <a href="https://developer.mozilla.org/">MDN</a>.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-footer {
+    margin-block: 4rem 2rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

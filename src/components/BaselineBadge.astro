@@ -1,0 +1,84 @@
+---
+import { getBaseline } from '../lib/baseline';
+
+interface Props {
+  id: string;
+  compact?: boolean;
+}
+
+const { id, compact = false } = Astro.props;
+const info = getBaseline(id);
+---
+
+<div class:list={['baseline', { compact }]} data-status={info.level}>
+  <p class="baseline-label">
+    <span class="dot" aria-hidden="true"></span>
+    <span>
+      <strong>{info.label}</strong>
+      {info.since && !compact && <span class="since"> since {info.since}</span>}
+    </span>
+  </p>
+  {
+    !compact && (
+      <ul class="browsers" aria-label="First supported version">
+        {info.browsers.map((browser) => (
+          <li class:list={{ no: !browser.version }}>
+            {browser.name} <span class="version">{browser.version ?? 'no'}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</div>
+
+<style>
+  .baseline {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .baseline-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  /* Shape as well as color tells the levels apart. */
+  .dot {
+    inline-size: 0.7rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--status);
+    border-radius: 50%;
+  }
+
+  [data-status='limited'] .dot {
+    border-radius: 1px;
+    rotate: 45deg;
+  }
+
+  [data-status='widely'] .dot {
+    background: var(--status);
+  }
+
+  .browsers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+  }
+
+  .version {
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  .browsers .no {
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,121 @@
+<style>
+  :root {
+    --detail-shape: bevel;
+  }
+
+  .shop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: center;
+    gap: 2rem;
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .card {
+    position: relative;
+    inline-size: min(17rem, 100%);
+    padding: 1.5rem;
+    border: 3px solid;
+    border-radius: 2rem;
+    corner-shape: squircle;
+    background: light-dark(#ffffff, #23242b);
+    box-shadow: 8px 8px 0 light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .card h2 {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 1.4rem;
+  }
+
+  .badge {
+    display: inline-block;
+    margin: 0;
+    padding: 0.2rem 0.9rem;
+    border-radius: 0.6rem;
+    corner-shape: var(--detail-shape);
+    background: oklch(85% 0.15 140);
+    color: #1d1e24;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* A price tag: two shaped corners on the left make the point. */
+  .price {
+    display: inline-block;
+    margin: 0;
+    padding: 0.3rem 1rem 0.3rem 1.6rem;
+    border-radius: 1.2rem 0.4rem 0.4rem 1.2rem / 50% 0.4rem 0.4rem 50%;
+    corner-shape: var(--detail-shape) round round var(--detail-shape);
+    background:
+      radial-gradient(circle at 0.75rem 50%, light-dark(#ffffff, #23242b) 0.22rem, transparent 0.25rem),
+      oklch(85% 0.13 80);
+    color: #1d1e24;
+    font-weight: 700;
+  }
+
+  .button {
+    min-block-size: 2.75rem;
+    margin-block-start: 1rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    corner-shape: var(--detail-shape);
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* The outline follows the shape too. */
+  .button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 4px;
+  }
+
+  .ticket {
+    inline-size: min(15rem, 100%);
+    padding: 1.5rem 1.75rem;
+    border: 3px dashed;
+    border-radius: 1.25rem;
+    corner-shape: scoop;
+    background: light-dark(oklch(90% 0.08 320), oklch(35% 0.08 320));
+    text-align: center;
+  }
+
+  .ticket p {
+    margin: 0;
+  }
+
+  .ticket .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .ticket h2 {
+    margin: 0.25rem 0;
+    font-size: 1.75rem;
+  }
+</style>
+
+<div class="shop">
+  <article class="card">
+    <p class="badge">New</p>
+    <h2>Trail Runner 2</h2>
+    <p>A light shoe with a grippy sole for wet rock and loose dirt.</p>
+    <p class="price">$129</p>
+    <div>
+      <button class="button" type="button">Add to cart</button>
+    </div>
+  </article>
+
+  <article class="ticket">
+    <p class="eyebrow">Admit one</p>
+    <h2>Trail Fest</h2>
+    <p>June 11 · Gate B</p>
+  </article>
+</div>

@@ -1,0 +1,226 @@
+---
+interface Props {
+  chapters: { id: string; label: string; detail?: string }[];
+}
+
+const { chapters } = Astro.props;
+---
+
+<nav class="chapters" aria-label="On this page" data-chapters>
+  <ol>
+    {
+      chapters.map((chapter) => (
+        <li>
+          <a href={`#${chapter.id}`}>
+            <span class="title">
+              {chapter.label}
+              {chapter.detail && (
+                <span class="detail">
+                  <span class="visually-hidden">: </span>
+                  {chapter.detail}
+                </span>
+              )}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-chapters]');
+  const links = [...(nav?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])];
+  const sections = links
+    .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+    .filter((el): el is HTMLElement => el !== null);
+
+  let currentId = '';
+
+  function setCurrent(id: string) {
+    if (id === currentId) return;
+    currentId = id;
+    links.forEach((link) => {
+      const current = link.hash === `#${id}`;
+      if (current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+      // On narrow screens the strip scrolls sideways; keep the current chip in view without moving the page.
+      if (current && nav && nav.scrollWidth > nav.clientWidth) {
+        const list = nav.querySelector('ol')!;
+        list.scrollTo({ left: link.offsetLeft - list.clientWidth / 2 + link.offsetWidth / 2 });
+      }
+    });
+  }
+
+  // A section is current once its top crosses 40% of the way down the screen.
+  // The last section is too short to reach that line, so it is current whenever the page is scrolled to the bottom.
+  let crossed = sections[0]?.id ?? '';
+  const lastId = sections.at(-1)?.id;
+  const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const update = () => setCurrent(lastId && atBottom() ? lastId : crossed);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting);
+      if (visible.length) crossed = visible[visible.length - 1].target.id;
+      update();
+    },
+    { rootMargin: '-40% 0px -59% 0px' },
+  );
+  sections.forEach((section) => observer.observe(section));
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+</script>
+
+<style>
+  /* Narrow screens: a sticky strip of chips under the page header. */
+  .chapters {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 5;
+    margin-block-end: 1rem;
+    border-block-end: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  ol {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.4rem var(--gutter);
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.85rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+
+  a[aria-current='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .detail {
+    display: none;
+  }
+
+  /* Wide screens: ticks at the inline end, the current one named. */
+  @media (min-width: 64rem) {
+    .chapters {
+      position: fixed;
+      inset-block-start: 50%;
+      inset-inline-end: 1.25rem;
+      margin: 0;
+      border: 0;
+      background: none;
+      backdrop-filter: none;
+      translate: 0 -50%;
+    }
+
+    ol {
+      flex-direction: column;
+      gap: 0;
+      padding: 0.25rem;
+      overflow: visible;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 80%, transparent);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 0 1px var(--line);
+    }
+
+    a,
+    a:hover,
+    a[aria-current='true'] {
+      position: relative;
+      justify-content: center;
+      inline-size: 2.75rem;
+      padding: 0;
+      background: none;
+      color: var(--ink);
+    }
+
+    a::after {
+      content: '';
+      inline-size: 1.25rem;
+      block-size: 2px;
+      border-radius: 1px;
+      background: currentColor;
+      opacity: 0.35;
+      scale: 0.6 1;
+    }
+
+    /* Chapters already passed. */
+    li:has(~ li [aria-current='true']) a::after {
+      opacity: 0.7;
+    }
+
+    a[aria-current='true']::after {
+      background: var(--accent);
+      opacity: 1;
+      scale: 1;
+    }
+
+    /* The title floats beside its tick. It stays in the accessibility tree when faded out. */
+    .title {
+      position: absolute;
+      inset-inline-end: calc(100% + 0.5rem);
+      display: grid;
+      padding: 0.35rem 0.8rem;
+      border-radius: 0.75rem;
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--line), 0 8px 24px -10px rgb(0 0 0 / 0.3);
+      font-size: 0.85rem;
+      line-height: 1.3;
+      text-align: end;
+      white-space: nowrap;
+      opacity: 0;
+      translate: 0.25rem 0;
+      pointer-events: none;
+    }
+
+    .detail {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    a:is(:hover, :focus-visible) .title {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  /* Only screens this wide leave room beside the content for the current title to stay shown. */
+  @media (min-width: 120rem) {
+    a[aria-current='true'] .title {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    a::after,
+    .title {
+      transition-property: opacity, scale, translate;
+      transition-duration: 0.25s;
+      transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+</style>

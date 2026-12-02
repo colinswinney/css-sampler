@@ -1,0 +1,98 @@
+<style>
+  :root {
+    --cut: 6px;
+  }
+
+  .sheet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    inline-size: min(100%, 40rem);
+    margin: 0;
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    background: light-dark(#e9e4d8, #2a2a30);
+    list-style: none;
+  }
+
+  /* The white border is the die cut. It follows every corner shape, and so does the shadow. */
+  .sticker {
+    display: grid;
+    place-items: center;
+    padding: 0.9rem 1.25rem;
+    border: var(--cut) solid #ffffff;
+    background: var(--bg);
+    color: #1d1e24;
+    font: 800 1.1rem/1.1 system-ui, sans-serif;
+    text-align: center;
+    box-shadow: 0 6px 12px -4px rgb(0 0 0 / 0.4);
+    rotate: var(--tilt);
+  }
+
+  .new {
+    --bg: oklch(86% 0.17 140);
+    --tilt: -6deg;
+    border-radius: 0.9rem;
+    corner-shape: bevel;
+    letter-spacing: 0.1em;
+  }
+
+  .star {
+    --bg: oklch(88% 0.16 90);
+    --tilt: 8deg;
+    inline-size: 7.5rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    corner-shape: scoop;
+  }
+
+  .ticket {
+    --bg: oklch(84% 0.12 20);
+    --tilt: -3deg;
+    border-radius: 1rem;
+    corner-shape: scoop;
+  }
+
+  .badge {
+    --bg: oklch(84% 0.11 250);
+    --tilt: 5deg;
+    inline-size: 6.5rem;
+    aspect-ratio: 1;
+    border-radius: 32%;
+    corner-shape: squircle;
+    font-family: ui-monospace, monospace;
+  }
+
+  .plus {
+    --bg: oklch(84% 0.14 330);
+    --tilt: -10deg;
+    inline-size: 6rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 34%;
+    corner-shape: notch;
+    font-size: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sticker {
+      transition: rotate 0.3s cubic-bezier(0.3, 1.5, 0.5, 1), scale 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .sticker:hover {
+      rotate: 0deg;
+      scale: 1.08;
+    }
+  }
+</style>
+
+<ul class="sheet" aria-label="Sticker sheet">
+  <li class="sticker new">NEW</li>
+  <li class="sticker star">5.0</li>
+  <li class="sticker ticket">Admit<br>one</li>
+  <li class="sticker badge">CSS</li>
+  <li class="sticker plus">+1</li>
+</ul>

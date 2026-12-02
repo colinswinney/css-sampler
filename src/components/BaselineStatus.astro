@@ -1,0 +1,44 @@
+---
+import BaselineBadge from './BaselineBadge.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<baseline-status featureId={id}>
+  <BaselineBadge id={id} />
+</baseline-status>
+
+<script>
+  import 'baseline-status';
+
+  type Widget = HTMLElement & {
+    updateComplete: Promise<unknown>;
+    fetchData: { taskComplete: Promise<{ baseline?: unknown } | undefined> };
+  };
+
+  // The widget has no slot and fetches webstatus.dev at runtime. When that fails, it shows "Unknown availability", so the build-time badge takes its place.
+  document.querySelectorAll<Widget>('baseline-status').forEach(async (widget) => {
+    const fallBack = () => widget.replaceWith(...widget.childNodes);
+    // The first update starts the fetch. Before it, taskComplete resolves at once with no data.
+    await widget.updateComplete;
+    widget.fetchData.taskComplete.then((feature) => feature?.baseline || fallBack(), fallBack);
+  });
+</script>
+
+<style>
+  /* The widget's own Roboto default is replaced so it matches the active design. */
+  /* A fixed width, so opening the details panel doesn't make the widget grow. */
+  baseline-status {
+    display: block;
+    justify-self: stretch;
+    inline-size: 100%;
+    max-inline-size: 40rem;
+    font-family: var(--font-body);
+    /* The widget's default link blue is 4.3:1 on the page. */
+    --baseline-status-color-link: var(--accent);
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import { url } from '../lib/url';
+
+const shapes = ['squircle', 'round', 'bevel', 'scoop', 'notch'] as const;
+---
+
+<figure class="specimen">
+  <div class="stage" aria-hidden="true">
+    <div class="shape"></div>
+  </div>
+
+  <figcaption>
+    <code class="readout" aria-hidden="true"
+      ><span class="property">corner-shape</span><span class="punctuation">: </span><span class="value"></span><span
+        class="punctuation">;</span
+      ></code
+    >
+    <fieldset>
+      <legend>Try a corner shape</legend>
+      {
+        shapes.map((shape) => (
+          <label>
+            <input type="radio" name="hero-shape" value={shape} checked={shape === 'squircle'} />
+            {shape}
+          </label>
+        ))
+      }
+    </fieldset>
+    <p class="no-support">Your browser draws plain rounded corners here. <a href={url('/features/corner-shape/')}>See the fallback</a>.</p>
+  </figcaption>
+</figure>
+
+<style>
+  .specimen {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 22rem);
+    margin: 0;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .shape {
+    inline-size: 52%;
+    aspect-ratio: 1;
+    border: 2px solid var(--ink);
+    border-radius: 32%;
+    corner-shape: squircle;
+    background: linear-gradient(135deg, var(--accent), color-mix(in oklch, var(--accent) 35%, var(--surface)));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shape {
+      transition: corner-shape 0.6s cubic-bezier(0.23, 1, 0.32, 1), rotate 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+
+  .readout {
+    padding: 0;
+    background: none;
+    font-size: 1rem;
+  }
+
+  .readout .punctuation {
+    color: var(--muted);
+  }
+
+  .readout .value {
+    color: var(--accent);
+  }
+
+  .readout .value::after {
+    content: 'squircle';
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-block-end: 0.4rem;
+    padding: 0;
+    color: var(--muted);
+    font-family: var(--label-font);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-case);
+  }
+
+  label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  label:hover {
+    background: var(--surface-2);
+  }
+
+  /* The native radio stays in place for keyboard and screen readers; the label is the visible control. */
+  label input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  label:has(input:checked) {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  label:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .specimen:has(input[value='round']:checked) .shape { corner-shape: round; rotate: 0deg; }
+  .specimen:has(input[value='bevel']:checked) .shape { corner-shape: bevel; rotate: 0deg; }
+  .specimen:has(input[value='scoop']:checked) .shape { corner-shape: scoop; rotate: 45deg; }
+  .specimen:has(input[value='notch']:checked) .shape { corner-shape: notch; rotate: 0deg; }
+
+  .specimen:has(input[value='round']:checked) .value::after { content: 'round'; }
+  .specimen:has(input[value='bevel']:checked) .value::after { content: 'bevel'; }
+  .specimen:has(input[value='scoop']:checked) .value::after { content: 'scoop'; }
+  .specimen:has(input[value='notch']:checked) .value::after { content: 'notch'; }
+
+  .no-support {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  @supports (corner-shape: bevel) {
+    .no-support {
+      display: none;
+    }
+  }
+</style>

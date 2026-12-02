@@ -1,0 +1,30 @@
+@AGENTS.md
+
+## Project
+
+CSS Sampler is a static Astro site of demos for new and experimental CSS and HTML features. It deploys to GitHub Pages under the `/css-sampler` base path, so build every internal link with `url()` from `src/lib/url.ts`.
+
+## Browser support
+
+- **Site UI:** Baseline widely available features, plus newer CSS as progressive enhancement. The site must stay usable when an enhancement is missing. Example: `corner-shape` on cards falls back to rounded corners.
+- **Demos:** Use the featured feature natively. Do not polyfill it, because the demo exists to show the real thing. Every demo must stay readable without support, and its `fallback` field must say what those users see.
+
+## Demos
+
+- Each feature has one basics demo, one use case and three creative demos.
+- Every demo has at least one control (range, select or color) that changes the featured CSS, so people can experiment. The demo theme switch does not count.
+
+- One fragment per file in `src/demos/<feature>/<slug>.html`: a `<style>` block, then markup, then an optional `<script>`.
+- No external requests or dependencies inside a demo.
+- Text contrast at least 7:1, targets at least 44×44px, visible `:focus-visible` styles.
+- Put motion inside `@media (prefers-reduced-motion: no-preference)`.
+- Interactive demos follow the matching ARIA Authoring Practices pattern.
+
+## Dependencies
+
+npm here only installs versions older than about a week. Pin to a version that meets that rule if the newest one fails to install.
+
+
+## Content schema changes
+
+After editing `src/content.config.ts`, the dev server can keep the old schema and drop new fields. Stop it, delete `.astro` and `node_modules/.astro`, then start it again.

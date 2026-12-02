@@ -1,0 +1,87 @@
+<style>
+  :root {
+    --speed: 8s;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .morph {
+    inline-size: min(55vw, 13rem);
+    aspect-ratio: 1;
+    border: 4px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    corner-shape: scoop;
+    background: conic-gradient(
+      from 45deg,
+      oklch(80% 0.17 350),
+      oklch(88% 0.15 85),
+      oklch(82% 0.13 200),
+      oklch(80% 0.17 350)
+    );
+  }
+
+  .sparkle {
+    position: absolute;
+    inline-size: 2rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    corner-shape: scoop;
+    background: oklch(88% 0.15 85);
+  }
+
+  .sparkle:nth-of-type(1) { inset-block-start: 0; inset-inline-start: 5%; }
+  .sparkle:nth-of-type(2) { inset-block-start: 20%; inset-inline-end: 0; scale: 0.6; }
+  .sparkle:nth-of-type(3) { inset-block-end: 25%; inset-inline-start: 0; scale: 0.8; }
+
+  .caption {
+    max-inline-size: 22rem;
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .morph {
+      animation:
+        morph var(--speed) ease-in-out infinite alternate,
+        spin calc(var(--speed) * 2) linear infinite;
+    }
+
+    .sparkle {
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .sparkle:nth-of-type(2) { animation-delay: -0.8s; }
+    .sparkle:nth-of-type(3) { animation-delay: -1.6s; }
+  }
+
+  /* Same element, same radius. Only the corner-shape changes. */
+  @keyframes morph {
+    0%   { corner-shape: superellipse(4); }
+    25%  { corner-shape: squircle; }
+    50%  { corner-shape: round; }
+    75%  { corner-shape: bevel; }
+    100% { corner-shape: superellipse(-3); }
+  }
+
+  @keyframes spin {
+    to { rotate: 1turn; }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; rotate: 0deg; }
+    50% { opacity: 1; rotate: 45deg; }
+  }
+</style>
+
+<div class="stage">
+  <span class="sparkle" aria-hidden="true"></span>
+  <span class="sparkle" aria-hidden="true"></span>
+  <span class="sparkle" aria-hidden="true"></span>
+  <div class="morph" aria-hidden="true"></div>
+  <p class="caption">One element with <code>border-radius: 50%</code>. Only <code>corner-shape</code> changes: square, circle, diamond, then star.</p>
+</div>

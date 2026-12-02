@@ -1,0 +1,370 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { baseCss, getDemoSource } from '../lib/demos';
+import { highlight } from '../lib/highlight';
+import { url } from '../lib/url';
+
+type Demo = CollectionEntry<'features'>['data']['demos'][number];
+
+interface Props {
+  feature: string;
+  demo: Demo;
+  label: string;
+}
+
+const { feature, demo, label } = Astro.props;
+const source = getDemoSource(feature, demo.slug);
+const id = `${feature}-${demo.slug}`;
+const src = url(`/demos/${feature}/${demo.slug}.html`);
+const liveProps = demo.controls.map((control) => control.prop);
+const cssHtml = await highlight(source.css, 'css', liveProps);
+const htmlHtml = await highlight(source.html, 'html');
+const lineCount = (code: string) => code.split('\n').length;
+
+const codepen = JSON.stringify({
+  title: `${demo.title} (CSS Sampler)`,
+  html: source.html,
+  css: `${baseCss}\n${source.css}`,
+  head: '<meta name="color-scheme" content="light dark">',
+  editors: '110',
+});
+---
+
+<section class="demo" id={demo.slug} aria-labelledby={`${id}-title`} data-demo>
+  <header class="demo-head">
+    <p class="label">{label}</p>
+    <h2 id={`${id}-title`}>{demo.title}</h2>
+    <p class="description">{demo.description}</p>
+  </header>
+
+  <div class="toolbar">
+    <fieldset class="scheme">
+      <legend>Demo theme</legend>
+      {
+        ['page', 'light', 'dark'].map((value) => (
+          <label>
+            <input type="radio" name={`${id}-scheme`} value={value} checked={value === 'page'} data-scheme />
+            {value === 'page' ? 'Match site' : value[0].toUpperCase() + value.slice(1)}
+          </label>
+        ))
+      }
+    </fieldset>
+
+    {
+      demo.controls.map((control) => {
+        const inputId = `${id}${control.prop}`;
+        if (control.type === 'color') {
+          return (
+            <div class="control">
+              <label for={inputId}>{control.label}</label>
+              <input id={inputId} type="color" value={control.value} data-prop={control.prop} />
+              <output for={inputId}>{control.value}</output>
+            </div>
+          );
+        }
+        return control.type === 'range' ? (
+          <div class="control">
+            <label for={inputId}>{control.label}</label>
+            <input
+              id={inputId}
+              type="range"
+              min={control.min}
+              max={control.max}
+              step={control.step}
+              value={control.value}
+              data-prop={control.prop}
+              data-unit={control.unit}
+            />
+            <output for={inputId}>
+              {control.value}
+              {control.unit}
+            </output>
+          </div>
+        ) : (
+          <div class="control">
+            <label for={inputId}>{control.label}</label>
+            <select id={inputId} data-prop={control.prop}>
+              {control.options.map((option) => (
+                <option selected={option === control.value}>{option}</option>
+              ))}
+            </select>
+          </div>
+        );
+      })
+    }
+
+    {
+      demo.loops && (
+        <button class="button" type="button" aria-pressed="false" data-pause>
+          Pause animation
+        </button>
+      )
+    }
+  </div>
+
+  <div class="stage panel">
+    <iframe src={src} title={`Live demo: ${demo.title}`} loading="lazy" style={`block-size: ${demo.height}px`} data-demo-frame
+    ></iframe>
+  </div>
+
+  <div class="after">
+    <p class="fallback"><strong>Without support:</strong> {demo.fallback}</p>
+    <form class="codepen" action="https://codepen.io/pen/define" method="post" target="_blank" data-codepen>
+      <input type="hidden" name="data" value={codepen} />
+      <button class="button" type="submit">
+        Edit on CodePen <span class="visually-hidden">(opens in a new tab)</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="sources">
+    <details class="source">
+      <summary>
+        <span class="file">demo.css</span>
+        <span class="edited" hidden>edited</span>
+        <span class="lines">{lineCount(source.css)} lines</span>
+      </summary>
+      <Fragment set:html={cssHtml} />
+    </details>
+    <details class="source">
+      <summary>
+        <span class="file">demo.html</span>
+        <span class="lines">{lineCount(source.html)} lines</span>
+      </summary>
+      <Fragment set:html={htmlHtml} />
+    </details>
+  </div>
+</section>
+
+<script>
+  import '../scripts/demo-frames';
+</script>
+
+<style>
+  .demo {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 3rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .demo:first-of-type {
+    border-block-start: 0;
+  }
+
+  .demo-head h2 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+  }
+
+  .description {
+    max-inline-size: 65ch;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem 2rem;
+    font-size: 0.95rem;
+  }
+
+  .scheme {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .scheme legend,
+  .control label {
+    padding: 0;
+    color: var(--muted);
+    font-family: var(--label-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-case);
+  }
+
+  .scheme label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+  }
+
+  .scheme input {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+  }
+
+  .control {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0 0.75rem;
+  }
+
+  .control label {
+    grid-column: 1 / -1;
+  }
+
+  .control input[type='range'] {
+    inline-size: min(14rem, 60vw);
+    min-block-size: 2.75rem;
+  }
+
+  .control output {
+    min-inline-size: 4ch;
+    font-family: var(--font-mono);
+  }
+
+  .control select {
+    min-block-size: 2.75rem;
+    font: inherit;
+  }
+
+  .control input[type='color'] {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0.2rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    cursor: pointer;
+  }
+
+  [data-pause][aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .stage {
+    overflow: hidden;
+  }
+
+  .stage iframe {
+    display: block;
+    inline-size: 100%;
+    border: 0;
+  }
+
+  .after {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .fallback {
+    max-inline-size: 60ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .fallback strong {
+    color: var(--ink);
+  }
+
+  .sources {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .source {
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .source[open] {
+    border-color: var(--ink);
+  }
+
+  /* A file header bar: the summary reads like a tab in an editor. */
+  .source summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 3rem;
+    padding-inline: 1rem;
+    border-radius: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .source summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .source summary::before {
+    content: '';
+    inline-size: 0.5rem;
+    aspect-ratio: 1;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    rotate: -45deg;
+  }
+
+  .source[open] summary::before {
+    rotate: 45deg;
+  }
+
+  .source summary:hover {
+    background: var(--surface-2);
+  }
+
+  .source[open] summary {
+    border-block-end: 1px solid var(--line);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .file {
+    font-weight: 600;
+  }
+
+  .lines {
+    margin-inline-start: auto;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .edited {
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--highlight-bg);
+    font-size: 0.75rem;
+  }
+
+  .source :global(pre.shiki) {
+    border: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .source :global(.live-value.changed) {
+    border-radius: 0.2em;
+    background: var(--highlight-bg);
+    box-shadow: 0 0 0 2px var(--highlight-bg);
+  }
+
+  .source :global(.live-value.changed),
+  .source :global(.live-value.changed span) {
+    color: var(--accent) !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .source summary::before {
+      transition: rotate 0.2s ease;
+    }
+  }
+</style>

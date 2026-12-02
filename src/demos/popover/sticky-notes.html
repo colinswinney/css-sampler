@@ -1,0 +1,158 @@
+<style>
+  :root {
+    --spread: 5rem;
+  }
+
+  body {
+    place-items: start center;
+    align-content: start;
+  }
+
+  .board {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #23242b);
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.8em;
+    aspect-ratio: 1;
+    margin-inline-end: 0.5em;
+    border-radius: 2px;
+    background: var(--paper);
+    vertical-align: -0.05em;
+  }
+
+  :focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .hint {
+    max-inline-size: 30rem;
+    margin: 1.25rem auto 0;
+    text-align: center;
+  }
+
+  [data-note="1"] { --paper: #fde68a; }
+  [data-note="2"] { --paper: #fbcfe8; }
+  [data-note="3"] { --paper: #bae6fd; }
+
+  /* Manual popovers can be open together. The top layer stacks them in the order they open. */
+  .note {
+    inline-size: min(14rem, 60vw);
+    min-block-size: 9rem;
+    margin: 0;
+    padding: 3.25rem 1rem 1rem;
+    border: 0;
+    background: var(--paper);
+    color: #1d1e24;
+    font: 600 1.05rem/1.35 "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+    box-shadow: 0 14px 24px -10px rgb(0 0 0 / 0.45);
+    inset: auto;
+    overflow: visible;
+    rotate: var(--tilt);
+  }
+
+  /* Each note sits a set distance from the center, so they always overlap. */
+  .note {
+    inset-inline-start: calc(50% - min(7rem, 30vw) + var(--dx));
+    inset-block-start: calc(36% + var(--dy));
+  }
+
+  .note[data-note="1"] { --dx: calc(var(--spread) * -1); --dy: 0rem;   --tilt: -5deg; }
+  .note[data-note="2"] { --dx: 0rem;                     --dy: 2rem;   --tilt: 3deg; }
+  .note[data-note="3"] { --dx: var(--spread);            --dy: 0.5rem; --tilt: -2deg; }
+
+  .note p {
+    margin: 0;
+  }
+
+  .note::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -0.5rem;
+    inset-inline-start: 50%;
+    inline-size: 4rem;
+    block-size: 1.2rem;
+    background: rgb(255 255 255 / 0.55);
+    translate: -50% 0;
+    rotate: -3deg;
+  }
+
+  .note button {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.25rem;
+    min-inline-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #1d1e24;
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .note button::before {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .note {
+      transition: scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s;
+    }
+
+    .note:popover-open {
+      @starting-style {
+        scale: 0.6;
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<div class="board">
+  <button type="button" popovertarget="note-1" data-note="1">Yellow note</button>
+  <button type="button" popovertarget="note-2" data-note="2">Pink note</button>
+  <button type="button" popovertarget="note-3" data-note="3">Blue note</button>
+</div>
+<p class="hint">Open the notes in any order. The last one you open lands on top. Close one and open it again to bring it to the front.</p>
+
+<div id="note-1" class="note" popover="manual" data-note="1">
+  <button type="button" popovertarget="note-1" popovertargetaction="hide" aria-label="Close yellow note">×</button>
+  <p>popover="manual" ignores Esc and outside clicks.</p>
+</div>
+<div id="note-2" class="note" popover="manual" data-note="2">
+  <button type="button" popovertarget="note-2" popovertargetaction="hide" aria-label="Close pink note">×</button>
+  <p>The top layer stacks in the order things open.</p>
+</div>
+<div id="note-3" class="note" popover="manual" data-note="3">
+  <button type="button" popovertarget="note-3" popovertargetaction="hide" aria-label="Close blue note">×</button>
+  <p>No z-index was harmed in this demo.</p>
+</div>
+
+<script>
+  // Each close button sits inside its note, so send focus back to the button that opened it.
+  document.querySelectorAll('.note').forEach((note) => {
+    note.addEventListener('beforetoggle', (event) => {
+      if (event.newState === 'closed' && note.contains(document.activeElement)) {
+        document.querySelector(`.board [popovertarget="${note.id}"]`).focus();
+      }
+    });
+  });
+</script>
