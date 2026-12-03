@@ -1,0 +1,116 @@
+<style>
+  :root {
+    --brand: #c2410c;
+    --radius: 12px;
+  }
+
+  body {
+    place-items: start center;
+  }
+
+  .field {
+    margin-block-start: 1rem;
+    display: grid;
+    gap: 0.4rem;
+    inline-size: min(100%, 18rem);
+  }
+
+  label {
+    font-weight: 700;
+  }
+
+  select {
+    min-block-size: 2.75rem;
+    font: inherit;
+  }
+
+  select:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select {
+      padding: 0.5rem 0.9rem;
+      border: 3px solid var(--brand);
+      border-radius: var(--radius);
+      background: light-dark(#ffffff, #23242b);
+      font-weight: 600;
+    }
+
+    select::picker-icon {
+      content: "";
+      inline-size: 0.6rem;
+      aspect-ratio: 1;
+      border-block-end: 3px solid currentColor;
+      border-inline-end: 3px solid currentColor;
+      rotate: 45deg;
+      translate: 0 -0.15rem;
+    }
+
+    select:open::picker-icon {
+      rotate: 225deg;
+      translate: 0 0.15rem;
+    }
+
+    ::picker(select) {
+      margin-block: 0.4rem;
+      padding: 0.35rem;
+      border: 3px solid var(--brand);
+      border-radius: var(--radius);
+      background: light-dark(#ffffff, #23242b);
+      box-shadow: 0 10px 30px light-dark(#0000002a, #00000080);
+    }
+
+    option {
+      gap: 0.6rem;
+      min-block-size: 2.75rem;
+      padding-inline: 0.6rem;
+      border-radius: calc(var(--radius) * 0.6);
+    }
+
+    option:is(:hover, :focus-visible) {
+      background: color-mix(in oklab, var(--brand) 10%, light-dark(#ffffff, #23242b));
+    }
+
+    option:focus-visible {
+      outline: 3px solid oklch(60% 0.2 260);
+      outline-offset: -3px;
+    }
+
+    /* Bold text and the checkmark both mark the chosen option, so color is never the only signal. */
+    option:checked {
+      background: color-mix(in oklab, var(--brand) 18%, light-dark(#ffffff, #23242b));
+      font-weight: 700;
+    }
+
+    option::checkmark {
+      content: "✓" / "";
+      order: 1;
+      margin-inline-start: auto;
+      font-weight: 900;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      select::picker-icon {
+        transition: rotate 0.2s, translate 0.2s;
+      }
+    }
+  }
+</style>
+
+<div class="field">
+  <label for="flavor">Ice cream flavor</label>
+  <select id="flavor" name="flavor">
+    <option value="vanilla">Vanilla bean</option>
+    <option value="pistachio">Pistachio</option>
+    <option value="mango" selected>Mango sorbet</option>
+    <option value="chocolate">Dark chocolate</option>
+    <option value="sesame">Black sesame</option>
+  </select>
+</div>

@@ -1,0 +1,177 @@
+<style>
+  :root {
+    --thumb: 3.5rem;
+  }
+
+  .product {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 24rem);
+  }
+
+  .gallery {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .track {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+  }
+
+  .track:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* Photo backdrops stay light in both themes, like a studio shot. */
+  .photo {
+    display: grid;
+    flex: 0 0 100%;
+    place-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 1rem;
+    background: #f6f3ec radial-gradient(circle at 50% 40%, #ffffff, #ece8df);
+    color: #1d1e24;
+    scroll-snap-align: center;
+  }
+
+  .photo svg {
+    inline-size: 9rem;
+    block-size: 9rem;
+    color: var(--swatch);
+  }
+
+  .photo p {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .details h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .details p {
+    margin: 0.25rem 0 0;
+  }
+
+  .price {
+    font-weight: 800;
+  }
+
+  @supports selector(::scroll-marker) {
+    .track {
+      anchor-name: --gallery;
+      scroll-marker-group: after tabs;
+      scrollbar-width: none;
+    }
+
+    /* The browser gives every marker group size containment, so it needs its own height. */
+    .track::scroll-marker-group {
+      display: flex;
+      align-items: start;
+      gap: 0.6rem;
+      block-size: max(2.75rem, var(--thumb));
+    }
+
+    /* Each marker belongs to its photo, so it can read that photo's --swatch. */
+    .photo::scroll-marker {
+      box-sizing: border-box;
+      content: "" / attr(data-label);
+      flex: 0 1 var(--thumb);
+      min-inline-size: 2.75rem;
+      aspect-ratio: 1;
+      border: 2px solid light-dark(#1d1e24, #f4f2ec);
+      border-radius: 0.6rem;
+      background: radial-gradient(circle at 50% 45%, var(--swatch) 0 38%, #f6f3ec 40%);
+      cursor: pointer;
+    }
+
+    .photo::scroll-marker:target-current {
+      box-shadow: 0 0 0 2px light-dark(#fbfaf7, #17181d), 0 0 0 5px light-dark(#1d1e24, #f4f2ec);
+    }
+
+    .photo::scroll-marker:focus-visible {
+      outline: 3px solid oklch(60% 0.2 260);
+      outline-offset: 7px;
+    }
+
+    .track::scroll-button(*) {
+      box-sizing: border-box;
+      position: absolute;
+      position-anchor: --gallery;
+      top: calc(anchor(center) - 1.375rem);
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 2px solid #1d1e24;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #1d1e24;
+      font: 700 1.25rem / 1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .track::scroll-button(*):focus-visible {
+      outline: 3px solid oklch(60% 0.2 260);
+      outline-offset: 2px;
+    }
+
+    .track::scroll-button(*):disabled {
+      border-color: #8a8c96;
+      background: #e9e7e1;
+      color: #5b5d68;
+      cursor: default;
+    }
+
+    .track::scroll-button(inline-start) {
+      content: "‹" / "Previous color";
+      left: calc(anchor(left) + 0.6rem);
+    }
+
+    .track::scroll-button(inline-end) {
+      content: "›" / "Next color";
+      right: calc(anchor(right) + 0.6rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .track {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<article class="product">
+  <section class="gallery" aria-roledescription="carousel" aria-label="Tote bag colors">
+    <div class="track" tabindex="0" role="group" aria-label="Photos">
+      <figure class="photo" role="group" aria-roledescription="slide" aria-label="1 of 4" data-label="Sand" style="--swatch: #c9a46a">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#1d1e24" stroke-width="3"/><path d="M12 22h40l-4 34H16z" fill="currentColor" stroke="#1d1e24" stroke-width="3" stroke-linejoin="round"/></svg>
+        <p>Sand</p>
+      </figure>
+      <figure class="photo" role="group" aria-roledescription="slide" aria-label="2 of 4" data-label="Moss" style="--swatch: #5f7f3a">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#1d1e24" stroke-width="3"/><path d="M12 22h40l-4 34H16z" fill="currentColor" stroke="#1d1e24" stroke-width="3" stroke-linejoin="round"/></svg>
+        <p>Moss</p>
+      </figure>
+      <figure class="photo" role="group" aria-roledescription="slide" aria-label="3 of 4" data-label="Clay" style="--swatch: #b5543a">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#1d1e24" stroke-width="3"/><path d="M12 22h40l-4 34H16z" fill="currentColor" stroke="#1d1e24" stroke-width="3" stroke-linejoin="round"/></svg>
+        <p>Clay</p>
+      </figure>
+      <figure class="photo" role="group" aria-roledescription="slide" aria-label="4 of 4" data-label="Ink" style="--swatch: #26355c">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#1d1e24" stroke-width="3"/><path d="M12 22h40l-4 34H16z" fill="currentColor" stroke="#1d1e24" stroke-width="3" stroke-linejoin="round"/></svg>
+        <p>Ink</p>
+      </figure>
+    </div>
+  </section>
+  <div class="details">
+    <h2>Canvas tote</h2>
+    <p>Heavy cotton, with an inside pocket.</p>
+    <p class="price">$38</p>
+  </div>
+</article>

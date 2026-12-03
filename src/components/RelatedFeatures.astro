@@ -5,26 +5,29 @@ import { url } from '../lib/url';
 
 interface Props {
   ids: string[];
-  /** web-features ID → this site's feature page ID, for features that have a page here. */
-  pages: Map<string, string>;
+  /** web-features ID → this site's feature page, for features that have a page here. */
+  pages: Map<string, { id: string; title: string; summary: string; demos: number }>;
 }
 
 const { ids, pages } = Astro.props;
 
-const items = ids.map((id) => {
-  const feature = features[id];
-  if (!feature || feature.kind !== 'feature') {
-    throw new Error(`Unknown web-features ID "${id}" in related features`);
-  }
-  const page = pages.get(id);
-  return {
-    id,
-    name: feature.name,
-    description: feature.description,
-    href: page ? url(`/features/${page}/`) : `https://webstatus.dev/features/${id}`,
-    local: Boolean(page),
-  };
-});
+const items = ids
+  .map((id) => {
+    const feature = features[id];
+    if (!feature || feature.kind !== 'feature') {
+      throw new Error(`Unknown web-features ID "${id}" in related features`);
+    }
+    const page = pages.get(id);
+    return {
+      id,
+      name: page?.title ?? feature.name,
+      description: page?.summary ?? feature.description,
+      href: page ? url(`/features/${page.id}/`) : `https://webstatus.dev/features/${id}`,
+      local: Boolean(page),
+      demos: page?.demos ?? 0,
+    };
+  })
+  .sort((a, b) => Number(b.local) - Number(a.local));
 ---
 
 <section class="related" id="related-features" aria-labelledby="related-title">
@@ -32,7 +35,7 @@ const items = ids.map((id) => {
   <ul>
     {
       items.map((item) => (
-        <li class="item">
+        <li class:list={['item', { local: item.local }]}>
           <BaselineBadge id={item.id} compact />
           <h3>
             <a href={item.href}>
@@ -43,7 +46,12 @@ const items = ids.map((id) => {
           <p>{item.description}</p>
           <p class="where">
             {item.local ? (
-              'Demos on CSS Sampler'
+              <span class="cta">
+                {item.demos} demos
+                <svg viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M.75 6h10.5M6.75 1.5 11.25 6l-4.5 4.5" />
+                </svg>
+              </span>
             ) : (
               <>
                 webstatus.dev
@@ -81,7 +89,7 @@ const items = ids.map((id) => {
   .item {
     position: relative;
     display: grid;
-    align-content: start;
+    grid-template-rows: auto auto 1fr auto;
     gap: 0.5rem;
     padding: 1rem 1.1rem 1.1rem;
     border: 1px solid var(--line);
@@ -91,6 +99,15 @@ const items = ids.map((id) => {
 
   .item:hover {
     border-color: var(--control-line);
+  }
+
+  .local {
+    border-color: color-mix(in oklch, var(--accent) 45%, var(--line));
+    background: color-mix(in oklch, var(--accent) 6%, var(--surface));
+  }
+
+  .local:hover {
+    border-color: var(--accent);
   }
 
   h3 {
@@ -131,7 +148,8 @@ const items = ids.map((id) => {
   }
 
   /* 1cap tall with its bottom on the baseline, so it spans the same height as the capital letters beside it. */
-  .where svg {
+  .where svg,
+  .cta svg {
     flex: none;
     inline-size: 0.7em;
     inline-size: 1cap;
@@ -156,5 +174,27 @@ const items = ids.map((id) => {
     font-size: 0.75rem;
     letter-spacing: var(--label-tracking);
     text-transform: var(--label-case);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--paper);
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cta svg {
+      transition: translate 0.15s ease-out;
+    }
+
+    .local:hover .cta svg,
+    .local:has(a:focus-visible) .cta svg {
+      translate: 0.2em 0;
+    }
   }
 </style>

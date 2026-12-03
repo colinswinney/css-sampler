@@ -1,0 +1,121 @@
+<style>
+  :root {
+    --start: 20deg;
+    --spread: 300deg;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tiles > li {
+    display: grid;
+    place-items: center;
+    inline-size: 5rem;
+    block-size: 4rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#e2dfd8, #3a3b44);
+    font-weight: 700;
+  }
+
+  .tiles > li::before {
+    content: counter(list-item);
+  }
+
+  /* A literal length, not var(), because a var() inside @supports always parses. */
+  @supports (top: calc(sibling-index() * 1px)) {
+    .tiles > li {
+      --hue: calc(var(--start) + var(--spread) / sibling-count() * (sibling-index() - 1));
+      background: light-dark(oklch(88% 0.1 var(--hue)), oklch(38% 0.1 var(--hue)));
+      counter-reset: index sibling-index() count sibling-count();
+    }
+
+    .tiles > li::before {
+      content: counter(index) " of " counter(count);
+    }
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .status {
+    margin: 0;
+  }
+</style>
+
+<div class="stage">
+  <ol class="tiles" aria-label="Tiles">
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+  </ol>
+  <div class="buttons">
+    <button type="button" data-add>Add a tile</button>
+    <button type="button" data-remove>Remove a tile</button>
+  </div>
+  <p class="status" role="status">5 tiles</p>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: The Add and Remove buttons change how many tiles there are, so sibling-count() has a new
+   * number to read. The layout itself is all CSS.
+   */
+  const tiles = document.querySelector('.tiles');
+  const status = document.querySelector('.status');
+  const MIN = 1;
+  const MAX = 12;
+
+  function report(message) {
+    status.textContent = message ?? `${tiles.children.length} tiles`;
+  }
+
+  document.querySelector('[data-add]').addEventListener('click', () => {
+    if (tiles.children.length >= MAX) return report(`${MAX} tiles is the most.`);
+    tiles.append(document.createElement('li'));
+    report();
+  });
+
+  document.querySelector('[data-remove]').addEventListener('click', () => {
+    if (tiles.children.length <= MIN) return report('One tile is the fewest.');
+    tiles.lastElementChild.remove();
+    report(tiles.children.length === 1 ? '1 tile' : undefined);
+  });
+</script>

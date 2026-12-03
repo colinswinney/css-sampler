@@ -2,7 +2,7 @@
 
 ## Project
 
-CSS Sampler is a static Astro site of demos for new and experimental CSS and HTML features. It deploys to GitHub Pages under the `/css-sampler` base path, so build every internal link with `url()` from `src/lib/url.ts`.
+CSS Sampler is a static Astro site of CSS and HTML feature demos. It covers experimental features, features new to Baseline, and older, widely available features that can do something interesting. It deploys to GitHub Pages under the `/css-sampler` base path, so build every internal link with `url()` from `src/lib/url.ts`.
 
 ## Browser support
 
@@ -16,6 +16,7 @@ CSS Sampler is a static Astro site of demos for new and experimental CSS and HTM
 
 - One fragment per file in `src/demos/<feature>/<slug>.html`: a `<style>` block, then markup, then an optional `<script>`.
 - No external requests or dependencies inside a demo.
+- Use HTML and CSS wherever they can do the job. If a demo needs a script, open it with a `/** Why JavaScript: ... */` comment that says what HTML and CSS can't do. The build fails without it, and the feature page shows the reason next to the demo.
 - Text contrast at least 7:1, targets at least 44×44px, visible `:focus-visible` styles.
 - Put motion inside `@media (prefers-reduced-motion: no-preference)`.
 - Interactive demos follow the matching ARIA Authoring Practices pattern.

@@ -1,0 +1,155 @@
+<style>
+  :root {
+    --duration: 400ms;
+  }
+
+  body {
+    place-items: start center;
+  }
+
+  .book {
+    display: grid;
+    gap: 0.4rem;
+    inline-size: min(100%, 20rem);
+    margin-block-start: 0.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-radius: 1rem;
+    background: #1b1230;
+    color: #f4f2ec;
+    color-scheme: dark;
+  }
+
+  label {
+    color: #e9d8ff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+
+  select {
+    min-block-size: 2.75rem;
+    font: inherit;
+  }
+
+  select:focus-visible {
+    outline: 3px solid #ffd36e;
+    outline-offset: 2px;
+  }
+
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select {
+      padding: 0.45rem 0.9rem;
+      border: 2px solid #ffd36e;
+      border-radius: 0.5rem;
+      background: #2c1f4a;
+      color: #f4f2ec;
+      font-weight: 600;
+    }
+
+    ::picker(select) {
+      margin-block: 0.4rem;
+      padding: 0.4rem;
+      border: 2px solid #ffd36e;
+      border-radius: 0.75rem;
+      background: #2c1f4a;
+      color: #f4f2ec;
+      box-shadow: 0 0 2rem #b388ff55;
+    }
+
+    selectedcontent {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    option {
+      gap: 0.75rem;
+      min-block-size: 2.75rem;
+      padding-inline: 0.7rem;
+      border-radius: 0.5rem;
+    }
+
+    .sigil {
+      inline-size: 1.25rem;
+      color: #ffd36e;
+      text-align: center;
+    }
+
+    option:is(:hover, :focus-visible) {
+      background: #46336e;
+    }
+
+    option:focus-visible {
+      outline: 3px solid #ffd36e;
+      outline-offset: -3px;
+    }
+
+    option:checked {
+      font-weight: 800;
+    }
+
+    option::checkmark {
+      content: "✓" / "";
+      order: 1;
+      margin-inline-start: auto;
+      color: #ffd36e;
+    }
+
+    /* The picker unrolls like a scroll. Each spell then fades in a little after the one above it. */
+    @media (prefers-reduced-motion: no-preference) {
+      ::picker(select) {
+        transform-origin: top;
+        transition:
+          opacity var(--duration),
+          scale var(--duration) cubic-bezier(0.2, 1.2, 0.4, 1),
+          display var(--duration),
+          overlay var(--duration);
+        transition-behavior: allow-discrete;
+      }
+
+      select:not(:open)::picker(select) {
+        opacity: 0;
+        scale: 1 0.3;
+      }
+
+      @starting-style {
+        select:open::picker(select) {
+          opacity: 0;
+          scale: 1 0.3;
+        }
+      }
+
+      option {
+        transition: opacity var(--duration), translate var(--duration);
+        transition-delay: calc((sibling-index() - 1) * var(--duration) / 5);
+      }
+
+      @starting-style {
+        select:open option {
+          opacity: 0;
+          translate: -0.75rem 0;
+        }
+      }
+    }
+  }
+</style>
+
+<form class="book">
+  <label for="spell">Choose a spell</label>
+  <select id="spell" name="spell">
+    <button>
+      <selectedcontent></selectedcontent>
+    </button>
+    <option value="light"><span class="sigil" aria-hidden="true">✦</span>Light</option>
+    <option value="frost"><span class="sigil" aria-hidden="true">❄</span>Frost</option>
+    <option value="moonbeam" selected><span class="sigil" aria-hidden="true">☾</span>Moonbeam</option>
+    <option value="sunburst"><span class="sigil" aria-hidden="true">✺</span>Sunburst</option>
+    <option value="thunder"><span class="sigil" aria-hidden="true">ϟ</span>Thunder</option>
+    <option value="bloom"><span class="sigil" aria-hidden="true">❀</span>Bloom</option>
+  </select>
+</form>

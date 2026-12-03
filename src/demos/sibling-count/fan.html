@@ -1,0 +1,173 @@
+<style>
+  :root {
+    --fan: 8deg;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: 100%;
+    overflow-x: clip;
+  }
+
+  .hand {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 1rem 0 0;
+    list-style: none;
+  }
+
+  /* Cards are objects, so they stay white in both themes. */
+  .card {
+    display: grid;
+    align-content: space-between;
+    inline-size: clamp(3.75rem, 18vw, 5rem);
+    aspect-ratio: 5 / 7;
+    margin-inline: -0.75rem;
+    padding: 0.35rem 0.5rem;
+    border: 3px solid #1d1e24;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    color: #1d1e24;
+    box-shadow: 2px 3px 0 rgb(0 0 0 / 0.25);
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .card.red {
+    color: #a3101c;
+  }
+
+  .card::after {
+    content: attr(data-suit) / "";
+    justify-self: end;
+    font-size: 1.6rem;
+  }
+
+  /* The middle card has an offset of zero. Cards to its left turn one way and cards to its right turn the other. */
+  @supports (rotate: calc(sibling-index() * 1deg)) {
+    .hand {
+      display: grid;
+      place-items: end center;
+      block-size: 11rem;
+    }
+
+    .card {
+      grid-area: 1 / 1;
+      margin: 0;
+      transform-origin: 50% 160%;
+      rotate: calc(var(--fan) * (sibling-index() - (sibling-count() + 1) / 2));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: rotate 0.35s ease;
+    }
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .status {
+    margin: 0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<div class="stage">
+  <ul class="hand" aria-label="Your hand"></ul>
+  <div class="buttons">
+    <button type="button" data-add>Draw a card</button>
+    <button type="button" data-remove>Play a card</button>
+  </div>
+  <p class="status" role="status"></p>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: Drawing and playing cards adds and removes list items, so sibling-index() and
+   * sibling-count() have new numbers to read. The fan itself is all CSS.
+   */
+  const deck = [
+    ['A', '♠', 'ace of spades'],
+    ['K', '♥', 'king of hearts'],
+    ['Q', '♣', 'queen of clubs'],
+    ['J', '♦', 'jack of diamonds'],
+    ['10', '♠', '10 of spades'],
+    ['9', '♥', '9 of hearts'],
+    ['8', '♣', '8 of clubs'],
+    ['7', '♦', '7 of diamonds'],
+    ['6', '♠', '6 of spades'],
+  ];
+  const hand = document.querySelector('.hand');
+  const status = document.querySelector('.status');
+  const MIN = 1;
+
+  function card([rank, suit, name]) {
+    const li = document.createElement('li');
+    li.className = suit === '♥' || suit === '♦' ? 'card red' : 'card';
+    li.dataset.suit = suit;
+    const label = document.createElement('span');
+    label.className = 'visually-hidden';
+    label.textContent = name;
+    const face = document.createElement('span');
+    face.setAttribute('aria-hidden', 'true');
+    face.textContent = rank;
+    li.append(face, label);
+    return li;
+  }
+
+  function report(message) {
+    const n = hand.children.length;
+    status.textContent = message ?? `${n} ${n === 1 ? 'card' : 'cards'} in your hand`;
+  }
+
+  deck.slice(0, 5).forEach((c) => hand.append(card(c)));
+  report();
+
+  document.querySelector('[data-add]').addEventListener('click', () => {
+    const n = hand.children.length;
+    if (n >= deck.length) return report('The deck is empty.');
+    hand.append(card(deck[n]));
+    report();
+  });
+
+  document.querySelector('[data-remove]').addEventListener('click', () => {
+    if (hand.children.length <= MIN) return report('Keep at least one card.');
+    hand.lastElementChild.remove();
+    report();
+  });
+</script>

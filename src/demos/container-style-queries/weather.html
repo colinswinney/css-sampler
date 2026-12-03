@@ -1,0 +1,262 @@
+<style>
+  :root {
+    --weather: sunny;
+  }
+
+  .weather {
+    inline-size: min(100%, 22rem);
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .sky {
+    position: relative;
+    block-size: 11rem;
+    overflow: clip;
+    background: linear-gradient(#5fb4f5, #c8ecff);
+  }
+
+  .sun {
+    position: absolute;
+    inset-block-start: 1.75rem;
+    inset-inline-end: 2.5rem;
+    inline-size: 4.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffd34d;
+    box-shadow: 0 0 0 0.75rem rgb(255 211 77 / 0.35), 0 0 0 1.5rem rgb(255 211 77 / 0.15);
+  }
+
+  .cloud {
+    display: none;
+    position: absolute;
+    inset-block-start: 2.5rem;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: 9.5rem;
+    block-size: 2.75rem;
+    border-radius: 2rem;
+    background: var(--cloud, #ffffff);
+  }
+
+  .cloud::before,
+  .cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+  }
+
+  .cloud::before {
+    inset-block-end: 40%;
+    inset-inline-start: 1.25rem;
+    inline-size: 3.5rem;
+    aspect-ratio: 1;
+  }
+
+  .cloud::after {
+    inset-block-end: 30%;
+    inset-inline-end: 1.5rem;
+    inline-size: 4.5rem;
+    aspect-ratio: 1;
+  }
+
+  .bolt {
+    display: none;
+    position: absolute;
+    inset-block-start: 4.75rem;
+    inset-inline-start: 52%;
+    inline-size: 1.75rem;
+    block-size: 3.5rem;
+    background: #ffe066;
+    clip-path: polygon(40% 0, 100% 0, 60% 45%, 95% 45%, 20% 100%, 40% 55%, 5% 55%);
+  }
+
+  .drop {
+    display: none;
+    position: absolute;
+    inset-block-start: calc(5.5rem + var(--y));
+    inset-inline-start: var(--x);
+    inline-size: 0.2rem;
+    block-size: 0.9rem;
+    border-radius: 0.2rem;
+    background: #e3efff;
+  }
+
+  .report {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .report p {
+    margin: 0;
+  }
+
+  .day {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .summary {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .rainy,
+  .snowy,
+  .stormy {
+    display: none;
+  }
+
+  @container style(--weather: rainy) {
+    .sky {
+      background: linear-gradient(#5d7088, #a9b6c6);
+    }
+
+    .sun,
+    .sunny {
+      display: none;
+    }
+
+    .cloud,
+    .drop {
+      display: block;
+    }
+
+    .cloud {
+      --cloud: #dfe5ec;
+    }
+
+    .rainy {
+      display: inline;
+    }
+  }
+
+  @container style(--weather: snowy) {
+    .sky {
+      background: linear-gradient(#9fb2c9, #e9eff6);
+    }
+
+    .sun,
+    .sunny {
+      display: none;
+    }
+
+    .cloud,
+    .drop {
+      display: block;
+    }
+
+    .drop {
+      inline-size: 0.55rem;
+      block-size: auto;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .snowy {
+      display: inline;
+    }
+  }
+
+  @container style(--weather: stormy) {
+    .sky {
+      background: linear-gradient(#232840, #4a5068);
+    }
+
+    .sun,
+    .sunny {
+      display: none;
+    }
+
+    .cloud,
+    .drop,
+    .bolt {
+      display: block;
+    }
+
+    .cloud {
+      --cloud: #6c7388;
+    }
+
+    .stormy {
+      display: inline;
+    }
+  }
+
+  @keyframes fall {
+    to {
+      translate: 0 5rem;
+      opacity: 0;
+    }
+  }
+
+  @keyframes drift {
+    50% {
+      translate: 0.75rem 2.5rem;
+    }
+    to {
+      translate: -0.25rem 5rem;
+      opacity: 0;
+    }
+  }
+
+  /* One short flash every 3 seconds stays well under the limit of three flashes a second. */
+  @keyframes flash {
+    0%, 88%, 100% {
+      opacity: 0;
+    }
+    90%, 94% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .drop {
+      animation: fall 0.8s linear infinite;
+      animation-delay: var(--d);
+    }
+
+    @container style(--weather: snowy) {
+      .drop {
+        animation: drift 3s ease-in-out infinite;
+        animation-delay: calc(var(--d) * 3);
+      }
+    }
+
+    @container style(--weather: stormy) {
+      .drop {
+        animation-duration: 0.5s;
+      }
+
+      .bolt {
+        animation: flash 3s linear infinite;
+      }
+    }
+  }
+</style>
+
+<article class="weather">
+  <div class="sky" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="cloud"></span>
+    <span class="bolt"></span>
+    <span class="drop" style="--x: 30%; --y: 0rem; --d: 0s"></span>
+    <span class="drop" style="--x: 38%; --y: 1.5rem; --d: -0.3s"></span>
+    <span class="drop" style="--x: 45%; --y: 0.5rem; --d: -0.6s"></span>
+    <span class="drop" style="--x: 53%; --y: 2rem; --d: -0.15s"></span>
+    <span class="drop" style="--x: 60%; --y: 1rem; --d: -0.45s"></span>
+    <span class="drop" style="--x: 67%; --y: 0.25rem; --d: -0.7s"></span>
+    <span class="drop" style="--x: 34%; --y: 3rem; --d: -0.5s"></span>
+    <span class="drop" style="--x: 63%; --y: 3.25rem; --d: -0.2s"></span>
+  </div>
+  <div class="report">
+    <p class="day">Thursday</p>
+    <p class="summary"><span class="sunny">Sunny, 24°</span><span class="rainy">Rain, 13°</span><span class="snowy">Snow, −2°</span><span class="stormy">Thunderstorms, 17°</span></p>
+    <p><span class="sunny">Clear all day. Wear a hat after noon.</span><span class="rainy">Showers until evening. Take an umbrella.</span><span class="snowy">Light snow overnight. The roads may be icy.</span><span class="stormy">Storms after 15:00. Stay away from open fields.</span></p>
+  </div>
+</article>

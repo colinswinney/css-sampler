@@ -1,0 +1,150 @@
+<style>
+  :root {
+    --hour: 14;
+  }
+
+  .scene {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: clip;
+    border: 3px solid #1d1e24;
+    border-radius: 1.25rem;
+
+    background: linear-gradient(#5fb4f5, #c8ecff);
+    background: if(
+      style(--hour < 5): linear-gradient(#070b24, #1c2350);
+      style(--hour < 8): linear-gradient(#3b4a8a, #f6a96b);
+      style(--hour < 18): linear-gradient(#5fb4f5, #c8ecff);
+      style(--hour < 21): linear-gradient(#41306b, #ff8a5c);
+      else: linear-gradient(#070b24, #1c2350)
+    );
+  }
+
+  /* The disc sits at the top of a wheel that turns 15deg an hour, so noon is straight up. At night the wheel adds half a turn, so the moon rises as the sun sets. The jumps happen below the horizon. */
+  .orbit {
+    position: absolute;
+    inset: 15% 10% -75%;
+    rotate: calc((var(--hour) - 12) * 15deg);
+    rotate: calc((var(--hour) - 12) * 15deg + if(style(--hour >= 19): 180deg; style(--hour < 6): -180deg; else: 0deg));
+  }
+
+  .orb {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    inline-size: 3.5rem;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    rotate: calc((var(--hour) - 12) * -15deg);
+    rotate: calc((var(--hour) - 12) * -15deg - if(style(--hour >= 19): 180deg; style(--hour < 6): -180deg; else: 0deg));
+
+    background: #ffd34d;
+    background: if(style(--hour >= 6) and style(--hour < 19): #ffd34d; else: #f1efe2);
+    box-shadow: 0 0 0 0.6rem rgb(255 211 77 / 0.3);
+    box-shadow: if(
+      style(--hour >= 6) and style(--hour < 19): 0 0 0 0.6rem rgb(255 211 77 / 0.3);
+      else: inset -0.9rem -0.3rem 0 #c9c6b4
+    );
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(2px 2px at 12% 20%, #ffffff 50%, transparent 51%),
+      radial-gradient(2px 2px at 30% 8%, #ffffff 50%, transparent 51%),
+      radial-gradient(2px 2px at 55% 25%, #ffffff 50%, transparent 51%),
+      radial-gradient(2px 2px at 78% 12%, #ffffff 50%, transparent 51%),
+      radial-gradient(2px 2px at 90% 30%, #ffffff 50%, transparent 51%);
+    opacity: 0;
+    opacity: if(style(--hour < 6) or style(--hour >= 20): 1; else: 0);
+  }
+
+  .town {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 0.4rem;
+    block-size: 40%;
+    padding-inline: 1rem;
+    background: linear-gradient(transparent 75%, #1d1e24 75%);
+  }
+
+  .house {
+    display: grid;
+    grid-template-columns: repeat(2, 0.9rem);
+    align-content: start;
+    gap: 0.4rem;
+    padding: 0.6rem;
+    background: #2d3142;
+  }
+
+  .house:nth-child(1) { block-size: 70%; }
+  .house:nth-child(2) { block-size: 95%; }
+  .house:nth-child(3) { block-size: 60%; }
+  .house:nth-child(4) { block-size: 85%; }
+
+  .house span {
+    block-size: 0.9rem;
+    background: #4b5470;
+    background: if(style(--hour < 7) or style(--hour >= 18): #ffd34d; else: #4b5470);
+  }
+
+  .sky {
+    display: grid;
+    counter-reset: hour var(--hour);
+    justify-items: center;
+    gap: 0.75rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .label {
+    margin: 0;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.6rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: light-dark(#ffffff, #23242b);
+    font-weight: 700;
+  }
+
+  .label::before {
+    content: counter(hour, decimal-leading-zero) ":00 · ";
+  }
+
+  .label::after {
+    content: "Good afternoon";
+    content: if(
+      style(--hour < 5): "Sleep tight";
+      style(--hour < 12): "Good morning";
+      style(--hour < 18): "Good afternoon";
+      style(--hour < 22): "Good evening";
+      else: "Sleep tight"
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit,
+    .orb {
+      transition: rotate 0.4s ease;
+    }
+  }
+</style>
+
+<div class="sky">
+  <div class="scene" role="img" aria-label="A small town under the sky">
+    <div class="stars"></div>
+    <div class="orbit"><div class="orb"></div></div>
+    <div class="town">
+      <div class="house"><span></span><span></span><span></span><span></span></div>
+      <div class="house"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="house"><span></span><span></span></div>
+      <div class="house"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <p class="label"></p>
+</div>

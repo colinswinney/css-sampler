@@ -63,7 +63,11 @@
 </div>
 
 <script>
-  // A close button inside the popover disappears with it, so send focus back to the opener.
+  /**
+   * Why JavaScript: The popover attributes handle opening, closing and Esc with no script. But the close
+   * button inside the manual popover disappears with it, and the browser leaves focus on that hidden button.
+   * The script sends focus back to the button that opened the popover.
+   */
   const manual = document.getElementById('manual-pop');
   manual.addEventListener('beforetoggle', (event) => {
     if (event.newState === 'closed' && manual.contains(document.activeElement)) {

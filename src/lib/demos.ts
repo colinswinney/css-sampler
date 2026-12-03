@@ -10,6 +10,12 @@ const files = import.meta.glob<string>('../demos/*/*.html', {
 export interface DemoSource {
   css: string;
   html: string;
+  /** Empty when the demo needs no JavaScript. */
+  js: string;
+  /** Attributes from the opening script tag, such as ` type="module"`. */
+  jsAttributes: string;
+  /** The text of the doc comment that opens the script, without its "Why JavaScript:" lead. */
+  jsWhy: string;
 }
 
 export { baseCss };
@@ -21,6 +27,8 @@ function dedent(text: string): string {
   );
   return lines.map((line) => line.slice(indent)).join('\n');
 }
+
+const WHY = /^\/\*\*\s*\*?\s*Why JavaScript:\s*([\s\S]*?)\s*\*\//;
 
 export function getDemoSource(feature: string, slug: string): DemoSource {
   const raw = files[`../demos/${feature}/${slug}.html`];
@@ -34,10 +42,33 @@ export function getDemoSource(feature: string, slug: string): DemoSource {
     return '';
   });
 
-  return { css: styles.join('\n\n'), html: dedent(html) };
+  const scripts: { attributes: string; code: string }[] = [];
+  const markup = html.replace(/<script([^>]*)>([\s\S]*?)<\/script>\s*/g, (_, attributes: string, code: string) => {
+    scripts.push({ attributes, code: dedent(code) });
+    return '';
+  });
+  if (new Set(scripts.map((script) => script.attributes)).size > 1) {
+    throw new Error(`src/demos/${feature}/${slug}.html: use one kind of <script> tag`);
+  }
+
+  const js = scripts.map((script) => script.code).join('\n\n');
+  const why = WHY.exec(js);
+  if (js && !why) {
+    throw new Error(
+      `src/demos/${feature}/${slug}.html: start the script with a /** Why JavaScript: ... */ comment that says why CSS and HTML can't do the job`,
+    );
+  }
+
+  return {
+    css: styles.join('\n\n'),
+    html: dedent(markup),
+    js,
+    jsAttributes: scripts[0]?.attributes ?? '',
+    jsWhy: why ? why[1].replace(/\s*\n\s*\*\s?/g, ' ').trim() : '',
+  };
 }
 
-export function demoDocument(title: string, { css, html }: DemoSource): string {
+export function demoDocument(title: string, { css, html, js, jsAttributes }: DemoSource): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -60,6 +91,7 @@ ${css}
 </head>
 <body>
 ${html}
+${js ? `<script${jsAttributes}>\n${js}\n</script>` : ''}
 </body>
 </html>
 `;

@@ -155,6 +155,10 @@
 </div>
 
 <script>
+  /**
+   * Why JavaScript: The popover opens, closes and handles Esc with no script. Moving between tour steps
+   * changes a data-step value and moves focus to the new step, and HTML has no attribute for either.
+   */
   const tour = document.getElementById('tour');
   const start = document.querySelector('.start');
 

@@ -1,0 +1,208 @@
+<style>
+  :root {
+    --order: normal;
+  }
+
+  .month {
+    inline-size: min(100%, 30rem);
+    padding: 1rem;
+    border-radius: 1.25rem;
+    background: #141633;
+    color: #f4f2ec;
+  }
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+  }
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(2.75rem, 1fr));
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .weekday {
+    padding-block: 0.25rem;
+    color: #c9c6dd;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .day {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+    padding: 0.3rem 0;
+    border: 2px solid transparent;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .day:hover,
+  .day[aria-expanded="true"] {
+    border-color: #f6edc0;
+  }
+
+  .day:focus-visible {
+    outline: 3px solid #8fb4ff;
+    outline-offset: 1px;
+  }
+
+  /* A lit disc with a dark disc slid across it. The script sets how far it slides for each day. */
+  .phase {
+    position: relative;
+    inline-size: 1.4rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #f6edc0;
+  }
+
+  .phase::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #3a3c66;
+    translate: var(--shift) 0;
+  }
+
+  .vh {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .card {
+    inline-size: 15rem;
+    padding: 0.9rem 1rem;
+    border: 3px solid #1d1e24;
+    border-radius: 1rem;
+    background: #f6edc0;
+    color: #1d1e24;
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .card p {
+    margin: 0.3rem 0 0;
+    line-height: 1.35;
+  }
+
+  .day[aria-expanded="true"] {
+    anchor-name: --day;
+  }
+
+  /* Sides come first in the list. position-try-order can reorder the list by the room each option has. */
+  @supports (position-try-order: most-width) {
+    .card {
+      inset: auto;
+      margin: 0.4rem;
+      position-anchor: --day;
+      position-area: inline-end span-all;
+      position-try-fallbacks: inline-start span-all, block-end span-all, block-start span-all;
+      position-try-order: var(--order);
+    }
+  }
+</style>
+
+<section class="month" aria-labelledby="month-title">
+  <h2 id="month-title">Moon phases, December 2026</h2>
+  <ul class="days"></ul>
+</section>
+
+<div class="card" id="moon-card" popover>
+  <h3></h3>
+  <p class="lit"></p>
+  <p class="tip"></p>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: The script builds the month and works out the moon phase for each day. All the days
+   * share one popover card, so the script fills it with the chosen day and opens it next to that day with
+   * showPopover({ source }).
+   */
+  const days = document.querySelector('.days');
+  let card = document.querySelector('#moon-card');
+  let current;
+  const onToggle = (event) => {
+    if (event.newState === 'closed' && !card.matches(':popover-open')) current?.setAttribute('aria-expanded', 'false');
+  };
+  card.addEventListener('toggle', onToggle);
+  const SYNODIC = 29.530588;
+  const KNOWN_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
+  const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const phases = [
+    [1.85, 'New moon', 'The sky is at its darkest. A good night for faint stars.'],
+    [5.54, 'Waxing crescent', 'A thin curve shows in the west just after sunset.'],
+    [9.23, 'First quarter', 'Half lit. It rises around noon and sets around midnight.'],
+    [12.92, 'Waxing gibbous', 'Almost full, and bright for most of the evening.'],
+    [16.61, 'Full moon', 'It rises at sunset and stays up all night.'],
+    [20.3, 'Waning gibbous', 'It rises later each night, a while after dark.'],
+    [23.99, 'Last quarter', 'Half lit again. Look for it in the morning sky.'],
+    [27.68, 'Waning crescent', 'A thin curve shows in the east just before dawn.'],
+    [Infinity, 'New moon', 'The sky is at its darkest. A good night for faint stars.'],
+  ];
+
+  for (const name of weekdays) {
+    const cell = document.createElement('li');
+    cell.className = 'weekday';
+    cell.setAttribute('aria-hidden', 'true');
+    cell.textContent = name.slice(0, 2);
+    days.append(cell);
+  }
+
+  for (let day = 1; day <= 31; day++) {
+    const date = Date.UTC(2026, 11, day, 21);
+    const age = ((((date - KNOWN_NEW_MOON) / 86400000) % SYNODIC) + SYNODIC) % SYNODIC;
+    const share = age / SYNODIC;
+    const [, phase, tip] = phases.find(([limit]) => age < limit);
+    const lit = Math.round(((1 - Math.cos(2 * Math.PI * share)) / 2) * 100);
+    const weekday = weekdays[new Date(date).getUTCDay()];
+
+    const cell = document.createElement('li');
+    if (day === 1) cell.style.gridColumnStart = new Date(date).getUTCDay() + 1;
+    cell.innerHTML = `<button type="button" class="day"><span><span class="vh">${weekday}, December </span>${day}</span><span class="phase" aria-hidden="true"></span></button>`;
+    const button = cell.querySelector('button');
+    button.querySelector('.phase').style.setProperty('--shift', `${share < 0.5 ? -share * 200 : (1 - share) * 200}%`);
+    button.addEventListener('click', () => {
+      const same = card.matches(':popover-open') && current === button;
+      current?.setAttribute('aria-expanded', 'false');
+      if (card.matches(':popover-open')) card.hidePopover();
+      if (same) return;
+      // Chrome keeps the first position that fit, even after position-try-order changes, so each open uses a fresh card.
+      const fresh = card.cloneNode(true);
+      card.replaceWith(fresh);
+      card = fresh;
+      card.addEventListener('toggle', onToggle);
+      card.querySelector('h3').textContent = `December ${day}: ${phase}`;
+      card.querySelector('.lit').textContent = `${lit}% lit`;
+      card.querySelector('.tip').textContent = tip;
+      current = button;
+      button.setAttribute('aria-expanded', 'true');
+      card.showPopover({ source: button });
+    });
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', 'moon-card');
+    days.append(cell);
+  }
+</script>

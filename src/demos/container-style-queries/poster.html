@@ -1,0 +1,168 @@
+<style>
+  :root {
+    --era: swiss;
+  }
+
+  /* The poster is artwork, so it keeps its own colors in both themes. */
+  .poster {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    inline-size: min(100%, 20rem);
+    aspect-ratio: 3 / 4;
+    padding: 1.5rem;
+    overflow: clip;
+    border: 3px solid #111111;
+    border-radius: 0.5rem;
+    background: #f2f0ea;
+    color: #111111;
+    font-family: system-ui, sans-serif;
+  }
+
+  .poster > :not(.deco) {
+    position: relative;
+    margin: 0;
+  }
+
+  .kicker {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .title {
+    font-size: clamp(2.2rem, 11vw, 3.25rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  .details {
+    font-size: 0.95rem;
+  }
+
+  .deco {
+    position: absolute;
+    inset-block-start: 1.5rem;
+    inset-inline-end: -2rem;
+    inline-size: 9rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #c8102e;
+  }
+
+  @container style(--era: disco) {
+    .poster {
+      justify-content: center;
+      text-align: center;
+      border-color: #ffd34d;
+      background: radial-gradient(circle at 50% 20%, #5a1f73, #2b0f3a 70%);
+      color: #fff3c4;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .title {
+      color: #ffd34d;
+      font-style: italic;
+      letter-spacing: 0;
+      text-shadow: 3px 3px 0 #c2185b, 6px 6px 0 #6a1b9a;
+    }
+
+    .deco {
+      inset-block-start: -1.5rem;
+      inset-inline: 0;
+      margin-inline: auto;
+      inline-size: 5.5rem;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 0.6rem, rgb(0 0 0 / 0.25) 0.6rem 0.7rem),
+        repeating-linear-gradient(0deg, transparent 0 0.6rem, rgb(0 0 0 / 0.25) 0.6rem 0.7rem),
+        radial-gradient(circle at 35% 35%, #ffffff, #b8b8c8 60%, #6d6d80);
+    }
+  }
+
+  @container style(--era: synthwave) {
+    .poster {
+      padding-block-end: 5.5rem;
+      border-color: #ff7ad9;
+      background:
+        repeating-linear-gradient(90deg, rgb(255 122 217 / 0.35) 0 2px, transparent 2px 2.5rem) 0 100% / 100% 4.5rem no-repeat,
+        linear-gradient(#0d0b26 55%, #2d0b3f);
+      color: #f4e9ff;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+
+    .title {
+      color: #ff9de6;
+      font-size: clamp(1.9rem, 9vw, 2.6rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 0 0.5rem #ff2fb9;
+    }
+
+    .deco {
+      inset-block-start: 1.25rem;
+      inset-inline: 0;
+      margin-inline: auto;
+      inline-size: 6.5rem;
+      background: linear-gradient(#ffd36b, #ff4fa3);
+      mask: linear-gradient(#000 50%, transparent 50% 56%, #000 56% 64%, transparent 64% 70%, #000 70% 78%, transparent 78% 84%, #000 84%);
+    }
+  }
+
+  @container style(--era: grunge) {
+    .poster {
+      justify-content: center;
+      border-style: dashed;
+      border-radius: 0;
+      background: #e9e4d8;
+      color: #1a1a1a;
+      font-family: Impact, "Arial Black", sans-serif;
+      rotate: -1deg;
+    }
+
+    .title {
+      inline-size: fit-content;
+      padding: 0.25rem 0.5rem;
+      background: #1a1a1a;
+      color: #e9e4d8;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      rotate: -4deg;
+    }
+
+    .details {
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .deco {
+      inset-block-start: 0.5rem;
+      inset-inline: 0;
+      margin-inline: auto;
+      inline-size: 6rem;
+      aspect-ratio: auto;
+      block-size: 1.75rem;
+      border-radius: 0;
+      background: rgb(214 196 150 / 0.85);
+      rotate: 3deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .poster,
+    .title,
+    .deco {
+      transition: background-color 0.3s, color 0.3s, rotate 0.3s;
+    }
+  }
+</style>
+
+<article class="poster">
+  <span class="deco" aria-hidden="true"></span>
+  <p class="kicker">Friday 14 August</p>
+  <h2 class="title">Night Market</h2>
+  <p class="details">Food, records and live music. Riverside car park, 6 pm until late.</p>
+</article>

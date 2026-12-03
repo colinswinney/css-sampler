@@ -3,18 +3,37 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import HeroSpecimen from '../components/HeroSpecimen.astro';
+import { getBaseline } from '../lib/baseline';
+import { url } from '../lib/url';
 
 const features = (await getCollection('features')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const shownOff = 'shown off.';
 ---
 
-<Base description="Live demos of new and experimental CSS and HTML features, with real use cases, creative ideas and a fallback plan for each.">
+<Base description="Live demos of what CSS and HTML can do, from experimental features to ones every browser supports, with real use cases, creative ideas and a fallback plan for each.">
   <section class="hero wrap">
     <div class="hero-text">
-      <h1>New CSS and HTML, <span class="highlight">shown off.</span></h1>
+      <h1>
+        CSS and HTML,
+        <span class="shown-off">
+          <span class="visually-hidden">{shownOff}</span>
+          <span class="letters" aria-hidden="true">{[...shownOff].map((char) => <span>{char}</span>)}</span>
+        </span>
+      </h1>
       <p class="lede">
-        Live demos of features that are new to Baseline or still experimental. Each one comes with the basics, a real use case,
-        something just for fun, and a plan for browsers that don't support it yet.
+        Live demos of what CSS and HTML can do. Some features are experimental, some are new to Baseline, and some have worked in
+        every browser for years. A badge on each one shows which. Every feature comes with the basics, a real use case, something
+        just for fun, and a plan for browsers that don't support it.
       </p>
+      <ul class="chips" aria-label="Jump to a feature">
+        {
+          features.map((feature) => (
+            <li data-status={getBaseline(feature.data.webFeature).level}>
+              <a href={url(`/features/${feature.id}/`)}>{feature.data.title}</a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
     <HeroSpecimen />
   </section>
@@ -37,6 +56,14 @@ const features = (await getCollection('features')).sort((a, b) => a.data.title.l
         ))
       }
     </ul>
+    <script is:inline>
+      // Inline, so each card picks its demo while the page parses, before the lazy previews start loading.
+      for (const frame of document.querySelectorAll('iframe[data-previews]')) {
+        const choices = JSON.parse(frame.dataset.previews);
+        const pick = choices[Math.floor(Math.random() * choices.length)];
+        if (frame.getAttribute('src') !== pick) frame.src = pick;
+      }
+    </script>
   </section>
 </Base>
 
@@ -48,7 +75,7 @@ const features = (await getCollection('features')).sort((a, b) => a.data.title.l
   .hero {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 2rem;
     padding-block: clamp(2rem, 6vw, 5rem);
@@ -63,14 +90,108 @@ const features = (await getCollection('features')).sort((a, b) => a.data.title.l
     font-size: clamp(2.5rem, 1.4rem + 5vw, 5rem);
   }
 
-  .highlight {
-    padding-inline: 0.12em;
-    border-radius: 0.15em;
-    corner-shape: bevel;
-    background: var(--highlight-bg);
-    color: var(--highlight-color);
-    font-style: var(--highlight-style);
-    box-decoration-break: clone;
+  .letters {
+    white-space: nowrap;
+  }
+
+  /* sibling-index() walks each letter a little further around the hue wheel, from the accent pink toward gold. */
+  .letters span {
+    display: inline-block;
+    white-space: pre;
+    color: var(--accent);
+    color: light-dark(
+      oklch(48% 0.19 calc(345deg + sibling-index() * 10deg)),
+      oklch(82% 0.13 calc(345deg + sibling-index() * 10deg))
+    );
+  }
+
+  @keyframes letter-drop {
+    from {
+      opacity: 0;
+      translate: 0 -0.7em;
+      rotate: -14deg;
+    }
+
+    60% {
+      opacity: 1;
+      translate: 0 0.06em;
+      rotate: 3deg;
+    }
+  }
+
+  /* About 1.3s from first letter to last, then still. Each letter hops when the pointer touches it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .letters span {
+      animation: letter-drop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+      animation-delay: calc(150ms + sibling-index() * 55ms);
+      transition: translate 0.2s ease-out;
+    }
+
+    .letters span:hover {
+      translate: 0 -0.12em;
+    }
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.5rem;
+    max-inline-size: 36rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li:nth-child(4n + 1) {
+    --shape: bevel;
+    --tilt: -2deg;
+  }
+
+  .chips li:nth-child(4n + 2) {
+    --shape: scoop;
+    --tilt: 1.5deg;
+  }
+
+  .chips li:nth-child(4n + 3) {
+    --shape: notch;
+    --tilt: -1deg;
+  }
+
+  .chips li:nth-child(4n + 4) {
+    --shape: squircle;
+    --tilt: 2.5deg;
+  }
+
+  .chips a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.35rem 0.9rem;
+    border: 2px solid var(--status);
+    border-radius: 0.6rem;
+    corner-shape: var(--shape);
+    background: var(--status-tint);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    rotate: var(--tilt);
+  }
+
+  .chips a:hover {
+    rotate: 0deg;
+  }
+
+  .chips a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chips a {
+      transition: rotate 0.2s ease-out;
+    }
   }
 
   .lede {

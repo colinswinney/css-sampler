@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import DemoControls from './DemoControls.astro';
 import { baseCss, getDemoSource } from '../lib/demos';
 import { highlight } from '../lib/highlight';
 import { url } from '../lib/url';
@@ -19,22 +20,23 @@ const src = url(`/demos/${feature}/${demo.slug}.html`);
 const liveProps = demo.controls.map((control) => control.prop);
 const cssHtml = await highlight(source.css, 'css', liveProps);
 const htmlHtml = await highlight(source.html, 'html');
+const jsHtml = source.js ? await highlight(source.js, 'js') : '';
 const lineCount = (code: string) => code.split('\n').length;
 
 const codepen = JSON.stringify({
   title: `${demo.title} (CSS Sampler)`,
   html: source.html,
   css: `${baseCss}\n${source.css}`,
+  js: source.js,
   head: '<meta name="color-scheme" content="light dark">',
-  editors: '110',
+  editors: source.js ? '111' : '110',
 });
 ---
 
-<section class="demo" id={demo.slug} aria-labelledby={`${id}-title`} data-demo>
+<section class="demo" id={demo.slug} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} data-demo>
   <header class="demo-head">
-    <p class="label">{label}</p>
     <h2 id={`${id}-title`}>{demo.title}</h2>
-    <p class="description">{demo.description}</p>
+    <p class="label">{label}</p>
   </header>
 
   <div class="toolbar">
@@ -50,48 +52,7 @@ const codepen = JSON.stringify({
       }
     </fieldset>
 
-    {
-      demo.controls.map((control) => {
-        const inputId = `${id}${control.prop}`;
-        if (control.type === 'color') {
-          return (
-            <div class="control">
-              <label for={inputId}>{control.label}</label>
-              <input id={inputId} type="color" value={control.value} data-prop={control.prop} />
-              <output for={inputId}>{control.value}</output>
-            </div>
-          );
-        }
-        return control.type === 'range' ? (
-          <div class="control">
-            <label for={inputId}>{control.label}</label>
-            <input
-              id={inputId}
-              type="range"
-              min={control.min}
-              max={control.max}
-              step={control.step}
-              value={control.value}
-              data-prop={control.prop}
-              data-unit={control.unit}
-            />
-            <output for={inputId}>
-              {control.value}
-              {control.unit}
-            </output>
-          </div>
-        ) : (
-          <div class="control">
-            <label for={inputId}>{control.label}</label>
-            <select id={inputId} data-prop={control.prop}>
-              {control.options.map((option) => (
-                <option selected={option === control.value}>{option}</option>
-              ))}
-            </select>
-          </div>
-        );
-      })
-    }
+    <DemoControls id={id} controls={demo.controls} />
 
     {
       demo.loops && (
@@ -108,7 +69,17 @@ const codepen = JSON.stringify({
   </div>
 
   <div class="after">
-    <p class="fallback"><strong>Without support:</strong> {demo.fallback}</p>
+    <div class="notes">
+      <p class="description" id={`${id}-description`}>{demo.description}</p>
+      <p class="fallback"><strong>Without support:</strong> {demo.fallback}</p>
+      {
+        source.jsWhy && (
+          <p class="why-js">
+            <strong>Why JavaScript:</strong> {source.jsWhy}
+          </p>
+        )
+      }
+    </div>
     <form class="codepen" action="https://codepen.io/pen/define" method="post" target="_blank" data-codepen>
       <input type="hidden" name="data" value={codepen} />
       <button class="button" type="submit">
@@ -133,6 +104,17 @@ const codepen = JSON.stringify({
       </summary>
       <Fragment set:html={htmlHtml} />
     </details>
+    {
+      source.js && (
+        <details class="source">
+          <summary>
+            <span class="file">demo.js</span>
+            <span class="lines">{lineCount(source.js)} lines</span>
+          </summary>
+          <Fragment set:html={jsHtml} />
+        </details>
+      )
+    }
   </div>
 </section>
 
@@ -145,22 +127,45 @@ const codepen = JSON.stringify({
     display: grid;
     gap: 1.25rem;
     padding-block: 3rem;
-    border-block-start: 1px solid var(--line);
   }
 
-  .demo:first-of-type {
-    border-block-start: 0;
+  /* The heading comes first in the DOM, so heading navigation lands on the title. The label still shows above it. */
+  .demo-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .demo-head .label {
+    order: -1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    color: var(--accent);
+  }
+
+  .demo-head .label::after {
+    content: '';
+    flex: 1;
+    border-block-start: 2px solid var(--status);
   }
 
   .demo-head h2 {
-    margin: 0.35rem 0 0.5rem;
-    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem);
+    margin: 0;
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  .notes {
+    display: grid;
+    gap: 0.6rem;
+    max-inline-size: 65ch;
   }
 
   .description {
-    max-inline-size: 65ch;
     margin: 0;
-    color: var(--muted);
   }
 
   .toolbar {
@@ -180,8 +185,7 @@ const codepen = JSON.stringify({
     border: 0;
   }
 
-  .scheme legend,
-  .control label {
+  .scheme legend {
     padding: 0;
     color: var(--muted);
     font-family: var(--label-font);
@@ -203,42 +207,6 @@ const codepen = JSON.stringify({
     block-size: 1.1rem;
   }
 
-  .control {
-    display: grid;
-    grid-template-columns: auto auto;
-    align-items: center;
-    gap: 0 0.75rem;
-  }
-
-  .control label {
-    grid-column: 1 / -1;
-  }
-
-  .control input[type='range'] {
-    inline-size: min(14rem, 60vw);
-    min-block-size: 2.75rem;
-  }
-
-  .control output {
-    min-inline-size: 4ch;
-    font-family: var(--font-mono);
-  }
-
-  .control select {
-    min-block-size: 2.75rem;
-    font: inherit;
-  }
-
-  .control input[type='color'] {
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    padding: 0.2rem;
-    border: 1px solid var(--control-line);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    cursor: pointer;
-  }
-
   [data-pause][aria-pressed='true'] {
     background: var(--ink);
     color: var(--paper);
@@ -257,19 +225,20 @@ const codepen = JSON.stringify({
   .after {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: start;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .fallback {
-    max-inline-size: 60ch;
+  .fallback,
+  .why-js {
     margin: 0;
     color: var(--muted);
     font-size: 0.95rem;
   }
 
-  .fallback strong {
+  .fallback strong,
+  .why-js strong {
     color: var(--ink);
   }
 

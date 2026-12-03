@@ -1,0 +1,158 @@
+<style>
+  :root {
+    --align: span-inline-end;
+  }
+
+  body {
+    place-items: start center;
+  }
+
+  .checkout {
+    display: grid;
+    gap: 0.4rem;
+    inline-size: min(100%, 17rem);
+    margin-block-start: 1rem;
+  }
+
+  label {
+    font-weight: 700;
+  }
+
+  select {
+    min-block-size: 2.75rem;
+    font: inherit;
+  }
+
+  select:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  .icon {
+    display: none;
+  }
+
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select {
+      padding: 0.4rem 0.8rem;
+      border: 2px solid light-dark(#1d1e24, #f4f2ec);
+      border-radius: 0.75rem;
+      background: light-dark(#ffffff, #23242b);
+    }
+
+    /* The button shows a copy of the chosen option. The details stay in the picker. */
+    selectedcontent .details {
+      display: none;
+    }
+
+    /* The picker is anchored to the select, so position-area moves it like any anchored element. span-all, not center, because the center column is only as wide as the select. */
+    ::picker(select) {
+      inline-size: 22rem;
+      max-inline-size: calc(100vw - 1rem);
+      margin-block: 0.4rem;
+      padding: 0.3rem;
+      border: 2px solid light-dark(#1d1e24, #f4f2ec);
+      border-radius: 0.9rem;
+      background: light-dark(#ffffff, #23242b);
+      box-shadow: 0 12px 32px light-dark(#0000002a, #00000080);
+      position-area: block-end var(--align);
+    }
+
+    .vh {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .icon {
+      display: block;
+      flex: none;
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+      color: light-dark(#0f5132, #86efac);
+    }
+
+    option {
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.6rem;
+    }
+
+    option:is(:hover, :focus-visible) {
+      background: light-dark(#eef7f1, #1d3327);
+    }
+
+    option:focus-visible {
+      outline: 3px solid oklch(60% 0.2 260);
+      outline-offset: -3px;
+    }
+
+    option:checked {
+      box-shadow: inset 0 0 0 2px light-dark(#0f5132, #86efac);
+    }
+
+    option::checkmark {
+      content: "✓" / "";
+      order: 1;
+      font-weight: 900;
+    }
+
+    .text {
+      display: grid;
+      flex: 1;
+    }
+
+    .name {
+      font-weight: 700;
+    }
+
+    .details {
+      color: light-dark(#45464f, #c9c7c0);
+      font-size: 0.9rem;
+    }
+
+    .price {
+      font-weight: 700;
+    }
+
+    selectedcontent {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    selectedcontent .text {
+      flex: 1;
+    }
+  }
+</style>
+
+<form class="checkout">
+  <label for="shipping">Shipping</label>
+  <select id="shipping" name="shipping">
+    <button>
+      <selectedcontent></selectedcontent>
+    </button>
+    <option value="standard">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2" fill="currentColor"/><circle cx="17" cy="17" r="2" fill="currentColor"/></svg>
+      <span class="text"><span class="name">Standard</span><span class="vh">, </span><span class="details">5 to 7 working days</span></span><span class="vh">, </span><span class="price">Free</span>
+    </option>
+    <option value="express" selected>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>
+      <span class="text"><span class="name">Express</span><span class="vh">, </span><span class="details">2 working days, tracked</span></span><span class="vh">, </span><span class="price">$9</span>
+    </option>
+    <option value="pickup">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10 12 4l8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg>
+      <span class="text"><span class="name">Pick up in store</span><span class="vh">, </span><span class="details">Ready tomorrow after 10 am</span></span><span class="vh">, </span><span class="price">Free</span>
+    </option>
+  </select>
+</form>

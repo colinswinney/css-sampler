@@ -1,0 +1,118 @@
+<style>
+  /* An integer property animates in whole steps, so the counter shows 0 to 100. */
+  @property --done {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  :root {
+    --ring: #1a5fd0;
+    --full-at: 100%;
+  }
+
+  /* The scroller and the ring are siblings, so the shared parent lifts the timeline name up to both. */
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    timeline-scope: --recipe;
+  }
+
+  /* The frame clips the scroller inside it, so the scrollbar follows the rounded corners. */
+  .frame {
+    inline-size: min(100%, 20rem);
+    min-inline-size: 0;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .recipe {
+    block-size: 18rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.25rem 1.25rem;
+    scroll-timeline: --recipe block;
+  }
+
+  .recipe:focus-visible {
+    outline: none;
+  }
+
+  .recipe h2 {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 1.15rem;
+  }
+
+  .recipe ol {
+    margin: 0 0 1rem;
+    padding-inline-start: 1.25rem;
+  }
+
+  .recipe li {
+    margin-block-end: 0.85rem;
+  }
+
+  .ring {
+    display: grid;
+    place-items: center;
+    inline-size: 9rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, light-dark(#fbfaf7, #17181d) 72%, transparent 73%),
+      conic-gradient(var(--ring) calc(var(--done) * 1%), light-dark(#e2dfd8, #3a3b44) 0);
+    counter-reset: done var(--done);
+  }
+
+  .ring::after {
+    content: counter(done) "%";
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  @keyframes fill {
+    to {
+      --done: 100;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) and (animation-range: 0% 100%) {
+      .ring {
+        animation: fill auto linear both;
+        animation-timeline: --recipe;
+        animation-range: 0% var(--full-at);
+      }
+    }
+  }
+</style>
+
+<div class="layout">
+  <div class="frame">
+    <div class="recipe" tabindex="0" role="region" aria-label="Recipe">
+      <h2>Flatbread</h2>
+      <ol>
+        <li>Mix 250 g flour, a pinch of salt and 1 tsp baking powder.</li>
+        <li>Stir in 150 ml warm water and 2 tbsp olive oil.</li>
+        <li>Knead for two minutes until smooth.</li>
+        <li>Rest the dough for ten minutes under a towel.</li>
+        <li>Split it into four balls and roll each one thin.</li>
+        <li>Heat a dry pan until it is very hot.</li>
+        <li>Cook each bread for a minute a side, until it blisters.</li>
+        <li>Brush with oil and sprinkle with salt. Eat warm.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="ring" aria-hidden="true"></div>
+</div>

@@ -1,0 +1,211 @@
+<style>
+  :root {
+    --fallbacks: flip-block;
+    --gap: 6px;
+  }
+
+  body {
+    place-items: stretch;
+    padding: 0;
+  }
+
+  .editor {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100svh;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .bar {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    background: light-dark(#f1efe9, #2c2d35);
+  }
+
+  .bar.top {
+    border-block-end: 2px solid light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .bar.bottom {
+    justify-content: flex-end;
+    border-block-start: 2px solid light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .text {
+    max-inline-size: 60ch;
+    margin: 0;
+    padding: 1.25rem;
+  }
+
+  .text.bold {
+    font-weight: 700;
+  }
+
+  .text.italic {
+    font-style: italic;
+  }
+
+  /* Every wrapper reuses the same anchor name. anchor-scope keeps each tooltip on the button inside its own wrapper. */
+  .has-tip {
+    position: relative;
+    anchor-scope: --tool;
+  }
+
+  .tool {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.6rem;
+    border: 2px solid transparent;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    anchor-name: --tool;
+  }
+
+  .tool:hover {
+    border-color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .tool[aria-pressed="true"] {
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  .tool:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  .tip {
+    display: none;
+    position: absolute;
+    inset-block-start: calc(100% + var(--gap));
+    inset-inline-start: 0;
+    z-index: 1;
+    inline-size: max-content;
+    max-inline-size: 14rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 0.5rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  /* A transparent strip over the gap, so the pointer can move onto the tooltip without it closing. */
+  .tip::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--gap) * -1);
+    inset-inline: 0;
+  }
+
+  kbd {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.85em;
+    opacity: 0.85;
+  }
+
+  .has-tip:is(:hover, :has(:focus-visible)):not([data-dismissed]) .tip {
+    display: block;
+  }
+
+  @supports (position-area: block-start) and (anchor-scope: --tool) {
+    .tip {
+      position: fixed;
+      inset: auto;
+      position-anchor: --tool;
+      position-area: block-start;
+      position-try-fallbacks: var(--fallbacks);
+      margin-block: var(--gap);
+    }
+  }
+</style>
+
+<div class="editor">
+  <div class="bar top" role="group" aria-label="Formatting">
+    <span class="has-tip">
+      <button type="button" class="tool" aria-pressed="false" aria-labelledby="tip-bold" data-style="bold">B</button>
+      <span class="tip" role="tooltip" id="tip-bold">Bold <kbd>Ctrl+B</kbd></span>
+    </span>
+    <span class="has-tip">
+      <button type="button" class="tool" aria-pressed="false" aria-labelledby="tip-italic" data-style="italic"><i>I</i></button>
+      <span class="tip" role="tooltip" id="tip-italic">Italic <kbd>Ctrl+I</kbd></span>
+    </span>
+    <span class="has-tip">
+      <button type="button" class="tool" aria-labelledby="tip-undo" data-undo><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <span class="tip" role="tooltip" id="tip-undo">Undo the last change <kbd>Ctrl+Z</kbd></span>
+    </span>
+  </div>
+
+  <p class="text">Hover or focus a button in either bar. The tooltips ask to sit above their button. The top bar has no room above, so its tooltips flip below. Pick "none" to turn the flip off. The browser then pushes those tooltips back into the frame, on top of their buttons.</p>
+
+  <div class="bar bottom" role="group" aria-label="Document">
+    <span class="has-tip">
+      <button type="button" class="tool" aria-describedby="tip-words">48</button>
+      <span class="tip" role="tooltip" id="tip-words">48 words in this note</span>
+    </span>
+    <span class="has-tip">
+      <button type="button" class="tool" aria-describedby="tip-share">Share</button>
+      <span class="tip" role="tooltip" id="tip-share">Copy a link to this note</span>
+    </span>
+  </div>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: Bold and Italic are toggle buttons, so the script flips aria-pressed and the text style.
+   * It also runs the shortcuts the tooltips name, and Undo reverses the last change. The tooltip pattern
+   * asks for Esc to hide a tooltip, and CSS cannot react to a key press.
+   */
+  const text = document.querySelector('.text');
+  const undo = document.querySelector('[data-undo]');
+  const changes = [];
+  const shortcuts = {
+    b: document.querySelector('[data-style="bold"]'),
+    i: document.querySelector('[data-style="italic"]'),
+    z: undo,
+  };
+
+  function flip(button) {
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(on));
+    text.classList.toggle(button.dataset.style, on);
+  }
+
+  for (const button of document.querySelectorAll('[data-style]')) {
+    button.addEventListener('click', () => {
+      flip(button);
+      changes.push(button);
+    });
+  }
+
+  undo.addEventListener('click', () => {
+    const last = changes.pop();
+    if (last) flip(last);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const target = shortcuts[event.key.toLowerCase()];
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && target) {
+      event.preventDefault();
+      target.click();
+      return;
+    }
+    // Esc hides the tooltip that is showing. It shows again the next time the pointer or focus enters its button.
+    if (event.key !== 'Escape') return;
+    for (const wrap of document.querySelectorAll('.has-tip:is(:hover, :focus-within)')) wrap.dataset.dismissed = '';
+  });
+
+  for (const wrap of document.querySelectorAll('.has-tip')) {
+    const reset = () => delete wrap.dataset.dismissed;
+    wrap.addEventListener('pointerenter', reset);
+    wrap.addEventListener('focusin', reset);
+  }
+</script>

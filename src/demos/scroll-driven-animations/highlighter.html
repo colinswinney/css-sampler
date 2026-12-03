@@ -1,0 +1,80 @@
+<style>
+  :root {
+    --marker-light: #ffe066;
+    --marker-dark: #7a1f5c;
+    --sweep: 40%;
+  }
+
+  /* The frame clips the scroller inside it, so the scrollbar follows the rounded corners. */
+  .frame {
+    inline-size: min(100%, 30rem);
+    min-inline-size: 0;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .notes {
+    block-size: 19rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.5rem 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .notes:focus-visible {
+    outline: none;
+  }
+
+  .notes h2 {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 1.2rem;
+  }
+
+  .notes p {
+    margin: 0 0 1.5rem;
+  }
+
+  /* Each theme gets its own marker, so the text keeps its contrast on the ink. */
+  mark {
+    padding-inline: 0.15em;
+    border-radius: 0.2em;
+    background: linear-gradient(light-dark(var(--marker-light), var(--marker-dark)) 0 0) no-repeat;
+    background-size: 100% 100%;
+    color: inherit;
+  }
+
+  @keyframes sweep {
+    from {
+      background-size: 0% 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry) {
+      mark {
+        animation: sweep auto linear both;
+        animation-timeline: view();
+        animation-range: cover 10% cover var(--sweep);
+      }
+    }
+  }
+</style>
+
+<div class="frame">
+  <div class="notes" tabindex="0" role="region" aria-label="Study notes">
+    <h2>Study notes</h2>
+    <p>Scroll slowly. Each <mark>highlight sweeps across as its line moves up the box</mark>, as if someone is marking the text while you read.</p>
+    <p>The marker is a background gradient. The animation only changes its width, from <mark>zero to the full length of the phrase</mark>.</p>
+    <p>A highlight can wrap onto a second line. <mark>The sweep carries on from the end of one line to the start of the next</mark>, because the background spans the whole phrase.</p>
+    <p>Drag the slider to change how much of the trip through the box the sweep takes. <mark>A short sweep feels like a quick flick of the pen.</mark></p>
+    <p>Scroll back up and the ink lifts off again.</p>
+  </div>
+</div>

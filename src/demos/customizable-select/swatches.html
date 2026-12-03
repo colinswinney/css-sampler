@@ -1,0 +1,162 @@
+<style>
+  :root {
+    --columns: 4;
+  }
+
+  body {
+    place-items: start center;
+  }
+
+  .room {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 24rem);
+    margin-block-start: 0.5rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  label {
+    font-weight: 700;
+  }
+
+  select {
+    min-block-size: 2.75rem;
+    font: inherit;
+  }
+
+  select:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  .wall {
+    block-size: 6rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: #d9d4c7;
+  }
+
+  .room:has(option[value="sage"]:checked) .wall { background: #9caf88; }
+  .room:has(option[value="clay"]:checked) .wall { background: #c4775b; }
+  .room:has(option[value="ochre"]:checked) .wall { background: #d8a33f; }
+  .room:has(option[value="sky"]:checked) .wall { background: #8fb8d8; }
+  .room:has(option[value="plum"]:checked) .wall { background: #7a4a6e; }
+  .room:has(option[value="ink"]:checked) .wall { background: #233047; }
+  .room:has(option[value="blush"]:checked) .wall { background: #e8b4b0; }
+  .room:has(option[value="moss"]:checked) .wall { background: #4f6b3a; }
+
+  .chip {
+    display: none;
+  }
+
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select {
+      padding: 0.4rem 0.8rem;
+      border: 2px solid light-dark(#1d1e24, #f4f2ec);
+      border-radius: 0.75rem;
+      background: light-dark(#ffffff, #23242b);
+      font-weight: 600;
+    }
+
+    selectedcontent {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .chip {
+      display: block;
+      inline-size: 1.75rem;
+      aspect-ratio: 1;
+      border: 2px solid #1d1e24;
+      border-radius: 50%;
+      background: var(--paint);
+    }
+
+    ::picker(select) {
+      margin-block: 0.4rem;
+      padding: 0.5rem;
+      border: 2px solid light-dark(#1d1e24, #f4f2ec);
+      border-radius: 1rem;
+      background: light-dark(#ffffff, #23242b);
+      box-shadow: 0 12px 32px light-dark(#0000002a, #00000080);
+    }
+
+    /* :open is needed here. Without it the grid display would also apply to the closed picker and show it. */
+    select:open::picker(select) {
+      display: grid;
+      grid-template-columns: repeat(var(--columns), 5rem);
+      gap: 0.4rem;
+    }
+
+    option {
+      position: relative;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.3rem;
+      min-block-size: 5rem;
+      padding: 0.4rem;
+      border: 2px solid transparent;
+      border-radius: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    option .chip {
+      inline-size: 2.5rem;
+    }
+
+    option:is(:hover, :focus-visible) {
+      border-color: light-dark(#6a6c76, #9a9ca6);
+    }
+
+    option:focus-visible {
+      outline: 3px solid oklch(60% 0.2 260);
+      outline-offset: 1px;
+    }
+
+    option:checked {
+      border-color: light-dark(#1d1e24, #f4f2ec);
+      font-weight: 800;
+    }
+
+    option::checkmark {
+      content: "✓" / "";
+      position: absolute;
+      inset-block-start: 0.2rem;
+      inset-inline-end: 0.45rem;
+      font-weight: 900;
+    }
+  }
+</style>
+
+<form class="room">
+  <div class="field">
+    <label for="paint">Wall paint</label>
+    <select id="paint" name="paint">
+      <button>
+        <selectedcontent></selectedcontent>
+      </button>
+      <option value="linen" selected><span class="chip" style="--paint: #d9d4c7"></span>Linen</option>
+      <option value="sage"><span class="chip" style="--paint: #9caf88"></span>Sage</option>
+      <option value="clay"><span class="chip" style="--paint: #c4775b"></span>Clay</option>
+      <option value="ochre"><span class="chip" style="--paint: #d8a33f"></span>Ochre</option>
+      <option value="sky"><span class="chip" style="--paint: #8fb8d8"></span>Sky</option>
+      <option value="plum"><span class="chip" style="--paint: #7a4a6e"></span>Plum</option>
+      <option value="ink"><span class="chip" style="--paint: #233047"></span>Ink</option>
+      <option value="blush"><span class="chip" style="--paint: #e8b4b0"></span>Blush</option>
+      <option value="moss"><span class="chip" style="--paint: #4f6b3a"></span>Moss</option>
+    </select>
+  </div>
+  <div class="wall" aria-hidden="true"></div>
+</form>

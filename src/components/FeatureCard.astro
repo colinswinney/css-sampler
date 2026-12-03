@@ -11,6 +11,7 @@ interface Props {
 const { feature } = Astro.props;
 const { title, summary, webFeature, tags, demos } = feature.data;
 const preview = demos.find((demo) => demo.kind === 'creative') ?? demos[0];
+const previews = demos.map((demo) => url(`/demos/${feature.id}/${demo.slug}.html`));
 const { level } = getBaseline(webFeature);
 ---
 
@@ -23,7 +24,8 @@ const { level } = getBaseline(webFeature);
       tabindex="-1"
       inert
       data-demo-frame
-      data-preview></iframe>
+      data-preview
+      data-previews={JSON.stringify(previews)}></iframe>
   </div>
   <div class="body">
     <BaselineBadge id={webFeature} compact />

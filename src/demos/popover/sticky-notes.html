@@ -147,7 +147,11 @@
 </div>
 
 <script>
-  // Each close button sits inside its note, so send focus back to the button that opened it.
+  /**
+   * Why JavaScript: The popover attributes open and close each note with no script. But the close button
+   * inside a note disappears with it, and the browser leaves focus on that hidden button. The script sends
+   * focus back to the note on the board.
+   */
   document.querySelectorAll('.note').forEach((note) => {
     note.addEventListener('beforetoggle', (event) => {
       if (event.newState === 'closed' && note.contains(document.activeElement)) {

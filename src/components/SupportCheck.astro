@@ -6,7 +6,9 @@ interface Props {
 
 const { id, condition } = Astro.props;
 const checkId = `support-${id}`;
-const css = `@supports ${condition} { #${checkId} .yes { display: inline; } #${checkId} .no { display: none; } }`;
+// @supports can't detect some features, such as style queries, so a condition may also be a full at-rule prelude.
+const rule = condition.startsWith('@') ? condition : `@supports ${condition}`;
+const css = `${rule} { #${checkId} .yes { display: inline; } #${checkId} .no { display: none; } }`;
 ---
 
 <p class="support-check" id={checkId}>

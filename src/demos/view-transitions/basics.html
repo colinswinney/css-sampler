@@ -1,0 +1,156 @@
+<style>
+  :root {
+    --duration: 0.5s;
+    --easing: ease-in-out;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    view-transition-name: toggle;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    inline-size: min(100%, 24rem);
+    padding: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: light-dark(#ffffff, #23242b);
+    box-shadow: 6px 6px 0 light-dark(#1d1e24, #f4f2ec);
+    view-transition-name: card;
+  }
+
+  .avatar {
+    grid-row: span 2;
+    inline-size: 3.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, #ffd7b5 0 22%, transparent 23%), linear-gradient(#9d174d 0 0) 50% 100% / 70% 45% no-repeat, #f9a8d4;
+    view-transition-name: avatar;
+  }
+
+  /* fit-content keeps the text's box the same shape in both layouts, so it moves instead of stretching. */
+  .name {
+    inline-size: fit-content;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    view-transition-name: name;
+  }
+
+  .role {
+    inline-size: fit-content;
+    margin: 0;
+    view-transition-name: role;
+  }
+
+  .bio {
+    display: none;
+    margin: 0.5rem 0 0;
+    view-transition-name: bio;
+  }
+
+  .card.large {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .card.large .avatar {
+    grid-row: auto;
+    inline-size: 7rem;
+  }
+
+  .card.large .bio {
+    display: block;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--duration);
+    animation-timing-function: var(--easing);
+  }
+
+  /* A snapshot of the card would stretch its border and shadow. The group is a real box that resizes, so it draws the card instead. */
+  ::view-transition-group(card) {
+    box-sizing: border-box;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: light-dark(#ffffff, #23242b);
+    box-shadow: 6px 6px 0 light-dark(#1d1e24, #f4f2ec);
+  }
+
+  ::view-transition-image-pair(card) {
+    display: none;
+  }
+
+  /* The bio only exists in the large card, so it waits for the card to grow before it fades in. */
+  ::view-transition-new(bio) {
+    animation-delay: calc(var(--duration) / 2);
+    animation-duration: calc(var(--duration) / 2);
+  }
+
+  ::view-transition-old(bio) {
+    animation-duration: calc(var(--duration) / 3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="stage">
+  <button type="button">View large card</button>
+  <article class="card">
+    <div class="avatar" aria-hidden="true"></div>
+    <p class="name">Ada Okafor</p>
+    <p class="role">Type designer</p>
+    <p class="bio">Ada draws typefaces for street signs. Her latest one stays readable from 200 meters away.</p>
+  </article>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: A same-document view transition always starts from script.
+   * document.startViewTransition() takes a snapshot, runs the change, and lets CSS animate between the two
+   * states.
+   */
+  const button = document.querySelector('button');
+  const card = document.querySelector('.card');
+
+  function toggle() {
+    const large = card.classList.toggle('large');
+    button.textContent = large ? 'View small card' : 'View large card';
+  }
+
+  button.addEventListener('click', () => {
+    if (!document.startViewTransition) return toggle();
+    document.startViewTransition(toggle).ready.catch(() => {});
+  });
+</script>

@@ -1,0 +1,109 @@
+<style>
+  :root {
+    --used: 62;
+  }
+
+  .quota {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+    counter-reset: used var(--used);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .amount {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .amount strong::before {
+    content: counter(used) " GB";
+  }
+
+  .bar {
+    block-size: 0.9rem;
+    overflow: clip;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ece9e2, #33343d);
+  }
+
+  .bar span {
+    display: block;
+    block-size: 100%;
+    inline-size: calc(var(--used) * 1%);
+    background: #2f7d4f;
+    background: if(
+      style(--used >= 90): #c0262d;
+      style(--used >= 75): #c27400;
+      else: #2f7d4f
+    );
+  }
+
+  /* The page holds all three messages. if() shows the one that fits the number. */
+  .message {
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border-inline-start: 4px solid currentColor;
+    border-radius: 0.4rem;
+  }
+
+  .ok {
+    display: if(style(--used >= 75): none; else: block);
+    background: light-dark(#e7f5ec, #1d3327);
+    color: light-dark(#14532d, #b7f0cb);
+  }
+
+  .warn {
+    display: none;
+    display: if(style(--used >= 90): none; style(--used >= 75): block; else: none);
+    background: light-dark(#fff1d6, #3a2d14);
+    color: light-dark(#6b3a00, #ffd99a);
+  }
+
+  .full {
+    display: none;
+    display: if(style(--used >= 90): block; else: none);
+    background: light-dark(#fde4e4, #3d1d1f);
+    color: light-dark(#7f1d1d, #ffc4c4);
+  }
+
+  .upgrade {
+    justify-self: start;
+    display: none;
+    display: if(style(--used >= 90): inline-flex; else: none);
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.6rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .upgrade:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+</style>
+
+<section class="quota" aria-labelledby="quota-title">
+  <h2 id="quota-title">Storage</h2>
+  <p class="amount"><strong></strong> of 100 GB used</p>
+  <div class="bar" aria-hidden="true"><span></span></div>
+  <p class="message ok">You have plenty of room.</p>
+  <p class="message warn">You're running low. Clear out old files soon.</p>
+  <p class="message full">You're almost out of space. New uploads may fail.</p>
+  <button class="upgrade" type="button">Get more storage</button>
+</section>

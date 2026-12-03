@@ -1,0 +1,122 @@
+<style>
+  :root {
+    --wave: 0.25em;
+    --spread: 300deg;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 700;
+  }
+
+  input {
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #23242b);
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+  }
+
+  input:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .word {
+    margin: 0;
+    padding-block: 0.4em;
+    font-size: clamp(1.75rem, 9vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .letters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .letters > span {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @keyframes bob {
+    0%, 100% {
+      translate: 0 calc(var(--wave) * -1);
+    }
+    50% {
+      translate: 0 var(--wave);
+    }
+  }
+
+  /* Each letter's hue is its share of the spread, so a longer word gets finer steps between colors. */
+  @supports (top: calc(sibling-index() * 1px)) {
+    .letters > span {
+      --hue: calc(var(--spread) / sibling-count() * sibling-index());
+      color: light-dark(oklch(40% 0.15 var(--hue)), oklch(85% 0.12 var(--hue)));
+      translate: 0 calc(sin(sibling-index() * 45deg) * var(--wave));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .letters > span {
+        animation: bob 1.6s ease-in-out infinite;
+        animation-delay: calc(sibling-index() * -0.12s);
+      }
+    }
+  }
+</style>
+
+<div class="stage">
+  <label class="field">
+    Type a word
+    <input type="text" value="Sibling" maxlength="12" autocomplete="off" spellcheck="false">
+  </label>
+  <p class="word">
+    <span class="visually-hidden"></span>
+    <span class="letters" aria-hidden="true"></span>
+  </p>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: CSS cannot style each letter of a word on its own, so the script wraps every typed
+   * letter in a span. sibling-index() then gives each span its place in the wave.
+   */
+  const input = document.querySelector('input');
+  const spoken = document.querySelector('.word .visually-hidden');
+  const letters = document.querySelector('.letters');
+
+  function render() {
+    const text = input.value;
+    spoken.textContent = text;
+    letters.replaceChildren(...[...text].map((char) => {
+      const span = document.createElement('span');
+      span.textContent = char;
+      return span;
+    }));
+  }
+
+  input.addEventListener('input', render);
+  render();
+</script>

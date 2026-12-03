@@ -1,0 +1,167 @@
+<style>
+  :root {
+    --reveal: circle;
+    --duration: 0.9s;
+    --x: 50%;
+    --y: 50%;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 26rem);
+  }
+
+  .room {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: clip;
+    border: 3px solid #1d1e24;
+    border-radius: 1.25rem;
+    background: linear-gradient(#f6e7c8 0 72%, #b07a4f 72%);
+  }
+
+  .window {
+    position: absolute;
+    inset: 12% auto auto 10%;
+    inline-size: 30%;
+    aspect-ratio: 1;
+    border: 6px solid #ffffff;
+    background: linear-gradient(#ffffff 0 0) 50% 0 / 6px 100% no-repeat, linear-gradient(#ffffff 0 0) 0 50% / 100% 6px no-repeat, #8fd3ff;
+  }
+
+  .lamp {
+    position: absolute;
+    inset: auto 14% 28% auto;
+    inline-size: 18%;
+    aspect-ratio: 1 / 2;
+    background: linear-gradient(#3b3630 0 0) 50% 100% / 12% 55% no-repeat;
+  }
+
+  .lamp::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 45%;
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+    background: #ffd23f;
+  }
+
+  .plant {
+    position: absolute;
+    inset: auto auto 28% 50%;
+    inline-size: 12%;
+    aspect-ratio: 1 / 1.6;
+    background: radial-gradient(circle at 50% 30%, #3a9a4a 0 45%, transparent 46%), linear-gradient(#c4473a 0 0) 50% 100% / 70% 35% no-repeat;
+  }
+
+  /* Lights off: the window shows night and the lamp glows. */
+  .room.off {
+    background: linear-gradient(#262a45 0 72%, #3b2a20 72%);
+  }
+
+  .room.off .window {
+    border-color: #4a4f72;
+    background: radial-gradient(circle at 70% 30%, #f2efe6 0 12%, transparent 13%), #0d1238;
+  }
+
+  .room.off .lamp::before {
+    background: #fff3b0;
+    box-shadow: 0 0 3rem 1.5rem rgb(255 230 120 / 0.55);
+  }
+
+  .room.off .plant {
+    filter: brightness(0.5);
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.5rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* The old page stays still underneath while the new one is revealed on top, growing from the switch. */
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: var(--reveal) var(--duration) ease-in;
+  }
+
+  @keyframes circle {
+    from {
+      clip-path: circle(0 at var(--x) var(--y));
+    }
+    to {
+      clip-path: circle(150vmax at var(--x) var(--y));
+    }
+  }
+
+  @keyframes diamond {
+    from {
+      clip-path: polygon(var(--x) var(--y), var(--x) var(--y), var(--x) var(--y), var(--x) var(--y));
+    }
+    to {
+      clip-path: polygon(var(--x) calc(var(--y) - 200vmax), calc(var(--x) + 200vmax) var(--y), var(--x) calc(var(--y) + 200vmax), calc(var(--x) - 200vmax) var(--y));
+    }
+  }
+
+  @keyframes wipe {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="stage">
+  <div class="room" role="img" aria-label="A room with a window, a lamp and a plant. The lights are on.">
+    <div class="window"></div>
+    <div class="plant"></div>
+    <div class="lamp"></div>
+  </div>
+  <button type="button">Turn the lights off</button>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: A same-document view transition always starts from script. The script also passes the
+   * button position to CSS, so the circle grows out from the switch.
+   */
+  const room = document.querySelector('.room');
+  const button = document.querySelector('button');
+
+  function flip() {
+    const on = room.classList.toggle('off') === false;
+    button.textContent = on ? 'Turn the lights off' : 'Turn the lights on';
+    room.setAttribute('aria-label', `A room with a window, a lamp and a plant. The lights are ${on ? 'on' : 'off'}.`);
+  }
+
+  button.addEventListener('click', () => {
+    if (!document.startViewTransition) return flip();
+    const box = button.getBoundingClientRect();
+    document.documentElement.style.setProperty('--x', `${box.left + box.width / 2}px`);
+    document.documentElement.style.setProperty('--y', `${box.top + box.height / 2}px`);
+    document.startViewTransition(flip).ready.catch(() => {});
+  });
+</script>

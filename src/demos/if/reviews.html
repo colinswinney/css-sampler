@@ -1,0 +1,105 @@
+<style>
+  :root {
+    --good: 4.5;
+  }
+
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    gap: 0.75rem;
+    inline-size: min(100%, 36rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each card reads its own rating from the HTML. Then if() compares it with the --good threshold from the control. */
+  .review {
+    --rating: attr(data-rating type(<number>), 0);
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.9rem;
+
+    background: light-dark(#ffffff, #23242b);
+    background: if(
+      style(--rating >= --good): light-dark(#e3f6e8, #183424);
+      style(--rating <= 2): light-dark(#fdecec, #3a1f22);
+      else: light-dark(#ffffff, #23242b)
+    );
+    border-width: if(style(--rating >= --good): 4px; else: 2px);
+  }
+
+  .stars {
+    inline-size: fit-content;
+    font-size: 1.25rem;
+    letter-spacing: 0.1em;
+    color: transparent;
+    background: linear-gradient(90deg, light-dark(#a35a00, #ffc94d) calc(var(--rating) / 5 * 100%), light-dark(#b9b5aa, #55565f) 0);
+    background-clip: text;
+  }
+
+  .review p {
+    margin: 0;
+  }
+
+  .score {
+    font-weight: 800;
+  }
+
+  .pick {
+    display: none;
+    display: if(style(--rating >= --good): block; else: none);
+    position: absolute;
+    inset-block-start: -0.7rem;
+    inset-inline-end: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 0.4rem;
+    background: light-dark(#14532d, #b7f0cb);
+    color: light-dark(#ffffff, #0f2a1a);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+</style>
+
+<ul class="wall" aria-label="Reviews of the Harbor Café">
+  <li class="review" data-rating="5">
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <p class="score">5 out of 5</p>
+    <p>Best cinnamon buns in town, still warm at nine.</p>
+    <span class="pick">Top pick</span>
+  </li>
+  <li class="review" data-rating="4">
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <p class="score">4 out of 5</p>
+    <p>Lovely view of the boats. The coffee could be hotter.</p>
+    <span class="pick">Top pick</span>
+  </li>
+  <li class="review" data-rating="2">
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <p class="score">2 out of 5</p>
+    <p>We waited forty minutes for two teas.</p>
+    <span class="pick">Top pick</span>
+  </li>
+  <li class="review" data-rating="4.5">
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <p class="score">4.5 out of 5</p>
+    <p>Friendly staff and a dog bowl by the door.</p>
+    <span class="pick">Top pick</span>
+  </li>
+  <li class="review" data-rating="3">
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <p class="score">3 out of 5</p>
+    <p>Fine soup, small portions, very busy on Sundays.</p>
+    <span class="pick">Top pick</span>
+  </li>
+  <li class="review" data-rating="1.5">
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <p class="score">1.5 out of 5</p>
+    <p>Cold toast, and nobody came back to the table.</p>
+    <span class="pick">Top pick</span>
+  </li>
+</ul>

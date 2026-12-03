@@ -20,7 +20,12 @@ interface Props {
 
 const { feature } = Astro.props;
 const { title, syntax, summary, webFeature, mdn, supports, demos, further, related } = feature.data;
-const pages = new Map((await getCollection('features')).map((entry) => [entry.data.webFeature, entry.id]));
+const pages = new Map(
+  (await getCollection('features')).map((entry) => [
+    entry.data.webFeature,
+    { id: entry.id, title: entry.data.title, summary: entry.data.summary, demos: entry.data.demos.length },
+  ]),
+);
 const { Content } = await render(feature);
 const { level } = getBaseline(webFeature);
 
@@ -45,7 +50,7 @@ const chapters = [
       <div class="wrap">
         <p class="back"><a href={url('/#features')}>← All features</a></p>
         <h1>
-          <span class="visually-hidden">{title}</span>
+          <span class="eyebrow">{title}</span>
           <code class="syntax" aria-hidden="true">{syntax.map((token) => <span class={token.kind}>{token.text}</span>)}</code>
         </h1>
         <p class="summary">{summary}</p>
@@ -113,6 +118,17 @@ const chapters = [
   h1 {
     margin: 0;
     font-size: clamp(2rem, 1rem + 4.5vw, 4.5rem);
+  }
+
+  .eyebrow {
+    display: block;
+    margin-block-end: 0.75rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
   }
 
   /* The title is written as real syntax, colored like code. */

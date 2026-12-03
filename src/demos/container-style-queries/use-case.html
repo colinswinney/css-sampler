@@ -1,0 +1,174 @@
+<style>
+  :root {
+    --density: comfortable;
+  }
+
+  .inbox {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .label {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .messages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  /* The pinned list sets its own value. Its messages query the nearest value, so they ignore the page setting. */
+  .pinned {
+    --density: spacious;
+  }
+
+  .message {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0 0.85rem;
+    padding: 0.7rem 1rem;
+  }
+
+  .message + .message {
+    border-block-start: 2px solid light-dark(#e2dfd8, #3a3b44);
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--tint);
+    color: #1d1e24;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+
+  .text {
+    min-inline-size: 0;
+  }
+
+  .text p {
+    margin: 0;
+  }
+
+  .from {
+    font-weight: 700;
+  }
+
+  .preview {
+    display: none;
+    color: light-dark(#4a4b55, #c9c7c0);
+  }
+
+  .when {
+    align-self: start;
+    color: light-dark(#4a4b55, #c9c7c0);
+    font-size: 0.85rem;
+  }
+
+  @container style(--density: compact) {
+    .message {
+      grid-template-columns: 1fr auto;
+      padding-block: 0.35rem;
+    }
+
+    .avatar {
+      display: none;
+    }
+
+    .text {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .from {
+      flex: none;
+    }
+
+    .subject {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .when {
+      align-self: center;
+    }
+  }
+
+  @container style(--density: spacious) {
+    .message {
+      gap: 0 1.1rem;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .avatar {
+      inline-size: 3.25rem;
+      font-size: 1.1rem;
+    }
+
+    .preview {
+      display: block;
+      margin-block-start: 0.25rem;
+    }
+  }
+</style>
+
+<section class="inbox" aria-label="Inbox">
+  <p class="label" id="pinned-label">Pinned</p>
+  <ul class="messages pinned" aria-labelledby="pinned-label">
+    <li class="message">
+      <span class="avatar" style="--tint: #ffd6a5" aria-hidden="true">MO</span>
+      <div class="text">
+        <p class="from">Mara Osei</p>
+        <p class="subject">Site visit moved to Thursday</p>
+        <p class="preview">The builders need one more day, so we meet at the gate at 9:00.</p>
+      </div>
+      <time class="when" datetime="09:40">9:40</time>
+    </li>
+  </ul>
+
+  <p class="label" id="today-label">Today</p>
+  <ul class="messages" aria-labelledby="today-label">
+    <li class="message">
+      <span class="avatar" style="--tint: #caffbf" aria-hidden="true">JS</span>
+      <div class="text">
+        <p class="from">Jonas Sand</p>
+        <p class="subject">Invoice 1042 is paid</p>
+        <p class="preview">Thanks for the quick turnaround on the kitchen plans.</p>
+      </div>
+      <time class="when" datetime="08:15">8:15</time>
+    </li>
+    <li class="message">
+      <span class="avatar" style="--tint: #9bf6ff" aria-hidden="true">LP</span>
+      <div class="text">
+        <p class="from">Lena Park</p>
+        <p class="subject">Tile samples are in the studio</p>
+        <p class="preview">Three greens and a sand color. Come by before Friday.</p>
+      </div>
+      <time class="when" datetime="07:52">7:52</time>
+    </li>
+    <li class="message">
+      <span class="avatar" style="--tint: #ffc6ff" aria-hidden="true">RT</span>
+      <div class="text">
+        <p class="from">Rui Tavares</p>
+        <p class="subject">Question about the window sizes</p>
+        <p class="preview">Can the bedroom window go 10 cm wider without a new lintel?</p>
+      </div>
+      <time class="when" datetime="07:10">7:10</time>
+    </li>
+  </ul>
+</section>

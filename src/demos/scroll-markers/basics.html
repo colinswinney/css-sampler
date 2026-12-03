@@ -1,0 +1,161 @@
+<style>
+  :root {
+    --group: after;
+    --dot: 12px;
+  }
+
+  .carousel {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 32rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    border-radius: 1rem;
+  }
+
+  .track:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* Slides are printed cards, so they keep their colors in both themes. */
+  .slide {
+    display: grid;
+    flex: 0 0 100%;
+    align-content: center;
+    gap: 0.25rem;
+    min-block-size: 11rem;
+    padding: 1.25rem 4rem;
+    border-radius: 1rem;
+    background: var(--paper);
+    color: #1d1e24;
+    scroll-snap-align: center;
+  }
+
+  .slide h3 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  .slide p {
+    margin: 0;
+  }
+
+  @supports selector(::scroll-marker) {
+    .track {
+      anchor-name: --track;
+      scroll-marker-group: var(--group) tabs;
+      scrollbar-width: none;
+    }
+
+    /* The browser gives every marker group size containment, so it needs its own height. */
+    .track::scroll-marker-group {
+      display: flex;
+      justify-content: center;
+      gap: 0.25rem;
+      block-size: 2.75rem;
+    }
+
+    /* The marker box stays 44px so it is easy to hit. Only the dot inside it changes size. */
+    .slide::scroll-marker {
+      box-sizing: border-box;
+      content: "" / attr(data-label);
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      padding: calc((2.75rem - var(--dot)) / 2);
+      border-radius: 50%;
+      background: light-dark(#6b6d78, #a3a1a9) content-box;
+      cursor: pointer;
+    }
+
+    .slide::scroll-marker:target-current {
+      padding: calc((2.75rem - var(--dot) * 1.75) / 2);
+      background-color: light-dark(#1d1e24, #f4f2ec);
+    }
+
+    .slide::scroll-marker:focus-visible {
+      outline: 3px solid oklch(60% 0.2 260);
+    }
+
+    .track::scroll-button(*) {
+      box-sizing: border-box;
+      position: absolute;
+      position-anchor: --track;
+      top: calc(anchor(center) - 1.375rem);
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 2px solid #1d1e24;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #1d1e24;
+      font: 700 1.25rem / 1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .track::scroll-button(*):focus-visible {
+      outline: 3px solid oklch(60% 0.2 260);
+      outline-offset: 2px;
+    }
+
+    .track::scroll-button(*):disabled {
+      border-color: #8a8c96;
+      background: #e9e7e1;
+      color: #5b5d68;
+      cursor: default;
+    }
+
+    .track::scroll-button(inline-start) {
+      content: "←" / "Previous slide";
+      left: calc(anchor(left) + 0.6rem);
+    }
+
+    .track::scroll-button(inline-end) {
+      content: "→" / "Next slide";
+      right: calc(anchor(right) + 0.6rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .track {
+        scroll-behavior: smooth;
+      }
+
+      .slide::scroll-marker {
+        transition: padding 0.2s ease;
+      }
+    }
+  }
+</style>
+
+<section class="carousel" aria-roledescription="carousel" aria-labelledby="seasons-title">
+  <h2 id="seasons-title">The four seasons</h2>
+  <div class="track" tabindex="0" role="group" aria-label="Slides">
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4" data-label="Spring" style="--paper: #d9f2c4">
+      <h3>Spring</h3>
+      <p>Buds open and the days get longer.</p>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" data-label="Summer" style="--paper: #ffe08a">
+      <h3>Summer</h3>
+      <p>Long evenings and warm nights.</p>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" data-label="Autumn" style="--paper: #ffc9a3">
+      <h3>Autumn</h3>
+      <p>Leaves turn and fall.</p>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" data-label="Winter" style="--paper: #cfe3ff">
+      <h3>Winter</h3>
+      <p>Short days and frosty mornings.</p>
+    </div>
+  </div>
+</section>

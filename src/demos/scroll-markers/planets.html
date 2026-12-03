@@ -1,0 +1,195 @@
+<style>
+  :root {
+    --curve: 0.4;
+  }
+
+  /* Space is dark in both themes. */
+  .tour {
+    position: relative;
+    inline-size: min(100%, 30rem);
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+    background: #0d1030 radial-gradient(circle at 80% 10%, #2a2f6b, #0d1030 60%);
+    color: #f4f2ec;
+  }
+
+  .track {
+    display: grid;
+    grid-auto-rows: 100%;
+    block-size: 22rem;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y mandatory;
+    border-radius: 0.75rem;
+  }
+
+  .track:focus-visible {
+    outline: 3px solid #8fb4ff;
+    outline-offset: 2px;
+  }
+
+  .stop {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.4rem;
+    padding: 1rem 3.5rem 1rem 1rem;
+    scroll-snap-align: start;
+    text-align: center;
+  }
+
+  .stop h3 {
+    margin: 0.5rem 0 0;
+    font-size: 1.5rem;
+  }
+
+  .stop p {
+    max-inline-size: 18rem;
+    margin: 0;
+  }
+
+  .disc {
+    position: relative;
+    inline-size: 7rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff8c, transparent 45%), var(--color);
+  }
+
+  [data-name="Saturn"] .disc::after {
+    content: "";
+    position: absolute;
+    inset: 40% -35%;
+    border: 5px solid #e8d7a8;
+    border-radius: 50%;
+    rotate: -15deg;
+  }
+
+  @supports selector(::scroll-marker) {
+    .tour {
+      display: grid;
+      grid-template-columns: 2.75rem 1fr;
+      gap: 0.5rem;
+    }
+
+    .track {
+      anchor-name: --track;
+      scroll-marker-group: before tabs;
+      scrollbar-width: none;
+    }
+
+    /* The browser gives every marker group size containment, so the grid column sets its width. */
+    .track::scroll-marker-group {
+      display: grid;
+      align-content: center;
+    }
+
+    /* --size is each planet's width next to Jupiter's. pow() squeezes the range, and a curve of 1 is true scale. */
+    .stop::scroll-marker {
+      box-sizing: border-box;
+      --disc: max(3px, 2.25rem * pow(var(--size), var(--curve)));
+      content: "" / attr(data-name);
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: 50%;
+      background: radial-gradient(circle closest-side, var(--color) calc(var(--disc) / 2), transparent calc(var(--disc) / 2 + 1px));
+      cursor: pointer;
+    }
+
+    .stop::scroll-marker:target-current {
+      box-shadow: inset 0 0 0 2px #f4f2ec;
+    }
+
+    .stop::scroll-marker:focus-visible {
+      outline: 3px solid #8fb4ff;
+      outline-offset: -1px;
+    }
+
+    .track::scroll-button(*) {
+      box-sizing: border-box;
+      position: absolute;
+      position-anchor: --track;
+      right: calc(anchor(right) + 0.5rem);
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 2px solid #f4f2ec;
+      border-radius: 50%;
+      background: #0d1030;
+      color: #f4f2ec;
+      font: 700 1.2rem / 1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .track::scroll-button(*):focus-visible {
+      outline: 3px solid #8fb4ff;
+      outline-offset: 2px;
+    }
+
+    .track::scroll-button(*):disabled {
+      border-color: #6c6f99;
+      color: #a9abcc;
+      cursor: default;
+    }
+
+    .track::scroll-button(block-start) {
+      content: "↑" / "Previous planet";
+      top: calc(anchor(top) + 0.5rem);
+    }
+
+    .track::scroll-button(block-end) {
+      content: "↓" / "Next planet";
+      bottom: calc(anchor(bottom) + 0.5rem);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .track {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<section class="tour" aria-roledescription="carousel" aria-label="Planet tour">
+  <div class="track" tabindex="0" role="group" aria-label="Planets">
+    <div class="stop" role="group" aria-roledescription="slide" aria-label="1 of 8" data-name="Mercury" style="--color: #a8a39d; --size: 0.035">
+      <div class="disc"></div>
+      <h3>Mercury</h3>
+      <p>The smallest planet. A year there lasts 88 Earth days.</p>
+    </div>
+    <div class="stop" role="group" aria-roledescription="slide" aria-label="2 of 8" data-name="Venus" style="--color: #e3c27a; --size: 0.087">
+      <div class="disc"></div>
+      <h3>Venus</h3>
+      <p>The hottest planet, under thick clouds of acid.</p>
+    </div>
+    <div class="stop" role="group" aria-roledescription="slide" aria-label="3 of 8" data-name="Earth" style="--color: #4f8fd6; --size: 0.091">
+      <div class="disc"></div>
+      <h3>Earth</h3>
+      <p>The only planet we know with oceans on the surface.</p>
+    </div>
+    <div class="stop" role="group" aria-roledescription="slide" aria-label="4 of 8" data-name="Mars" style="--color: #d0643c; --size: 0.048">
+      <div class="disc"></div>
+      <h3>Mars</h3>
+      <p>Home of Olympus Mons, the tallest volcano we know.</p>
+    </div>
+    <div class="stop" role="group" aria-roledescription="slide" aria-label="5 of 8" data-name="Jupiter" style="--color: #d9a877; --size: 1">
+      <div class="disc"></div>
+      <h3>Jupiter</h3>
+      <p>Wide enough to hold eleven Earths side by side.</p>
+    </div>
+    <div class="stop" role="group" aria-roledescription="slide" aria-label="6 of 8" data-name="Saturn" style="--color: #e6cf94; --size: 0.833">
+      <div class="disc"></div>
+      <h3>Saturn</h3>
+      <p>Its rings are mostly ice, and very thin.</p>
+    </div>
+    <div class="stop" role="group" aria-roledescription="slide" aria-label="7 of 8" data-name="Uranus" style="--color: #8fd6db; --size: 0.363">
+      <div class="disc"></div>
+      <h3>Uranus</h3>
+      <p>It spins on its side, so its poles take turns facing the Sun.</p>
+    </div>
+    <div class="stop" role="group" aria-roledescription="slide" aria-label="8 of 8" data-name="Neptune" style="--color: #4467d6; --size: 0.352">
+      <div class="disc"></div>
+      <h3>Neptune</h3>
+      <p>The windiest planet. Its winds blow faster than sound travels on Earth.</p>
+    </div>
+  </div>
+</section>

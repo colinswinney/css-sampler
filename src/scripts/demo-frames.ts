@@ -30,6 +30,8 @@ function freezePreview(doc: Document) {
     doc.querySelector<HTMLElement>('[popover]:not(:popover-open)')?.showPopover();
   }
   doc.getAnimations().forEach((animation) => {
+    // Scroll-driven animations follow their scroller, and their currentTime is a percentage, so a time in ms would throw.
+    if (animation.timeline && 'source' in animation.timeline) return;
     animation.currentTime = PREVIEW_TIME;
     animation.pause();
   });
@@ -43,10 +45,19 @@ function fit(frame: HTMLIFrameElement) {
 
   frame.dataset.minHeight ??= String(frame.clientHeight);
   const minHeight = Number(frame.dataset.minHeight);
-  const content = [...doc.body.children].filter((el) => win.getComputedStyle(el).position !== 'fixed');
+  const content = [...doc.body.children];
 
   const measure = () => {
-    const rects = content.map((el) => el.getBoundingClientRect()).filter((rect) => rect.height > 0);
+    // Resizing the frame resizes the demo's viewport, which ends a running view transition.
+    if (doc.activeViewTransition) {
+      doc.activeViewTransition.finished.then(measure);
+      return;
+    }
+    // A modal dialog or open popover turns fixed only once it opens, so position is checked on every measure.
+    const rects = content
+      .filter((el) => win.getComputedStyle(el).position !== 'fixed')
+      .map((el) => el.getBoundingClientRect())
+      .filter((rect) => rect.height > 0);
     if (!rects.length) return;
     const style = win.getComputedStyle(doc.body);
     const needed =

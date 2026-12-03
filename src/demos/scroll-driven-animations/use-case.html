@@ -1,0 +1,154 @@
+<style>
+  :root {
+    --distance: 120px;
+    --tall: 7rem;
+    --short: 3.75rem;
+  }
+
+  /* The frame clips the scroller inside it, so the scrollbar follows the rounded corners. */
+  .frame {
+    inline-size: min(100%, 30rem);
+    min-inline-size: 0;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .page {
+    block-size: 20rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .page:focus-visible {
+    outline: none;
+  }
+
+  /* The negative margin takes the header out of the flow, so its shrinking never moves the article. */
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    block-size: var(--tall);
+    margin-block-end: calc(var(--tall) * -1);
+    padding-inline: 1.25rem;
+    overflow: clip;
+    border-block-end: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .logo {
+    display: grid;
+    place-items: center;
+    inline-size: 3rem;
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    background: light-dark(#14592a, #4cc46c);
+    color: light-dark(#ffffff, #10230f);
+    font-size: 1.5rem;
+    font-weight: 800;
+    transform-origin: 0 50%;
+  }
+
+  .name {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .tagline {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  article {
+    padding: calc(var(--tall) + 1rem) 1.25rem 1.25rem;
+  }
+
+  article h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  article p {
+    margin: 0 0 1rem;
+  }
+
+  @keyframes shrink-header {
+    to {
+      block-size: var(--short);
+      margin-block-end: calc(var(--short) * -1);
+      box-shadow: 0 10px 18px -12px rgb(0 0 0 / 0.6);
+    }
+  }
+
+  @keyframes shrink-logo {
+    to {
+      scale: 0.7;
+    }
+  }
+
+  @keyframes hide-tagline {
+    to {
+      opacity: 0;
+      margin-block-end: -1lh;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) and (animation-range: 0% 100%) {
+      .site-header,
+      .logo,
+      .tagline {
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(nearest);
+        /* Pixels, not percentages: the range is the first stretch of scrolling, whatever the page length. */
+        animation-range: 0px var(--distance);
+      }
+
+      .site-header {
+        animation-name: shrink-header;
+      }
+
+      .logo {
+        animation-name: shrink-logo;
+      }
+
+      .tagline {
+        animation-name: hide-tagline;
+      }
+    }
+  }
+</style>
+
+<div class="frame">
+  <div class="page" tabindex="0" role="region" aria-label="Scrolling page">
+    <header class="site-header">
+      <span class="logo" aria-hidden="true">F</span>
+      <div>
+        <p class="name">Field Notes</p>
+        <p class="tagline">A journal about small gardens</p>
+      </div>
+    </header>
+    <article>
+      <h2>Tomatoes on a balcony</h2>
+      <p>Scroll down. The header shrinks over the first stretch of scrolling, then stays small. Drag the slider to make that stretch longer or shorter.</p>
+      <p>A tomato plant needs six hours of sun a day. A south-facing balcony gives that from spring to autumn.</p>
+      <p>Pick a pot of at least 20 liters. Small pots dry out by noon on a hot day, and the plant drops its flowers.</p>
+      <p>Water in the morning, at the base of the plant. Wet leaves in the evening invite mildew.</p>
+      <p>Pinch out the side shoots once a week. The plant then puts its energy into fruit instead of leaves.</p>
+      <p>Scroll back to the top and the header grows to full size again.</p>
+    </article>
+  </div>
+</div>

@@ -1,0 +1,122 @@
+<style>
+  :root {
+    --reveal: 60%;
+    --bar: #9d174d;
+  }
+
+  /* The frame clips the scroller inside it, so the scrollbar follows the rounded corners. */
+  .frame {
+    inline-size: min(100%, 28rem);
+    min-inline-size: 0;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .scroller {
+    block-size: 18rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .scroller:focus-visible {
+    outline: none;
+  }
+
+  .bar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    block-size: 0.6rem;
+    background: var(--bar);
+    transform-origin: 0 50%;
+  }
+
+  .scroller p {
+    margin: 1rem 1.25rem 0;
+    font-weight: 600;
+  }
+
+  ol {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1rem 1.25rem 1.25rem;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.85rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#f3f1ec, #2d2e36);
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .caption {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @keyframes grow {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: -2rem 0;
+      scale: 0.9;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      /* No length and no clock: the scroller's position drives the animation. */
+      .bar {
+        animation: grow auto linear both;
+        animation-timeline: scroll(nearest);
+      }
+    }
+
+    @supports (animation-timeline: view()) and (animation-range: entry) {
+      li {
+        animation: reveal auto linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry var(--reveal);
+      }
+    }
+  }
+</style>
+
+<figure>
+  <div class="frame">
+    <div class="scroller" tabindex="0" role="region" aria-label="Scrolling list">
+      <div class="bar"></div>
+      <p>Scroll inside this box.</p>
+      <ol>
+        <li>The bar above uses <code>scroll()</code>. It tracks how far this box has scrolled.</li>
+        <li>Each card uses <code>view()</code>. It tracks the card's own trip through the box.</li>
+        <li><code>animation-range</code> picks the part of that trip the animation runs on.</li>
+        <li>Here a card finishes sliding in partway through entering the box.</li>
+        <li>Drag the slider to change where that point is.</li>
+        <li>Scroll back up and every animation runs backwards.</li>
+        <li>There is no JavaScript on this page.</li>
+        <li>You reached the end. The bar is full.</li>
+      </ol>
+    </div>
+  </div>
+  <figcaption class="caption">One bar on a scroll timeline, eight cards on view timelines.</figcaption>
+</figure>

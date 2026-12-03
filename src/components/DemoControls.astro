@@ -1,0 +1,100 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Control = CollectionEntry<'features'>['data']['demos'][number]['controls'][number];
+
+interface Props {
+  id: string;
+  controls: Control[];
+}
+
+const { id, controls } = Astro.props;
+---
+
+{
+  controls.map((control) => {
+    const inputId = `${id}${control.prop}`;
+    if (control.type === 'color') {
+      return (
+        <div class="control">
+          <label for={inputId}>{control.label}</label>
+          <input id={inputId} type="color" value={control.value} data-prop={control.prop} />
+          <output for={inputId}>{control.value}</output>
+        </div>
+      );
+    }
+    return control.type === 'range' ? (
+      <div class="control">
+        <label for={inputId}>{control.label}</label>
+        <input
+          id={inputId}
+          type="range"
+          min={control.min}
+          max={control.max}
+          step={control.step}
+          value={control.value}
+          data-prop={control.prop}
+          data-unit={control.unit}
+        />
+        <output for={inputId}>
+          {control.value}
+          {control.unit}
+        </output>
+      </div>
+    ) : (
+      <div class="control">
+        <label for={inputId}>{control.label}</label>
+        <select id={inputId} data-prop={control.prop}>
+          {control.options.map((option) => (
+            <option selected={option === control.value}>{option}</option>
+          ))}
+        </select>
+      </div>
+    );
+  })
+}
+
+<style>
+  .control {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0 0.75rem;
+  }
+
+  .control label {
+    grid-column: 1 / -1;
+    padding: 0;
+    color: var(--muted);
+    font-family: var(--label-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-case);
+  }
+
+  .control input[type='range'] {
+    inline-size: min(14rem, 60vw);
+    min-block-size: 2.75rem;
+  }
+
+  .control output {
+    min-inline-size: 4ch;
+    font-family: var(--font-mono);
+  }
+
+  .control select {
+    min-block-size: 2.75rem;
+    font: inherit;
+  }
+
+  .control input[type='color'] {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0.2rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    cursor: pointer;
+  }
+</style>

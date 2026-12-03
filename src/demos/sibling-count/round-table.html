@@ -1,0 +1,184 @@
+<style>
+  :root {
+    --reach: 78;
+    --turn: 0deg;
+  }
+
+  .room {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: 100%;
+  }
+
+  .area {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 18rem);
+  }
+
+  .table {
+    display: grid;
+    place-items: center;
+    inline-size: 8rem;
+    aspect-ratio: 1;
+    border: 3px solid #1d1e24;
+    border-radius: 50%;
+    background: #d9a86c;
+    color: #1d1e24;
+    font-weight: 800;
+  }
+
+  .guests {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .guest {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    border: 3px solid #1d1e24;
+    border-radius: 50%;
+    background: #f4ede0;
+    color: #1d1e24;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  /* Every guest gets an equal slice of the circle, so adding one moves the rest round to make room. */
+  @supports (top: calc(sibling-index() * 1px)) {
+    .area {
+      grid-template-areas: "stack";
+      place-items: center;
+      aspect-ratio: 1;
+    }
+
+    .table,
+    .guests {
+      grid-area: stack;
+    }
+
+    .guests {
+      position: relative;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    /* Percentages of the square guest list, not cqi: Chrome 157 resolved cqi in this position against the wrong container size. */
+    .guest {
+      --angle: calc(var(--turn) - 90deg + 360deg / sibling-count() * (sibling-index() - 1));
+      position: absolute;
+      inset-inline-start: calc(50% + cos(var(--angle)) * var(--reach) * 0.5%);
+      inset-block-start: calc(50% + sin(var(--angle)) * var(--reach) * 0.5%);
+      translate: -50% -50%;
+      background: oklch(88% 0.09 calc(360deg / sibling-count() * sibling-index()));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .guest {
+      transition: inset-inline-start 0.4s ease, inset-block-start 0.4s ease, background-color 0.4s;
+    }
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .status {
+    margin: 0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<div class="room">
+  <div class="area">
+    <div class="table">Table 4</div>
+    <ul class="guests" aria-label="Guests"></ul>
+  </div>
+  <div class="buttons">
+    <button type="button" data-add>Add a guest</button>
+    <button type="button" data-remove>Remove a guest</button>
+  </div>
+  <p class="status" role="status"></p>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: Adding and removing guests changes the list, so sibling-index() and sibling-count() have
+   * new numbers to read. The seating itself is all CSS.
+   */
+  const people = ['Ada Okafor', 'Mara Osei', 'Jonas Sand', 'Lena Park', 'Rui Tavares', 'Eva Berg', 'Noor Chaudhry', 'Hugo Weiss', 'Zara Diaz', 'Yuki Fujita'];
+  const guests = document.querySelector('.guests');
+  const status = document.querySelector('.status');
+  const MIN = 2;
+
+  function guest(name) {
+    const li = document.createElement('li');
+    li.className = 'guest';
+    const initials = document.createElement('span');
+    initials.setAttribute('aria-hidden', 'true');
+    initials.textContent = name.split(' ').map((part) => part[0]).join('');
+    const label = document.createElement('span');
+    label.className = 'visually-hidden';
+    label.textContent = name;
+    li.append(initials, label);
+    return li;
+  }
+
+  function report(message) {
+    status.textContent = message ?? `${guests.children.length} guests at the table`;
+  }
+
+  people.slice(0, 5).forEach((name) => guests.append(guest(name)));
+  report();
+
+  document.querySelector('[data-add]').addEventListener('click', () => {
+    const n = guests.children.length;
+    if (n >= people.length) return report(`The table seats ${people.length}.`);
+    guests.append(guest(people[n]));
+    report();
+  });
+
+  document.querySelector('[data-remove]').addEventListener('click', () => {
+    if (guests.children.length <= MIN) return report('Keep at least two guests.');
+    guests.lastElementChild.remove();
+    report();
+  });
+</script>

@@ -1,0 +1,176 @@
+<style>
+  :root {
+    --duration: 0.45s;
+    --leave: shrink;
+    /* Only the list items move, so the rest of the page needs no snapshot. */
+    view-transition-name: none;
+  }
+
+  /* The radios stay clickable while items are moving. */
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  .shop {
+    inline-size: min(100%, 30rem);
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-block-end: 0.5rem;
+    font-weight: 700;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    padding: 0 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  label:has(:checked) {
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  input {
+    accent-color: currentColor;
+  }
+
+  .count {
+    margin: 0 0 0.75rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #23242b);
+    font-weight: 600;
+    view-transition-class: item;
+  }
+
+  li[hidden] {
+    display: none;
+  }
+
+  ::view-transition-group(.item) {
+    animation-duration: var(--duration);
+  }
+
+  /* An only child is an item that is arriving or leaving, not one that just moves. */
+  ::view-transition-old(.item):only-child {
+    animation-name: var(--leave);
+    animation-timing-function: ease-in;
+  }
+
+  ::view-transition-new(.item):only-child {
+    animation-name: var(--leave);
+    animation-timing-function: ease-out;
+    animation-direction: reverse;
+  }
+
+  @keyframes shrink {
+    to {
+      scale: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes drop {
+    to {
+      translate: 0 3rem;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="shop">
+  <fieldset>
+    <legend>Show</legend>
+    <label><input type="radio" name="kind" value="all" checked> All</label>
+    <label><input type="radio" name="kind" value="fruit"> Fruit</label>
+    <label><input type="radio" name="kind" value="veg"> Vegetables</label>
+    <label><input type="radio" name="kind" value="herb"> Herbs</label>
+  </fieldset>
+  <p class="count" role="status">Showing 9 of 9</p>
+  <ul>
+    <li data-kind="fruit" style="view-transition-name: apple"><span aria-hidden="true">🍎</span> Apple</li>
+    <li data-kind="veg" style="view-transition-name: carrot"><span aria-hidden="true">🥕</span> Carrot</li>
+    <li data-kind="herb" style="view-transition-name: basil"><span aria-hidden="true">🌿</span> Basil</li>
+    <li data-kind="fruit" style="view-transition-name: pear"><span aria-hidden="true">🍐</span> Pear</li>
+    <li data-kind="veg" style="view-transition-name: leek"><span aria-hidden="true">🧅</span> Leek</li>
+    <li data-kind="fruit" style="view-transition-name: lemon"><span aria-hidden="true">🍋</span> Lemon</li>
+    <li data-kind="herb" style="view-transition-name: mint"><span aria-hidden="true">🌱</span> Mint</li>
+    <li data-kind="veg" style="view-transition-name: pepper"><span aria-hidden="true">🫑</span> Pepper</li>
+    <li data-kind="fruit" style="view-transition-name: grapes"><span aria-hidden="true">🍇</span> Grapes</li>
+  </ul>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: A same-document view transition always starts from script. The filter change runs inside
+   * document.startViewTransition(), so CSS can animate the cards that move, appear and leave.
+   */
+  const items = [...document.querySelectorAll('li')];
+  const count = document.querySelector('.count');
+
+  function filter(kind) {
+    let shown = 0;
+    for (const item of items) {
+      item.hidden = kind !== 'all' && item.dataset.kind !== kind;
+      if (!item.hidden) shown += 1;
+    }
+    count.textContent = `Showing ${shown} of ${items.length}`;
+  }
+
+  document.querySelector('fieldset').addEventListener('change', (event) => {
+    const kind = event.target.value;
+    if (!document.startViewTransition) return filter(kind);
+    document.startViewTransition(() => filter(kind)).ready.catch(() => {});
+  });
+</script>

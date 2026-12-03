@@ -69,8 +69,6 @@
   --hero-rule: 2px;
   --card-body-bg: var(--surface);
   --highlight-bg: color-mix(in oklch, var(--accent) 18%, var(--paper));
-  --highlight-color: var(--ink);
-  --highlight-style: normal;
 
   --faint: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.045));
 }

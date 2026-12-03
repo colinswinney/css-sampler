@@ -1,0 +1,110 @@
+<style>
+  :root {
+    --tilt: 45deg;
+    --card: 10rem;
+  }
+
+  /* The frame clips the scroller inside it, so the scrollbar follows the rounded corners. */
+  .frame {
+    inline-size: min(100%, 36rem);
+    min-inline-size: 0;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#f3f1ec, #1d1e24);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .shelf {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    /* Side padding lets the first and last record reach the center. */
+    padding: 1.5rem calc(50% - var(--card) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    list-style: none;
+  }
+
+  .shelf:focus-visible {
+    outline: none;
+  }
+
+  .record {
+    flex: none;
+    inline-size: var(--card);
+    scroll-snap-align: center;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    overflow: clip;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .sleeve {
+    aspect-ratio: 1;
+    background: var(--art);
+  }
+
+  .record p {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .record span {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  .record:nth-child(1) { --art: radial-gradient(circle at 30% 30%, #ffd23f 0 18%, transparent 19%), linear-gradient(160deg, #1a5fd0, #0d1238); }
+  .record:nth-child(2) { --art: repeating-linear-gradient(45deg, #f09418 0 12px, #a85600 12px 24px); }
+  .record:nth-child(3) { --art: radial-gradient(circle, #f9a8d4 0 25%, #9d174d 26% 45%, #2b1f6b 46%); }
+  .record:nth-child(4) { --art: conic-gradient(from 45deg, #4cc46c, #1b7a36, #0f3d3e, #4cc46c); }
+  .record:nth-child(5) { --art: linear-gradient(#7cc8ff 0 55%, #f4ede0 55% 62%, #3a9a4a 62%); }
+  .record:nth-child(6) { --art: repeating-radial-gradient(circle at 50% 50%, #1d1e24 0 6px, #3b3630 6px 8px); }
+  .record:nth-child(7) { --art: linear-gradient(135deg, #ffd76a 0 50%, #c4473a 50%); }
+
+  /* Each record turns away on the way in, faces you in the middle, and turns away again on the way out. */
+  @keyframes turn {
+    0% {
+      transform: perspective(40rem) rotateY(var(--tilt));
+      scale: 0.8;
+    }
+    50% {
+      transform: perspective(40rem) rotateY(0deg);
+      scale: 1;
+    }
+    100% {
+      transform: perspective(40rem) rotateY(calc(var(--tilt) * -1));
+      scale: 0.8;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry) {
+      .record {
+        animation: turn auto linear both;
+        animation-timeline: view(inline);
+      }
+    }
+  }
+</style>
+
+<div class="frame">
+  <ul class="shelf" tabindex="0" aria-label="Record shelf, scrolls sideways">
+    <li class="record"><div class="sleeve"></div><p>Night Swim <span>Harbor Lights</span></p></li>
+    <li class="record"><div class="sleeve"></div><p>Rust Belt <span>The Overpass</span></p></li>
+    <li class="record"><div class="sleeve"></div><p>Bloom <span>Velvet Static</span></p></li>
+    <li class="record"><div class="sleeve"></div><p>Greenhouse <span>Moss &amp; Glass</span></p></li>
+    <li class="record"><div class="sleeve"></div><p>Postcard <span>June Coast</span></p></li>
+    <li class="record"><div class="sleeve"></div><p>Groove <span>Side B</span></p></li>
+    <li class="record"><div class="sleeve"></div><p>Half Light <span>Tin Roof</span></p></li>
+  </ul>
+</div>

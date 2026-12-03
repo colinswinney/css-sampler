@@ -1,0 +1,87 @@
+<style>
+  :root {
+    --move: wave;
+    --tempo: 0.9s;
+  }
+
+  .floor {
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 30rem);
+    padding: 4.5rem 1rem;
+    border-radius: 1.25rem;
+    background: #2a1a4a repeating-conic-gradient(#2a1a4a 0 25%, #3b2566 0 50%) 0 0 / 3rem 3rem;
+  }
+
+  .word {
+    margin: 0;
+    color: #fff4c2;
+    font: 900 clamp(2.5rem, 12vw, 4.5rem) / 1 system-ui, sans-serif;
+    text-shadow: 0.06em 0.06em 0 #ff4fa3;
+  }
+
+  .letters {
+    display: flex;
+    gap: 0.15em;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* With reduced motion, each move still shows as a pose. if() picks the pose, and sin() spreads it across the letters. */
+  .letters span {
+    display: inline-block;
+    transform-origin: 50% 90%;
+    translate: 0 if(style(--move: wave): calc(sin(sibling-index() * 1.2rad) * 0.25em); else: 0);
+    rotate: if(style(--move: spin): calc((sibling-index() - 3) * 12deg); else: 0deg);
+    scale: if(style(--move: bounce): 1.1 0.85; else: 1);
+    skew: if(style(--move: shimmy): -12deg; else: 0deg);
+  }
+
+  @keyframes wave {
+    50% { translate: 0 -0.35em; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { translate: 0 0; scale: 1.1 0.85; }
+    50% { translate: 0 -0.5em; scale: 0.9 1.1; }
+  }
+
+  @keyframes spin {
+    to { rotate: 1turn; }
+  }
+
+  @keyframes shimmy {
+    25% { skew: -14deg; translate: -0.08em 0; }
+    75% { skew: 14deg; translate: 0.08em 0; }
+  }
+
+  /* One if() picks the keyframes, and another picks the easing that suits them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .letters span {
+      animation-name: if(
+        style(--move: bounce): bounce;
+        style(--move: spin): spin;
+        style(--move: shimmy): shimmy;
+        else: wave
+      );
+      animation-duration: var(--tempo);
+      animation-timing-function: if(style(--move: spin): linear; else: ease-in-out);
+      animation-delay: calc((sibling-index() - 1) * var(--tempo) / 8);
+      animation-iteration-count: infinite;
+    }
+  }
+</style>
+
+<div class="floor">
+  <h2 class="word">
+    <span class="visually-hidden">Dance!</span>
+    <span class="letters" aria-hidden="true"><span>D</span><span>a</span><span>n</span><span>c</span><span>e</span><span>!</span></span>
+  </h2>
+</div>

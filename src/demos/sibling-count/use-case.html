@@ -1,0 +1,110 @@
+<style>
+  :root {
+    --step: 60ms;
+  }
+
+  .panel {
+    inline-size: min(100%, 24rem);
+  }
+
+  .toggle {
+    justify-self: start;
+    display: inline-flex;
+    inline-size: fit-content;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .panel[open] .show,
+  .panel:not([open]) .hide {
+    display: none;
+  }
+
+  /* Chrome only skips closed details content, so the animations would play once. display: none replays them on every open. */
+  .panel:not([open])::details-content {
+    display: none;
+  }
+
+  .toggle:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .count {
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.6rem;
+    padding-inline: 0.35rem;
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #1d1e24);
+    color: light-dark(#1d1e24, #ffffff);
+    font-size: 0.85rem;
+  }
+
+  .notes {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .notes > li {
+    padding: 0.7rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  /* Each item waits one step longer than the one before it, however many items there are. */
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .notes > li {
+      animation-delay: calc((sibling-index() - 1) * var(--step));
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .notes > li {
+      animation-name: rise;
+      animation-duration: 0.35s;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+    }
+  }
+</style>
+
+<details class="panel">
+  <summary class="toggle">
+    <span class="show">Show notifications</span>
+    <span class="hide">Hide notifications</span>
+    <span class="count" aria-hidden="true">5</span>
+  </summary>
+  <ul class="notes">
+    <li><strong>Mara</strong> commented on your photo.</li>
+    <li><strong>Jonas</strong> sent you the invoice.</li>
+    <li>Your backup finished at 02:00.</li>
+    <li><strong>Lena</strong> invited you to Tile samples.</li>
+    <li>Your parcel arrives tomorrow before noon.</li>
+  </ul>
+</details>

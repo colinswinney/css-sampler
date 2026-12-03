@@ -1,0 +1,74 @@
+<style>
+  :root {
+    --status: running;
+  }
+
+  .build {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    inline-size: min(100%, 26rem);
+    padding: 1rem 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .commit {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .meta {
+    grid-column: 1;
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+
+  /* Each property gives a plain value first. Browsers without if() drop the second line and keep the first. */
+  .badge {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding-inline: 0.8rem;
+    border: 2px solid #1d1e24;
+    border-radius: 0.75rem;
+    color: #1d1e24;
+    font-weight: 800;
+    corner-shape: squircle;
+
+    background: #ffe9a8;
+    background: if(
+      style(--status: passing): #c8f0d2;
+      style(--status: failing): #ffd4d4;
+      else: #ffe9a8
+    );
+
+    padding-block: 0.4rem;
+    padding-block: if(media(any-pointer: coarse): 0.75rem; else: 0.4rem);
+
+    border-radius: 0.75rem;
+    border-radius: if(supports(corner-shape: squircle): 1.5rem; else: 0.75rem);
+  }
+
+  .badge::before {
+    content: "●" / "";
+    content: if(style(--status: passing): "✓"; style(--status: failing): "✕"; else: "●") / "";
+  }
+
+  .badge::after {
+    content: "Running";
+    content: if(style(--status: passing): "Passing"; style(--status: failing): "Failing"; else: "Running");
+  }
+</style>
+
+<article class="build" aria-label="Latest build">
+  <p class="commit">Fix the footer links</p>
+  <p class="meta">main · 2 minutes ago</p>
+  <p class="badge"></p>
+</article>

@@ -1,0 +1,113 @@
+<style>
+  :root {
+    --pad: 4px;
+    --glow: #ff8cc6;
+  }
+
+  .player {
+    display: grid;
+    gap: 1.25rem;
+    inline-size: min(100%, 34rem);
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: light-dark(#ffffff, #23242b);
+    box-shadow: 0 1px 0 light-dark(#d9d6cc, #3a3b44), 0 12px 32px light-dark(#0000001a, #00000066);
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-block-end: 0.5rem;
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .track {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border-radius: 1.6rem;
+    background: light-dark(#f1efe9, #17181d);
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  label {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  input:focus-visible + label {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  input:checked + label {
+    anchor-name: --picked;
+    color: #1d1e24;
+  }
+
+  /* Without anchor positioning the checked label gets its own fill instead. */
+  input:checked + label {
+    background: var(--glow);
+  }
+
+  @supports (inset: anchor(--picked top)) {
+    input:checked + label {
+      background: none;
+    }
+
+    .track::after {
+      content: "";
+      position: absolute;
+      position-anchor: --picked;
+      inset-block-start: calc(anchor(top) - var(--pad));
+      inset-block-end: calc(anchor(bottom) - var(--pad));
+      inset-inline-start: calc(anchor(self-start) - var(--pad));
+      inset-inline-end: calc(anchor(self-end) - var(--pad));
+      border: 3px solid light-dark(#1d1e24, #f4f2ec);
+      border-radius: 999px;
+      background: var(--glow);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .track::after {
+        transition: inset 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+      }
+    }
+  }
+</style>
+
+<form class="player">
+  <fieldset>
+    <legend>Mood</legend>
+    <div class="track">
+    <input type="radio" name="mood" id="mood-chill" value="Chill" checked>
+    <label for="mood-chill">Chill</label>
+    <input type="radio" name="mood" id="mood-focus" value="Deep focus">
+    <label for="mood-focus">Deep focus</label>
+    <input type="radio" name="mood" id="mood-party" value="Party">
+    <label for="mood-party">Party</label>
+    <input type="radio" name="mood" id="mood-rain" value="Rainy day">
+    <label for="mood-rain">Rainy day</label>
+    </div>
+  </fieldset>
+</form>
+

@@ -8,7 +8,7 @@ const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&
  * Highlights code. For each custom property in `live`, the value of its first declaration is wrapped in a
  * `[data-live]` span, so the page can rewrite it when the matching control changes.
  */
-export async function highlight(code: string, lang: 'css' | 'html', live: string[] = []): Promise<string> {
+export async function highlight(code: string, lang: 'css' | 'html' | 'js', live: string[] = []): Promise<string> {
   const decorations: DecorationItem[] = [];
 
   for (const prop of live) {

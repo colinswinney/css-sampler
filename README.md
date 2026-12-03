@@ -1,6 +1,6 @@
 # CSS Sampler
 
-Live demos of new and experimental CSS and HTML features. Each feature gets the basics, a real use case and three creative demos. Each demo also says what users see in browsers without support.
+Live demos of what CSS and HTML can do: experimental features, features new to Baseline, and older features that every browser supports. Each feature gets the basics, a real use case and three creative demos. Each demo also says what users see in browsers without support.
 
 Site: <https://colinswinney.github.io/css-sampler/>
 

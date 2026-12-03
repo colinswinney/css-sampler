@@ -1,0 +1,191 @@
+<style>
+  :root {
+    --duration: 0.5s;
+    --mat: #f4ede0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 7rem));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thumb {
+    display: block;
+    inline-size: 100%;
+    padding: 0.4rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem;
+    background: var(--mat);
+    cursor: zoom-in;
+  }
+
+  .thumb:focus-visible,
+  dialog button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .art {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 0.2rem;
+    background: var(--art);
+  }
+
+  [data-art="dusk"] { --art: radial-gradient(circle at 70% 35%, #ffd76a 0 12%, transparent 13%), linear-gradient(#f4a259, #bc4b51 55%, #5b3a29 56%); }
+  [data-art="tide"] { --art: repeating-linear-gradient(170deg, #1a5fd0 0 10%, #7cc8ff 10% 14%, #0d1238 14% 24%); }
+  [data-art="orchard"] { --art: radial-gradient(circle at 30% 40%, #c4473a 0 8%, transparent 9%), radial-gradient(circle at 65% 55%, #c4473a 0 8%, transparent 9%), radial-gradient(circle at 50% 45%, #3a9a4a 0 40%, transparent 41%), linear-gradient(#cfe8ff 0 70%, #6cc46c 70%); }
+  [data-art="kiln"] { --art: conic-gradient(from 200deg at 50% 60%, #a85600, #ffd23f, #9d174d, #a85600); }
+  [data-art="quarry"] { --art: linear-gradient(135deg, #e2dfd8 0 33%, #8a877f 33% 66%, #4a4c57 66%); }
+  [data-art="pond"] { --art: radial-gradient(ellipse at 50% 70%, #0f3d3e 0 35%, transparent 36%), radial-gradient(circle at 30% 30%, #f9a8d4 0 6%, transparent 7%), #4cc46c; }
+
+  /* Only the picture moving between the wall and the dialog carries the name, so there is never a duplicate. */
+  .thumb.active .art,
+  dialog .art {
+    view-transition-name: art;
+  }
+
+  dialog {
+    inline-size: min(20rem, calc(100vw - 2rem));
+    padding: 0;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: var(--mat);
+    color: #1d1e24;
+  }
+
+  /* The picture fills the top of the dialog, like the image on a card. */
+  dialog .art {
+    aspect-ratio: 4 / 3;
+    border-radius: calc(1rem - 3px) calc(1rem - 3px) 0 0;
+  }
+
+  .details {
+    padding: 1rem;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+
+  dialog h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+
+  dialog p {
+    margin: 0 0 0.75rem;
+  }
+
+  dialog button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid #1d1e24;
+    border-radius: 0.75rem;
+    background: #1d1e24;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  ::view-transition-group(art) {
+    animation-duration: var(--duration);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  /* The square thumbnail becomes a 4:3 picture, so both snapshots fill the group and crop instead of stretching. */
+  ::view-transition-old(art),
+  ::view-transition-new(art) {
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<ul class="wall" aria-label="Paintings">
+  <li><button class="thumb" type="button" data-art="dusk" data-title="Dusk over the dunes"><span class="art"></span><span class="visually-hidden">Dusk over the dunes</span></button></li>
+  <li><button class="thumb" type="button" data-art="tide" data-title="Tide lines"><span class="art"></span><span class="visually-hidden">Tide lines</span></button></li>
+  <li><button class="thumb" type="button" data-art="orchard" data-title="The orchard"><span class="art"></span><span class="visually-hidden">The orchard</span></button></li>
+  <li><button class="thumb" type="button" data-art="kiln" data-title="Kiln fire"><span class="art"></span><span class="visually-hidden">Kiln fire</span></button></li>
+  <li><button class="thumb" type="button" data-art="quarry" data-title="Quarry"><span class="art"></span><span class="visually-hidden">Quarry</span></button></li>
+  <li><button class="thumb" type="button" data-art="pond" data-title="Lily pond"><span class="art"></span><span class="visually-hidden">Lily pond</span></button></li>
+</ul>
+
+<dialog aria-labelledby="art-title">
+  <span class="art"></span>
+  <div class="details">
+    <h2 id="art-title"></h2>
+    <p>Oil on board. Click Close or press Esc, and the painting flies back to its spot on the wall.</p>
+    <button type="button" autofocus>Close</button>
+  </div>
+</dialog>
+
+<script>
+  /**
+   * Why JavaScript: A same-document view transition always starts from script. Opening a modal dialog also
+   * needs showModal(). Esc runs through the same transition, so the picture shrinks back to its place.
+   */
+  const dialog = document.querySelector('dialog');
+  const big = dialog.querySelector('.art');
+  let current = null;
+
+  function withTransition(update) {
+    if (!document.startViewTransition) {
+      update();
+      return Promise.resolve();
+    }
+    const transition = document.startViewTransition(update);
+    transition.ready.catch(() => {});
+    return transition.finished;
+  }
+
+  document.querySelector('.wall').addEventListener('click', (event) => {
+    const thumb = event.target.closest('.thumb');
+    if (!thumb) return;
+    current = thumb;
+    thumb.classList.add('active');
+    withTransition(() => {
+      thumb.classList.remove('active');
+      big.dataset.art = thumb.dataset.art;
+      dialog.querySelector('h2').textContent = thumb.dataset.title;
+      dialog.showModal();
+    });
+  });
+
+  function close() {
+    const thumb = current;
+    withTransition(() => {
+      dialog.close();
+      thumb?.classList.add('active');
+    }).then(() => thumb?.classList.remove('active'));
+  }
+
+  dialog.querySelector('button').addEventListener('click', close);
+  // Esc would close the dialog at once, so it goes through the transition instead.
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
+  });
+</script>

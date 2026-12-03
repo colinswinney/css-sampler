@@ -1,0 +1,305 @@
+<style>
+  :root {
+    --mood: happy;
+    --fur: #ffd166;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  .pet {
+    position: relative;
+    inline-size: 12rem;
+    block-size: 10.5rem;
+    margin-block-start: 2rem;
+  }
+
+  .ear {
+    position: absolute;
+    inset-block-start: -1.75rem;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    background: color-mix(in oklch, var(--fur), #1d1e24 25%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .ear.left {
+    inset-inline-start: 1rem;
+    rotate: -12deg;
+  }
+
+  .ear.right {
+    inset-inline-end: 1rem;
+    rotate: 12deg;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border: 3px solid #1d1e24;
+    border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
+    background: var(--fur);
+  }
+
+  .eye {
+    position: absolute;
+    inset-block-start: 38%;
+    inline-size: 1.5rem;
+    block-size: 0.75rem;
+    border: 0.3rem solid #1d1e24;
+    border-block-end: 0;
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .eye.left {
+    inset-inline-start: 26%;
+  }
+
+  .eye.right {
+    inset-inline-end: 26%;
+  }
+
+  .cheek {
+    position: absolute;
+    inset-block-start: 55%;
+    inline-size: 1.5rem;
+    block-size: 0.9rem;
+    border-radius: 50%;
+    background: #ff8fa3;
+  }
+
+  .cheek.left {
+    inset-inline-start: 13%;
+  }
+
+  .cheek.right {
+    inset-inline-end: 13%;
+  }
+
+  .mouth {
+    position: absolute;
+    inset-block-start: 56%;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: 2.75rem;
+    block-size: 1.4rem;
+    border: 0.3rem solid #1d1e24;
+    border-block-start: 0;
+    border-radius: 0 0 2rem 2rem;
+  }
+
+  .zzz {
+    display: none;
+    position: absolute;
+    inset-block-start: -1.5rem;
+    inset-inline-end: -1.75rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+
+  .caption {
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .sleepy,
+  .grumpy,
+  .surprised {
+    display: none;
+  }
+
+  @container style(--mood: sleepy) {
+    .eye {
+      inline-size: 1.5rem;
+      block-size: 0.3rem;
+      border: 0;
+      border-radius: 0.2rem;
+      background: #1d1e24;
+      inset-block-start: 44%;
+    }
+
+    .mouth {
+      inline-size: 0.9rem;
+      block-size: 0.9rem;
+      border-block-start: 0.3rem solid #1d1e24;
+      border-radius: 50%;
+    }
+
+    .zzz {
+      display: block;
+    }
+
+    .happy {
+      display: none;
+    }
+
+    .sleepy {
+      display: inline;
+    }
+  }
+
+  @container style(--mood: grumpy) {
+    .eye {
+      inline-size: 1.1rem;
+      block-size: 1.1rem;
+      border: 0;
+      border-radius: 50%;
+      background: #1d1e24;
+      inset-block-start: 42%;
+    }
+
+    .eye::before {
+      content: "";
+      position: absolute;
+      inset-block-start: -0.75rem;
+      inset-inline-start: -0.35rem;
+      inline-size: 1.8rem;
+      block-size: 0.3rem;
+      border-radius: 0.2rem;
+      background: #1d1e24;
+    }
+
+    .eye.left::before {
+      rotate: 20deg;
+    }
+
+    .eye.right::before {
+      rotate: -20deg;
+    }
+
+    .cheek {
+      display: none;
+    }
+
+    .mouth {
+      inset-block-start: 64%;
+      inline-size: 2.25rem;
+      block-size: 0.9rem;
+      border-block-start: 0.3rem solid #1d1e24;
+      border-block-end: 0;
+      border-radius: 2rem 2rem 0 0;
+    }
+
+    .ear.left {
+      rotate: -40deg;
+    }
+
+    .ear.right {
+      rotate: 40deg;
+    }
+
+    .happy {
+      display: none;
+    }
+
+    .grumpy {
+      display: inline;
+    }
+  }
+
+  @container style(--mood: surprised) {
+    .eye {
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+      border: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0 18%, #1d1e24 20%);
+      inset-block-start: 32%;
+    }
+
+    .mouth {
+      inline-size: 1.5rem;
+      block-size: 1.75rem;
+      border: 0;
+      border-radius: 50%;
+      background: #1d1e24;
+      inset-block-start: 60%;
+    }
+
+    .ear {
+      inset-block-start: -2.5rem;
+    }
+
+    .happy {
+      display: none;
+    }
+
+    .surprised {
+      display: inline;
+    }
+  }
+
+  @keyframes bounce {
+    50% {
+      translate: 0 -0.75rem;
+    }
+  }
+
+  @keyframes float {
+    from {
+      translate: 0 0.5rem;
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    to {
+      translate: 0.75rem -1rem;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pet {
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+
+    .ear,
+    .eye,
+    .mouth {
+      transition: rotate 0.25s, inset 0.25s;
+    }
+
+    @container style(--mood: sleepy) {
+      .pet {
+        animation: none;
+      }
+
+      .zzz {
+        animation: float 2.4s ease-in-out infinite;
+      }
+    }
+
+    @container style(--mood: grumpy) {
+      .pet {
+        animation: none;
+      }
+    }
+
+    @container style(--mood: surprised) {
+      .pet {
+        animation-duration: 0.4s;
+      }
+    }
+  }
+</style>
+
+<figure class="stage">
+  <div class="pet" aria-hidden="true">
+    <span class="ear left"></span>
+    <span class="ear right"></span>
+    <div class="face">
+      <span class="eye left"></span>
+      <span class="eye right"></span>
+      <span class="cheek left"></span>
+      <span class="cheek right"></span>
+      <span class="mouth"></span>
+    </div>
+    <span class="zzz">z</span>
+  </div>
+  <figcaption class="caption">Pip is <span class="happy">happy</span><span class="sleepy">sleepy</span><span class="grumpy">grumpy</span><span class="surprised">surprised</span>.</figcaption>
+</figure>

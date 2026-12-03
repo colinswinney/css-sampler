@@ -1,0 +1,153 @@
+<style>
+  :root {
+    --columns: 1;
+  }
+
+  .book {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 34rem);
+    padding: 1.25rem 1.5rem;
+    border: 2px solid #1d1e24;
+    border-radius: 0.5rem 1rem 1rem 0.5rem;
+    background: #fdf6e3;
+    color: #1d1e24;
+    box-shadow: 6px 6px 0 #1d1e24;
+  }
+
+  h2 {
+    margin: 0;
+    padding-inline-end: 6.5rem;
+    font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+    font-size: 1.4rem;
+  }
+
+  /* Text that doesn't fit the fixed height flows into new columns to the right. */
+  .pages {
+    columns: var(--columns);
+    column-gap: 2.5rem;
+    column-fill: auto;
+    block-size: 14rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  .pages:focus-visible {
+    outline: 3px solid #2f56d0;
+    outline-offset: 4px;
+  }
+
+  .pages p {
+    margin: 0 0 0.75rem;
+  }
+
+  @supports selector(::column) {
+    .pages {
+      counter-reset: page;
+      scroll-marker-group: after tabs;
+      scrollbar-width: none;
+    }
+
+    .pages::column {
+      scroll-snap-align: start;
+    }
+
+    /* The browser gives every marker group size containment, so it needs its own height. Narrow frames make more pages, so the row scrolls. */
+    .pages::scroll-marker-group {
+      display: flex;
+      justify-content: safe center;
+      gap: 0.25rem;
+      block-size: 2.75rem;
+      overflow-x: auto;
+      padding: 0.375rem;
+      scrollbar-width: none;
+    }
+
+    /* Nobody wrote these markers in the HTML. Every column that the text makes gets one. */
+    .pages::column::scroll-marker {
+      box-sizing: border-box;
+      content: counter(page) / "Page " counter(page);
+      counter-increment: page;
+      display: grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      font: 700 0.95rem / 1 system-ui, sans-serif;
+      color: #1d1e24;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .pages::column::scroll-marker:target-current {
+      border-color: #1d1e24;
+      background: #1d1e24;
+      color: #fdf6e3;
+    }
+
+    .pages::column::scroll-marker:focus-visible {
+      outline: 3px solid #2f56d0;
+      outline-offset: 1px;
+    }
+
+    .pages::scroll-button(*) {
+      box-sizing: border-box;
+      position: absolute;
+      top: 1rem;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 2px solid #1d1e24;
+      border-radius: 0.5rem;
+      background: #ffffff;
+      color: #1d1e24;
+      font: 700 1.25rem / 1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .pages::scroll-button(*):focus-visible {
+      outline: 3px solid #2f56d0;
+      outline-offset: 2px;
+    }
+
+    .pages::scroll-button(*):disabled {
+      border-color: #8a8c96;
+      background: #ece6d4;
+      color: #5b5d68;
+      cursor: default;
+    }
+
+    .pages::scroll-button(inline-start) {
+      content: "←" / "Previous page";
+      right: calc(1.5rem + 3.25rem);
+    }
+
+    .pages::scroll-button(inline-end) {
+      content: "→" / "Next page";
+      right: 1.5rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pages {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<article class="book" aria-labelledby="story-title">
+  <h2 id="story-title">The night ferry</h2>
+  <div class="pages" tabindex="0" role="region" aria-label="Story pages">
+    <p>The last ferry left the harbor at eleven. Mira had the deck to herself, apart from a man with a bicycle and a dog who would not stop looking at the moon.</p>
+    <p>Halfway across, the engine coughed twice and went quiet. The lights stayed on. The water slapped the hull, and somewhere below, a radio played a song she half remembered from a kitchen long ago.</p>
+    <p>"It does this," said the man with the bicycle. "Every Tuesday. The captain likes to listen to the end of the song before he starts her up again."</p>
+    <p>Mira laughed, then saw he was serious. They waited. The dog lay down. The song had a long middle section with a trumpet in it, and nobody on the ferry seemed to mind at all.</p>
+    <p>When the last note faded, the engine caught at once, as if it had only been holding its breath. The island lights came closer. Mira found she was humming the trumpet part.</p>
+    <p>On the pier, the captain leaned out of his cabin and waved. "Same time next week?" he called. She had not planned to come back. She waved anyway, and the dog barked once, as if it had decided for her.</p>
+  </div>
+</article>
