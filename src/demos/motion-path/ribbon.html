@@ -1,0 +1,72 @@
+<style>
+  :root {
+    --start: 6%;
+    --gap: 6%;
+  }
+
+  .ribbon {
+    position: relative;
+    inline-size: 250px;
+    block-size: 150px;
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .ribbon svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .ribbon path {
+    fill: none;
+    stroke: light-dark(#8a8578, #85868f);
+    stroke-width: 2;
+    stroke-dasharray: 4 6;
+  }
+
+  .letters > span {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Every letter rides the same wave. Its number sets how far along it sits, and offset-rotate: auto turns it to face along the curve. */
+  @supports (offset-path: path("M 0 0 L 1 1")) {
+    .letters > span {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      color: light-dark(oklch(40% 0.17 calc(300 + var(--i) * 8)), oklch(85% 0.12 calc(300 + var(--i) * 8)));
+      offset-path: path("M 8 100 C 60 10, 110 10, 125 75 S 200 150, 242 50");
+      /* 15 is the last letter's --i. Capping the gap keeps that letter on the wave, because distances past 100% on an open path all stop at the end. */
+      offset-distance: calc(var(--start) + var(--i) * min(var(--gap), (100% - var(--start)) / 15));
+      offset-rotate: auto;
+      offset-anchor: 50% 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .letters > span {
+      transition: offset-distance 0.3s ease;
+    }
+  }
+</style>
+
+<p class="ribbon">
+  <svg viewBox="0 0 250 150" aria-hidden="true">
+    <path d="M 8 100 C 60 10, 110 10, 125 75 S 200 150, 242 50" />
+  </svg>
+  <span class="visually-hidden">Follow the curve</span>
+  <span class="letters" aria-hidden="true"><span style="--i: 0">F</span><span style="--i: 1">o</span><span style="--i: 2">l</span><span style="--i: 3">l</span><span style="--i: 4">o</span><span style="--i: 5">w</span><span style="--i: 6"> </span><span style="--i: 7">t</span><span style="--i: 8">h</span><span style="--i: 9">e</span><span style="--i: 10"> </span><span style="--i: 11">c</span><span style="--i: 12">u</span><span style="--i: 13">r</span><span style="--i: 14">v</span><span style="--i: 15">e</span></span>
+</p>

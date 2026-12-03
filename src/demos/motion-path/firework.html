@@ -1,0 +1,96 @@
+<style>
+  :root {
+    --burst: 80%;
+    --twist: 0deg;
+  }
+
+  .show {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    inline-size: min(100%, 20rem);
+  }
+
+  .sky {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border-radius: 1rem;
+    background: radial-gradient(circle, #1f2140, #0b0c18 75%);
+  }
+
+  /* Each spark rides a ray() from the middle of the sky. Its angle comes from its number, and closest-side makes 100% the distance to the nearest edge. */
+  .spark {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 1.6rem;
+    block-size: 0.35rem;
+    border-radius: 1rem;
+    background: linear-gradient(to right, transparent, var(--color));
+    offset-path: ray(calc(var(--i) * 30deg + var(--twist)) closest-side);
+    offset-distance: var(--burst);
+    offset-rotate: auto;
+  }
+
+  .spark:nth-child(odd) {
+    --color: #ffd166;
+  }
+
+  .spark:nth-child(even) {
+    --color: #ff6fb5;
+  }
+
+  .spark:nth-child(3n) {
+    --color: #8be9fd;
+  }
+
+  @keyframes burst {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    60% {
+      offset-distance: var(--burst);
+      opacity: 1;
+    }
+    100% {
+      offset-distance: var(--burst);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .spark {
+      animation: burst 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    }
+  }
+
+  .greeting {
+    margin: 0;
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+    font-weight: 900;
+  }
+</style>
+
+<figure class="show">
+  <div class="sky" role="img" aria-label="A firework bursts into twelve sparks">
+    <span class="spark" style="--i: 0"></span>
+    <span class="spark" style="--i: 1"></span>
+    <span class="spark" style="--i: 2"></span>
+    <span class="spark" style="--i: 3"></span>
+    <span class="spark" style="--i: 4"></span>
+    <span class="spark" style="--i: 5"></span>
+    <span class="spark" style="--i: 6"></span>
+    <span class="spark" style="--i: 7"></span>
+    <span class="spark" style="--i: 8"></span>
+    <span class="spark" style="--i: 9"></span>
+    <span class="spark" style="--i: 10"></span>
+    <span class="spark" style="--i: 11"></span>
+  </div>
+  <figcaption class="greeting">Happy new year!</figcaption>
+</figure>

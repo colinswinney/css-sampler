@@ -1,0 +1,93 @@
+<style>
+  :root {
+    --length: 16;
+    --h3: 0;
+    --h5: 0;
+  }
+
+  @property --phase {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+  }
+
+  .scope {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 0.75rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: #2b2d33;
+    corner-shape: squircle;
+  }
+
+  .screen {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    block-size: 11rem;
+    padding-inline: 0.5rem;
+    overflow: clip;
+    border-radius: 0.75rem;
+    background:
+      linear-gradient(#1f4a2e 1px, transparent 1px) 0 50% / 100% 2.75rem,
+      linear-gradient(90deg, #1f4a2e 1px, transparent 1px) 50% 0 / 2.75rem 100%,
+      #07150c;
+  }
+
+  .dot {
+    flex: none;
+    inline-size: 6px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #9dffbd;
+    box-shadow: 0 0 6px 1px #3dff7a;
+  }
+
+  /*
+   * Each dot's angle is its place in the row times one step, minus the moving phase.
+   * The 3rd and 5th harmonics are the next terms of a square wave's Fourier series.
+   */
+  .dot {
+    --a: calc(sibling-index() * 360deg / var(--length) - var(--phase));
+    translate: 0 calc((sin(var(--a)) + var(--h3) * sin(var(--a) * 3) / 3 + var(--h5) * sin(var(--a) * 5) / 5) * -3.5rem);
+  }
+
+  .label {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    color: #c8f7d6;
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .screen {
+      animation: sweep 2s linear infinite;
+    }
+
+    @keyframes sweep {
+      to {
+        --phase: 360deg;
+      }
+    }
+  }
+</style>
+
+<figure class="scope">
+  <div class="screen" role="img" aria-label="A wave of green dots on an oscilloscope screen">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <figcaption class="label"><span>CH1</span><span>sin() plus odd harmonics</span></figcaption>
+</figure>

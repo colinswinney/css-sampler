@@ -1,0 +1,94 @@
+<style>
+  :root {
+    --mix: 1;
+  }
+
+  .chart {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 36rem);
+    margin: 0;
+  }
+
+  .chart figcaption {
+    font-weight: 700;
+  }
+
+  .planets {
+    --near: 0.1;
+    --far: 30.07;
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .planet {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .name {
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+
+  .name strong {
+    display: block;
+  }
+
+  .track {
+    block-size: 1.25rem;
+    border-radius: 0.25rem;
+    background: light-dark(#ebe8e1, #2a2b33);
+  }
+
+  .bar {
+    --linear: calc(var(--au) / var(--far));
+    display: block;
+    inline-size: calc(var(--linear) * 100%);
+    min-inline-size: 0.4rem;
+    block-size: 100%;
+    border-radius: 0.25rem;
+    background: var(--tone);
+    box-shadow: inset 0 0 0 2px light-dark(#1d1e24, #f4f2ec);
+  }
+
+  /* log() turns equal ratios into equal steps. --mix blends the linear share and the log share. */
+  @supports (width: calc(log(2) * 1px)) {
+    .bar {
+      --log: calc(log(var(--au) / var(--near)) / log(var(--far) / var(--near)));
+      inline-size: calc((var(--mix) * var(--log) + (1 - var(--mix)) * var(--linear)) * 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      transition: inline-size 0.3s ease;
+    }
+  }
+
+  .note {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+</style>
+
+<figure class="chart">
+  <figcaption>How far each planet sits from the Sun</figcaption>
+  <ul class="planets">
+    <li class="planet" style="--au: 0.39; --tone: #b9b2a8"><span class="name"><strong>Mercury</strong> 0.39 AU</span><span class="track" aria-hidden="true"><span class="bar"></span></span></li>
+    <li class="planet" style="--au: 0.72; --tone: #e8c77a"><span class="name"><strong>Venus</strong> 0.72 AU</span><span class="track" aria-hidden="true"><span class="bar"></span></span></li>
+    <li class="planet" style="--au: 1; --tone: #6fa8dc"><span class="name"><strong>Earth</strong> 1 AU</span><span class="track" aria-hidden="true"><span class="bar"></span></span></li>
+    <li class="planet" style="--au: 1.52; --tone: #e07b53"><span class="name"><strong>Mars</strong> 1.52 AU</span><span class="track" aria-hidden="true"><span class="bar"></span></span></li>
+    <li class="planet" style="--au: 5.2; --tone: #d9a86c"><span class="name"><strong>Jupiter</strong> 5.2 AU</span><span class="track" aria-hidden="true"><span class="bar"></span></span></li>
+    <li class="planet" style="--au: 9.58; --tone: #e6d29a"><span class="name"><strong>Saturn</strong> 9.58 AU</span><span class="track" aria-hidden="true"><span class="bar"></span></span></li>
+    <li class="planet" style="--au: 19.2; --tone: #9fd8df"><span class="name"><strong>Uranus</strong> 19.2 AU</span><span class="track" aria-hidden="true"><span class="bar"></span></span></li>
+    <li class="planet" style="--au: 30.07; --tone: #5d7fd6"><span class="name"><strong>Neptune</strong> 30.07 AU</span><span class="track" aria-hidden="true"><span class="bar"></span></span></li>
+  </ul>
+  <p class="note">1 AU is the distance from Earth to the Sun.</p>
+</figure>

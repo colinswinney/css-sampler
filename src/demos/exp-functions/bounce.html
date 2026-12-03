@@ -1,0 +1,96 @@
+<style>
+  :root {
+    --loss: 0.35;
+  }
+
+  .shot {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+  }
+
+  .bounces {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.25rem;
+    block-size: 14rem;
+    margin: 0;
+    padding: 0 0.5rem;
+    border-block-end: 4px solid light-dark(#1d1e24, #f4f2ec);
+    list-style: none;
+  }
+
+  .arc {
+    --h: 1;
+    --w: 1;
+    position: relative;
+    flex: var(--w) 1 0;
+    min-inline-size: 1.5rem;
+    block-size: calc(var(--h) * 100% - 1.5rem);
+    border: 3px dashed light-dark(#5b5d68, #a9a7a0);
+    border-block-end: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+
+  /* The ball at the top of each bounce. */
+  .arc::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1.6rem;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: 1.75rem;
+    aspect-ratio: 1;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: #ff8a3d;
+  }
+
+  .caption {
+    margin: 0;
+  }
+
+  /* Each bounce keeps the same share of the last one, so the heights fall away exponentially.
+     The time in the air goes with the square root of the height, so the arcs narrow too. */
+  @supports (width: calc(exp(1) * 1px)) {
+    .arc {
+      --h: exp(-1 * var(--k) * var(--loss));
+      --w: sqrt(var(--h));
+    }
+
+    .arc::after {
+      counter-reset: pct calc(var(--h) * 100);
+      content: counter(pct) "%";
+      position: absolute;
+      inset-block-start: calc(100% + 0.5rem);
+      inset-inline: 0;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .bounces {
+      margin-block-end: 1.75rem;
+    }
+
+    @media (width < 30rem) {
+      .arc::after {
+        font-size: 0.75rem;
+      }
+    }
+  }
+</style>
+
+<figure class="shot">
+  <ol class="bounces" aria-label="Bounce heights">
+    <li class="arc" style="--k: 0"></li>
+    <li class="arc" style="--k: 1"></li>
+    <li class="arc" style="--k: 2"></li>
+    <li class="arc" style="--k: 3"></li>
+    <li class="arc" style="--k: 4"></li>
+    <li class="arc" style="--k: 5"></li>
+    <li class="arc" style="--k: 6"></li>
+  </ol>
+  <figcaption class="caption">A ball bounces seven times. The number under each bounce is its height as a share of the first.</figcaption>
+</figure>

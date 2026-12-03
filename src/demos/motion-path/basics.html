@@ -1,0 +1,75 @@
+<style>
+  :root {
+    --distance: 30%;
+    --rotate: auto;
+  }
+
+  .stage {
+    position: relative;
+    inline-size: 260px;
+    block-size: 180px;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .track {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .track path {
+    fill: none;
+    stroke: light-dark(#8a8578, #85868f);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 2 12;
+  }
+
+  .label {
+    position: absolute;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .start {
+    inset-block-end: 0.25rem;
+    inset-inline-start: 0.5rem;
+  }
+
+  .finish {
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.5rem;
+  }
+
+  /* The path starts at the top left of the stage, so the arrow sits there too. */
+  .rider {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 2.75rem;
+    block-size: 1.75rem;
+    background: light-dark(oklch(52% 0.22 350), oklch(74% 0.16 350));
+    clip-path: polygon(0 25%, 55% 25%, 55% 0, 100% 50%, 55% 100%, 55% 75%, 0 75%);
+    offset-path: path("M 22 150 C 60 10, 120 20, 130 90 S 210 170, 236 34");
+    offset-distance: var(--distance);
+    offset-rotate: var(--rotate);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rider {
+      transition: offset-distance 0.3s ease, offset-rotate 0.3s ease;
+    }
+  }
+</style>
+
+<div class="stage" role="img" aria-label="An arrow on a curved path from Start to Finish">
+  <svg class="track" viewBox="0 0 254 174" aria-hidden="true">
+    <path d="M 22 150 C 60 10, 120 20, 130 90 S 210 170, 236 34" />
+  </svg>
+  <p class="label start" aria-hidden="true">Start</p>
+  <p class="label finish" aria-hidden="true">Finish</p>
+  <div class="rider"></div>
+</div>

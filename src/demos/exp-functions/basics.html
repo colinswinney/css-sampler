@@ -1,0 +1,82 @@
+<style>
+  :root {
+    --ratio: 1.25;
+    --base: 1;
+  }
+
+  .scale {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 36rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    gap: 0.1rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid light-dark(#c9c7c0, #45464f);
+  }
+
+  .step:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  .formula {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+  }
+
+  .sample {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  /* Each step multiplies the base by the ratio n times. One ratio keeps every size in proportion. */
+  @supports (width: calc(pow(2, 2) * 1px)) {
+    .sample {
+      font-size: calc(var(--base) * pow(var(--ratio), var(--n)) * 1rem);
+    }
+
+    /* A counter needs a whole number, so the browser rounds the size to the nearest pixel. */
+    .formula::after {
+      counter-reset: px calc(var(--base) * pow(var(--ratio), var(--n)) * 16);
+      content: " = " counter(px) "px";
+    }
+  }
+</style>
+
+<ol class="scale" aria-label="Type scale" reversed>
+  <li class="step" style="--n: 4">
+    <p class="formula">pow(ratio, 4)</p>
+    <p class="sample">Big ideas</p>
+  </li>
+  <li class="step" style="--n: 3">
+    <p class="formula">pow(ratio, 3)</p>
+    <p class="sample">Page heading</p>
+  </li>
+  <li class="step" style="--n: 2">
+    <p class="formula">pow(ratio, 2)</p>
+    <p class="sample">Section heading</p>
+  </li>
+  <li class="step" style="--n: 1">
+    <p class="formula">pow(ratio, 1)</p>
+    <p class="sample">Lead paragraph</p>
+  </li>
+  <li class="step" style="--n: 0">
+    <p class="formula">pow(ratio, 0)</p>
+    <p class="sample">Body text for reading</p>
+  </li>
+  <li class="step" style="--n: -1">
+    <p class="formula">pow(ratio, -1)</p>
+    <p class="sample">Small print and captions</p>
+  </li>
+</ol>

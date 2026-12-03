@@ -1,0 +1,97 @@
+<style>
+  :root {
+    --cx: 5;
+    --cy: 5;
+    --speed: 120ms;
+  }
+
+  .pond {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 22rem);
+    margin: 0;
+  }
+
+  .dots {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 0.35rem;
+    inline-size: 100%;
+    padding: 0.75rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#eaf1f6, #1c2430);
+  }
+
+  .dot {
+    --x: 9;
+    --y: 9;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: oklch(60% 0.12 230);
+    scale: 0.6;
+  }
+
+  .dot:nth-child(9n + 1) { --x: 1; }
+  .dot:nth-child(9n + 2) { --x: 2; }
+  .dot:nth-child(9n + 3) { --x: 3; }
+  .dot:nth-child(9n + 4) { --x: 4; }
+  .dot:nth-child(9n + 5) { --x: 5; }
+  .dot:nth-child(9n + 6) { --x: 6; }
+  .dot:nth-child(9n + 7) { --x: 7; }
+  .dot:nth-child(9n + 8) { --x: 8; }
+  .dot:nth-child(-n + 72) { --y: 8; }
+  .dot:nth-child(-n + 63) { --y: 7; }
+  .dot:nth-child(-n + 54) { --y: 6; }
+  .dot:nth-child(-n + 45) { --y: 5; }
+  .dot:nth-child(-n + 36) { --y: 4; }
+  .dot:nth-child(-n + 27) { --y: 3; }
+  .dot:nth-child(-n + 18) { --y: 2; }
+  .dot:nth-child(-n + 9) { --y: 1; }
+
+  /* hypot() gives each dot its straight-line distance from the center, the same as the square root of x² + y². */
+  @supports (width: calc(hypot(3, 4) * 1px)) {
+    .dot {
+      --d: hypot(var(--x) - var(--cx), var(--y) - var(--cy));
+      scale: max(0.25, 1 - var(--d) / 9);
+      background: oklch(60% 0.14 calc(230 + var(--d) * 14));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .dot {
+        animation: ripple 2.4s ease-in-out infinite;
+        animation-delay: calc(var(--d) * var(--speed));
+      }
+    }
+  }
+
+  @keyframes ripple {
+    0%, 40%, 100% {
+      translate: 0 0;
+    }
+    20% {
+      translate: 0 -40%;
+    }
+  }
+
+  .caption {
+    margin: 0;
+    text-align: center;
+  }
+</style>
+
+<figure class="pond">
+  <div class="dots" aria-hidden="true">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <figcaption class="caption">A grid of 81 dots. Each dot is smaller the farther it sits from the center.</figcaption>
+</figure>

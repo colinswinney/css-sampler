@@ -1,0 +1,135 @@
+<style>
+  :root {
+    --tx: 78;
+    --ty: 22;
+  }
+
+  .scene {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+  }
+
+  .field {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 3 / 2;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: light-dark(#dff1e3, #1c3324);
+    corner-shape: squircle;
+  }
+
+  .eyes {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    place-items: center;
+  }
+
+  .eye {
+    --c: 0;
+    --r: 0;
+    display: grid;
+    inline-size: 68%;
+    aspect-ratio: 1;
+    border: 2px solid #1d1e24;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+
+  .eye:nth-child(6n + 2) { --c: 1; }
+  .eye:nth-child(6n + 3) { --c: 2; }
+  .eye:nth-child(6n + 4) { --c: 3; }
+  .eye:nth-child(6n + 5) { --c: 4; }
+  .eye:nth-child(6n + 6) { --c: 5; }
+  .eye:nth-child(n + 7) { --r: 1; }
+  .eye:nth-child(n + 13) { --r: 2; }
+  .eye:nth-child(n + 19) { --r: 3; }
+
+  .gaze {
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    padding: 12%;
+  }
+
+  .pupil {
+    inline-size: 48%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #1d1e24;
+  }
+
+  /*
+   * dx and dy run from the eye's center to the fly, in units of the field's height.
+   * The field is 3 wide and 2 tall, so the x fractions are scaled by 1.5 to match.
+   */
+  .gaze {
+    --dx: calc((var(--tx) / 100 - (var(--c) + 0.5) / 6) * 1.5);
+    --dy: calc(var(--ty) / 100 - (var(--r) + 0.5) / 4);
+    rotate: atan2(var(--dy), var(--dx));
+  }
+
+  .fly {
+    position: absolute;
+    inset-inline-start: calc(var(--tx) * 1%);
+    inset-block-start: calc(var(--ty) * 1%);
+    font-size: 1.75rem;
+    line-height: 1;
+    translate: -50% -50%;
+  }
+
+  .caption {
+    margin: 0;
+    font-family: ui-monospace, monospace;
+    font-size: 0.95rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .gaze {
+      transition: rotate 0.3s ease-out;
+    }
+
+    .fly {
+      transition: inset-inline-start 0.3s ease-out, inset-block-start 0.3s ease-out;
+    }
+  }
+</style>
+
+<figure class="scene">
+  <div class="field" role="img" aria-label="Twenty-four eyes all look at a fly">
+    <div class="eyes">
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+      <span class="eye"><span class="gaze"><span class="pupil"></span></span></span>
+    </div>
+    <span class="fly" aria-hidden="true">🪰</span>
+  </div>
+  <figcaption class="caption">rotate: atan2(dy, dx)</figcaption>
+</figure>

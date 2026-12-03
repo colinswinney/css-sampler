@@ -1,0 +1,80 @@
+<style>
+  :root {
+    --width: 82%;
+    --line: 24px;
+    --snap: on;
+  }
+
+  .page {
+    inline-size: min(100%, 30rem);
+  }
+
+  /* The column is the container, so the picture can size itself from the column width. */
+  .column {
+    container-type: inline-size;
+    inline-size: var(--width);
+    padding: 0 1rem;
+    border-inline: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background:
+      repeating-linear-gradient(to bottom,
+        transparent 0 calc(var(--line) - 1px),
+        light-dark(#9fc3e8, #3d5f80) calc(var(--line) - 1px) var(--line)),
+      light-dark(#ffffff, #23242b);
+    font-size: 1rem;
+    line-height: var(--line);
+  }
+
+  .column h2,
+  .column p {
+    margin: 0;
+  }
+
+  .column h2 {
+    padding-block-start: var(--line);
+    font-size: 1.1rem;
+    line-height: var(--line);
+  }
+
+  .column p + p {
+    margin-block-start: var(--line);
+  }
+
+  /* A 16:9 picture. Its exact height is rarely a whole number of lines. */
+  .photo {
+    display: block;
+    block-size: 56.25cqi;
+    margin-block: var(--line);
+    border-radius: 0.5rem;
+    background:
+      radial-gradient(circle at 72% 30%, #ffd34d 0 9%, transparent 10%),
+      linear-gradient(to top, #2f6b4f 0 30%, transparent 30%),
+      linear-gradient(160deg, #7cc0ec, #c9e7f7);
+  }
+
+  .after {
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  /* Rounding up to the line height keeps the text after the picture on the grid. */
+  @supports (block-size: round(up, 1px, 1px)) {
+    .photo {
+      block-size: round(up, 56.25cqi, var(--line));
+    }
+  }
+
+  /* The snap switch only exists for the comparison: a select can set a word, and a style query reads it. */
+  @container style(--snap: off) {
+    .photo {
+      block-size: 56.25cqi;
+    }
+  }
+</style>
+
+<div class="page">
+  <article class="column" aria-label="Article on a line grid">
+    <h2>Notes from the coast</h2>
+    <p>Every line of text sits on the grid.</p>
+    <div class="photo" role="img" aria-label="A hill under a yellow sun"></div>
+    <p class="after">This line starts on the grid only when the picture's height is a whole number of lines.</p>
+  </article>
+</div>

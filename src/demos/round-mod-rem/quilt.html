@@ -1,0 +1,49 @@
+<style>
+  :root {
+    --columns: 6;
+    --colors: 2;
+    --shift: 1;
+  }
+
+  .quilt {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: 0.3rem;
+    inline-size: min(100%, 22rem);
+    margin: 0;
+    padding: 0.6rem;
+    border: 3px dashed light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#f4ede0, #2a2b33);
+  }
+
+  .quilt span {
+    aspect-ratio: 1;
+    border-radius: 0.35rem;
+    background: oklch(72% 0.14 20);
+  }
+
+  /*
+   * Square n sits in row round(up, n / columns) and column mod(n - 1, columns).
+   * mod() of the column plus the shifted row picks one of the colors.
+   */
+  @supports (top: calc(sibling-index() * 1px)) and (width: mod(3px, 2px)) {
+    .quilt span {
+      --row: round(up, sibling-index() / var(--columns), 1);
+      --column: mod(sibling-index() - 1, var(--columns));
+      --color: mod(var(--column) + var(--row) * var(--shift), var(--colors));
+      background: oklch(72% 0.14 calc(20deg + var(--color) * 360deg / var(--colors)));
+    }
+  }
+</style>
+
+<div class="quilt" role="img" aria-label="A quilt of colored squares">
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+</div>

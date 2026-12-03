@@ -1,0 +1,99 @@
+<style>
+  :root {
+    --miles: 4086;
+  }
+
+  .dash {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    padding: 1.5rem 1.75rem;
+    border: 3px solid #1d1e24;
+    border-radius: 2rem 2rem 1rem 1rem;
+    background: radial-gradient(circle at 50% 0%, #3a3b44, #16171c) #16171c;
+    color: #f4f2ec;
+    counter-reset: miles var(--miles);
+  }
+
+  .dash h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+
+  .wheels {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.4rem;
+    border-radius: 0.6rem;
+    background: #0b0b0e;
+    font-family: ui-monospace, monospace;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .wheel {
+    block-size: 1.3em;
+    inline-size: 0.85em;
+    overflow: clip;
+    border-radius: 0.3rem;
+    background: linear-gradient(#d9d6cc, #fbfaf7 35% 65%, #d9d6cc);
+    color: #1d1e24;
+  }
+
+  .wheel:last-child {
+    background: linear-gradient(#e7b8c9, #fff1f6 35% 65%, #e7b8c9);
+    color: #6d0f37;
+  }
+
+  .strip {
+    display: grid;
+    justify-items: center;
+    padding-block-start: 0.15em;
+    row-gap: 0.3em;
+  }
+
+  /* Each wheel drops the digits to its right with round(down), then mod() keeps the last digit. */
+  .wheel {
+    --digit: mod(round(down, var(--miles) / var(--place), 1), 10);
+  }
+
+  .wheel .strip {
+    translate: 0 calc(var(--digit) * -1.3em);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wheel .strip {
+      transition: translate 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+  }
+
+  .reading {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reading::after {
+    content: counter(miles) " miles";
+  }
+</style>
+
+<section class="dash" aria-labelledby="odo-title">
+  <h2 id="odo-title">Odometer</h2>
+  <div class="wheels" aria-hidden="true">
+    <div class="wheel" style="--place: 1000">
+      <div class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+    </div>
+    <div class="wheel" style="--place: 100">
+      <div class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+    </div>
+    <div class="wheel" style="--place: 10">
+      <div class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+    </div>
+    <div class="wheel" style="--place: 1">
+      <div class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+    </div>
+  </div>
+  <p class="reading"></p>
+</section>

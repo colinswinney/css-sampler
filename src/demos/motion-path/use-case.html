@@ -1,0 +1,150 @@
+<style>
+  :root {
+    --progress: 62;
+    --tilt: auto;
+  }
+
+  .order {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 19rem);
+    padding: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .road {
+    position: relative;
+    inline-size: 220px;
+    block-size: 120px;
+    justify-self: center;
+  }
+
+  .road svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .road path {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+  }
+
+  .ahead {
+    stroke: light-dark(#8a8578, #85868f);
+  }
+
+  /* pathLength="100" lets the same number that moves the van paint the road behind it. */
+  .road .behind {
+    stroke: light-dark(#1f7a45, #6fd39a);
+    stroke-dasharray: var(--progress) 100;
+    stroke-linecap: butt;
+  }
+
+  .place {
+    position: absolute;
+    inset-block-end: -0.25rem;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .warehouse {
+    inset-inline-start: 0;
+  }
+
+  .home {
+    inset-block-start: 0.25rem;
+    inset-block-end: auto;
+    inset-inline-end: 0;
+  }
+
+  /* The van rides the same path as the road. offset-rotate decides whether it tilts on the hills. */
+  .van {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 2.5rem;
+    block-size: 1.5rem;
+    border-radius: 0.3rem 0.8rem 0.3rem 0.3rem;
+    background:
+      linear-gradient(#bfe3ff 0 0) 85% 25% / 30% 35% no-repeat,
+      light-dark(oklch(52% 0.22 350), oklch(74% 0.16 350));
+    offset-path: path("M 12 96 C 42 96, 51 40, 85 44 S 128 100, 160 80 S 194 30, 206 40");
+    offset-distance: calc(var(--progress) * 1%);
+    offset-rotate: var(--tilt);
+    offset-anchor: 50% 100%;
+  }
+
+  .van::before,
+  .van::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -0.35rem;
+    inline-size: 0.7rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #1d1e24;
+    border: 2px solid #f4f2ec;
+  }
+
+  .van::before {
+    inset-inline-start: 0.2rem;
+  }
+
+  .van::after {
+    inset-inline-end: 0.2rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .van {
+      transition: offset-distance 0.4s ease, offset-rotate 0.4s ease;
+    }
+  }
+
+  /* The status line prints the same number with a counter, so it always matches the van. */
+  .status {
+    counter-reset: done var(--progress);
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .status::after {
+    content: counter(done) "% of the way to you";
+  }
+
+  .stops {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.85rem;
+    list-style: none;
+  }
+</style>
+
+<section class="order" aria-labelledby="order-title">
+  <h2 id="order-title">Order 4821 is on the road</h2>
+  <div class="road" aria-hidden="true">
+    <svg viewBox="0 0 220 120">
+      <path class="ahead" d="M 12 96 C 42 96, 51 40, 85 44 S 128 100, 160 80 S 194 30, 206 40" />
+      <path class="behind" pathLength="100" d="M 12 96 C 42 96, 51 40, 85 44 S 128 100, 160 80 S 194 30, 206 40" />
+    </svg>
+    <span class="place warehouse">🏭</span>
+    <span class="place home">🏠</span>
+    <div class="van"></div>
+  </div>
+  <p class="status">Van </p>
+  <ul class="stops">
+    <li>Left the depot 9:40</li>
+    <li>Due by 12:30</li>
+  </ul>
+</section>

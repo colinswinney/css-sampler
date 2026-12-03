@@ -26,7 +26,6 @@
     position: absolute;
     inset: 15% 10% -75%;
     rotate: calc((var(--hour) - 12) * 15deg);
-    rotate: calc((var(--hour) - 12) * 15deg + if(style(--hour >= 19): 180deg; style(--hour < 6): -180deg; else: 0deg));
   }
 
   .orb {
@@ -38,7 +37,6 @@
     translate: -50% -50%;
     border-radius: 50%;
     rotate: calc((var(--hour) - 12) * -15deg);
-    rotate: calc((var(--hour) - 12) * -15deg - if(style(--hour >= 19): 180deg; style(--hour < 6): -180deg; else: 0deg));
 
     background: #ffd34d;
     background: if(style(--hour >= 6) and style(--hour < 19): #ffd34d; else: #f1efe2);
@@ -47,6 +45,17 @@
       style(--hour >= 6) and style(--hour < 19): 0 0 0 0.6rem rgb(255 211 77 / 0.3);
       else: inset -0.9rem -0.3rem 0 #c9c6b4
     );
+  }
+
+  /* A plain fallback line can't guard these: any declaration with var() parses, so a browser without if() would drop the rotation entirely. */
+  @supports (rotate: if(else: 0deg)) {
+    .orbit {
+      rotate: calc((var(--hour) - 12) * 15deg + if(style(--hour >= 19): 180deg; style(--hour < 6): -180deg; else: 0deg));
+    }
+
+    .orb {
+      rotate: calc((var(--hour) - 12) * -15deg - if(style(--hour >= 19): 180deg; style(--hour < 6): -180deg; else: 0deg));
+    }
   }
 
   .stars {

@@ -1,0 +1,192 @@
+<style>
+  :root {
+    --value: -17;
+    --step: 10;
+    --strategy: nearest;
+  }
+
+  .snap {
+    display: grid;
+    gap: 1.25rem;
+    inline-size: min(100%, 30rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .line {
+    position: relative;
+    block-size: 4.5rem;
+    margin-inline: 0.75rem;
+  }
+
+  /* One tick sits in the middle of each tile, so a tile centered on the 50% mark puts a tick on 0. */
+  .ticks {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 1.75rem;
+    block-size: 1.25rem;
+    border-block-end: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background-image: linear-gradient(to right,
+      transparent calc(50% - 1px),
+      light-dark(#45464f, #c9c7c0) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px));
+    background-size: calc(var(--step) * 1%) 100%;
+    background-position: 50% 0;
+    background-repeat: repeat-x;
+  }
+
+  .ends {
+    position: absolute;
+    inset-inline: -0.75rem;
+    inset-block-end: 0;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pin,
+  .dot {
+    position: absolute;
+    translate: -50% 0;
+  }
+
+  .pin {
+    inset-inline-start: calc((var(--value) + 50) * 1%);
+    inset-block-start: 0;
+    inline-size: 0;
+    block-size: 0;
+    border-inline: 0.5rem solid transparent;
+    border-block-start: 0.75rem solid light-dark(#45464f, #c9c7c0);
+  }
+
+  .dot {
+    inset-inline-start: calc((var(--value) + 50) * 1%);
+    inset-block-start: 2.45rem;
+    inline-size: 1.1rem;
+    aspect-ratio: 1;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: #d6246e;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pin,
+    .dot {
+      transition: inset-inline-start 0.25s ease;
+    }
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    counter-reset: value var(--value) step var(--step);
+  }
+
+  .results dt {
+    font-family: ui-monospace, monospace;
+    font-size: 0.95rem;
+  }
+
+  .results dd {
+    margin: 0;
+    font-weight: 800;
+    text-align: end;
+  }
+
+  .results dt span::after {
+    content: counter(step);
+  }
+
+  .results .value::after {
+    content: counter(value);
+  }
+
+  .results dd:not(.value)::after {
+    content: "–";
+  }
+
+  /* A literal length, not var(), because a var() inside @supports always parses. */
+  @supports (width: round(up, 1px, 1px)) and (width: mod(3px, 2px)) {
+    .dot {
+      inset-inline-start: calc((round(var(--strategy), var(--value), var(--step)) + 50) * 1%);
+    }
+
+    .results {
+      counter-reset:
+        value var(--value)
+        step var(--step)
+        rounded round(var(--strategy), var(--value), var(--step))
+        modulo mod(var(--value), var(--step))
+        remainder rem(var(--value), var(--step));
+    }
+
+    .results dd.rounded::after {
+      content: counter(rounded);
+    }
+
+    .results dd.modulo::after {
+      content: counter(modulo);
+    }
+
+    .results dd.remainder::after {
+      content: counter(remainder);
+    }
+  }
+
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+
+  .key span::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.8rem;
+    aspect-ratio: 1;
+    margin-inline-end: 0.4rem;
+    vertical-align: -0.05rem;
+  }
+
+  .key .raw::before {
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: light-dark(#45464f, #c9c7c0);
+  }
+
+  .key .snapped::before {
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: #d6246e;
+  }
+</style>
+
+<section class="snap" aria-label="Rounding a value to a step">
+  <div class="line" aria-hidden="true">
+    <div class="ticks"></div>
+    <div class="pin"></div>
+    <div class="dot"></div>
+    <p class="ends"><span>-50</span><span>0</span><span>50</span></p>
+  </div>
+  <p class="key"><span class="raw">The value</span><span class="snapped">The rounded value</span></p>
+  <dl class="results">
+    <dt>value</dt>
+    <dd class="value"></dd>
+    <dt>round(strategy, value, <span></span>)</dt>
+    <dd class="rounded"></dd>
+    <dt>mod(value, <span></span>)</dt>
+    <dd class="modulo"></dd>
+    <dt>rem(value, <span></span>)</dt>
+    <dd class="remainder"></dd>
+  </dl>
+</section>

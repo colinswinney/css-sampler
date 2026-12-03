@@ -1,0 +1,168 @@
+<style>
+  :root {
+    --radius: 5.5rem;
+    --arc: 360deg;
+  }
+
+  .thread {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    inline-size: min(100%, 22rem);
+  }
+
+  .message {
+    justify-self: stretch;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .message b {
+    display: block;
+    font-size: 0.85rem;
+  }
+
+  .room {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    min-block-size: 18rem;
+  }
+
+  .picker {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  summary {
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    aspect-ratio: 1;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 1.5rem;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* ::after, so the alt text with the chosen reaction is read after the button's name. */
+  summary::after {
+    content: "☺" / "";
+  }
+
+  .picker:has([value="up"]:checked) summary::after { content: "👍" / ", your reaction: thumbs up"; }
+  .picker:has([value="party"]:checked) summary::after { content: "🎉" / ", your reaction: party"; }
+  .picker:has([value="looking"]:checked) summary::after { content: "👀" / ", your reaction: looking"; }
+  .picker:has([value="thinking"]:checked) summary::after { content: "🤔" / ", your reaction: thinking"; }
+  .picker:has([value="love"]:checked) summary::after { content: "❤️" / ", your reaction: love"; }
+  .picker:has([value="ship"]:checked) summary::after { content: "🚀" / ", your reaction: ship it"; }
+
+  summary:focus-visible,
+  .ring label:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* display: none lets the opening animation replay. Chrome otherwise keeps closed content rendered but skipped. */
+  .picker:not([open])::details-content {
+    display: none;
+  }
+
+  .ring {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .ring label {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 50%;
+    background: light-dark(#ffffff, #23242b);
+    font-size: 1.35rem;
+    cursor: pointer;
+  }
+
+  .ring label:has(:checked) {
+    border: 3px solid light-dark(#a3135f, #ff9fcf);
+    background: light-dark(#ffe3f1, #4a1830);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Each reaction takes an equal share of the arc, centered on the top of the circle. */
+  @supports (scale: sin(90deg)) {
+    .ring {
+      position: absolute;
+      inset-block-start: 1.75rem;
+      inset-inline-start: 50%;
+      display: block;
+    }
+
+    .ring label {
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      --angle: calc(-90deg + (var(--i) + 0.5 - var(--n) / 2) * var(--arc) / var(--n));
+      position: absolute;
+      translate: calc(-50% + cos(var(--angle)) * var(--radius)) calc(-50% + sin(var(--angle)) * var(--radius));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ring label {
+        animation: fly-out 0.35s cubic-bezier(0.3, 1.4, 0.6, 1) backwards;
+        animation-delay: calc(var(--i) * 30ms);
+      }
+
+      @keyframes fly-out {
+        from {
+          translate: -50% -50%;
+          scale: 0.4;
+        }
+      }
+    }
+  }
+</style>
+
+<div class="thread">
+  <p class="message"><b>Priya</b>Ship the new pricing page on Friday?</p>
+  <div class="room">
+    <details class="picker" open>
+      <summary><span class="visually-hidden">React to Priya's message</span></summary>
+      <fieldset class="ring" style="--n: 6">
+        <legend class="visually-hidden">Reactions</legend>
+        <label style="--i: 0"><input class="visually-hidden" type="radio" name="reaction" value="up"><span aria-hidden="true">👍</span><span class="visually-hidden">Thumbs up</span></label>
+        <label style="--i: 1"><input class="visually-hidden" type="radio" name="reaction" value="party"><span aria-hidden="true">🎉</span><span class="visually-hidden">Party</span></label>
+        <label style="--i: 2"><input class="visually-hidden" type="radio" name="reaction" value="looking"><span aria-hidden="true">👀</span><span class="visually-hidden">Looking</span></label>
+        <label style="--i: 3"><input class="visually-hidden" type="radio" name="reaction" value="thinking"><span aria-hidden="true">🤔</span><span class="visually-hidden">Thinking</span></label>
+        <label style="--i: 4"><input class="visually-hidden" type="radio" name="reaction" value="love"><span aria-hidden="true">❤️</span><span class="visually-hidden">Love</span></label>
+        <label style="--i: 5"><input class="visually-hidden" type="radio" name="reaction" value="ship"><span aria-hidden="true">🚀</span><span class="visually-hidden">Ship it</span></label>
+      </fieldset>
+    </details>
+  </div>
+</div>

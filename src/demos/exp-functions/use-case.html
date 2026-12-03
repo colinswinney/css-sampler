@@ -1,0 +1,101 @@
+<style>
+  :root {
+    --size-by: area;
+    --max: 10rem;
+  }
+
+  .chart {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+  }
+
+  .chart figcaption {
+    font-weight: 700;
+  }
+
+  .bubbles {
+    --top: 400;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fruit {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+  }
+
+  .bubble {
+    inline-size: 4rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: var(--fill);
+  }
+
+  .label {
+    margin: 0;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .label strong {
+    display: block;
+  }
+
+  .note {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  /* The square root of the share sets the width, so the area, not the width, matches the value. */
+  @supports (width: calc(sqrt(4) * 1px)) {
+    .bubble {
+      --share: sqrt(var(--v) / var(--top));
+      inline-size: calc(var(--max) * var(--share));
+    }
+
+    @container style(--size-by: width) {
+      .bubble {
+        --share: calc(var(--v) / var(--top));
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bubble {
+      transition: inline-size 0.4s ease;
+    }
+  }
+</style>
+
+<figure class="chart">
+  <figcaption>Fruit sold at the market stall on Saturday</figcaption>
+  <ul class="bubbles">
+    <li class="fruit" style="--v: 400; --fill: #f2a39b">
+      <span class="bubble" aria-hidden="true"></span>
+      <p class="label"><strong>Apples</strong> 400 sold</p>
+    </li>
+    <li class="fruit" style="--v: 196; --fill: #c9e39b">
+      <span class="bubble" aria-hidden="true"></span>
+      <p class="label"><strong>Pears</strong> 196 sold</p>
+    </li>
+    <li class="fruit" style="--v: 81; --fill: #c7b4f0">
+      <span class="bubble" aria-hidden="true"></span>
+      <p class="label"><strong>Plums</strong> 81 sold</p>
+    </li>
+    <li class="fruit" style="--v: 16; --fill: #f0d08a">
+      <span class="bubble" aria-hidden="true"></span>
+      <p class="label"><strong>Figs</strong> 16 sold</p>
+    </li>
+  </ul>
+  <p class="note">The stall sold 25 times as many apples as figs, so the apple bubble should cover 25 times the area.</p>
+</figure>

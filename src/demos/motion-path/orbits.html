@@ -1,0 +1,123 @@
+<style>
+  :root {
+    --spread: 1;
+    --year: 8s;
+  }
+
+  .system {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 20rem);
+  }
+
+  .sky {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #232646, #0e0f1c 70%);
+  }
+
+  .sun {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: 18%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff3b0, #ffb703 60%, #fb8500);
+  }
+
+  /* Each planet rides its own circle(). The radius is a share of the sky, so the orbits grow with it. */
+  .planet {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color);
+    offset-path: circle(calc(var(--orbit) * var(--spread)) at 50% 50%);
+    offset-distance: var(--start);
+    offset-rotate: 0deg;
+  }
+
+  .mercury { --orbit: 17%; --size: 5%; --color: #b8b2a7; --start: 10%; --days: 0.24; }
+  .venus { --orbit: 26%; --size: 8%; --color: #e9c46a; --start: 55%; --days: 0.62; }
+  .earth { --orbit: 37%; --size: 9%; --color: #4ea8de; --start: 80%; --days: 1; }
+  .mars { --orbit: 45%; --size: 7%; --color: #e76f51; --start: 30%; --days: 1.88; }
+
+  /* The moon is inside the Earth, so its circle() is drawn around the Earth's own box. */
+  .moon {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 35%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    --start: 0%;
+    background: #e8e6e1;
+    offset-path: circle(80% at 50% 50%);
+    offset-distance: var(--start);
+  }
+
+  @keyframes orbit {
+    from {
+      offset-distance: var(--start, 0%);
+    }
+    to {
+      offset-distance: calc(var(--start, 0%) + 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .planet {
+      animation: orbit calc(var(--year) * var(--days)) linear infinite;
+    }
+
+    .moon {
+      animation: orbit calc(var(--year) / 6) linear infinite;
+    }
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 700;
+  }
+
+  .legend li::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.8em;
+    aspect-ratio: 1;
+    margin-inline-end: 0.35em;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: var(--color);
+    vertical-align: -0.05em;
+  }
+</style>
+
+<figure class="system">
+  <div class="sky" role="img" aria-label="Four planets circle the sun. A moon circles the Earth.">
+    <div class="sun"></div>
+    <div class="planet mercury"></div>
+    <div class="planet venus"></div>
+    <div class="planet earth"><div class="moon"></div></div>
+    <div class="planet mars"></div>
+  </div>
+  <ul class="legend" aria-label="Planets, from the sun outward">
+    <li style="--color: #b8b2a7">Mercury</li>
+    <li style="--color: #e9c46a">Venus</li>
+    <li style="--color: #4ea8de">Earth</li>
+    <li style="--color: #e76f51">Mars</li>
+  </ul>
+</figure>

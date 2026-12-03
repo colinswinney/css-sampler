@@ -1,0 +1,155 @@
+<style>
+  :root {
+    --angle: 40deg;
+  }
+
+  .lesson {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+  }
+
+  /* The radius is exactly 100px, so cos() and sin() times 100 read straight off as pixels. */
+  .circle {
+    position: relative;
+    box-sizing: content-box;
+    inline-size: 200px;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 50%;
+  }
+
+  .axis {
+    position: absolute;
+    background: light-dark(#c9c7c0, #45464f);
+  }
+
+  .axis.x {
+    inset-inline: -1rem;
+    inset-block-start: calc(50% - 1px);
+    block-size: 2px;
+  }
+
+  .axis.y {
+    inset-block: -1rem;
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+  }
+
+  .radius,
+  .leg {
+    position: absolute;
+  }
+
+  .radius {
+    inset-block-start: calc(50% - 1.5px);
+    inset-inline-start: 50%;
+    inline-size: 100px;
+    block-size: 3px;
+    background: light-dark(#1d1e24, #f4f2ec);
+    transform-origin: left center;
+  }
+
+  .leg.cos {
+    inset-block-start: calc(50% - 3px);
+    inset-inline-start: 50%;
+    inline-size: 100px;
+    block-size: 6px;
+    background: light-dark(#a3135f, #ff9fcf);
+    transform-origin: left center;
+  }
+
+  .leg.sin {
+    inset-block-end: 50%;
+    block-size: 100px;
+    inline-size: 6px;
+    background: light-dark(#1747a6, #9cc0ff);
+    inset-inline-start: calc(100% - 3px);
+    transform-origin: center bottom;
+    scale: 1 0;
+  }
+
+  .point {
+    position: absolute;
+    inline-size: 1rem;
+    aspect-ratio: 1;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    inset-inline-start: 100%;
+    inset-block-start: 50%;
+    background: light-dark(#ffffff, #17181d);
+    translate: -50% -50%;
+  }
+
+  .readout {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: ui-monospace, monospace;
+    font-size: 0.95rem;
+  }
+
+  .readout .cos {
+    color: light-dark(#a3135f, #ff9fcf);
+  }
+
+  .readout .sin {
+    color: light-dark(#1747a6, #9cc0ff);
+  }
+
+  .readout b::after {
+    content: "?";
+  }
+
+  /* y counts up the screen in math and down it in CSS, so the sine is subtracted from top. */
+  @supports (scale: sin(90deg)) {
+    .radius {
+      rotate: calc(var(--angle) * -1);
+    }
+
+    .leg.cos {
+      scale: cos(var(--angle)) 1;
+    }
+
+    .leg.sin {
+      inset-inline-start: calc(50% - 3px + cos(var(--angle)) * 100px);
+      scale: 1 sin(var(--angle));
+    }
+
+    .point {
+      inset-inline-start: calc(50% + cos(var(--angle)) * 100px);
+      inset-block-start: calc(50% - sin(var(--angle)) * 100px);
+    }
+
+    .readout {
+      counter-reset: x calc(cos(var(--angle)) * 100) y calc(sin(var(--angle)) * 100);
+    }
+
+    .readout .cos b::after {
+      content: counter(x) "px";
+    }
+
+    .readout .sin b::after {
+      content: counter(y) "px";
+    }
+  }
+</style>
+
+<figure class="lesson">
+  <div class="circle" aria-hidden="true">
+    <span class="axis x"></span>
+    <span class="axis y"></span>
+    <span class="leg cos"></span>
+    <span class="leg sin"></span>
+    <span class="radius"></span>
+    <span class="point"></span>
+  </div>
+  <ul class="readout" aria-label="Where the point sits">
+    <li class="cos">x = cos(angle) × 100px = <b></b></li>
+    <li class="sin">y = sin(angle) × 100px = <b></b></li>
+  </ul>
+</figure>
