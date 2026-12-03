@@ -1,0 +1,130 @@
+<style>
+  :root {
+    --start: 200ms;
+    --look: fill;
+  }
+
+  .recipe {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem 1.5rem;
+    inline-size: min(100%, 34rem);
+    padding: 1.25rem 1.5rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.3rem;
+    list-style: none;
+  }
+
+  .ingredient {
+    padding: 0.35rem 0.6rem;
+    border: 2px solid transparent;
+    border-radius: 0.6rem;
+  }
+
+  ol {
+    display: grid;
+    gap: 0.5rem;
+    padding-inline-start: 1.2rem;
+    line-height: 1.7;
+  }
+
+  ol a {
+    display: inline-block;
+    min-inline-size: 2.75rem;
+    text-align: center;
+    min-block-size: 2.75rem;
+    line-height: 2.75rem;
+    padding-inline: 0.15rem;
+    color: inherit;
+    font-weight: 700;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    interest-delay-start: var(--start);
+    interest-delay-end: 0s;
+  }
+
+  ol a:interest-source {
+    text-decoration-style: solid;
+  }
+
+  ol a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  /* The link's interestfor names a list item, not a popover. That item matches :interest-target. */
+  @container style(--look: fill) {
+    .ingredient:interest-target {
+      border-color: light-dark(#1d1e24, #f4f2ec);
+      background: light-dark(#fff1c2, #4a3d12);
+    }
+  }
+
+  @container style(--look: ring) {
+    .ingredient:interest-target {
+      border-color: light-dark(#9d174d, #f9a8d4);
+      border-style: dashed;
+    }
+  }
+
+  @container style(--look: nudge) {
+    .ingredient:interest-target {
+      border-color: light-dark(#1d1e24, #f4f2ec);
+      translate: 0.75rem 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ingredient {
+      transition: translate 0.2s, background-color 0.2s;
+    }
+  }
+</style>
+
+<article class="recipe" aria-labelledby="recipe-title">
+  <h2 id="recipe-title">Rosemary focaccia</h2>
+  <section aria-labelledby="ing-title">
+    <h3 id="ing-title">Ingredients</h3>
+    <ul>
+      <li class="ingredient" id="ing-flour">500 g bread flour</li>
+      <li class="ingredient" id="ing-yeast">7 g dried yeast</li>
+      <li class="ingredient" id="ing-salt">10 g fine salt</li>
+      <li class="ingredient" id="ing-oil">60 ml olive oil</li>
+      <li class="ingredient" id="ing-rosemary">2 sprigs rosemary</li>
+    </ul>
+  </section>
+  <section aria-labelledby="steps-title">
+    <h3 id="steps-title">Steps</h3>
+    <ol>
+      <li>Mix the <a href="https://en.wikipedia.org/wiki/Flour" target="_blank" interestfor="ing-flour">flour</a>, <a href="https://en.wikipedia.org/wiki/Yeast" target="_blank" interestfor="ing-yeast">yeast</a> and <a href="https://en.wikipedia.org/wiki/Salt" target="_blank" interestfor="ing-salt">salt</a> with 400 ml warm water.</li>
+      <li>Fold in half the <a href="https://en.wikipedia.org/wiki/Olive_oil" target="_blank" interestfor="ing-oil">olive oil</a> and leave it to rise for an hour.</li>
+      <li>Press it into a tin, top with <a href="https://en.wikipedia.org/wiki/Rosemary" target="_blank" interestfor="ing-rosemary">rosemary</a>, and bake at 220 °C for 20 minutes.</li>
+    </ol>
+  </section>
+</article>

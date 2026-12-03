@@ -1,0 +1,175 @@
+<style>
+  :root {
+    --start: 300ms;
+    --sage: #9fb89a;
+    --clay: #c98b6b;
+    --ocean: #5b8fb0;
+    --butter: #f0d27a;
+  }
+
+  .studio {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .room {
+    --wall: var(--chosen, var(--sage));
+    position: relative;
+    block-size: 11rem;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: var(--wall);
+  }
+
+  /* Each swatch names the room with interestfor. While a swatch has interest, the wall previews its paint. */
+  .studio:has([data-paint="sage"]:interest-source) .room { --wall: var(--sage); }
+  .studio:has([data-paint="clay"]:interest-source) .room { --wall: var(--clay); }
+  .studio:has([data-paint="ocean"]:interest-source) .room { --wall: var(--ocean); }
+  .studio:has([data-paint="butter"]:interest-source) .room { --wall: var(--butter); }
+
+  .room:interest-target {
+    outline: 4px dashed light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 4px;
+  }
+
+  .floor {
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 2.5rem;
+    background: repeating-linear-gradient(90deg, #8a6243 0 3.5rem, #7a5539 3.5rem 3.6rem);
+  }
+
+  .window {
+    position: absolute;
+    inset: 1.25rem auto auto 1.5rem;
+    inline-size: 5rem;
+    block-size: 5rem;
+    border: 0.4rem solid #f6f3ec;
+    background:
+      linear-gradient(#f6f3ec, #f6f3ec) center / 0.3rem 100% no-repeat,
+      linear-gradient(#f6f3ec, #f6f3ec) center / 100% 0.3rem no-repeat,
+      linear-gradient(#bfe3f5, #e8f5fb);
+  }
+
+  .sofa {
+    position: absolute;
+    inset: auto 2rem 2rem auto;
+    inline-size: 10rem;
+    block-size: 3.5rem;
+    border-radius: 1rem 1rem 0.4rem 0.4rem;
+    background: #3b3f4a;
+    box-shadow: inset 0 1.4rem 0 #4a4f5c;
+  }
+
+  .lamp {
+    position: absolute;
+    inset: auto auto 2.5rem 9rem;
+    inline-size: 0.3rem;
+    block-size: 5rem;
+    background: #2b2b2b;
+  }
+
+  .lamp::before {
+    content: "";
+    position: absolute;
+    inset: -1.6rem auto auto -1.1rem;
+    inline-size: 2.5rem;
+    block-size: 1.8rem;
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+    background: #f7e3b0;
+  }
+
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .swatches button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.9rem 0.4rem 0.5rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 999px;
+    background: light-dark(#ffffff, #2d2e36);
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    interest-delay-start: var(--start);
+    interest-delay-end: 0s;
+  }
+
+  .swatches button::before {
+    content: "";
+    inline-size: 1.5rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  .swatches button[aria-pressed="true"] {
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  .swatches button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  [data-paint="sage"] { --dot: var(--sage); }
+  [data-paint="clay"] { --dot: var(--clay); }
+  [data-paint="ocean"] { --dot: var(--ocean); }
+  [data-paint="butter"] { --dot: var(--butter); }
+
+  .status {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .room {
+      transition: background-color 0.35s;
+    }
+  }
+</style>
+
+<div class="studio">
+  <div class="room" id="room" role="img" aria-label="A living room with a window, a sofa and a lamp">
+    <div class="window"></div>
+    <div class="lamp"></div>
+    <div class="sofa"></div>
+    <div class="floor"></div>
+  </div>
+  <div class="swatches" role="group" aria-label="Wall paint">
+    <button type="button" interestfor="room" data-paint="sage" aria-pressed="true">Sage</button>
+    <button type="button" interestfor="room" data-paint="clay" aria-pressed="false">Clay</button>
+    <button type="button" interestfor="room" data-paint="ocean" aria-pressed="false">Ocean</button>
+    <button type="button" interestfor="room" data-paint="butter" aria-pressed="false">Butter</button>
+  </div>
+  <p class="status">Press a paint to paint the wall. Where interest invokers work, hovering or focusing a paint previews it first.</p>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: The preview needs no script. CSS reads :interest-source on the swatch and repaints
+   * the wall. But a button can't remember which paint you pressed, so the script keeps that choice and
+   * marks the pressed swatch.
+   */
+  const room = document.getElementById('room');
+  const swatches = document.querySelectorAll('[data-paint]');
+  swatches.forEach((swatch) => {
+    swatch.addEventListener('click', () => {
+      room.style.setProperty('--chosen', `var(--${swatch.dataset.paint})`);
+      swatches.forEach((other) => other.setAttribute('aria-pressed', String(other === swatch)));
+    });
+  });
+</script>

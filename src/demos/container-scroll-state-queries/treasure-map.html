@@ -1,0 +1,100 @@
+<style>
+  :root {
+    --depth: 1.25rem;
+    --map-height: 16rem;
+  }
+
+  .map {
+    inline-size: min(100%, 26rem);
+    block-size: var(--map-height);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-block: 0.75rem solid #6b4423;
+    border-inline: 3px solid #6b4423;
+    border-radius: 0.5rem;
+    background: #f6ecd2;
+    color: #2b1d00;
+    container-type: scroll-state;
+  }
+
+  .map:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* The map's own first and last children, so sticky keeps them at the edges of the scrollport. */
+  .map::before,
+  .map::after {
+    content: "";
+    display: block;
+    position: sticky;
+    z-index: 1;
+    block-size: var(--depth);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .map::before {
+    inset-block-start: 0;
+    margin-block-end: calc(var(--depth) * -1);
+    background: radial-gradient(farthest-side at 50% 0, rgb(60 30 0 / 0.55), transparent);
+  }
+
+  .map::after {
+    inset-block-end: 0;
+    margin-block-start: calc(var(--depth) * -1);
+    background: radial-gradient(farthest-side at 50% 100%, rgb(60 30 0 / 0.55), transparent);
+  }
+
+  h2 {
+    margin: 0;
+    padding: 1rem 1.25rem 0.25rem;
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0.5rem 1.25rem 1.25rem 2.75rem;
+    font-family: Georgia, serif;
+  }
+
+  li {
+    margin-block-end: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .map::before,
+    .map::after {
+      transition: opacity 0.2s;
+    }
+  }
+
+  /* A pseudo-element can query the element it belongs to, so each shadow asks the map about its own edge. */
+  @container scroll-state(scrollable: top) {
+    .map::before {
+      opacity: 1;
+    }
+  }
+
+  @container scroll-state(scrollable: bottom) {
+    .map::after {
+      opacity: 1;
+    }
+  }
+</style>
+
+<div class="map" tabindex="0" role="region" aria-label="Treasure map">
+  <h2>To the buried chest</h2>
+  <ol>
+    <li>Land in the cove with the two black rocks.</li>
+    <li>Walk to the crooked palm at the top of the beach.</li>
+    <li>Take ten paces east, toward the rising sun.</li>
+    <li>Turn left at the skull-shaped boulder.</li>
+    <li>Cross the stream where the water runs shallow.</li>
+    <li>Climb the hill until you can see both bays.</li>
+    <li>Look for the stone marked with an X.</li>
+    <li>Dig three spades deep on the side facing the sea.</li>
+    <li>Lift the chest gently. The hinges are old.</li>
+  </ol>
+</div>

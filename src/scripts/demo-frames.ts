@@ -24,17 +24,28 @@ function sync(frame: HTMLIFrameElement) {
   if (frame.hasAttribute('data-preview')) freezePreview(doc);
 }
 
-// Card previews sit beside text, so they show one still frame instead of looping, and open any popover.
+// Card previews sit beside text, so they show one still frame instead of looping, and open the first popover.
 function freezePreview(doc: Document) {
-  if ('showPopover' in HTMLElement.prototype) {
-    doc.querySelector<HTMLElement>('[popover]:not(:popover-open)')?.showPopover();
-  }
+  openFirstPopover(doc);
   doc.getAnimations().forEach((animation) => {
     // Scroll-driven animations follow their scroller, and their currentTime is a percentage, so a time in ms would throw.
     if (animation.timeline && 'source' in animation.timeline) return;
     animation.currentTime = PREVIEW_TIME;
     animation.pause();
   });
+}
+
+// Only a popover with an invoker in the markup opens: anchor positioning needs it as the source, and a script-filled popover is empty until clicked.
+function openFirstPopover(doc: Document) {
+  // sync runs again on every theme change, and opening the next popover would close the one already shown.
+  if (!('showPopover' in HTMLElement.prototype) || doc.querySelector(':popover-open')) return;
+  const popover = doc.querySelector<HTMLElement>('[popover]');
+  const id = popover?.id && CSS.escape(popover.id);
+  const source = id ? doc.querySelector<HTMLElement>(`[interestfor="${id}"], [popovertarget="${id}"]`) : null;
+  if (!popover || !source) return;
+  // Where interestfor does nothing, the feature page says the hint never opens, so the card must not show it either.
+  if (source.hasAttribute('interestfor') && !('interestForElement' in HTMLButtonElement.prototype)) return;
+  popover.showPopover({ source });
 }
 
 // Demos stack on narrow screens, so the frame height follows the content, never below the configured height.

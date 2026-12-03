@@ -1,0 +1,101 @@
+<style>
+  :root {
+    --lift: snapped;
+    --tilt: 5deg;
+  }
+
+  .rack {
+    inline-size: min(100%, 34rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .rack:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .rack ul {
+    display: flex;
+    gap: 1rem;
+    inline-size: max-content;
+    margin: 0;
+    padding: 1.5rem 1rem;
+    list-style: none;
+  }
+
+  .slot {
+    inline-size: 11rem;
+    scroll-snap-align: center;
+    container: card / scroll-state;
+  }
+
+  .slot:nth-child(odd) {
+    --dir: -1;
+  }
+
+  .card {
+    margin: 0;
+    padding: 0.5rem 0.5rem 0.4rem;
+    border: 3px solid #1d1e24;
+    border-radius: 0.4rem;
+    background: #fffdf7;
+    color: #1d1e24;
+    rotate: calc(var(--tilt) * var(--dir, 1));
+  }
+
+  .scene {
+    block-size: 6.5rem;
+    border-radius: 0.2rem;
+  }
+
+  figcaption {
+    padding-block-start: 0.35rem;
+    font-weight: 700;
+  }
+
+  .lisbon .scene { background: radial-gradient(circle at 70% 70%, #ffd23f 0 14%, transparent 15%), linear-gradient(#ff8a5b, #ffcf8a 60%, #3b6ea8 60%); }
+  .reykjavik .scene { background: linear-gradient(160deg, transparent 30%, #6ef0b0 40%, transparent 55%), linear-gradient(#0d1238, #273b7a); }
+  .kyoto .scene { background: radial-gradient(circle at 50% 45%, #c8102e 0 22%, transparent 23%), #f6f0e4; }
+  .marrakesh .scene { background: linear-gradient(transparent 60%, #b5562a 60%), radial-gradient(circle at 30% 30%, #fff3c2 0 12%, transparent 13%), #e98b3a; }
+  .oslo .scene { background: linear-gradient(transparent 55%, #1d3557 55%), linear-gradient(#a8dadc, #e7f6f7); }
+
+  /* A lift is only visual, so a snap never stands for a choice. The motion it sets runs only without reduced motion. */
+  .card {
+    --straighten: 1;
+    --grow: 1;
+  }
+
+  /* A container query can't read a custom property, so style(--lift) picks which scroll-state test applies. */
+  @container card (style(--lift: snapped) and scroll-state(snapped: x)) or (style(--lift: others) and (not scroll-state(snapped: x))) {
+    .card {
+      --straighten: 0;
+      --grow: 1.06;
+      border-color: #1747a6;
+      box-shadow: 0 0.75rem 1.25rem -0.5rem rgb(0 0 0 / 0.5);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      rotate: calc(var(--tilt) * var(--dir, 1) * var(--straighten));
+      scale: var(--grow);
+      transition: rotate 0.35s ease, scale 0.35s ease, box-shadow 0.35s, border-color 0.35s;
+    }
+  }
+</style>
+
+<div class="rack" tabindex="0" role="region" aria-label="Postcards">
+  <ul>
+    <li class="slot lisbon"><figure class="card"><div class="scene"></div><figcaption>Lisbon</figcaption></figure></li>
+    <li class="slot reykjavik"><figure class="card"><div class="scene"></div><figcaption>Reykjavik</figcaption></figure></li>
+    <li class="slot kyoto"><figure class="card"><div class="scene"></div><figcaption>Kyoto</figcaption></figure></li>
+    <li class="slot marrakesh"><figure class="card"><div class="scene"></div><figcaption>Marrakesh</figcaption></figure></li>
+    <li class="slot oslo"><figure class="card"><div class="scene"></div><figcaption>Oslo</figcaption></figure></li>
+  </ul>
+</div>

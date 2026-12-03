@@ -1,0 +1,121 @@
+<style>
+  :root {
+    --start: 400ms;
+    --pull: 24px;
+  }
+
+  .shelf {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .books {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.3rem;
+    min-block-size: 15rem;
+    margin: 0;
+    padding: 2.5rem 0.75rem 0;
+    overflow-x: auto;
+    border-block-end: 0.9rem solid #7a5539;
+    list-style: none;
+  }
+
+  .books a {
+    display: grid;
+    place-items: center;
+    /* Physical sizes, because vertical writing swaps the inline and block axes. */
+    width: var(--w, 3rem);
+    height: var(--h, 11rem);
+    min-width: 2.75rem;
+    border: 2px solid light-dark(#14151a, #f4f2ec);
+    border-radius: 0.3rem 0.3rem 0 0;
+    background: var(--spine);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    writing-mode: vertical-rl;
+    interest-delay-start: var(--start);
+    interest-delay-end: 300ms;
+  }
+
+  /* The book you show interest in slides up off the shelf. */
+  .books a:interest-source {
+    translate: 0 calc(var(--pull) * -1);
+  }
+
+  /* The scroller clips below the books, so a focused book always rises enough to show the bottom of its outline. */
+  .books a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+    translate: 0 min(-0.5rem, calc(var(--pull) * -1));
+  }
+
+  .books a:hover {
+    text-decoration: underline;
+  }
+
+  .blurb {
+    inline-size: min(15rem, calc(100vw - 2rem));
+    padding: 0.6rem 0.8rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  @supports (position-area: block-start) {
+    .blurb {
+      inset: auto;
+      margin: 0.5rem;
+      position-area: block-start;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .books a {
+      transition: translate 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+  }
+</style>
+
+<section class="shelf" aria-labelledby="shelf-title">
+  <h2 id="shelf-title">Classics shelf</h2>
+  <ul class="books">
+    <li>
+      <a href="https://en.wikipedia.org/wiki/Frankenstein" target="_blank" interestfor="b1" aria-describedby="b1" style="--spine: #1f3a2e; --ink: #f4efe0; --h: 11rem">Frankenstein</a>
+      <div id="b1" class="blurb" popover="hint">Mary Shelley, 1818. A student builds a living creature, then runs from what he made.</div>
+    </li>
+    <li>
+      <a href="https://en.wikipedia.org/wiki/Moby-Dick" target="_blank" interestfor="b2" aria-describedby="b2" style="--spine: #f2e6c9; --ink: #14151a; --h: 12.5rem; --w: 3.4rem">Moby-Dick</a>
+      <div id="b2" class="blurb" popover="hint">Herman Melville, 1851. Captain Ahab chases the white whale that took his leg.</div>
+    </li>
+    <li>
+      <a href="https://en.wikipedia.org/wiki/Jane_Eyre" target="_blank" interestfor="b3" aria-describedby="b3" style="--spine: #6d1d2b; --ink: #fbeee5; --h: 10.5rem">Jane Eyre</a>
+      <div id="b3" class="blurb" popover="hint">Charlotte Brontë, 1847. An orphan becomes a governess and keeps her own mind.</div>
+    </li>
+    <li>
+      <a href="https://en.wikipedia.org/wiki/Dracula" target="_blank" interestfor="b4" aria-describedby="b4" style="--spine: #14151a; --ink: #f2c94c; --h: 11.5rem">Dracula</a>
+      <div id="b4" class="blurb" popover="hint">Bram Stoker, 1897. Told in letters and diaries, a count travels from Transylvania to England.</div>
+    </li>
+    <li>
+      <a href="https://en.wikipedia.org/wiki/Middlemarch" target="_blank" interestfor="b5" aria-describedby="b5" style="--spine: #23406b; --ink: #f4f2ec; --h: 12rem; --w: 3.6rem">Middlemarch</a>
+      <div id="b5" class="blurb" popover="hint">George Eliot, 1871. Life, marriage and ambition in an English town.</div>
+    </li>
+    <li>
+      <a href="https://en.wikipedia.org/wiki/Pride_and_Prejudice" target="_blank" interestfor="b6" aria-describedby="b6" style="--spine: #f3d57a; --ink: #14151a; --h: 12.5rem; --w: 3.2rem">Pride and Prejudice</a>
+      <div id="b6" class="blurb" popover="hint">Jane Austen, 1813. Elizabeth Bennet and Mr Darcy misjudge each other, then think again.</div>
+    </li>
+  </ul>
+</section>

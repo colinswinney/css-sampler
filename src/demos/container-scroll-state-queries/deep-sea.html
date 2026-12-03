@@ -1,0 +1,125 @@
+<style>
+  :root {
+    --watch: scrolled;
+  }
+
+  .ocean {
+    inline-size: min(100%, 24rem);
+    block-size: 20rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    container: ocean / scroll-state;
+  }
+
+  .ocean:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .water {
+    background: linear-gradient(#bfe6ff, #3a7bd5 30%, #123a73 65%, #06142b);
+  }
+
+  /* The fish takes no space, so the depth markers scroll past it. */
+  .fish {
+    position: sticky;
+    inset-block-start: calc(50% - 2.5rem);
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    block-size: 5rem;
+    margin-block-end: -5rem;
+    padding-inline-end: 1.5rem;
+    pointer-events: none;
+  }
+
+  .fish svg {
+    inline-size: 6rem;
+    overflow: visible;
+  }
+
+  .depths {
+    margin: 0;
+    padding: 1rem;
+    list-style: none;
+  }
+
+  .depths li {
+    inline-size: fit-content;
+    margin-block-end: 5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.4rem;
+    background: #ffffff;
+    color: #1d1e24;
+    font-family: ui-monospace, Menlo, monospace;
+    font-weight: 700;
+  }
+
+  .depths li:last-child {
+    margin-block-end: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fish svg {
+      transition: rotate 0.4s ease;
+    }
+  }
+
+  /* scrolled reports the last scroll direction, and scrollable reports where there is more to scroll. */
+  @container style(--watch: scrolled) {
+    @container ocean scroll-state(scrolled: bottom) {
+      .fish svg {
+        rotate: 70deg;
+      }
+    }
+
+    @container ocean scroll-state(scrolled: top) {
+      .fish svg {
+        rotate: -70deg;
+      }
+    }
+  }
+
+  @container style(--watch: scrollable) {
+    @container ocean scroll-state((scrollable: bottom) and (not (scrollable: top))) {
+      .fish svg {
+        rotate: 70deg;
+      }
+    }
+
+    @container ocean scroll-state((scrollable: top) and (not (scrollable: bottom))) {
+      .fish svg {
+        rotate: -70deg;
+      }
+    }
+  }
+</style>
+
+<div class="ocean" tabindex="0" role="region" aria-label="Ocean, from the surface to the sea floor">
+  <div class="water">
+    <div class="fish" aria-hidden="true">
+      <svg viewBox="0 0 120 60">
+        <path d="M14 30 L0 12 L0 48 Z" fill="#ff8a3d" stroke="#1d1e24" stroke-width="3" stroke-linejoin="round" />
+        <ellipse cx="62" cy="30" rx="48" ry="24" fill="#ff8a3d" stroke="#1d1e24" stroke-width="3" />
+        <path d="M44 10 Q50 30 44 50" fill="none" stroke="#1d1e24" stroke-width="3" />
+        <circle cx="92" cy="24" r="6" fill="#ffffff" stroke="#1d1e24" stroke-width="3" />
+        <circle cx="94" cy="24" r="2.5" fill="#1d1e24" />
+      </svg>
+    </div>
+    <ol class="depths">
+      <li>Surface</li>
+      <li>100 m</li>
+      <li>200 m</li>
+      <li>300 m</li>
+      <li>400 m</li>
+      <li>500 m</li>
+      <li>600 m</li>
+      <li>700 m</li>
+      <li>800 m</li>
+      <li>900 m</li>
+      <li>Sea floor, 1,000 m</li>
+    </ol>
+  </div>
+</div>

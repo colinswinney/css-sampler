@@ -1,0 +1,155 @@
+<style>
+  :root {
+    --start: 600ms;
+    --next: 0ms;
+  }
+
+  /* The article sits at the top, so the cards have room to open below it. */
+  body {
+    place-items: start center;
+  }
+
+  article {
+    inline-size: min(100%, 30rem);
+    padding: 1.25rem 1.5rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .text {
+    line-height: 1.9;
+  }
+
+  .text a {
+    display: inline-block;
+    min-inline-size: 2.75rem;
+    text-align: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.15rem;
+    border-radius: 0.4rem;
+    color: inherit;
+    font-weight: 700;
+    line-height: 2.75rem;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    interest-delay-start: var(--start);
+  }
+
+  /* Once one card is open, the next opens with its own delay, so moving along the line feels quick. */
+  .text:has(> a:interest-source) > a {
+    interest-delay-start: var(--next);
+  }
+
+  .text a:interest-source {
+    background: light-dark(#e6edfc, #1f2c4d);
+    text-decoration-style: solid;
+  }
+
+  .text a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  .card {
+    inline-size: min(17rem, calc(100vw - 2rem));
+    padding: 1rem 1.1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.9rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+    box-shadow: 6px 6px 0 light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .card .sample {
+    margin: 0.25rem 0;
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .meta {
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  #card-garamond .sample { font-family: Garamond, "EB Garamond", "Hoefler Text", Georgia, serif; }
+  #card-baskerville .sample { font-family: Baskerville, "Libre Baskerville", "Baskerville Old Face", Georgia, serif; }
+  #card-futura .sample { font-family: Futura, "Century Gothic", "Avenir Next", sans-serif; }
+
+  @supports (position-area: block-end) {
+    .card {
+      inset: auto;
+      margin: 0.5rem 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: opacity 0.2s, translate 0.2s, display 0.2s, overlay 0.2s;
+      transition-behavior: allow-discrete;
+    }
+
+    .card:not(:popover-open) {
+      opacity: 0;
+      translate: 0 -0.4rem;
+    }
+
+    @starting-style {
+      .card:popover-open {
+        opacity: 0;
+        translate: 0 -0.4rem;
+      }
+    }
+  }
+</style>
+
+<article aria-labelledby="post-title">
+  <h2 id="post-title">Three typefaces for a book cover</h2>
+  <div class="text">
+    For long reads, designers still reach for
+    <a href="https://en.wikipedia.org/wiki/Garamond" target="_blank" interestfor="card-garamond" aria-describedby="card-garamond">Garamond</a>.
+    <div id="card-garamond" class="card" popover="hint" role="tooltip">
+      <h3>Garamond</h3>
+      <p class="sample" aria-hidden="true">Aa</p>
+      <p class="meta">Old-style serif, Paris, 1530s</p>
+      <p>Named after Claude Garamond. Its small x-height and soft contrast stay calm across long pages.</p>
+    </div>
+    A formal title page often gets
+    <a href="https://en.wikipedia.org/wiki/Baskerville" target="_blank" interestfor="card-baskerville" aria-describedby="card-baskerville">Baskerville</a>,
+    <div id="card-baskerville" class="card" popover="hint" role="tooltip">
+      <h3>Baskerville</h3>
+      <p class="sample" aria-hidden="true">Aa</p>
+      <p class="meta">Transitional serif, Birmingham, 1757</p>
+      <p>John Baskerville sharpened the contrast between thick and thin strokes, so it looks crisp and formal.</p>
+    </div>
+    and a headline with sharp geometry gets
+    <a href="https://en.wikipedia.org/wiki/Futura_(typeface)" target="_blank" interestfor="card-futura" aria-describedby="card-futura">Futura</a>.
+    <div id="card-futura" class="card" popover="hint" role="tooltip">
+      <h3>Futura</h3>
+      <p class="sample" aria-hidden="true">Aa</p>
+      <p class="meta">Geometric sans, Frankfurt, 1927</p>
+      <p>Paul Renner built its letters from circles, triangles and squares. It went to the Moon on a plaque in 1969.</p>
+    </div>
+  </div>
+</article>

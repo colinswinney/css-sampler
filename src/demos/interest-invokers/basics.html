@@ -1,0 +1,99 @@
+<style>
+  :root {
+    --start: 500ms;
+    --end: 500ms;
+  }
+
+  .list {
+    inline-size: min(100%, 26rem);
+    padding: 1.25rem 1.5rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+  }
+
+  .note {
+    margin: 0 0 0.5rem;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+
+  ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.4rem;
+    margin-inline: -0.4rem;
+    border-radius: 0.5rem;
+    color: inherit;
+    font-weight: 600;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    interest-delay-start: var(--start);
+    interest-delay-end: var(--end);
+  }
+
+  a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  /* :interest-source matches the link while its hint is wanted, after the start delay. */
+  a:interest-source {
+    background: light-dark(#fde7f1, #4a1830);
+    text-decoration-style: solid;
+  }
+
+  [popover] {
+    max-inline-size: min(16rem, calc(100vw - 2rem));
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  /* The link is the hint's implicit anchor. Without anchor positioning, the hint keeps the browser's centered spot. */
+  @supports (position-area: block-end) {
+    [popover] {
+      inset: auto;
+      margin: 0.4rem 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block;
+    }
+  }
+</style>
+
+<section class="list" aria-labelledby="list-title">
+  <h2 id="list-title">Reading list</h2>
+  <p class="note">Hover or focus a link to read a short summary.</p>
+  <ul>
+    <li>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/popover" target="_blank" interestfor="hint-popover" aria-describedby="hint-popover">The popover attribute</a>
+      <div id="hint-popover" popover="hint">Puts any element in the top layer. Esc and a click outside close it, with no script.</div>
+    </li>
+    <li>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning" target="_blank" interestfor="hint-anchor" aria-describedby="hint-anchor">Anchor positioning</a>
+      <div id="hint-anchor" popover="hint">Ties a positioned element to another element, and flips it when it runs out of room.</div>
+    </li>
+    <li>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" target="_blank" interestfor="hint-dialog" aria-describedby="hint-dialog">The dialog element</a>
+      <div id="hint-dialog" popover="hint">A modal or non-modal box with focus handling built in.</div>
+    </li>
+  </ul>
+</section>

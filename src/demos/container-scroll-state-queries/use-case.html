@@ -1,0 +1,93 @@
+<style>
+  :root {
+    --hide: scrolling-down;
+  }
+
+  .reader {
+    inline-size: min(100%, 30rem);
+    block-size: 20rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    container: reader / scroll-state;
+  }
+
+  .reader:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .bar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.1rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #14151a);
+    box-shadow: 0 0.4rem 0.8rem -0.4rem rgb(0 0 0 / 0.4);
+  }
+
+  .bar p {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  article {
+    padding: 0.5rem 1.25rem 1.25rem;
+  }
+
+  h2 {
+    margin: 0.5rem 0;
+    font-size: 1.3rem;
+  }
+
+  article p {
+    margin: 0 0 0.9rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      transition: translate 0.3s ease, box-shadow 0.3s;
+    }
+  }
+
+  /* The bar is a descendant of the article, so it can query the article's scroll state. */
+  @container style(--hide: scrolling-down) {
+    @container reader scroll-state(scrolled: bottom) {
+      .bar {
+        translate: 0 -100%;
+        box-shadow: none;
+      }
+    }
+  }
+
+  @container style(--hide: away-from-top) {
+    @container reader scroll-state(scrollable: top) {
+      .bar {
+        translate: 0 -100%;
+        box-shadow: none;
+      }
+    }
+  }
+</style>
+
+<div class="reader" tabindex="0" role="region" aria-label="Field notes article">
+  <header class="bar">
+    <strong>Field notes</strong>
+    <p>Chapter 3</p>
+  </header>
+  <article>
+    <h2>The tide pools at dawn</h2>
+    <p>We reached the rocks an hour before low tide. The water had already pulled back far enough to show the first ring of pools, each one still and clear.</p>
+    <p>The smallest pools held the most life. Periwinkles crowded the shady edges, and a shore crab watched us from under a ledge of bright green weed.</p>
+    <p>Further out, the anemones had closed into tight red buttons. A few minutes after the sun reached them, they opened one by one.</p>
+    <p>We counted four kinds of seaweed before breakfast. The children named the slippery brown one "the rope", and the name stuck for the rest of the trip.</p>
+    <p>By the time the tide turned, the pools at the edge were filling again. We walked back along the sand and left the rocks to the gulls.</p>
+  </article>
+</div>

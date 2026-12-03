@@ -21,6 +21,8 @@ const css = `${rule} { #${checkId} .yes { display: inline; } #${checkId} .no { d
   .support-check {
     margin: 0;
     font-weight: 600;
+    /* A scroll-state query matches only inside a scroll-state container. */
+    container-type: scroll-state;
   }
 
   .yes {

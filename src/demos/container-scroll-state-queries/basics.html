@@ -1,0 +1,120 @@
+<style>
+  :root {
+    --when: top;
+  }
+
+  .contacts {
+    inline-size: min(100%, 22rem);
+    block-size: 18rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .contacts:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .pin {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    container: letter / scroll-state;
+  }
+
+  .pin h2 {
+    margin: 0;
+    padding: 0.35rem 1rem;
+    border-block-end: 2px solid light-dark(#d9d6cc, #4a4b55);
+    background: light-dark(#f3f1ec, #393a43);
+    font-size: 1rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0.25rem 1rem 0.5rem;
+    list-style: none;
+  }
+
+  li {
+    padding-block: 0.35rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pin h2 {
+      transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+    }
+  }
+
+  /* The style query picks the rule, and the scroll-state query on the sticky wrapper decides whether it matches. */
+  @container style(--when: top) {
+    @container letter scroll-state(stuck: top) {
+      .pin h2 {
+        border-color: transparent;
+        background: light-dark(#1747a6, #9cc0ff);
+        color: light-dark(#ffffff, #14151a);
+        box-shadow: 0 0.5rem 0.75rem -0.4rem rgb(0 0 0 / 0.45);
+      }
+    }
+  }
+
+  @container style(--when: bottom) {
+    @container letter scroll-state(stuck: bottom) {
+      .pin h2 {
+        border-color: transparent;
+        background: light-dark(#1747a6, #9cc0ff);
+        color: light-dark(#ffffff, #14151a);
+        box-shadow: 0 -0.5rem 0.75rem -0.4rem rgb(0 0 0 / 0.45);
+      }
+    }
+  }
+
+  @container style(--when: none) {
+    @container letter scroll-state(stuck: none) {
+      .pin h2 {
+        border-color: transparent;
+        background: light-dark(#1747a6, #9cc0ff);
+        color: light-dark(#ffffff, #14151a);
+      }
+    }
+  }
+</style>
+
+<div class="contacts" tabindex="0" role="region" aria-label="Contacts">
+  <div class="pin"><h2>A</h2></div>
+  <ul>
+    <li>Ada Okafor</li>
+    <li>Aiko Tanaka</li>
+    <li>Amara Diallo</li>
+    <li>Arjun Mehta</li>
+  </ul>
+  <div class="pin"><h2>B</h2></div>
+  <ul>
+    <li>Bea Lindqvist</li>
+    <li>Bruno Costa</li>
+    <li>Bilal Haddad</li>
+  </ul>
+  <div class="pin"><h2>C</h2></div>
+  <ul>
+    <li>Camila Reyes</li>
+    <li>Chen Wei</li>
+    <li>Cora Byrne</li>
+    <li>Cyrus Farahani</li>
+  </ul>
+  <div class="pin"><h2>D</h2></div>
+  <ul>
+    <li>Dana Kowalski</li>
+    <li>Dev Patel</li>
+    <li>Dimitri Volkov</li>
+  </ul>
+  <div class="pin"><h2>E</h2></div>
+  <ul>
+    <li>Elif Yilmaz</li>
+    <li>Emeka Nwosu</li>
+    <li>Esme Laurent</li>
+    <li>Ezra Cohen</li>
+  </ul>
+</div>
