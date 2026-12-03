@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import DemoControls from './DemoControls.astro';
+import DemoScheme from './DemoScheme.astro';
 import { baseCss, getDemoSource } from '../lib/demos';
 import { highlight } from '../lib/highlight';
 import { url } from '../lib/url';
@@ -40,17 +41,7 @@ const codepen = JSON.stringify({
   </header>
 
   <div class="toolbar">
-    <fieldset class="scheme">
-      <legend>Demo theme</legend>
-      {
-        ['page', 'light', 'dark'].map((value) => (
-          <label>
-            <input type="radio" name={`${id}-scheme`} value={value} checked={value === 'page'} data-scheme />
-            {value === 'page' ? 'Match site' : value[0].toUpperCase() + value.slice(1)}
-          </label>
-        ))
-      }
-    </fieldset>
+    <DemoScheme id={id} />
 
     <DemoControls id={id} controls={demo.controls} />
 
@@ -174,37 +165,6 @@ const codepen = JSON.stringify({
     align-items: end;
     gap: 1rem 2rem;
     font-size: 0.95rem;
-  }
-
-  .scheme {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .scheme legend {
-    padding: 0;
-    color: var(--muted);
-    font-family: var(--label-font);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: var(--label-tracking);
-    text-transform: var(--label-case);
-  }
-
-  .scheme label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-block-size: 2.75rem;
-  }
-
-  .scheme input {
-    inline-size: 1.1rem;
-    block-size: 1.1rem;
   }
 
   [data-pause][aria-pressed='true'] {

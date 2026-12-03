@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import DemoControls from './DemoControls.astro';
+import DemoScheme from './DemoScheme.astro';
 import { url } from '../lib/url';
 
 const features = (await getCollection('features')).sort((a, b) => a.data.title.localeCompare(b.data.title));
@@ -31,6 +32,7 @@ const picks = features.flatMap((feature) =>
             <span class="from">from {feature.data.title}</span>
           </p>
           <div class="controls">
+            <DemoScheme id={id} />
             <DemoControls id={id} controls={demo.controls} />
             {
               demo.loops && (

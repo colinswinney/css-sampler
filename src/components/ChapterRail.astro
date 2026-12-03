@@ -30,7 +30,9 @@ const { chapters } = Astro.props;
 
 <script>
   const nav = document.querySelector<HTMLElement>('[data-chapters]');
+  const list = nav?.querySelector('ol');
   const links = [...(nav?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const sections = links
     .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
     .filter((el): el is HTMLElement => el !== null);
@@ -44,10 +46,14 @@ const { chapters } = Astro.props;
       const current = link.hash === `#${id}`;
       if (current) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
-      // On narrow screens the strip scrolls sideways; keep the current chip in view without moving the page.
-      if (current && nav && nav.scrollWidth > nav.clientWidth) {
-        const list = nav.querySelector('ol')!;
-        list.scrollTo({ left: link.offsetLeft - list.clientWidth / 2 + link.offsetWidth / 2 });
+      // scrollIntoView() would also scroll the page, so only the strip scrolls, to center the current chip.
+      if (current && list && list.scrollWidth > list.clientWidth) {
+        const chip = link.getBoundingClientRect();
+        const strip = list.getBoundingClientRect();
+        list.scrollTo({
+          left: list.scrollLeft + chip.left - strip.left - (strip.width - chip.width) / 2,
+          behavior: reduceMotion.matches ? 'instant' : 'smooth',
+        });
       }
     });
   }
