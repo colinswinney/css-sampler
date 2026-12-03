@@ -75,12 +75,18 @@ export function demoDocument(title: string, { css, html, js, jsAttributes }: Dem
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="${url('/favicon.svg')}">
 <script>
 try {
-  document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+  const scheme = localStorage.getItem('color-scheme');
+  document.querySelector('meta[name="color-scheme"]').content = scheme ?? 'light dark';
+  if (scheme === 'light' || scheme === 'dark') {
+    const icon = document.querySelector('link[rel="icon"]');
+    icon.href = new URL('favicon-' + scheme + '.svg', icon.href).href;
+  }
 } catch {}
 </script>
-<link rel="icon" type="image/svg+xml" href="${url('/favicon.svg')}">
+<link rel="apple-touch-icon" href="${url('/apple-touch-icon.png')}">
 <title>${title.replace(/&/g, '&amp;').replace(/</g, '&lt;')} · CSS Sampler</title>
 <style>
 ${baseCss}

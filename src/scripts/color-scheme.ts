@@ -15,8 +15,17 @@ export function pageScheme(): 'light' | 'dark' {
   return content === 'light' || content === 'dark' ? content : systemScheme();
 }
 
+function setFavicon(stored: string | null) {
+  const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (!icon) return;
+  // The default icon follows the system through its own media query; a pinned theme needs a fixed file.
+  const file = stored === 'light' || stored === 'dark' ? `favicon-${stored}.svg` : 'favicon.svg';
+  icon.href = new URL(file, icon.href).href;
+}
+
 function apply(stored: string | null) {
   meta().content = stored ?? 'light dark';
+  setFavicon(stored);
   window.dispatchEvent(new Event(EVENT));
 }
 
