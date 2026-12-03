@@ -17,7 +17,7 @@ Then open <http://localhost:4321/css-sampler/>.
 
 1. Find the feature's ID in the [web-features explorer](https://web-platform-dx.github.io/web-features-explorer/). The site reads Baseline status and browser versions from that ID.
 2. Create `src/content/features/<id>.md`. Copy an existing file for the frontmatter. The schema lives in `src/content.config.ts`.
-3. Create one HTML file per demo in `src/demos/<id>/<slug>.html`. Aim for one basics demo, one use case and three creative demos, each with a descriptive slug. A demo file is a fragment: one `<style>` block, then the markup. The site splits it into the CSS and HTML panels and wraps it in a full page at `/demos/<id>/<slug>.html`.
+3. Create one HTML file per demo in `src/demos/<id>/<slug>.html`. Aim for one basics demo, one use case and three creative demos, each with a descriptive slug. A demo file is a fragment: one `<style>` block, then the markup. The site splits it into the CSS and HTML panels and wraps it in a full page at `/demos/<id>/<slug>.html`. A demo of `@scope` with no selector may also put `<style data-scoped>` blocks inside its markup, because the scope root is the style element's parent. The site leaves those blocks in place and shows them in the HTML panel.
 4. Run `npm run dev` and check the page in light and dark themes.
 
 ### Demo controls

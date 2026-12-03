@@ -14,7 +14,7 @@ CSS Sampler is a static Astro site of CSS and HTML feature demos. It covers expe
 - Each feature has one basics demo, one use case and three creative demos.
 - Every demo has at least one control (range, select or color) that changes the featured CSS, so people can experiment. The demo theme switch does not count.
 
-- One fragment per file in `src/demos/<feature>/<slug>.html`: a `<style>` block, then markup, then an optional `<script>`.
+- One fragment per file in `src/demos/<feature>/<slug>.html`: a `<style>` block, then markup, then an optional `<script>`. The one exception: an `@scope` demo with no selector may put `<style data-scoped>` blocks inside its markup, because the scope root is the style element's parent.
 - No external requests or dependencies inside a demo.
 - Use HTML and CSS wherever they can do the job. If a demo needs a script, open it with a `/** Why JavaScript: ... */` comment that says what HTML and CSS can't do. The build fails without it, and the feature page shows the reason next to the demo.
 - Text contrast at least 7:1, targets at least 44×44px, visible `:focus-visible` styles.
