@@ -21,7 +21,7 @@ demos:
     height: 340
     controls:
       - { type: color, prop: --card-light, label: Light background, value: "#ffffff" }
-      - { type: color, prop: --card-dark, label: Dark background, value: "#23242b" }
+      - { type: color, prop: --card-dark, label: Dark background, value: "#2d2e36" }
   - slug: use-case
     title: Theme tokens for a settings panel
     kind: use-case
@@ -72,7 +72,7 @@ further:
 ```css
 :root {
   color-scheme: light dark;
-  --surface: light-dark(#ffffff, #202128);
+  --surface: light-dark(#ffffff, #2d2e36);
 }
 ```
 

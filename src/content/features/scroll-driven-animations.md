@@ -55,7 +55,7 @@ demos:
     height: 400
     controls:
       - { type: range, prop: --full-at, label: Full at, min: 25, max: 100, step: 5, value: 100, unit: "%" }
-      - { type: color, prop: --ring, label: Ring color, value: "#1a5fd0" }
+      - { type: color, prop: --ring, label: Ring color, value: "#4479e0" }
 related: [view-transitions, scroll-snap, prefers-reduced-motion, registered-custom-properties]
 further:
   - { title: "Scroll-driven Animations spec", url: "https://drafts.csswg.org/scroll-animations-1/" }

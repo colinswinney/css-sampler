@@ -22,7 +22,7 @@
     padding: 0.4rem 0.75rem;
     border: 3px solid light-dark(#1d1e24, #f4f2ec);
     border-radius: 0.75rem;
-    background: light-dark(#ffffff, #23242b);
+    background: light-dark(#ffffff, #2d2e36);
     color: inherit;
     font: inherit;
     font-weight: 400;
@@ -74,7 +74,7 @@
   @supports (top: calc(sibling-index() * 1px)) {
     .letters > span {
       --hue: calc(var(--spread) / sibling-count() * sibling-index());
-      color: light-dark(oklch(40% 0.15 var(--hue)), oklch(85% 0.12 var(--hue)));
+      color: light-dark(oklch(37% 0.15 var(--hue)), oklch(85% 0.12 var(--hue)));
       translate: 0 calc(sin(sibling-index() * 45deg) * var(--wave));
     }
 

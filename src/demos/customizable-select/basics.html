@@ -39,7 +39,7 @@
       padding: 0.5rem 0.9rem;
       border: 3px solid var(--brand);
       border-radius: var(--radius);
-      background: light-dark(#ffffff, #23242b);
+      background: light-dark(#ffffff, #2d2e36);
       font-weight: 600;
     }
 
@@ -63,7 +63,7 @@
       padding: 0.35rem;
       border: 3px solid var(--brand);
       border-radius: var(--radius);
-      background: light-dark(#ffffff, #23242b);
+      background: light-dark(#ffffff, #2d2e36);
       box-shadow: 0 10px 30px light-dark(#0000002a, #00000080);
     }
 
@@ -75,7 +75,7 @@
     }
 
     option:is(:hover, :focus-visible) {
-      background: color-mix(in oklab, var(--brand) 10%, light-dark(#ffffff, #23242b));
+      background: color-mix(in oklab, var(--brand) 10%, light-dark(#ffffff, #2d2e36));
     }
 
     option:focus-visible {
@@ -85,7 +85,7 @@
 
     /* Bold text and the checkmark both mark the chosen option, so color is never the only signal. */
     option:checked {
-      background: color-mix(in oklab, var(--brand) 18%, light-dark(#ffffff, #23242b));
+      background: color-mix(in oklab, var(--brand) 18%, light-dark(#ffffff, #2d2e36));
       font-weight: 700;
     }
 

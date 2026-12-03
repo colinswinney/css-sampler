@@ -2,11 +2,20 @@
 :root {
   color-scheme: light dark;
 
+  /* Matches the site's --surface-2, so frames sit apart from both the page and the card body. */
+  --demo-bg: #f3f1ec;
+
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
   }
   &:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
+  }
+}
+
+@supports (color: light-dark(#fff, #000)) {
+  :root {
+    --demo-bg: light-dark(#f3f1ec, #24252c);
   }
 }
 
@@ -22,8 +31,7 @@ body {
   padding: clamp(12px, 4vw, 24px);
   font-family: system-ui, sans-serif;
   line-height: 1.5;
-  background: #fbfaf7;
-  background: light-dark(#fbfaf7, #17181d);
+  background: var(--demo-bg);
   color: #1d1e24;
   color: light-dark(#1d1e24, #f4f2ec);
 }

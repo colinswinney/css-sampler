@@ -7,7 +7,7 @@
   }
 
   :root {
-    --ring: #1a5fd0;
+    --ring: #4479e0;
     --full-at: 100%;
   }
 
@@ -28,7 +28,7 @@
     overflow: clip;
     border: 3px solid light-dark(#1d1e24, #f4f2ec);
     border-radius: 1rem;
-    background: light-dark(#ffffff, #23242b);
+    background: light-dark(#ffffff, #2d2e36);
   }
 
   .frame:has(:focus-visible) {
@@ -69,7 +69,7 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background:
-      radial-gradient(closest-side, light-dark(#fbfaf7, #17181d) 72%, transparent 73%),
+      radial-gradient(closest-side, var(--demo-bg) 72%, transparent 73%),
       conic-gradient(var(--ring) calc(var(--done) * 1%), light-dark(#e2dfd8, #3a3b44) 0);
     counter-reset: done var(--done);
   }

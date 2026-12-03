@@ -24,11 +24,11 @@
     border: 2px solid light-dark(#1d1e24, #f4f2ec);
     border-radius: 0.9rem;
 
-    background: light-dark(#ffffff, #23242b);
+    background: light-dark(#ffffff, #2d2e36);
     background: if(
       style(--rating >= --good): light-dark(#e3f6e8, #183424);
       style(--rating <= 2): light-dark(#fdecec, #3a1f22);
-      else: light-dark(#ffffff, #23242b)
+      else: light-dark(#ffffff, #2d2e36)
     );
     border-width: if(style(--rating >= --good): 4px; else: 2px);
   }
