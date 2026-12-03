@@ -1,0 +1,180 @@
+<style>
+  :root {
+    --tilt: 3;
+    --copy: off;
+  }
+
+  .wall {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    inline-size: min(100%, 36rem);
+  }
+
+  .posters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0.75rem;
+    list-style: none;
+  }
+
+  /* The page's plain poster. Each poster's own <style> block adds its look. */
+  .poster {
+    display: grid;
+    align-content: space-between;
+    gap: 0.75rem;
+    inline-size: 9.5rem;
+    min-block-size: 12rem;
+    padding: 0.9rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .poster p {
+    margin: 0;
+  }
+
+  .band {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .note {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .poster {
+      transition: rotate 0.3s ease-out;
+    }
+  }
+</style>
+
+<div class="wall">
+  <ul class="posters" aria-label="Gig posters">
+    <li class="poster">
+      <style data-scoped>
+        @scope {
+          :scope {
+            rotate: calc(var(--tilt) * -1deg);
+            border: 0;
+            background: #ffd23f;
+            color: #111111;
+          }
+
+          .band {
+            font-family: Impact, "Arial Narrow", sans-serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            text-transform: uppercase;
+          }
+
+          .date {
+            padding: 0.2rem 0.4rem;
+            background: #111111;
+            color: #ffd23f;
+            font-weight: 700;
+          }
+        }
+      </style>
+      <p class="band">The Static Hums</p>
+      <p class="date">Fri 12 June</p>
+      <p class="venue">The Basement</p>
+    </li>
+
+    <li class="poster">
+      <style data-scoped>
+        @scope {
+          :scope {
+            rotate: calc(var(--tilt) * 1deg);
+            border: 3px double #3b1450;
+            border-radius: 1.5rem 1.5rem 0.25rem 0.25rem;
+            background: #fbf1e3;
+            color: #3b1450;
+            text-align: center;
+          }
+
+          .band {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            font-weight: 400;
+          }
+
+          .date {
+            font-variant: small-caps;
+            letter-spacing: 0.08em;
+          }
+        }
+      </style>
+      <p class="band">Velvet Orbit</p>
+      <p class="date">Sat 13 June</p>
+      <p class="venue">Rose Hall</p>
+    </li>
+
+    <li class="poster">
+      <style data-scoped>
+        @scope {
+          :scope {
+            rotate: calc(var(--tilt) * -0.5deg);
+            border: 0;
+            border-radius: 0.25rem;
+            background: #7a1020;
+            color: #ffffff;
+            font-family: ui-monospace, Menlo, monospace;
+          }
+
+          .band {
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+          }
+
+          .band::before {
+            content: "> " / "";
+          }
+
+          .venue {
+            border-block-start: 2px dashed currentColor;
+            padding-block-start: 0.4rem;
+          }
+        }
+
+        @container style(--copy: on) {
+          .poster {
+            rotate: calc(var(--tilt) * -0.5deg);
+            border: 0;
+            border-radius: 0.25rem;
+            background: #7a1020;
+            color: #ffffff;
+            font-family: ui-monospace, Menlo, monospace;
+          }
+
+          .band {
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+          }
+
+          .band::before {
+            content: "> " / "";
+          }
+
+          .venue {
+            border-block-start: 2px dashed currentColor;
+            padding-block-start: 0.4rem;
+          }
+        }
+      </style>
+      <p class="band">Paper Lions</p>
+      <p class="date">Sun 14 June</p>
+      <p class="venue">Dock 9</p>
+    </li>
+  </ul>
+  <p class="note">All three posters use .band, .date and .venue.</p>
+</div>

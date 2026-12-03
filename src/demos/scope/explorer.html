@@ -1,0 +1,104 @@
+<style>
+  :root {
+    --scope: (.star) to (.moon);
+    --lit: light-dark(#ffe38a, #5a4500);
+  }
+
+  .box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border: 2px dashed light-dark(#45464f, #c9c7c0);
+    border-radius: 0.9rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .galaxy {
+    inline-size: min(100%, 34rem);
+  }
+
+  .star {
+    flex: 1 1 100%;
+  }
+
+  .name {
+    flex: 1 0 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .name span {
+    font-weight: 400;
+  }
+
+  /* Each option of the select runs one of these blocks. Solid borders mark the boxes in scope. */
+  @container style(--scope: (.galaxy)) {
+    @scope (.galaxy) {
+      :scope, .box {
+        border-style: solid;
+        background: var(--lit);
+      }
+    }
+  }
+
+  @container style(--scope: (.star)) {
+    @scope (.star) {
+      :scope, .box {
+        border-style: solid;
+        background: var(--lit);
+      }
+    }
+  }
+
+  @container style(--scope: (.planet)) {
+    @scope (.planet) {
+      :scope, .box {
+        border-style: solid;
+        background: var(--lit);
+      }
+    }
+  }
+
+  @container style(--scope: (.galaxy) to (.planet)) {
+    @scope (.galaxy) to (.planet) {
+      :scope, .box {
+        border-style: solid;
+        background: var(--lit);
+      }
+    }
+  }
+
+  @container style(--scope: (.star) to (.moon)) {
+    @scope (.star) to (.moon) {
+      :scope, .box {
+        border-style: solid;
+        background: var(--lit);
+      }
+    }
+  }
+</style>
+
+<div class="box galaxy">
+  <p class="name">.galaxy <span>Milky Way</span></p>
+  <div class="box star">
+    <p class="name">.star <span>Sun</span></p>
+    <div class="box planet">
+      <p class="name">.planet <span>Earth</span></p>
+      <div class="box moon"><p class="name">.moon <span>Moon</span></p></div>
+    </div>
+    <div class="box planet">
+      <p class="name">.planet <span>Mars</span></p>
+      <div class="box moon"><p class="name">.moon <span>Phobos</span></p></div>
+      <div class="box moon"><p class="name">.moon <span>Deimos</span></p></div>
+    </div>
+  </div>
+  <div class="box star">
+    <p class="name">.star <span>Proxima Centauri</span></p>
+    <div class="box planet">
+      <p class="name">.planet <span>Proxima b</span></p>
+    </div>
+  </div>
+</div>

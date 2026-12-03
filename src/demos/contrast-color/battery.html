@@ -1,0 +1,117 @@
+<style>
+  :root {
+    --charge: 64;
+  }
+
+  .phone {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 26rem);
+    padding: 1.5rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.5rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .phone h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .battery {
+    position: relative;
+    display: flex;
+    block-size: 5rem;
+    margin-inline-end: 0.75rem;
+    padding: 0.35rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.9rem;
+  }
+
+  .battery::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 100%;
+    inset-block: 1.4rem;
+    inline-size: 0.6rem;
+    border-radius: 0 0.3rem 0.3rem 0;
+    background: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  /* Dark red at empty, amber at half, dark green at full. */
+  .fill {
+    --low: #b5121b;
+    --mid: #ffb703;
+    --full: #146b4a;
+    --color: color-mix(in oklab,
+      color-mix(in oklab, var(--low), var(--mid) clamp(0%, var(--charge) * 2%, 100%)),
+      var(--full) clamp(0%, (var(--charge) - 50) * 2%, 100%));
+    display: grid;
+    place-items: center end;
+    inline-size: max(5rem, var(--charge) * 1%);
+    padding-inline: 0.75rem;
+    border-radius: 0.55rem;
+    background: var(--color);
+    counter-reset: charge var(--charge);
+  }
+
+  .level {
+    padding: 0.1rem 0.5rem;
+    border-radius: 0.4rem;
+    background: #ffffff;
+    color: #1d1e24;
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vh {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .level::after {
+    content: counter(charge) "%";
+  }
+
+  /* Mid tones reach at most 4.6:1 with black or white. These move their luminance to 0.095 or 0.31, where one of the two reaches 7:1. */
+  :root {
+    --light: max(0, sign(y - 0.17913));
+    --lift: max(0, (0.31 - y) / max(0.01, 1 - y));
+    --dim: min(1, 0.095 / y);
+    --keep: (var(--light) * (1 - var(--lift)) + (1 - var(--light)) * var(--dim));
+    --white: (var(--light) * var(--lift));
+  }
+
+  @supports (color: contrast-color(red)) {
+    .fill {
+      --surface: color(from var(--color) xyz-d65
+        calc(x * var(--keep) + 0.9505 * var(--white))
+        calc(y * var(--keep) + var(--white))
+        calc(z * var(--keep) + 1.089 * var(--white)));
+      background: var(--surface);
+    }
+
+    .level {
+      background: transparent;
+      color: contrast-color(var(--surface));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fill {
+      transition: inline-size 0.3s ease;
+    }
+  }
+</style>
+
+<section class="phone" aria-labelledby="battery-title">
+  <h2 id="battery-title">Phone battery</h2>
+  <div class="battery">
+    <div class="fill"><span class="vh">Charge:</span><span class="level"></span></div>
+  </div>
+</section>

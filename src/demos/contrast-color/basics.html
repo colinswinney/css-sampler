@@ -1,0 +1,90 @@
+<style>
+  :root {
+    --bg: #ffd23f;
+  }
+
+  .pick {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+  }
+
+  .panel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .panel h2 {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  .panel p {
+    margin: 0;
+  }
+
+  .icon-line {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+  }
+
+  .icon-line::before {
+    content: "";
+    inline-size: 1.25rem;
+    aspect-ratio: 1;
+    border: 3px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .strip {
+    block-size: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem;
+    background: var(--bg);
+  }
+
+  .pick figcaption {
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+
+  /* Mid tones reach at most 4.6:1 with black or white. These move their luminance to 0.095 or 0.31, where one of the two reaches 7:1. */
+  :root {
+    --light: max(0, sign(y - 0.17913));
+    --lift: max(0, (0.31 - y) / max(0.01, 1 - y));
+    --dim: min(1, 0.095 / y);
+    --keep: (var(--light) * (1 - var(--lift)) + (1 - var(--light)) * var(--dim));
+    --white: (var(--light) * var(--lift));
+  }
+
+  @supports (color: contrast-color(red)) {
+    .panel {
+      --surface: color(from var(--bg) xyz-d65
+        calc(x * var(--keep) + 0.9505 * var(--white))
+        calc(y * var(--keep) + var(--white))
+        calc(z * var(--keep) + 1.089 * var(--white)));
+      border-color: transparent;
+      background: var(--surface);
+      color: contrast-color(var(--surface));
+    }
+  }
+</style>
+
+<figure class="pick">
+  <section class="panel" aria-labelledby="pick-title">
+    <h2 id="pick-title">Any color</h2>
+    <p>The browser picked this text color. It is black or white, whichever stands out more.</p>
+    <p class="icon-line">Icons and borders can use it too.</p>
+  </section>
+  <div class="strip" aria-hidden="true"></div>
+  <figcaption>The strip shows your exact color. For mid tones, the panel is a little lighter or darker, so the text reaches 7:1.</figcaption>
+</figure>

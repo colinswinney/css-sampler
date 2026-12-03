@@ -1,0 +1,113 @@
+<style>
+  :root {
+    --rules: @scope;
+  }
+
+  .panel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #1d1e24);
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .light {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  article.panel {
+    inline-size: min(100%, 32rem);
+  }
+
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+  }
+
+  .eyebrow {
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Each panel's button takes the opposite scheme from its panel. */
+  .cta {
+    justify-self: start;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 1.1rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: light-dark(#ffffff, #1d1e24);
+    color: light-dark(#1d1e24, #f4f2ec);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .cta:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* Proximity: the nearest theme root wins, whatever the source order. */
+  @container style(--rules: @scope) {
+    @scope (.light) {
+      .cta {
+        color-scheme: dark;
+      }
+    }
+
+    @scope (.dark) {
+      .cta {
+        color-scheme: light;
+      }
+    }
+  }
+
+  /* Same specificity, so the rule that comes last wins, even for the inner light card. */
+  @container style(--rules: descendant) {
+    .light .cta {
+      color-scheme: dark;
+    }
+
+    .dark .cta {
+      color-scheme: light;
+    }
+  }
+</style>
+
+<article class="panel light" aria-labelledby="notes-title">
+  <span class="eyebrow">Light panel</span>
+  <h2 id="notes-title">Release 4.2</h2>
+  <p>Faster search, and a new export menu.</p>
+  <button class="cta" type="button">Read the changelog</button>
+
+  <aside class="panel dark" aria-labelledby="beta-title">
+    <span class="eyebrow">Dark panel inside it</span>
+    <h3 id="beta-title">Try the beta</h3>
+    <button class="cta" type="button">Join the beta</button>
+
+    <section class="panel light" aria-labelledby="feedback-title">
+      <span class="eyebrow">Light panel inside that</span>
+      <h3 id="feedback-title">Tell us what broke</h3>
+      <button class="cta" type="button">Send feedback</button>
+    </section>
+  </aside>
+</article>

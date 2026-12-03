@@ -1,0 +1,72 @@
+<style>
+  :root {
+    --lightness: 50%;
+    --saturation: 100%;
+  }
+
+  .wheel {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+  }
+
+  .wheel h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 28rem) {
+    .chips {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .chips li {
+    --chip: hsl(var(--hue) var(--saturation) var(--lightness));
+    display: grid;
+    place-items: center;
+    min-block-size: 5.5rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: var(--chip);
+  }
+
+  .chips span {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1e24;
+    font-weight: 700;
+  }
+
+  @supports (color: contrast-color(red)) {
+    .chips span {
+      --text: contrast-color(var(--chip));
+      /* contrast-color() of black is white, and of white is black, so this nests to get the other choice. */
+      background: color-mix(in oklab, var(--chip), contrast-color(var(--text)) 55%);
+      color: var(--text);
+    }
+  }
+</style>
+
+<section class="wheel" aria-labelledby="wheel-title">
+  <h2 id="wheel-title">Six hues, one HSL lightness</h2>
+  <ul class="chips">
+    <li style="--hue: 0"><span>Red</span></li>
+    <li style="--hue: 60"><span>Yellow</span></li>
+    <li style="--hue: 120"><span>Green</span></li>
+    <li style="--hue: 180"><span>Cyan</span></li>
+    <li style="--hue: 240"><span>Blue</span></li>
+    <li style="--hue: 300"><span>Magenta</span></li>
+  </ul>
+</section>

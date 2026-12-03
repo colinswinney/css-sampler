@@ -1,0 +1,77 @@
+<style>
+  :root {
+    --hue: 20;
+    --shift: 0;
+  }
+
+  .note {
+    margin: 0;
+    font-size: clamp(1rem, 7vw, 3rem);
+    line-height: 1;
+  }
+
+  .tiles {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .tiles span {
+    /* mod() wraps the lightness, so the Lightness shift slides every tile across the point where its letter flips. */
+    --tile: oklch(calc(0.22 + mod(var(--i) * 0.31 + var(--shift) / 100, 0.72)) 0.14 calc(var(--hue) + var(--i) * 47));
+    display: grid;
+    place-items: center;
+    inline-size: 1.4em;
+    aspect-ratio: 1;
+    border: 0.12em solid var(--tile);
+    border-radius: 0.2em;
+    background: #ffffff;
+    color: #1d1e24;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    rotate: calc((mod(var(--i), 3) - 1) * 4deg);
+  }
+
+  .tiles span:nth-child(even) {
+    font-family: ui-monospace, "Courier New", monospace;
+  }
+
+  .vh {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Mid tones reach at most 4.6:1 with black or white. These move their luminance to 0.095 or 0.31, where one of the two reaches 7:1. */
+  :root {
+    --light: max(0, sign(y - 0.17913));
+    --lift: max(0, (0.31 - y) / max(0.01, 1 - y));
+    --dim: min(1, 0.095 / y);
+    --keep: (var(--light) * (1 - var(--lift)) + (1 - var(--light)) * var(--dim));
+    --white: (var(--light) * var(--lift));
+  }
+
+  @supports (color: contrast-color(red)) {
+    .tiles span {
+      /* Some hues at this chroma fall outside sRGB, where their drawn luminance depends on the screen's gamut. Clip them so every screen draws the color the nudge measured. */
+      --clipped: color(from var(--tile) srgb clamp(0, r, 1) clamp(0, g, 1) clamp(0, b, 1));
+      --surface: color(from var(--clipped) xyz-d65
+        calc(x * var(--keep) + 0.9505 * var(--white))
+        calc(y * var(--keep) + var(--white))
+        calc(z * var(--keep) + 1.089 * var(--white)));
+      border-color: var(--surface);
+      background: var(--surface);
+      color: contrast-color(var(--surface));
+    }
+  }
+</style>
+
+<h2 class="note">
+  <span class="vh">Readable</span>
+  <span class="tiles" aria-hidden="true">
+    <span style="--i: 0">R</span><span style="--i: 1">E</span><span style="--i: 2">A</span><span style="--i: 3">D</span><span style="--i: 4">A</span><span style="--i: 5">B</span><span style="--i: 6">L</span><span style="--i: 7">E</span>
+  </span>
+</h2>

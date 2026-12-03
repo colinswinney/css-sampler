@@ -1,0 +1,115 @@
+<style>
+  :root {
+    --brand: #d6246e;
+    --spread: 8;
+    --turn: 20;
+  }
+
+  .post {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 32rem);
+    padding: 1.5rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  .post h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.25;
+  }
+
+  .post p {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags a {
+    display: inline-grid;
+    place-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0.4rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-inline-start: 0.5rem solid var(--brand);
+    border-radius: 999px;
+    background: light-dark(#ffffff, #23242b);
+    color: light-dark(#1d1e24, #f4f2ec);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .tags a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .tags a:focus-visible {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 3px;
+  }
+
+  /* Mid tones reach at most 4.6:1 with black or white. These move their luminance to 0.095 or 0.31, where one of the two reaches 7:1. */
+  :root {
+    --light: max(0, sign(y - 0.17913));
+    --lift: max(0, (0.31 - y) / max(0.01, 1 - y));
+    --dim: min(1, 0.095 / y);
+    --keep: (var(--light) * (1 - var(--lift)) + (1 - var(--light)) * var(--dim));
+    --white: (var(--light) * var(--lift));
+  }
+
+  @supports (color: contrast-color(red)) {
+    .tags a {
+      --tag: oklch(from var(--brand)
+        clamp(0.05, l + (var(--i) - 2.5) * var(--spread) / 100, 0.97)
+        c
+        calc(h + var(--i) * var(--turn)));
+      /* A turned hue can fall outside sRGB, where its drawn luminance depends on the screen's gamut. Clip it so every screen draws the color the nudge measured. */
+      --clipped: color(from var(--tag) srgb clamp(0, r, 1) clamp(0, g, 1) clamp(0, b, 1));
+      --surface: color(from var(--clipped) xyz-d65
+        calc(x * var(--keep) + 0.9505 * var(--white))
+        calc(y * var(--keep) + var(--white))
+        calc(z * var(--keep) + 1.089 * var(--white)));
+      border: 2px solid var(--surface);
+      background: var(--surface);
+      color: contrast-color(var(--surface));
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .tags a {
+      border-block-color: currentColor;
+      border-inline-end-color: currentColor;
+    }
+
+    @supports (color: contrast-color(red)) {
+      .tags a {
+        border-inline-start-color: currentColor;
+      }
+    }
+  }
+</style>
+
+<article class="post" aria-labelledby="post-title">
+  <h2 id="post-title">Six layout tricks for card grids</h2>
+  <p>Tags on this post</p>
+  <ul class="tags">
+    <li style="--i: 0"><a href="#grid">Grid</a></li>
+    <li style="--i: 1"><a href="#layout">Layout</a></li>
+    <li style="--i: 2"><a href="#cards">Cards</a></li>
+    <li style="--i: 3"><a href="#subgrid">Subgrid</a></li>
+    <li style="--i: 4"><a href="#gap">Gap</a></li>
+    <li style="--i: 5"><a href="#responsive">Responsive</a></li>
+  </ul>
+</article>

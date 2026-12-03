@@ -1,0 +1,116 @@
+<style>
+  :root {
+    --stop: .case;
+    --shine: 40;
+    --gold: linear-gradient(115deg, #e8bf55, #fff3c2 calc(var(--shine) * 1%), #e8bf55);
+  }
+
+  .room {
+    display: grid;
+    gap: 0.9rem;
+    inline-size: min(100%, 32rem);
+    padding: 1.1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: grid;
+    justify-items: center;
+    min-inline-size: 5rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#f4f2ec, #2e2f37);
+    color: light-dark(#1d1e24, #f4f2ec);
+    font-weight: 600;
+  }
+
+  .item span {
+    font-size: 1.8rem;
+    line-height: 1.2;
+  }
+
+  .case {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 4px double light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+  }
+
+  .case h3 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .item,
+    .case {
+      transition: background-color 0.4s, border-color 0.4s, color 0.4s;
+    }
+  }
+
+  /* Limits are exclusive. .case stops at the case itself, and .case > * stops at what is inside it. */
+  @container style(--stop: .case) {
+    @scope (.room) to (.case) {
+      .item, .case {
+        border-color: #7a5400;
+        background: #f3d57a var(--gold);
+        color: #2b1d00;
+      }
+    }
+  }
+
+  @container style(--stop: .case > *) {
+    @scope (.room) to (.case > *) {
+      .item, .case {
+        border-color: #7a5400;
+        background: #f3d57a var(--gold);
+        color: #2b1d00;
+      }
+    }
+  }
+
+  @container style(--stop: nothing) {
+    @scope (.room) {
+      .item, .case {
+        border-color: #7a5400;
+        background: #f3d57a var(--gold);
+        color: #2b1d00;
+      }
+    }
+  }
+</style>
+
+<section class="room" aria-labelledby="room-title">
+  <h2 id="room-title">King Midas's study</h2>
+  <ul class="items">
+    <li class="item"><span aria-hidden="true">🍎</span>Apple</li>
+    <li class="item"><span aria-hidden="true">🪑</span>Chair</li>
+    <li class="item"><span aria-hidden="true">🎻</span>Violin</li>
+    <li class="item"><span aria-hidden="true">🐈</span>Cat</li>
+  </ul>
+  <div class="case">
+    <h3>Glass case</h3>
+    <ul class="items">
+      <li class="item"><span aria-hidden="true">🗺️</span>Map</li>
+      <li class="item"><span aria-hidden="true">💌</span>Letter</li>
+    </ul>
+  </div>
+</section>

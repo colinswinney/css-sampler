@@ -1,0 +1,109 @@
+<style>
+  :root {
+    --end: .slot;
+    --hue: 265;
+  }
+
+  .card {
+    display: grid;
+    gap: 0.9rem;
+    inline-size: min(100%, 28rem);
+    padding: 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #23242b);
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: 2.75rem;
+    color: inherit;
+    font-weight: 600;
+  }
+
+  a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .slot {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.9rem;
+    border: 2px dashed light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+  }
+
+  .slot-label {
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* The card's own look. The select picks which of these two blocks runs. */
+  @container style(--end: .slot) {
+    @scope (.card) to (.slot) {
+      :scope {
+        border-color: light-dark(oklch(38% 0.16 var(--hue)), oklch(86% 0.09 var(--hue)));
+      }
+
+      p {
+        font-family: Georgia, serif;
+        font-size: 1.15rem;
+      }
+
+      a {
+        padding-inline: 1.1rem;
+        border-radius: 99rem;
+        background: light-dark(oklch(38% 0.16 var(--hue)), oklch(86% 0.09 var(--hue)));
+        color: light-dark(#ffffff, #1d1e24);
+        text-decoration: none;
+      }
+    }
+  }
+
+  @container style(--end: nothing) {
+    @scope (.card) {
+      :scope {
+        border-color: light-dark(oklch(38% 0.16 var(--hue)), oklch(86% 0.09 var(--hue)));
+      }
+
+      p {
+        font-family: Georgia, serif;
+        font-size: 1.15rem;
+      }
+
+      a {
+        padding-inline: 1.1rem;
+        border-radius: 99rem;
+        background: light-dark(oklch(38% 0.16 var(--hue)), oklch(86% 0.09 var(--hue)));
+        color: light-dark(#ffffff, #1d1e24);
+        text-decoration: none;
+      }
+    }
+  }
+</style>
+
+<article class="card" aria-labelledby="card-title">
+  <h2 id="card-title">Start a sourdough starter</h2>
+  <p>Mix flour and water, then feed it twice a day for a week.</p>
+  <a href="#guide">Read the guide</a>
+  <section class="slot" aria-label="Comment from Ana">
+    <span class="slot-label">Comment</span>
+    <p>Mine took nine days in a cold kitchen. Don't give up!</p>
+    <a href="#reply">Reply to Ana</a>
+  </section>
+</article>
