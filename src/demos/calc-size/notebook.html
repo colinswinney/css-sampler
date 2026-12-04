@@ -1,0 +1,86 @@
+<style>
+  :root {
+    --line: 28px;
+    --snap: on;
+  }
+
+  /* The first line sits one --line below the top, and so does each gap, so every note starts on a line. */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    align-items: start;
+    gap: var(--line) 1rem;
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    padding: var(--line) 1rem;
+    list-style: none;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem;
+    background:
+      repeating-linear-gradient(to bottom,
+        transparent 0 calc(var(--line) - 1px),
+        light-dark(#7fa6d6, #4f6f96) calc(var(--line) - 1px) var(--line)),
+      light-dark(#ffffff, #2d2e36);
+  }
+
+  .note {
+    position: relative;
+    padding: 0.6rem 0.75rem;
+    box-shadow: 0 0.2rem 0.4rem rgb(0 0 0 / 0.2);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .note h2 {
+    margin: 0 0 0.2rem;
+    font-size: 1rem;
+  }
+
+  .note p {
+    margin: 0;
+  }
+
+  .note:nth-child(4n + 1) { background: light-dark(#fff1a8, #4a4214); }
+  .note:nth-child(4n + 2) { background: light-dark(#ffd9e4, #4d2333); }
+  .note:nth-child(4n + 3) { background: light-dark(#cdf2dc, #1d4430); }
+  .note:nth-child(4n + 4) { background: light-dark(#d6e6ff, #22355a); }
+
+  /* Rounding up to whole lines puts the bottom of each note, and the note after it, on a line. */
+  @supports (block-size: calc-size(auto, round(up, size, 1px))) {
+    .note {
+      block-size: calc-size(auto, round(up, size, var(--line)));
+    }
+  }
+
+  /* A select can only set a word, and a style query reads it. */
+  @container style(--snap: off) {
+    .note {
+      block-size: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .note {
+      transition: block-size 0.3s ease;
+    }
+  }
+</style>
+
+<ul class="board" aria-label="Notes">
+  <li class="note">
+    <h2>Call the vet</h2>
+    <p>Book the yearly checkup for Biscuit before Friday.</p>
+  </li>
+  <li class="note">
+    <h2>Groceries</h2>
+    <p>Oats, lemons, two cans of tomatoes, basil.</p>
+  </li>
+  <li class="note">
+    <h2>Book club</h2>
+    <p>Finish chapter nine. Bring the lemon cake for the group, and return the borrowed copy to Ana.</p>
+  </li>
+  <li class="note">
+    <h2>Bike</h2>
+    <p>Pump the tires.</p>
+  </li>
+</ul>

@@ -1,0 +1,94 @@
+<style>
+  :root {
+    --flow: flex-visual;
+    --direction: row-reverse;
+  }
+
+  .confirm {
+    inline-size: min(100%, 24rem);
+    padding: clamp(0.6rem, 4vw, 1rem);
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+  }
+
+  /* The main button comes first in the HTML. row-reverse puts it on the right. */
+  .actions {
+    display: flex;
+    flex-direction: var(--direction);
+    gap: 0.4rem;
+    reading-flow: var(--flow);
+  }
+
+  button {
+    --stop: var(--i);
+
+    position: relative;
+    min-block-size: 2.75rem;
+    padding: 0.5rem clamp(0.6rem, 2.5vw, 0.75rem);
+    border: 2px solid light-dark(#1747a6, #9cc0ff);
+    border-radius: 0.6rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1747a6, #9cc0ff);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .main {
+    background: light-dark(#1747a6, #9cc0ff);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  button:focus-visible {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 3px;
+  }
+
+  /* The badge shows each button's Tab stop. The empty alt text keeps the number out of the button's name. */
+  button::after {
+    counter-reset: stop var(--stop);
+    content: counter(stop);
+    content: counter(stop) / "";
+    position: absolute;
+    inset-block-start: -0.7rem;
+    inset-inline-end: -0.5rem;
+    display: grid;
+    place-items: center;
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    border-radius: 50%;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* flex-visual reads left to right. With row-reverse, that is the opposite of the HTML order. */
+  @supports (reading-flow: flex-visual) {
+    @container style(--flow: flex-visual) and style(--direction: row-reverse) {
+      button {
+        --stop: calc(4 - var(--i));
+      }
+    }
+  }
+</style>
+
+<section class="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Publish this post?</h2>
+  <p>Readers will see it on the blog right away. The numbers show where Tab goes.</p>
+  <div class="actions">
+    <button class="main" type="button" style="--i: 1">Publish</button>
+    <button type="button" style="--i: 2">Save</button>
+    <button type="button" style="--i: 3">Cancel</button>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+<style>
+  :root {
+    --calc: size + 2rem;
+    --width: 18rem;
+  }
+
+  /* A fixed stage keeps the frame still while the card grows and shrinks. */
+  .stage {
+    inline-size: 100%;
+    min-block-size: 22rem;
+  }
+
+  /* Block flow: in Chrome 157 a stretched grid item sizes its row from its auto height, not from calc-size(). */
+  .card {
+    inline-size: min(100%, var(--width));
+    margin-inline: auto;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 8px, light-dark(#e3dccb, #3a3b45) 8px 10px),
+      light-dark(#ffffff, #2d2e36);
+  }
+
+  /* The dashed box is the card's content, so its height is the card's auto height: the size keyword. */
+  .text {
+    margin: 0.5rem;
+    padding: 0.75rem;
+    border: 2px dashed light-dark(#1747a6, #9cc0ff);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .text h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .text p {
+    margin: 0;
+  }
+
+  /* var() makes the declaration parse anywhere, so @supports keeps it from replacing auto in other browsers. */
+  @supports (block-size: calc-size(auto, size)) {
+    .card {
+      block-size: calc-size(auto, var(--calc));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: block-size 0.4s ease;
+    }
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .legend li::before {
+    content: "";
+    inline-size: 1.1rem;
+    block-size: 0.8rem;
+    border-radius: 0.2rem;
+  }
+
+  .legend .size::before {
+    border: 2px dashed light-dark(#1747a6, #9cc0ff);
+  }
+
+  .legend .result::before {
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: repeating-linear-gradient(-45deg, transparent 0 3px, light-dark(#b9ae94, #6a6b78) 3px 4px);
+  }
+</style>
+
+<div class="stage">
+  <article class="card" aria-labelledby="note-title">
+    <div class="text">
+      <h2 id="note-title">Packing list</h2>
+      <p>A rain jacket, two sweaters, the blue notebook, and the camera with a spare roll of film.</p>
+    </div>
+  </article>
+  <ul class="legend" aria-label="Key">
+    <li class="size">Dashed box: size, the auto height</li>
+    <li class="result">Striped card: the result</li>
+  </ul>
+</div>

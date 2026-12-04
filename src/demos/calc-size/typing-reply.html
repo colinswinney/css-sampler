@@ -1,0 +1,171 @@
+<style>
+  :root {
+    --interpolate: allow-keywords;
+  }
+
+  /* A fixed height keeps the frame still while the reply grows and shrinks. */
+  .chat {
+    container-type: inline-size;
+    display: grid;
+    align-content: end;
+    gap: 0.6rem;
+    inline-size: min(100%, 24rem);
+    block-size: 21rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .msg {
+    padding: 0.6rem 0.9rem;
+    border-radius: 1.1rem;
+  }
+
+  .msg p {
+    margin: 0;
+  }
+
+  .them {
+    justify-self: start;
+    max-inline-size: 85%;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-end-start-radius: 0.3rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .me {
+    justify-self: end;
+    max-inline-size: 85%;
+    border-end-end-radius: 0.3rem;
+    background: light-dark(#1747a6, #9cc0ff);
+    color: light-dark(#ffffff, #14151a);
+  }
+
+  .reply {
+    position: relative;
+    overflow: clip;
+    inline-size: fit-content;
+    /* The control sets this. allow-keywords lets the size slide to fit-content and auto. */
+    interpolate-size: var(--interpolate);
+  }
+
+  /* The text keeps one width, so it never rewraps while the bubble around it grows. */
+  .reply p {
+    inline-size: min(15rem, 68cqi);
+  }
+
+  .dots {
+    display: none;
+  }
+
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .still {
+    display: none;
+    max-inline-size: 24rem;
+    margin: 0 0 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .still {
+      display: block;
+    }
+
+    .chat {
+      block-size: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reply {
+      animation: reply 6s ease-in-out infinite;
+    }
+
+    .reply p {
+      animation: words 6s linear infinite;
+    }
+
+    .dots {
+      position: absolute;
+      inset: 0.6rem 0.9rem;
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+      animation: typing 6s linear infinite;
+    }
+
+    .dots span {
+      inline-size: 0.55rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: currentColor;
+      animation: bounce 0.9s ease-in-out infinite alternate;
+    }
+
+    .dots span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .dots span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    /* Chrome 157 keeps the interpolate-size a running animation started with, until a timing property changes. */
+    @container style(--interpolate: numeric-only) {
+      .reply {
+        animation-delay: 0.001s;
+      }
+    }
+  }
+
+  /* One end of each step is a length, so allow-keywords can slide between them. */
+  @keyframes reply {
+    0%, 20% {
+      inline-size: 4.25rem;
+      block-size: 2.75rem;
+    }
+    40%, 85% {
+      inline-size: fit-content;
+      block-size: auto;
+    }
+    100% {
+      inline-size: 4.25rem;
+      block-size: 2.75rem;
+    }
+  }
+
+  @keyframes words {
+    0%, 30% { opacity: 0; }
+    42%, 82% { opacity: 1; }
+    90%, 100% { opacity: 0; }
+  }
+
+  @keyframes typing {
+    0%, 22% { opacity: 1; }
+    28%, 92% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes bounce {
+    to { translate: 0 -0.3rem; }
+  }
+</style>
+
+<p class="still">Your device asks for less motion, so the reply stays open and the interpolate-size select has nothing to animate.</p>
+
+<ol class="chat" aria-label="Chat with Sam">
+  <li class="msg them"><p><span class="sr">Sam: </span>Are we still on for the lake this weekend?</p></li>
+  <li class="msg me"><p><span class="sr">You: </span>Yes! Leaving Saturday at nine.</p></li>
+  <li class="msg them"><p><span class="sr">Sam: </span>What should I bring?</p></li>
+  <li class="msg me reply">
+    <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    <p><span class="sr">You: </span>I have the tent and the stove. Could you pick up firewood and something for breakfast?</p>
+  </li>
+</ol>

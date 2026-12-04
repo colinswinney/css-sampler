@@ -1,0 +1,156 @@
+<style>
+  :root {
+    --flow: source-order;
+    --ticket: 4;
+  }
+
+  .boarding {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-inline: auto;
+    font-weight: 700;
+  }
+
+  .note {
+    max-inline-size: 18rem;
+    margin: 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  .queue {
+    display: flex;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    reading-flow: var(--flow);
+  }
+
+  .person {
+    --holder: 0;
+    --stop: var(--i);
+
+    display: grid;
+
+    /* Only the ticket holder gets a reading-order below 0, so the browser visits them first. */
+    reading-order: calc(-1 * var(--holder));
+  }
+
+  @container style(--ticket: 1) { .person:nth-child(1) { --holder: 1; } }
+  @container style(--ticket: 2) { .person:nth-child(2) { --holder: 1; } }
+  @container style(--ticket: 3) { .person:nth-child(3) { --holder: 1; } }
+  @container style(--ticket: 4) { .person:nth-child(4) { --holder: 1; } }
+  @container style(--ticket: 5) { .person:nth-child(5) { --holder: 1; } }
+
+  label {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.2rem;
+    inline-size: 2.9rem;
+    min-block-size: 7.5rem;
+    padding: 0.4rem 0.2rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 1.5rem 1.5rem 0.5rem 0.5rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* A head and shoulders, drawn with two gradients. */
+  .avatar {
+    inline-size: 1.9rem;
+    block-size: 2.3rem;
+    background:
+      radial-gradient(circle at 50% 0.55rem, light-dark(#45464f, #c9c7c0) 0.5rem, transparent 0.55rem),
+      radial-gradient(ellipse 0.95rem 0.8rem at 50% 100%, light-dark(#45464f, #c9c7c0) 98%, transparent);
+  }
+
+  label input {
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+    margin: 0;
+    accent-color: light-dark(#1747a6, #9cc0ff);
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+
+  .ticket {
+    display: none;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  @container style(--holder: 1) {
+    .ticket {
+      display: block;
+    }
+
+    .avatar {
+      background:
+        radial-gradient(circle at 50% 0.55rem, light-dark(#6b4e00, #ffd34d) 0.5rem, transparent 0.55rem),
+        radial-gradient(ellipse 0.95rem 0.8rem at 50% 100%, light-dark(#6b4e00, #ffd34d) 98%, transparent);
+    }
+
+    label {
+      border-color: light-dark(#6b4e00, #ffd34d);
+      background: light-dark(#fff2c4, #4a3b00);
+    }
+  }
+
+  /* The badge shows each person's Tab stop. The empty alt text keeps the number out of the checkbox's name. */
+  label::after {
+    counter-reset: stop var(--stop);
+    content: counter(stop);
+    content: counter(stop) / "";
+    position: absolute;
+    inset-block-start: -0.6rem;
+    inset-inline-end: -0.35rem;
+    display: grid;
+    place-items: center;
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    border-radius: 50%;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* reading-order only counts inside a reading flow container, so the badges change only where both apply. */
+  @supports (reading-order: 1) {
+    @container style(--flow: source-order) {
+      .person {
+        --stop: calc(var(--i) + clamp(0, var(--ticket) - var(--i), 1) - var(--holder) * (var(--i) - 1));
+      }
+    }
+  }
+</style>
+
+<fieldset class="boarding">
+  <legend>Boarding</legend>
+  <p class="note">Tick each person as they board. The numbers show where Tab goes.</p>
+  <ol class="queue">
+    <li class="person" style="--i: 1"><label><span class="avatar"></span>Ada<input type="checkbox"><span class="ticket">Golden ticket</span></label></li>
+    <li class="person" style="--i: 2"><label><span class="avatar"></span>Bo<input type="checkbox"><span class="ticket">Golden ticket</span></label></li>
+    <li class="person" style="--i: 3"><label><span class="avatar"></span>Cy<input type="checkbox"><span class="ticket">Golden ticket</span></label></li>
+    <li class="person" style="--i: 4"><label><span class="avatar"></span>Di<input type="checkbox"><span class="ticket">Golden ticket</span></label></li>
+    <li class="person" style="--i: 5"><label><span class="avatar"></span>Eli<input type="checkbox"><span class="ticket">Golden ticket</span></label></li>
+  </ol>
+</fieldset>

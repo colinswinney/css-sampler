@@ -1,0 +1,139 @@
+<style>
+  :root {
+    --flow: normal;
+    --hue: 30;
+  }
+
+  .snail {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  figcaption {
+    max-inline-size: 18rem;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: repeat(4, 3.25rem);
+    grid-auto-rows: 3.25rem;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 1.25rem 1.25rem 1.25rem 0.4rem;
+    background: light-dark(#ffffff, #2d2e36);
+    reading-flow: var(--flow);
+  }
+
+  /* The HTML lists the chambers as a spiral. The grid places each one by row and column. */
+  .cell {
+    --stop: var(--i);
+
+    position: relative;
+    grid-row: var(--r);
+    grid-column: var(--c);
+    display: grid;
+    place-items: center;
+    border: 2px solid transparent;
+    border-radius: 0.6rem;
+    background: light-dark(oklch(0.91 0.08 calc(var(--hue) + var(--stop) * 20)), oklch(0.36 0.08 calc(var(--hue) + var(--stop) * 20)));
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Registered, so the script reads --stop as a whole number. */
+  @property --stop {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  /* Each chamber shows its Tab stop. The script puts the same number in the checkbox's name, so the empty alt text keeps it from being read twice. */
+  .cell::after {
+    counter-reset: stop var(--stop);
+    content: counter(stop);
+    content: counter(stop) / "";
+  }
+
+  .cell input,
+  .name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cell:has(:checked) {
+    border-color: light-dark(#1d1e24, #f4f2ec);
+    box-shadow: inset 0 0 0 3px light-dark(#ffffff, #1d1e24);
+  }
+
+  .cell:has(:focus-visible) {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+    z-index: 1;
+  }
+
+  /* The colors follow the grid only where Tab does too. */
+  @supports (reading-flow: grid-rows) {
+    @container style(--flow: grid-rows) {
+      .cell {
+        --stop: calc((var(--r) - 1) * 4 + var(--c));
+      }
+    }
+
+    @container style(--flow: grid-columns) {
+      .cell {
+        --stop: calc((var(--c) - 1) * 4 + var(--r));
+      }
+    }
+  }
+</style>
+
+<figure class="snail">
+  <div class="shell" role="group" aria-label="Snail shell">
+    <label class="cell" style="--i: 1; --r: 1; --c: 1"><input type="checkbox"><span class="name">Chamber 1</span></label>
+    <label class="cell" style="--i: 2; --r: 1; --c: 2"><input type="checkbox"><span class="name">Chamber 2</span></label>
+    <label class="cell" style="--i: 3; --r: 1; --c: 3"><input type="checkbox"><span class="name">Chamber 3</span></label>
+    <label class="cell" style="--i: 4; --r: 1; --c: 4"><input type="checkbox"><span class="name">Chamber 4</span></label>
+    <label class="cell" style="--i: 5; --r: 2; --c: 4"><input type="checkbox"><span class="name">Chamber 5</span></label>
+    <label class="cell" style="--i: 6; --r: 3; --c: 4"><input type="checkbox"><span class="name">Chamber 6</span></label>
+    <label class="cell" style="--i: 7; --r: 4; --c: 4"><input type="checkbox"><span class="name">Chamber 7</span></label>
+    <label class="cell" style="--i: 8; --r: 4; --c: 3"><input type="checkbox"><span class="name">Chamber 8</span></label>
+    <label class="cell" style="--i: 9; --r: 4; --c: 2"><input type="checkbox"><span class="name">Chamber 9</span></label>
+    <label class="cell" style="--i: 10; --r: 4; --c: 1"><input type="checkbox"><span class="name">Chamber 10</span></label>
+    <label class="cell" style="--i: 11; --r: 3; --c: 1"><input type="checkbox"><span class="name">Chamber 11</span></label>
+    <label class="cell" style="--i: 12; --r: 2; --c: 1"><input type="checkbox"><span class="name">Chamber 12</span></label>
+    <label class="cell" style="--i: 13; --r: 2; --c: 2"><input type="checkbox"><span class="name">Chamber 13</span></label>
+    <label class="cell" style="--i: 14; --r: 2; --c: 3"><input type="checkbox"><span class="name">Chamber 14</span></label>
+    <label class="cell" style="--i: 15; --r: 3; --c: 3"><input type="checkbox"><span class="name">Chamber 15</span></label>
+    <label class="cell" style="--i: 16; --r: 3; --c: 2"><input type="checkbox"><span class="name">Chamber 16</span></label>
+  </div>
+  <figcaption>The numbers and colors run the way Tab moves. Press Space to mark a chamber.</figcaption>
+</figure>
+
+<script>
+  /**
+   * Why JavaScript: Each chamber's number comes from a CSS counter, and Chrome leaves counter text out of a
+   * checkbox's accessible name. The script copies the number into the name, so the name matches what you see.
+   */
+  const cells = [...document.querySelectorAll('.cell')];
+
+  function name() {
+    for (const cell of cells) {
+      cell.querySelector('.name').textContent = `Chamber ${getComputedStyle(cell).getPropertyValue('--stop')}`;
+    }
+  }
+
+  new MutationObserver(name).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  name();
+</script>

@@ -1,0 +1,131 @@
+<style>
+  :root {
+    --flow: grid-rows;
+  }
+
+  .seats {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-inline: auto;
+    font-weight: 700;
+  }
+
+  .hall {
+    display: grid;
+    grid-template-columns: repeat(2, 3rem) 1.5rem repeat(2, 3rem);
+    grid-auto-rows: 3rem;
+    gap: 0.6rem 0.4rem;
+    reading-flow: var(--flow);
+  }
+
+  .screen {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: start;
+    margin: 0 0 0.25rem;
+    padding-block: 0.1rem;
+    border-radius: 50% 50% 0.25rem 0.25rem / 1rem 1rem 0.25rem 0.25rem;
+    background: light-dark(#d9d6cc, #45464f);
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  /* Odd seats sit left of the aisle and even seats right, both counting out from the center. The HTML lists them by number. */
+  .seat {
+    --stop: calc((var(--row) - 1) * 4 + var(--s));
+
+    position: relative;
+    grid-row: calc(var(--row) + 1);
+    grid-column: var(--col);
+    display: grid;
+    place-items: center;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.9rem 0.9rem 0.35rem 0.35rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .seat input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .seat:has(:checked) {
+    border-color: light-dark(#1747a6, #9cc0ff);
+    background: light-dark(#1747a6, #9cc0ff);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  .seat:has(:focus-visible) {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 3px;
+  }
+
+  /* The badge shows each seat's Tab stop. The empty alt text keeps the number out of the seat's name. */
+  .seat::after {
+    counter-reset: stop var(--stop);
+    content: counter(stop);
+    content: counter(stop) / "";
+    position: absolute;
+    inset-block-start: -0.55rem;
+    inset-inline-end: -0.45rem;
+    display: grid;
+    place-items: center;
+    inline-size: 1.3rem;
+    block-size: 1.3rem;
+    border-radius: 50%;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.75rem;
+  }
+
+  @supports (reading-flow: grid-rows) {
+    @container style(--flow: grid-rows) {
+      .seat {
+        --stop: calc((var(--row) - 1) * 4 + var(--v));
+      }
+    }
+
+    @container style(--flow: grid-columns) {
+      .seat {
+        --stop: calc((var(--v) - 1) * 3 + var(--row));
+      }
+    }
+  }
+</style>
+
+<fieldset class="seats">
+  <legend>Pick your seats</legend>
+  <div class="hall">
+    <p class="screen" aria-hidden="true">SCREEN</p>
+    <label class="seat" style="--row: 1; --s: 1; --v: 2; --col: 2"><input type="checkbox"><span>A1</span></label>
+    <label class="seat" style="--row: 1; --s: 2; --v: 3; --col: 4"><input type="checkbox"><span>A2</span></label>
+    <label class="seat" style="--row: 1; --s: 3; --v: 1; --col: 1"><input type="checkbox"><span>A3</span></label>
+    <label class="seat" style="--row: 1; --s: 4; --v: 4; --col: 5"><input type="checkbox"><span>A4</span></label>
+    <label class="seat" style="--row: 2; --s: 1; --v: 2; --col: 2"><input type="checkbox"><span>B1</span></label>
+    <label class="seat" style="--row: 2; --s: 2; --v: 3; --col: 4"><input type="checkbox"><span>B2</span></label>
+    <label class="seat" style="--row: 2; --s: 3; --v: 1; --col: 1"><input type="checkbox"><span>B3</span></label>
+    <label class="seat" style="--row: 2; --s: 4; --v: 4; --col: 5"><input type="checkbox"><span>B4</span></label>
+    <label class="seat" style="--row: 3; --s: 1; --v: 2; --col: 2"><input type="checkbox"><span>C1</span></label>
+    <label class="seat" style="--row: 3; --s: 2; --v: 3; --col: 4"><input type="checkbox"><span>C2</span></label>
+    <label class="seat" style="--row: 3; --s: 3; --v: 1; --col: 1"><input type="checkbox"><span>C3</span></label>
+    <label class="seat" style="--row: 3; --s: 4; --v: 4; --col: 5"><input type="checkbox"><span>C4</span></label>
+  </div>
+</fieldset>

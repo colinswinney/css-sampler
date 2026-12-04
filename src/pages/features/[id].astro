@@ -52,7 +52,7 @@ const chapters = [
         <p class="back"><a href={url('/#features')}>← All features</a></p>
         <h1>
           <span class="eyebrow">{title}</span>
-          <code class="syntax" aria-hidden="true">{syntax.map((token) => <span class={token.kind}>{token.text}</span>)}</code>
+          <code class="syntax" aria-hidden="true">{syntax.map((token) => <><span class={token.kind}>{token.text}</span>{token.text.endsWith('(') && <wbr />}</>)}</code>
         </h1>
         <p class="summary">{summary}</p>
         <BaselineStatus id={webFeature} />
@@ -157,6 +157,13 @@ const chapters = [
 
   .syntax .function {
     font-style: italic;
+  }
+
+  /* pre-wrap breaks a name like calc-size at its hyphen. Lines break after an opening bracket instead, through a <wbr> in the markup. At 320px some names are too long for a line, so they keep the hyphen break. */
+  @media (width >= 25rem) {
+    .syntax :is(.function, .value) {
+      white-space: nowrap;
+    }
   }
 
   .syntax .tag {

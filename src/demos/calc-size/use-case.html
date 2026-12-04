@@ -1,0 +1,118 @@
+<style>
+  :root {
+    --open: auto;
+  }
+
+  /* Room for every answer open, so the questions never move when one opens. */
+  .faq {
+    inline-size: min(100%, 30rem);
+    min-block-size: 37.5rem;
+  }
+
+  .faq h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  details {
+    margin-block-end: 0.5rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A chevron next to the label, rotated rather than swapped so it can turn smoothly. */
+  summary::before {
+    content: "";
+    flex-shrink: 0;
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    background: currentColor;
+    clip-path: polygon(0 20%, 50% 75%, 100% 20%, 100% 45%, 50% 100%, 0 45%);
+    rotate: -90deg;
+  }
+
+  details[open] > summary::before {
+    rotate: 0deg;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  .answer {
+    padding: 0 0.9rem 0.9rem 2.2rem;
+  }
+
+  .answer p {
+    margin: 0;
+  }
+
+  .answer p + p {
+    margin-block-start: 0.5rem;
+  }
+
+  details::details-content {
+    /* Lets block-size slide to and from the keyword auto. calc-size() values slide without it. */
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    /* Without layout containment the size jitters while content-visibility flips. */
+    contain: layout;
+    /* A calc-size() choice is not valid in other browsers, so the declaration falls back to auto. */
+    block-size: var(--open);
+  }
+
+  details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    summary::before {
+      transition: rotate 0.25s;
+    }
+
+    details::details-content {
+      transition: block-size 0.35s ease-in-out, content-visibility 0.35s allow-discrete;
+    }
+  }
+</style>
+
+<section class="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Shipping questions</h2>
+  <details open>
+    <summary>When will my order ship?</summary>
+    <div class="answer">
+      <p>Most orders leave the warehouse within two working days. You get an email with a tracking link when the parcel is on its way.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Can I change my address?</summary>
+    <div class="answer">
+      <p>Yes, until the order ships. Reply to your order email with the new address.</p>
+    </div>
+  </details>
+  <details>
+    <summary>What if a parcel arrives damaged?</summary>
+    <div class="answer">
+      <p>Take a photo of the box and the item before you unpack the rest.</p>
+      <p>Send both photos to us within 14 days, and we will send a replacement or a full refund, whichever you prefer.</p>
+    </div>
+  </details>
+</section>

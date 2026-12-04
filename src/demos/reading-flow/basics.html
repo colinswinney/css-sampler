@@ -1,0 +1,126 @@
+<style>
+  :root {
+    --flow: grid-rows;
+    --spot: 1;
+  }
+
+  .order {
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-block-end: 0.25rem;
+    font-weight: 700;
+  }
+
+  .key {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    reading-flow: var(--flow);
+  }
+
+  .tile {
+    --stop: var(--i);
+
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    min-block-size: 5rem;
+    padding: 0.6rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .tile input {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    margin: 0;
+    accent-color: light-dark(#1747a6, #9cc0ff);
+  }
+
+  .tile:has(:checked) {
+    border-color: light-dark(#1747a6, #9cc0ff);
+    background: light-dark(#e6edfb, #1f3460);
+  }
+
+  .tile:has(:focus-visible) {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 3px;
+  }
+
+  /* The chef's pick is last in the HTML, but the grid puts it in the first row. */
+  .pick {
+    --stop: 6;
+
+    grid-row: 1;
+    grid-column: var(--spot);
+    border-style: double;
+    border-width: 4px;
+    background: light-dark(#fff2c4, #4a3b00);
+  }
+
+  .pick small {
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  /* The badge shows each card's Tab stop. The empty alt text keeps the number out of the card's name. */
+  .tile::after {
+    counter-reset: stop var(--stop);
+    content: counter(stop);
+    content: counter(stop) / "";
+    position: absolute;
+    inset-block-start: 0.45rem;
+    inset-inline-end: 0.45rem;
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.6rem;
+    block-size: 1.6rem;
+    border-radius: 50%;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  /* The badges only follow the grid where the browser does too. */
+  @supports (reading-flow: grid-rows) {
+    @container style(--flow: grid-rows) {
+      .tile {
+        --stop: calc(var(--i) + clamp(0, var(--i) - var(--spot) + 1, 1));
+      }
+
+      .pick {
+        --stop: var(--spot);
+      }
+    }
+  }
+</style>
+
+<fieldset class="order">
+  <legend>Pick your toppings</legend>
+  <p class="key">Each number is that card's stop when you press Tab.</p>
+  <div class="menu">
+    <label class="tile" style="--i: 1"><input type="checkbox"> Basil</label>
+    <label class="tile" style="--i: 2"><input type="checkbox"> Olives</label>
+    <label class="tile" style="--i: 3"><input type="checkbox"> Onion</label>
+    <label class="tile" style="--i: 4"><input type="checkbox"> Chili</label>
+    <label class="tile" style="--i: 5"><input type="checkbox"> Ham</label>
+    <label class="tile pick"><input type="checkbox"> Truffle <small>Chef's pick</small></label>
+  </div>
+</fieldset>
