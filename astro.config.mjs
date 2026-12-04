@@ -9,8 +9,15 @@ export default defineConfig({
   base: '/css-sampler',
   trailingSlash: 'ignore',
   fonts: [
-    { provider: google, name: 'Geist', cssVariable: '--font-geist', weights: [400, 500, 600, 700], styles: ['normal'] },
-    { provider: google, name: 'Geist Mono', cssVariable: '--font-geist-mono', weights: [400, 600], styles: ['normal'] },
+    {
+      provider: google,
+      name: 'Commissioner',
+      cssVariable: '--font-commissioner',
+      weights: ['100 900'],
+      styles: ['normal'],
+      options: { experimental: { variableAxis: { FLAR: [[0, 100]], VOLM: [[0, 100]] } } },
+    },
+    { provider: google, name: 'Atkinson Hyperlegible Mono', cssVariable: '--font-atkinson-mono', weights: ['400 700'], styles: ['normal'] },
   ],
   markdown: {
     shikiConfig: {

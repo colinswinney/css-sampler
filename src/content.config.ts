@@ -55,7 +55,8 @@ const features = defineCollection({
     summary: z.string(),
     mdn: z.url(),
     supports: z.string(),
-    tags: z.array(z.string()),
+    // The home page filter writes each tag into a CSS attribute selector.
+    tags: z.array(z.string().regex(/^[a-z0-9-]+$/, 'Use lowercase words joined by hyphens.')),
     demos: z.array(demo).min(1),
     further: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
     related: z.array(z.string()).default([]),

@@ -1,18 +1,22 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import MadeWith from './MadeWith.astro';
 
 type Control = CollectionEntry<'features'>['data']['demos'][number]['controls'][number];
 
 interface Props {
   id: string;
   controls: Control[];
+  /** Label the first select for Show the CSS. Pass it to one demo per page, so the label is not repeated. */
+  annotateSelect?: boolean;
 }
 
-const { id, controls } = Astro.props;
+const { id, controls, annotateSelect = false } = Astro.props;
+const firstSelect = annotateSelect ? controls.findIndex((control) => control.type === 'select') : -1;
 ---
 
 {
-  controls.map((control) => {
+  controls.map((control, index) => {
     const inputId = `${id}${control.prop}`;
     if (control.type === 'color') {
       return (
@@ -42,14 +46,16 @@ const { id, controls } = Astro.props;
         </output>
       </div>
     ) : (
-      <div class="control">
-        <label for={inputId}>{control.label}</label>
-        <select id={inputId} data-prop={control.prop}>
-          {control.options.map((option) => (
-            <option selected={option === control.value}>{option}</option>
-          ))}
-        </select>
-      </div>
+      <MadeWith uses={index === firstSelect ? [{ feature: 'customizable-select', css: 'appearance: base-select' }] : []}>
+        <div class="control">
+          <label for={inputId}>{control.label}</label>
+          <select class="select" id={inputId} data-prop={control.prop}>
+            {control.options.map((option) => (
+              <option selected={option === control.value}>{option}</option>
+            ))}
+          </select>
+        </div>
+      </MadeWith>
     );
   })
 }

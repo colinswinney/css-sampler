@@ -15,15 +15,16 @@
     <span class="visually-hidden">Switch to light theme</span>
   </span>
 </button>
+{/* Inline, so the button shows in the page's first frame, which the page transition animates to. */}
+<script is:inline>
+  document.currentScript.previousElementSibling.hidden = false;
+</script>
 
 <script>
   import { toggleColorScheme } from '../scripts/color-scheme';
 
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
-  if (button) {
-    button.hidden = false;
-    button.addEventListener('click', toggleColorScheme);
-  }
+  button?.addEventListener('click', toggleColorScheme);
 </script>
 
 <style>

@@ -1,4 +1,6 @@
 ---
+import InspectNote from './InspectNote.astro';
+
 interface Props {
   chapters: { id: string; label: string; detail?: string }[];
 }
@@ -6,7 +8,7 @@ interface Props {
 const { chapters } = Astro.props;
 ---
 
-<nav class="chapters" aria-label="On this page" data-chapters>
+<nav class="chapters" aria-label="On this page" data-chapters data-made-with>
   <ol>
     {
       chapters.map((chapter) => (
@@ -26,6 +28,13 @@ const { chapters } = Astro.props;
       ))
     }
   </ol>
+  <InspectNote
+    uses={[
+      { feature: 'scroll-markers', css: 'scroll-target-group' },
+      { feature: 'container-scroll-state-queries', css: 'scroll-state(stuck)' },
+      { feature: 'scroll-driven-animations', css: 'animation-timeline' },
+    ]}
+  />
 </nav>
 
 <script>
@@ -63,7 +72,14 @@ const { chapters } = Astro.props;
   let crossed = sections[0]?.id ?? '';
   const lastId = sections.at(-1)?.id;
   const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  const update = () => setCurrent(lastId && atBottom() ? lastId : crossed);
+  // With scroll-target-group, the browser marks the link whose section is in view with :target-current.
+  // That state is visual only, so it is copied to aria-current, which also drives the styles.
+  const markers = CSS.supports('scroll-target-group', 'auto');
+  const update = () => {
+    const marked = markers ? links.find((link) => link.matches(':target-current')) : undefined;
+    if (marked) setCurrent(decodeURIComponent(marked.hash.slice(1)));
+    else setCurrent(lastId && atBottom() ? lastId : crossed);
+  };
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -74,15 +90,16 @@ const { chapters } = Astro.props;
     { rootMargin: '-40% 0px -59% 0px' },
   );
   sections.forEach((section) => observer.observe(section));
-  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   update();
 </script>
 
 <style>
-  /* Narrow screens: a sticky strip of chips under the page header. */
+  /* Narrow screens: a sticky strip of chips under the sticky page header. */
   .chapters {
+    container-type: scroll-state;
     position: sticky;
-    inset-block-start: 0;
+    inset-block-start: var(--header-stuck);
     z-index: 5;
     margin-block-end: 1rem;
     border-block-end: 1px solid var(--line);
@@ -91,6 +108,7 @@ const { chapters } = Astro.props;
   }
 
   ol {
+    scroll-target-group: auto;
     display: flex;
     gap: 0.25rem;
     margin: 0;
@@ -98,6 +116,18 @@ const { chapters } = Astro.props;
     overflow-x: auto;
     list-style: none;
     scrollbar-width: none;
+  }
+
+  /* Once the strip sticks, a shadow separates it from the content passing beneath. */
+  @container scroll-state(stuck: top) {
+    ol {
+      box-shadow: 0 0.5rem 1rem -0.75rem rgb(0 0 0 / 0.35);
+    }
+  }
+
+  .chapters > :global(.inspect-note) {
+    margin: 0;
+    padding: 0 var(--gutter) 0.4rem;
   }
 
   a {
@@ -138,6 +168,21 @@ const { chapters } = Astro.props;
       background: none;
       backdrop-filter: none;
       translate: 0 -50%;
+    }
+
+    /* With the note showing, the rail moves up by about half the note's height, so the two stay centered together and the note stays on screen. */
+    :global(:root[data-inspect]) .chapters {
+      translate: 0 calc(-50% - 3.25rem);
+    }
+
+    /* Out of flow, so the rail keeps its width and the progress line stays beside the ticks. */
+    .chapters > :global(.inspect-note) {
+      position: absolute;
+      inset-block-start: calc(100% + 0.5rem);
+      inset-inline-end: 0;
+      inline-size: 12rem;
+      padding: 0;
+      text-align: end;
     }
 
     ol {
@@ -218,6 +263,46 @@ const { chapters } = Astro.props;
     a[aria-current='true'] .title {
       opacity: 1;
       translate: none;
+    }
+  }
+
+  /* A reading-progress line that fills as the page scrolls. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .chapters::before {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: -1px;
+        block-size: 2px;
+        background: var(--accent);
+        transform-origin: 0 50%;
+        animation: reading-progress linear both;
+        animation-timeline: scroll(root);
+      }
+
+      @media (min-width: 64rem) {
+        .chapters::before {
+          inset-block: 1.25rem auto;
+          inset-inline: auto calc(100% + 0.35rem);
+          inline-size: 2px;
+          block-size: calc(100% - 2.5rem);
+          transform-origin: 50% 0;
+          animation-name: reading-progress-down;
+        }
+      }
+    }
+  }
+
+  @keyframes reading-progress {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes reading-progress-down {
+    from {
+      scale: 1 0;
     }
   }
 

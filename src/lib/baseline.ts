@@ -7,6 +7,8 @@ export interface BaselineInfo {
   level: BaselineLevel;
   label: string;
   since?: string;
+  /** ISO date the feature reached its current level, the same date `since` shows. */
+  date?: string;
   browsers: { name: string; version?: string }[];
 }
 
@@ -34,6 +36,7 @@ export function getBaseline(id: string): BaselineInfo {
     level,
     label: { limited: 'Limited availability', newly: 'Baseline: newly available', widely: 'Baseline: widely available' }[level],
     since: date ? formatter.format(new Date(date.replace(/^≤/, ''))) : undefined,
+    date: date?.replace(/^≤/, ''),
     browsers: BROWSERS.map(([key, name]) => ({ name, version: support[key] })),
   };
 }

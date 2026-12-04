@@ -1,0 +1,99 @@
+<button class="inspect-toggle button" type="button" aria-pressed="false" hidden>
+  <svg class="eye" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <path class="lid" d="M2 12C4.5 8 8 6 12 6s7.5 2 10 6"></path>
+    <path d="M2 12c2.5 4 6 6 10 6s7.5-2 10-6"></path>
+    <clipPath id="eye-opening">
+      <path class="opening" d="M2 12C4.5 8 8 6 12 6S19.5 8 22 12C19.5 16 16 18 12 18S4.5 16 2 12Z"></path>
+    </clipPath>
+    <circle class="pupil" cx="12" cy="12" r="2.75" clip-path="url(#eye-opening)"></circle>
+    <path class="lashes" d="M12 18v3M6.8 16.4l-1.5 2.2M17.2 16.4l1.5 2.2"></path>
+  </svg>
+  <span class="inspect-label">Show the CSS</span>
+</button>
+{/* Inline, so the button shows in the page's first frame, which the page transition animates to. */}
+<script is:inline>
+  {
+    const button = document.currentScript.previousElementSibling;
+    button.hidden = false;
+    button.setAttribute('aria-pressed', String(document.documentElement.hasAttribute('data-inspect')));
+  }
+</script>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.inspect-toggle');
+  const root = document.documentElement;
+  if (button) {
+    button.addEventListener('click', () => {
+      const on = !root.hasAttribute('data-inspect');
+      root.toggleAttribute('data-inspect', on);
+      button.setAttribute('aria-pressed', String(on));
+      try {
+        localStorage.setItem('inspect', on ? '1' : '0');
+      } catch {}
+    });
+  }
+</script>
+
+<style>
+  .inspect-toggle[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* The eye is closed while the CSS is hidden, and opens when the button is pressed. */
+  .eye {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .eye > * {
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+  }
+
+  .pupil {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  /* Closed: the upper lid folds down onto the lower one, and lashes show under it. */
+  .inspect-toggle[aria-pressed='false'] {
+    & .lid {
+      transform: scaleY(-1);
+    }
+
+    & .pupil {
+      transform: scaleY(0);
+    }
+  }
+
+  .inspect-toggle[aria-pressed='true'] .lashes {
+    opacity: 0;
+  }
+
+  /* The pupil shows only inside the opening, whose top edge closes exactly as the lid flips, so the lid sweeps over a round pupil. */
+  @supports (d: path('M0 0')) {
+    .inspect-toggle[aria-pressed='false'] {
+      & .opening {
+        d: path('M2 12C4.5 16 8 18 12 18S19.5 16 22 12C19.5 16 16 18 12 18S4.5 16 2 12Z');
+      }
+
+      & .pupil {
+        transform: none;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .eye > *,
+    .opening {
+      transition:
+        transform 0.25s cubic-bezier(0.65, 0, 0.35, 1),
+        d 0.25s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.15s ease;
+    }
+  }
+</style>

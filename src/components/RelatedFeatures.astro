@@ -35,7 +35,7 @@ const items = ids
   <ul>
     {
       items.map((item) => (
-        <li class:list={['item', { local: item.local }]}>
+        <li class:list={['item', 'is-clickable-card', { local: item.local }]}>
           <BaselineBadge id={item.id} compact />
           <h3>
             <a href={item.href}>
@@ -67,6 +67,10 @@ const items = ids
   </ul>
 </section>
 
+<script>
+  import '../scripts/clickable-card';
+</script>
+
 <style>
   .related {
     margin-block-start: 3rem;
@@ -97,7 +101,7 @@ const items = ids
     background: var(--surface);
   }
 
-  .item:hover {
+  .item[data-is-clickable-card]:hover {
     border-color: var(--control-line);
   }
 
@@ -106,7 +110,7 @@ const items = ids
     background: color-mix(in oklch, var(--accent) 6%, var(--surface));
   }
 
-  .local:hover {
+  .local[data-is-clickable-card]:hover {
     border-color: var(--accent);
   }
 
@@ -121,15 +125,8 @@ const items = ids
     font-size: 1em;
   }
 
-  /* The heading link covers the whole card. */
   h3 a {
     text-decoration: none;
-  }
-
-  h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
   }
 
   .item:has(a:focus-visible) {

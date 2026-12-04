@@ -1,4 +1,5 @@
 ---
+import type { BaselineLevel } from '../lib/baseline';
 import { Font } from 'astro:assets';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -7,11 +8,13 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description: string;
+  /** A feature page's Baseline level, which colors the rule under the header. */
+  status?: BaselineLevel;
 }
 
-const { title, description } = Astro.props;
+const { title, description, status } = Astro.props;
 const fullTitle = title ? `${title} · CSS Sampler` : 'CSS Sampler: CSS and HTML, shown off';
-const fonts = ['--font-geist', '--font-geist-mono'] as const;
+const fonts = ['--font-commissioner', '--font-atkinson-mono'] as const;
 ---
 
 <!doctype html>
@@ -31,6 +34,47 @@ const fonts = ['--font-geist', '--font-geist-mono'] as const;
         }
       } catch {}
     </script>
+    <script is:inline>
+      try {
+        document.documentElement.toggleAttribute('data-inspect', localStorage.getItem('inspect') === '1');
+      } catch {}
+    </script>
+    <script is:inline>
+      // A link to a section of another page, such as /#features, opens that page at the top, then scrolls down once the page transition ends.
+      // Given the fragment, the browser jumps there at load, at a time that depends on the network. So the link loads the page without it and leaves the fragment in session storage.
+      // Firefox has the Navigation API before pagereveal, and without pagereveal the fragment would never come back.
+      if (window.navigation && 'onpagereveal' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        navigation.addEventListener('navigate', (event) => {
+          const url = new URL(event.destination.url);
+          const hash = url.hash;
+          if (event.navigationType !== 'push' || !event.cancelable || event.downloadRequest !== null || event.formData) return;
+          if (url.origin !== location.origin || !hash || url.pathname === location.pathname) return;
+          // How far the sticky header has shrunk, so the next page can start with the same header.
+          const start = Math.max(0, -(document.querySelector('.site-header')?.getBoundingClientRect().top ?? 0));
+          try {
+            sessionStorage.setItem('scroll-to', JSON.stringify({ path: url.pathname, hash, start }));
+          } catch {
+            return;
+          }
+          event.preventDefault();
+          url.hash = '';
+          navigation.navigate(url.href);
+        });
+        // Only a pagereveal listener added in the head runs before the first frame.
+        addEventListener('pagereveal', (event) => {
+          let saved;
+          try {
+            saved = JSON.parse(sessionStorage.getItem('scroll-to'));
+            sessionStorage.removeItem('scroll-to');
+          } catch {}
+          if (!saved || saved.path !== location.pathname || location.hash) return;
+          scrollTo({ top: saved.start, behavior: 'instant' });
+          const scroll = () => location.replace(saved.hash);
+          if (event.viewTransition) event.viewTransition.finished.then(scroll, scroll);
+          else scroll();
+        });
+      }
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
@@ -38,7 +82,7 @@ const fonts = ['--font-geist', '--font-geist-mono'] as const;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header status={status} />
     <main id="main">
       <slot />
     </main>

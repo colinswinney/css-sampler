@@ -1,0 +1,19 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  uses: { feature: string; css: string }[];
+}
+
+const { uses } = Astro.props;
+---
+
+<p class="inspect-note">
+  uses {
+    uses.map(({ feature, css }, i) => (
+      <>
+        <a href={url(`/features/${feature}/`)}><code>{css}</code></a>{i < uses.length - 1 && ', '}
+      </>
+    ))
+  }
+</p>

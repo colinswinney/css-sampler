@@ -11,7 +11,7 @@ webFeature: container-scroll-state-queries
 summary: Style an element by the scroll state of its container. A query can ask whether a sticky element is stuck, whether a scroller has more content in a direction, which way it last scrolled, or whether a snap target is snapped. No scroll listeners and no script.
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container
 supports: "@container scroll-state(scrolled: none) or (not scroll-state(scrolled: none))"
-tags: [css, scroll, container-queries]
+tags: [css, scrolling, container-queries]
 demos:
   - slug: basics
     title: Stuck headings

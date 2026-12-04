@@ -12,9 +12,10 @@ interface Props {
   feature: string;
   demo: Demo;
   label: string;
+  annotateSelect?: boolean;
 }
 
-const { feature, demo, label } = Astro.props;
+const { feature, demo, label, annotateSelect = false } = Astro.props;
 const source = getDemoSource(feature, demo.slug);
 const id = `${feature}-${demo.slug}`;
 const src = url(`/demos/${feature}/${demo.slug}.html`);
@@ -43,7 +44,7 @@ const codepen = JSON.stringify({
   <div class="toolbar">
     <DemoScheme id={id} />
 
-    <DemoControls id={id} controls={demo.controls} />
+    <DemoControls id={id} controls={demo.controls} annotateSelect={annotateSelect} />
 
     {
       demo.loops && (

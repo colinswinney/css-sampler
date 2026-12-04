@@ -1,0 +1,20 @@
+---
+import InspectNote from './InspectNote.astro';
+
+interface Props {
+  uses: { feature: string; css: string }[];
+}
+
+const { uses } = Astro.props;
+---
+
+{
+  uses.length === 0 ? (
+    <slot />
+  ) : (
+    <div data-made-with>
+      <slot />
+      <InspectNote uses={uses} />
+    </div>
+  )
+}

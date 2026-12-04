@@ -61,7 +61,10 @@ const picks = features.flatMap((feature) =>
     function show(index) {
       specimens[current].hidden = true;
       const frame = specimens[index].querySelector('iframe');
-      if (frame.getAttribute('src') !== frame.dataset.src) frame.src = frame.dataset.src;
+      if ('blank' in frame.dataset) {
+        delete frame.dataset.blank;
+        frame.contentWindow.location.replace(frame.dataset.src);
+      } else if (frame.getAttribute('src') !== frame.dataset.src) frame.src = frame.dataset.src;
       specimens[index].hidden = false;
       current = index;
     }
@@ -73,7 +76,10 @@ const picks = features.flatMap((feature) =>
 
     const first = Math.floor(Math.random() * specimens.length);
     if (first !== current) {
-      specimens[0].querySelector('iframe').src = 'about:blank';
+      // Stops the first demo loading. location.replace() adds no history entry, so Back still leaves the page.
+      const frame = specimens[0].querySelector('iframe');
+      frame.contentWindow?.location.replace('about:blank');
+      frame.dataset.blank = '';
       show(first);
     }
     root.querySelector('[data-specimen-next]').addEventListener('click', () => {

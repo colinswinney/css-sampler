@@ -31,6 +31,26 @@
   --widely-tint: light-dark(#e7f4ea, #13271a);
 
   --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-size: 5rem;
+  --header-shrink: 1.5rem;
+  /* The height of the CSS note pinned under the header bar in inspect mode, measured by Header.astro. */
+  --header-note-size: 0px;
+  /* How much of the header stays on screen once it sticks: none when it does not stick, all of it when it cannot shrink. */
+  --header-stuck: 0px;
+}
+
+@media (min-height: 30rem) {
+  :root {
+    --header-stuck: calc(var(--header-size) + var(--header-note-size));
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
+    :root {
+      --header-stuck: calc(var(--header-size) - var(--header-shrink) + var(--header-note-size));
+    }
+  }
 }
 
 [data-status="limited"] { --status: var(--limited); --status-tint: var(--limited-tint); }
@@ -42,12 +62,12 @@
  * ---------------------------------------------------------------------- */
 
 :root {
-  --font-display: var(--font-geist), system-ui, sans-serif;
-  --font-body: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
-  --font-title: var(--font-mono);
-  --heading-weight: 600;
-  --heading-tracking: -0.03em;
+  --font-display: var(--font-commissioner), system-ui, sans-serif;
+  --font-body: var(--font-commissioner), system-ui, sans-serif;
+  --font-mono: var(--font-atkinson-mono), ui-monospace, Menlo, monospace;
+  --font-title: var(--font-display);
+  --heading-weight: 750;
+  --heading-tracking: -0.02em;
   --label-case: uppercase;
   --label-tracking: 0.08em;
   --label-font: var(--font-mono);
@@ -55,6 +75,8 @@
   /* Magenta sits far from all three status colors. 7:1 against the page in both themes. */
   --accent: light-dark(#9d174d, #f9a8d4);
   --focus: var(--accent);
+  /* Teal, so the inspect outline never reads as a Baseline status. */
+  --inspect: light-dark(#00707a, #5fd4dc);
 
   --border-width: 1px;
   --border-color: var(--line);
@@ -89,8 +111,19 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   accent-color: var(--accent);
-  /* Clears the sticky chapter strip on narrow feature pages, for anchor jumps and for focus moving by keyboard. */
-  scroll-padding-block-start: 4rem;
+  /* Clears the sticky header, for anchor jumps and for focus moving by keyboard. */
+  scroll-padding-block-start: calc(var(--header-stuck) + 1rem);
+}
+
+/* Narrow feature pages also have the sticky chapter strip under the header. */
+@media (max-width: 63.99rem) {
+  html:has(.chapters) {
+    scroll-padding-block-start: calc(var(--header-stuck) + 4rem);
+  }
+
+  html[data-inspect]:has(.chapters) {
+    scroll-padding-block-start: calc(var(--header-stuck) + 9rem);
+  }
 }
 
 /* Like the DevTools margin overlay: stripes outside the content column. */
@@ -105,6 +138,8 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-display);
+  /* Commissioner's flare and volume axes turn its plain text cut into a display cut with flared, high-contrast strokes. */
+  font-variation-settings: 'FLAR' 100, 'VOLM' 100;
   font-weight: var(--heading-weight);
   letter-spacing: var(--heading-tracking);
   line-height: 1.1;
@@ -178,7 +213,7 @@ pre:is(.astro-code, .shiki) {
   position: absolute;
   inset-block-start: 0.5rem;
   inset-inline-start: 0.5rem;
-  z-index: 10;
+  z-index: 30;
   padding: 0.5rem 1rem;
   border: 2px solid var(--control-line);
   border-radius: var(--radius-sm);
@@ -229,6 +264,130 @@ pre:is(.astro-code, .shiki) {
   background: var(--surface-2);
 }
 
+/* Browsers without customizable select keep their native control. */
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select {
+    min-inline-size: 9rem;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-sm);
+    corner-shape: var(--corner);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .select:hover {
+    background: var(--surface-2);
+  }
+
+  .select::picker-icon {
+    color: var(--accent);
+  }
+
+  .select::picker(select) {
+    max-block-size: min(20rem, 60dvh);
+    overflow-y: auto;
+    margin-block: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .select option {
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .select option:is(:hover, :focus-visible) {
+    background: var(--surface-2);
+  }
+
+  .select option:checked {
+    font-weight: 700;
+  }
+
+  .select option::checkmark {
+    color: var(--accent);
+  }
+}
+
+/* -------------------------------------------------------------------------
+ * Show the CSS: outlines parts of the site built with a feature from the site
+ * ---------------------------------------------------------------------- */
+
+.inspect-note {
+  display: none;
+}
+
+:root[data-inspect] {
+  & [data-made-with] {
+    outline: 2px dashed var(--inspect);
+    outline-offset: 6px;
+  }
+
+  & .inspect-note {
+    display: block;
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.8;
+    text-transform: none;
+  }
+
+  & .inspect-note a {
+    color: var(--ink);
+    text-decoration-color: var(--inspect);
+  }
+
+  & .inspect-note code {
+    padding: 0;
+    background: none;
+    font-size: 1em;
+    white-space: nowrap;
+  }
+}
+
+/* Page to page, the header stays put while the rest cross-fades. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* These header parts look the same on every page, so only the live new page shows. Chrome draws the old page's snapshot blurrier on high-density screens, and a cross-fade from it makes the logo look like it shifts. */
+  ::view-transition-old(site-wordmark),
+  ::view-transition-old(site-nav),
+  ::view-transition-old(site-inspect),
+  ::view-transition-old(site-theme) {
+    display: none;
+  }
+
+  ::view-transition-new(site-wordmark),
+  ::view-transition-new(site-nav),
+  ::view-transition-new(site-inspect),
+  ::view-transition-new(site-theme) {
+    animation: none;
+  }
+}
+
 .prose {
   max-inline-size: 68ch;
 }
@@ -254,9 +413,18 @@ pre:is(.astro-code, .shiki) {
     transition: translate 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .lift:hover,
+  .lift[data-is-clickable-card]:hover:not(:has([data-is-clickable-card-secondary]:hover)),
   .lift:focus-within {
     translate: 0 -3px;
     box-shadow: var(--shadow-hover);
+  }
+}
+
+/* A card that src/scripts/clickable-card.ts makes clickable, except while one of its own controls is hovered. */
+[data-is-clickable-card]:hover:not(:has([data-is-clickable-card-secondary]:hover)) {
+  cursor: pointer;
+
+  & [data-is-clickable-card-primary] {
+    text-decoration: underline;
   }
 }

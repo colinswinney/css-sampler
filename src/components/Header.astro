@@ -1,52 +1,230 @@
 ---
+import InspectToggle from './InspectToggle.astro';
+import InspectNote from './InspectNote.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import type { BaselineLevel } from '../lib/baseline';
 import { url } from '../lib/url';
+
+interface Props {
+  status?: BaselineLevel;
+}
+
+const { status } = Astro.props;
 ---
 
-<header class="site-header wrap">
-  <a class="wordmark" href={url('/')}>
-    <span class="wordmark-tile">CSS</span>
-    <span class="wordmark-text">Sampler</span>
-  </a>
-  <nav aria-label="Site">
-    <ul>
-      <li><a href={url('/#features')}>Features</a></li>
-    </ul>
-  </nav>
-  <ThemeToggle />
+<header class="site-header" data-status={status}>
+  <div class="bar wrap" data-made-with>
+    {/* Drawn from the fonts' outlines, so the logo looks the same in the first frame of every page, before the fonts load. */}
+    <a class="wordmark" href={url('/')}>
+      <svg viewBox="0 0 130.77 35.62" aria-hidden="true" focusable="false">
+        <polygon class="wordmark-tile" points="7.2,4.47 36,4.47 43.2,11.67 43.2,23.94 36,31.14 7.2,31.14 0,23.94 0,11.67" />
+        <path class="wordmark-tile-text" d="M12.31 22.45Q10.99 22.45 10.02 21.8Q9.04 21.14 8.52 19.96Q7.99 18.78 7.99 17.18Q7.99 15.6 8.53 14.42Q9.08 13.24 10.06 12.59Q11.05 11.93 12.36 11.93Q13.56 11.93 14.51 12.55Q15.46 13.18 15.94 14.3L14.38 14.88Q14.11 14.21 13.59 13.86Q13.08 13.5 12.39 13.5Q11.7 13.5 11.14 13.93Q10.57 14.36 10.24 15.18Q9.9 16 9.9 17.18Q9.9 18.38 10.24 19.21Q10.58 20.03 11.16 20.45Q11.74 20.88 12.44 20.88Q12.85 20.88 13.24 20.73Q13.62 20.59 13.94 20.28Q14.26 19.97 14.46 19.51L15.99 20.08Q15.47 21.2 14.52 21.83Q13.57 22.45 12.31 22.45ZM21.63 22.45Q20.71 22.45 19.89 22.16Q19.07 21.88 18.47 21.32Q17.87 20.77 17.58 19.95L19.37 19.3Q19.51 19.8 19.86 20.15Q20.2 20.5 20.67 20.68Q21.15 20.87 21.67 20.87Q22.18 20.87 22.62 20.71Q23.07 20.54 23.36 20.21Q23.65 19.88 23.65 19.39Q23.65 18.84 23.21 18.51Q22.78 18.18 21.74 17.96L20.71 17.73Q19.87 17.55 19.21 17.21Q18.55 16.86 18.19 16.29Q17.82 15.72 17.82 14.89Q17.82 14 18.35 13.33Q18.88 12.67 19.76 12.3Q20.63 11.93 21.69 11.93Q22.42 11.93 23.13 12.14Q23.84 12.35 24.42 12.81Q25 13.27 25.31 14L23.53 14.66Q23.37 14.29 23.06 14.03Q22.76 13.78 22.37 13.64Q21.99 13.51 21.57 13.51Q21.08 13.51 20.67 13.66Q20.26 13.81 20.02 14.1Q19.78 14.39 19.78 14.82Q19.78 15.29 20.15 15.59Q20.52 15.88 21.13 16.02L22.29 16.29Q23.27 16.5 24.02 16.84Q24.76 17.17 25.19 17.74Q25.61 18.3 25.61 19.2Q25.61 20.19 25.06 20.92Q24.5 21.65 23.6 22.05Q22.7 22.45 21.63 22.45ZM31.24 22.45Q30.31 22.45 29.5 22.16Q28.68 21.88 28.08 21.32Q27.47 20.77 27.18 19.95L28.98 19.3Q29.12 19.8 29.46 20.15Q29.81 20.5 30.28 20.68Q30.75 20.87 31.28 20.87Q31.78 20.87 32.23 20.71Q32.68 20.54 32.97 20.21Q33.25 19.88 33.25 19.39Q33.25 18.84 32.82 18.51Q32.38 18.18 31.35 17.96L30.32 17.73Q29.47 17.55 28.82 17.21Q28.16 16.86 27.79 16.29Q27.42 15.72 27.42 14.89Q27.42 14 27.96 13.33Q28.49 12.67 29.36 12.3Q30.24 11.93 31.3 11.93Q32.03 11.93 32.74 12.14Q33.45 12.35 34.03 12.81Q34.6 13.27 34.92 14L33.13 14.66Q32.97 14.29 32.67 14.03Q32.36 13.78 31.98 13.64Q31.59 13.51 31.17 13.51Q30.68 13.51 30.28 13.66Q29.87 13.81 29.63 14.1Q29.38 14.39 29.38 14.82Q29.38 15.29 29.76 15.59Q30.13 15.88 30.74 16.02L31.89 16.29Q32.88 16.5 33.62 16.84Q34.37 17.17 34.79 17.74Q35.21 18.3 35.21 19.2Q35.21 20.19 34.66 20.92Q34.11 21.65 33.21 22.05Q32.3 22.45 31.24 22.45Z" />
+        <path class="wordmark-text" d="M56.8 26.3Q56.26 26.3 55.36 26.19Q54.47 26.08 53.44 25.9Q52.4 25.72 51.44 25.53L51.71 21.93Q52.83 22.26 53.87 22.53Q54.91 22.8 55.68 22.96Q56.45 23.12 56.75 23.12Q57.29 23.09 57.72 22.93Q58.15 22.77 58.4 22.45Q58.66 22.13 58.66 21.61Q58.66 21.07 58.28 20.72Q57.9 20.36 57.21 20.1Q56.52 19.83 55.57 19.56Q54.19 19.17 53.21 18.63Q52.22 18.08 51.7 17.21Q51.18 16.33 51.18 14.96Q51.18 13.57 51.78 12.51Q52.38 11.46 53.6 10.87Q54.83 10.28 56.71 10.28Q57.16 10.28 57.81 10.36Q58.46 10.44 59.21 10.57Q59.95 10.7 60.67 10.84Q61.39 10.98 61.97 11.1L61.69 14.69Q60.72 14.37 59.77 14.1Q58.83 13.84 58.13 13.67Q57.44 13.51 57.23 13.51Q56.72 13.54 56.31 13.69Q55.9 13.84 55.65 14.14Q55.4 14.44 55.4 14.93Q55.4 15.4 55.68 15.72Q55.95 16.04 56.52 16.29Q57.09 16.53 57.98 16.8Q59.82 17.33 60.89 17.93Q61.96 18.53 62.41 19.38Q62.86 20.24 62.86 21.53Q62.86 22.99 62.23 24.06Q61.6 25.13 60.26 25.71Q58.92 26.3 56.8 26.3ZM66.69 26.27Q65.75 26.27 65.07 25.87Q64.39 25.48 64.03 24.77Q63.66 24.07 63.66 23.14Q63.66 22.22 63.99 21.6Q64.32 20.97 64.84 20.59Q65.36 20.2 65.96 20Q66.55 19.8 67.09 19.71L70.04 19.22Q70.06 18.73 69.81 18.43Q69.57 18.13 69.12 18Q68.68 17.86 68.1 17.86Q67.99 17.86 67.57 17.96Q67.16 18.06 66.58 18.22Q66.01 18.38 65.4 18.55Q64.79 18.73 64.29 18.88L64.15 15.63Q64.54 15.55 65.24 15.42Q65.94 15.3 66.71 15.18Q67.48 15.06 68.11 14.98Q68.73 14.9 68.98 14.9Q70.31 14.9 71.31 15.3Q72.31 15.7 72.87 16.56Q73.43 17.42 73.43 18.8Q73.43 19.34 73.39 20.09Q73.35 20.85 73.35 21.43V22.31Q73.51 23.16 73.68 24.07Q73.85 24.98 74.04 26H70.61L70.23 24.64H69.99Q69.4 25.1 68.78 25.47Q68.16 25.83 67.61 26.05Q67.06 26.27 66.69 26.27ZM68.21 23.49Q68.33 23.49 68.63 23.34Q68.93 23.19 69.29 22.95Q69.65 22.71 69.94 22.45V20.63Q69.82 20.73 69.65 20.81Q69.48 20.89 69.15 20.98Q68.83 21.07 68.26 21.2Q67.93 21.27 67.68 21.43Q67.43 21.6 67.28 21.85Q67.14 22.11 67.14 22.46Q67.14 23.02 67.47 23.25Q67.8 23.49 68.21 23.49ZM75.16 26Q75.23 24.84 75.3 23.77Q75.37 22.7 75.45 21.35V19.84Q75.33 18.69 75.2 17.54Q75.08 16.4 74.94 15.21L78.45 15.03L78.64 16.73H78.94Q79.52 16.27 80.16 15.84Q80.79 15.42 81.37 15.16Q81.96 14.9 82.4 14.9Q83.52 14.9 84.25 15.49Q84.98 16.08 85.26 17.29L85.54 17.32Q85.62 17.63 85.65 17.98Q85.69 18.33 85.69 18.73Q85.69 19.43 85.65 20.1Q85.61 20.77 85.61 21.35Q85.7 22.68 85.77 23.77Q85.85 24.85 85.92 26H81.73Q81.8 24.85 81.86 23.8Q81.91 22.74 81.98 21.55V20.32Q81.98 19.24 81.73 18.72Q81.47 18.19 80.82 18.19Q80.65 18.19 80.35 18.36Q80.06 18.52 79.72 18.78Q79.38 19.04 79.08 19.35V21.55Q79.16 22.74 79.23 23.8Q79.3 24.85 79.37 26ZM88.23 26Q88.3 24.85 88.36 23.8Q88.41 22.74 88.48 21.55V20.32Q88.48 19.24 88.22 18.72Q87.97 18.19 87.32 18.19Q87.15 18.19 86.85 18.36Q86.55 18.52 86.2 18.78Q85.86 19.04 85.56 19.35L85.03 16.79H85.36Q85.96 16.3 86.61 15.87Q87.25 15.43 87.85 15.16Q88.45 14.9 88.9 14.9Q90.47 14.9 91.33 15.85Q92.19 16.81 92.19 18.73Q92.19 19.43 92.15 20.1Q92.1 20.77 92.1 21.35Q92.2 22.68 92.27 23.77Q92.35 24.86 92.42 26ZM93.88 30.25Q93.95 29.09 94.02 27.97Q94.1 26.84 94.18 25.5V19.84Q94.06 18.7 93.93 17.55Q93.8 16.4 93.67 15.21L97.3 15.03L97.48 16.51H97.77Q98.27 16.06 98.83 15.69Q99.38 15.33 99.9 15.11Q100.41 14.9 100.81 14.9Q102.23 14.9 103.19 15.65Q104.14 16.41 104.62 17.7Q105.1 18.99 105.1 20.59Q105.1 22.09 104.65 23.4Q104.19 24.7 103.25 25.5Q102.3 26.3 100.84 26.3Q100.47 26.3 100.03 26.15Q99.59 26 99.08 25.71Q98.57 25.41 98.01 24.96H97.8V25.7Q97.91 26.9 98 27.95Q98.08 29 98.18 30.15ZM99.43 23.24Q100.08 23.21 100.52 22.83Q100.95 22.46 101.17 21.88Q101.39 21.29 101.39 20.62Q101.39 19.91 101.16 19.33Q100.93 18.75 100.49 18.4Q100.05 18.04 99.42 18.01Q99.19 18.03 98.91 18.14Q98.63 18.24 98.34 18.41Q98.05 18.59 97.8 18.82V22.24Q98.02 22.5 98.3 22.71Q98.59 22.93 98.88 23.07Q99.17 23.21 99.43 23.24ZM106.32 26Q106.4 24.84 106.47 23.77Q106.54 22.7 106.62 21.35V15.35Q106.48 14.03 106.33 12.77Q106.19 11.5 106.04 10.21L110.63 9.83Q110.55 11.09 110.46 12.46Q110.36 13.84 110.24 15.35V21.35Q110.34 22.7 110.4 23.77Q110.47 24.84 110.54 26ZM117.8 26.3Q115.67 26.3 114.33 25.57Q112.99 24.83 112.35 23.54Q111.72 22.25 111.72 20.58Q111.72 18.91 112.31 17.63Q112.9 16.35 114.07 15.62Q115.25 14.9 117.02 14.9Q118.52 14.9 119.59 15.42Q120.66 15.94 121.22 17.01Q121.79 18.08 121.79 19.72Q121.79 20.17 121.77 20.5Q121.75 20.84 121.7 21.18L118.6 20.06Q118.62 19.92 118.62 19.79Q118.62 19.66 118.62 19.53Q118.62 18.54 118.17 17.97Q117.71 17.4 117.05 17.36Q116.53 17.41 116.11 17.76Q115.7 18.11 115.46 18.72Q115.22 19.34 115.22 20.17V20.63Q115.22 21.49 115.54 22.1Q115.85 22.7 116.53 23.01Q117.2 23.33 118.25 23.33Q118.49 23.33 119.02 23.23Q119.55 23.12 120.21 22.96Q120.87 22.79 121.5 22.62L121.62 25.65Q121.08 25.81 120.36 25.96Q119.64 26.11 118.95 26.2Q118.26 26.3 117.8 26.3ZM113.11 21.18V19.44L119.59 19.28L121.7 19.74V21.18ZM123.07 26Q123.14 24.84 123.21 23.77Q123.28 22.7 123.36 21.35V19.84Q123.24 18.69 123.11 17.55Q122.98 16.4 122.85 15.21L126.35 15.03L126.54 16.81H126.83Q127.52 16.1 128.06 15.68Q128.6 15.26 129.01 15.08Q129.42 14.9 129.73 14.9Q129.91 14.9 130.25 14.95Q130.59 15.01 130.86 15.09L130.55 18.89Q129.96 18.74 129.55 18.65Q129.14 18.55 129.03 18.55Q128.9 18.55 128.68 18.63Q128.47 18.7 128.19 18.86Q127.92 19.01 127.61 19.25Q127.31 19.48 126.99 19.8V21.55Q127.07 22.74 127.14 23.8Q127.21 24.85 127.28 26Z" />
+      </svg>
+      <span class="visually-hidden">CSS Sampler</span>
+    </a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href={url('/#features')}>Features</a></li>
+      </ul>
+    </nav>
+    <InspectToggle />
+    <ThemeToggle />
+  </div>
+  <div class="header-note wrap">
+    <InspectNote
+      uses={[
+        { feature: 'light-dark', css: 'light-dark()' },
+        { feature: 'contrast-color', css: 'contrast-color()' },
+        { feature: 'view-transitions', css: '@view-transition' },
+        { feature: 'scroll-driven-animations', css: 'animation-range' },
+      ]}
+    />
+  </div>
 </header>
+
+<script>
+  // The note wraps to more lines on narrow screens, and CSS can't pass that height to the chapter strip's sticky offset or the scroll padding.
+  const note = document.querySelector<HTMLElement>('.header-note');
+  if (note) {
+    new ResizeObserver(([entry]) => {
+      document.documentElement.style.setProperty('--header-note-size', `${entry.borderBoxSize[0].blockSize}px`);
+    }).observe(note);
+  }
+</script>
 
 <style>
   .site-header {
+    view-transition-name: site-header;
+    position: relative;
+    z-index: 20;
+  }
+
+  /* Short viewports, such as phones in landscape or 400% zoom, keep the header in the page flow. */
+  @media (min-height: 30rem) {
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+    }
+  }
+
+  /* The background matches the body's content column, so the striped margins stay visible. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    inline-size: min(100%, 100% - 2 * var(--gutter) + 2.5rem, 77rem);
+    background: var(--page-bg);
+    translate: -50% 0;
+  }
+
+  /* The rule stays under the header while it sticks, in the feature's Baseline color, and separates it from the content scrolling beneath. */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--hero-rule);
+    background: var(--status, var(--accent));
+  }
+
+  /* Each part moves and scales on its own between pages, so a shrunk logo grows back instead of fading between two sizes. */
+  .wordmark {
+    view-transition-name: site-wordmark;
+  }
+
+  nav {
+    view-transition-name: site-nav;
+  }
+
+  .bar > :global(.inspect-toggle) {
+    view-transition-name: site-inspect;
+  }
+
+  .bar > :global(.theme-toggle) {
+    view-transition-name: site-theme;
+  }
+
+  .bar > :global(:is(.inspect-toggle, .theme-toggle)) {
+    flex-shrink: 0;
+  }
+
+  .bar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1rem;
-    padding-block: 1rem;
+    gap: 1rem;
+    block-size: var(--header-size);
+  }
+
+  /* The header keeps its full height in the page, so nothing below it moves. Its top scrolls away, and the contents move down and shrink to stay centered in what is left. */
+  @supports (animation-timeline: scroll()) {
+    @media (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
+      .site-header {
+        inset-block-start: calc(-1 * var(--header-shrink));
+      }
+
+      .site-header::after,
+      .bar > :global(*) {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 var(--header-shrink);
+      }
+
+      .site-header::after {
+        animation-name: header-shadow;
+      }
+
+      .bar > :global(*) {
+        animation-name: header-settle;
+      }
+
+      .wordmark {
+        transform-origin: 0 50%;
+        animation-name: header-settle, wordmark-shrink;
+      }
+    }
+  }
+
+  @keyframes header-shadow {
+    to {
+      box-shadow: 0 0.6rem 1rem -0.8rem rgb(0 0 0 / 0.3);
+    }
+  }
+
+  @keyframes header-settle {
+    to {
+      translate: 0 calc(var(--header-shrink) / 2);
+    }
+  }
+
+  @keyframes wordmark-shrink {
+    to {
+      scale: 0.85;
+    }
+  }
+
+  /* Inside the bar, so the outline stays within the header instead of crossing the content below it. */
+  :global(:root[data-inspect]) .bar {
+    outline-offset: -3px;
   }
 
   .wordmark {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
+    display: block;
     margin-inline-end: auto;
-    font-family: var(--font-display);
     font-size: 1.35rem;
-    font-weight: var(--heading-weight);
-    letter-spacing: var(--heading-tracking);
     text-decoration: none;
   }
 
+  .wordmark svg {
+    display: block;
+    inline-size: 6.054em;
+    block-size: auto;
+  }
+
   .wordmark-tile {
-    padding: 0.05rem 0.45rem;
-    border-radius: 0.45rem;
-    corner-shape: bevel;
-    background: var(--accent);
-    color: var(--paper);
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0;
+    fill: var(--accent);
+  }
+
+  .wordmark-tile-text {
+    fill: var(--paper);
+  }
+
+  .wordmark-text {
+    fill: currentColor;
+  }
+
+  /* The tile's text takes whichever of black or white contrasts more with the accent, in either theme. */
+  @supports (color: contrast-color(red)) {
+    .wordmark-tile-text {
+      fill: contrast-color(var(--accent));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .wordmark-tile {
+      fill: currentColor;
+    }
+
+    .wordmark-tile-text {
+      fill: Canvas;
+    }
+  }
+
+  .header-note {
+    display: none;
+  }
+
+  /* Inside the sticky header, so the note stays on screen as the page scrolls. */
+  :global(:root[data-inspect]) .header-note {
+    display: block;
+    padding-block-end: 0.5rem;
+  }
+
+  .header-note :global(.inspect-note) {
+    margin: 0;
   }
 
   nav ul {
@@ -57,14 +235,53 @@ import { url } from '../lib/url';
     list-style: none;
   }
 
+  /* As tall as the buttons, so it sits on a whole pixel like them, and the text doesn't jump when the page transition hands over to the live page. */
   nav a {
-    display: inline-block;
-    padding-block: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
     font-weight: 500;
     text-decoration: none;
   }
 
   nav a:hover {
     text-decoration: underline;
+  }
+
+  /* On phones the header stays on one row, so its stuck height is known. The inspect button keeps its words for screen readers. */
+  @media (max-width: 40rem) {
+    .bar {
+      gap: 0.5rem;
+    }
+
+    .wordmark {
+      font-size: 1.15rem;
+    }
+
+    .bar :global(.inspect-toggle) {
+      padding-inline: 0;
+      inline-size: 2.75rem;
+      justify-content: center;
+    }
+
+    .bar :global(.inspect-label) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Room for 44px buttons at 320px, even with a scrollbar that takes width. */
+  @media (max-width: 22.5rem) {
+    .bar {
+      gap: 0.375rem;
+    }
+
+    .wordmark {
+      font-size: 1rem;
+    }
   }
 </style>
