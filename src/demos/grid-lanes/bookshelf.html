@@ -1,0 +1,86 @@
+<style>
+  :root {
+    --tolerance: normal;
+    --shelves: 3;
+  }
+
+  .case {
+    inline-size: min(100%, 26rem);
+    padding: 0.6rem 0.6rem 0;
+    border: 0.4rem solid light-dark(#5b3a1e, #8a6a4a);
+    border-radius: 0.4rem;
+    background: light-dark(#fbf6ec, #2d2e36);
+  }
+
+  .books {
+    --track: 7.25rem;
+    --board: 0.9rem;
+
+    margin: 0;
+    padding: 0 0 var(--board);
+    list-style: none;
+    /* Without grid lanes, the books fill each shelf from the left and wrap to the next. */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    row-gap: var(--board);
+    column-gap: 2px;
+    /* Brick style: row lanes, so each book goes onto the shelf with the most room left. */
+    display: grid-lanes;
+    grid-template-rows: repeat(var(--shelves), var(--track));
+    fit-tolerance: var(--tolerance);
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 var(--track),
+      light-dark(#8a5a2e, #6d5136) var(--track) calc(var(--track) + var(--board))
+    );
+  }
+
+  .book {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    inline-size: calc(var(--w) * 1rem);
+    block-size: calc(var(--h) * 1rem);
+    /* The margin makes every book as tall as a shelf, so the flex fallback's lines line up with the boards too. */
+    margin-block-start: calc(var(--track) - var(--h) * 1rem);
+    padding-block: 0.35rem;
+    border-radius: 0.2rem 0.2rem 0 0;
+    background: var(--c);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .book b {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .book span {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+  }
+
+  .light {
+    color: #1d1e24;
+  }
+</style>
+
+<div class="case">
+  <ol class="books" role="list" aria-label="Books in HTML order">
+    <li class="book" style="--w: 3.2; --h: 6; --c: #23395b"><b aria-hidden="true">1</b><span>Emma</span></li>
+    <li class="book" style="--w: 1.9; --h: 6.8; --c: #6b1f2a"><b aria-hidden="true">2</b><span>Dracula</span></li>
+    <li class="book light" style="--w: 1.9; --h: 6.4; --c: #e9c46a"><b aria-hidden="true">3</b><span>Walden</span></li>
+    <li class="book" style="--w: 3; --h: 5.8; --c: #1f4d3a"><b aria-hidden="true">4</b><span>Hamlet</span></li>
+    <li class="book" style="--w: 2; --h: 7; --c: #3b2c5e"><b aria-hidden="true">5</b><span>Ulysses</span></li>
+    <li class="book light" style="--w: 1.9; --h: 6.2; --c: #a8dadc"><b aria-hidden="true">6</b><span>Candide</span></li>
+    <li class="book" style="--w: 2.8; --h: 6.6; --c: #5a3a1a"><b aria-hidden="true">7</b><span>Beowulf</span></li>
+    <li class="book" style="--w: 2.5; --h: 5.6; --c: #7a1f5c"><b aria-hidden="true">8</b><span>Macbeth</span></li>
+    <li class="book light" style="--w: 2; --h: 6.9; --c: #f4a261"><b aria-hidden="true">9</b><span>Ivanhoe</span></li>
+    <li class="book" style="--w: 1.7; --h: 6.3; --c: #264653"><b aria-hidden="true">10</b><span>Odyssey</span></li>
+    <li class="book" style="--w: 1.9; --h: 6.7; --c: #8d2f23"><b aria-hidden="true">11</b><span>Rob Roy</span></li>
+    <li class="book light" style="--w: 1.7; --h: 6.5; --c: #cdb4db"><b aria-hidden="true">12</b><span>Persuasion</span></li>
+  </ol>
+</div>

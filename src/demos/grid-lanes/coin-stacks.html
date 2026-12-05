@@ -1,0 +1,75 @@
+<style>
+  :root {
+    --stacks: 4;
+    --direction: ltr;
+  }
+
+  .jar {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    inline-size: min(100%, 26rem);
+  }
+
+  .jar p {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .coins {
+    margin: 0;
+    padding: 0.5rem 0.5rem 0;
+    list-style: none;
+    display: grid;
+    display: grid-lanes;
+    grid-template-columns: repeat(var(--stacks), minmax(0, 3.25rem));
+    justify-content: center;
+    gap: 0.2rem 0.5rem;
+    /* At the default 1em tolerance, stacks less than 16px apart tie, and here that makes the coins just take turns. */
+    fit-tolerance: 0;
+    direction: var(--direction);
+    /* Flipped upside down, the lanes grow up from the table like real stacks. Each coin flips back so its value reads the right way up. */
+    scale: 1 -1;
+    border-block-start: 0.4rem solid light-dark(#45464f, #c9c7c0);
+  }
+
+  .coin {
+    display: grid;
+    place-items: center;
+    block-size: calc(var(--t) * 1rem);
+    scale: 1 -1;
+    border: 2px solid light-dark(#5c4300, #f6d77a);
+    border-radius: 50% / 40%;
+    background: light-dark(#f6d77a, #4a3b00);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .coin.silver {
+    border-color: light-dark(#45464f, #d9dbe0);
+    background: light-dark(#e3e5ea, #3a3d47);
+  }
+</style>
+
+<div class="jar">
+  <p id="coins-title">Each number is the order a coin dropped in</p>
+  <ol class="coins" role="list" aria-labelledby="coins-title">
+    <li class="coin" style="--t: 2.25">1</li>
+    <li class="coin silver" style="--t: 1.25">2</li>
+    <li class="coin silver" style="--t: 1.5">3</li>
+    <li class="coin" style="--t: 1.75">4</li>
+    <li class="coin silver" style="--t: 1.25">5</li>
+    <li class="coin" style="--t: 2.25">6</li>
+    <li class="coin silver" style="--t: 1.5">7</li>
+    <li class="coin silver" style="--t: 1.25">8</li>
+    <li class="coin" style="--t: 1.75">9</li>
+    <li class="coin silver" style="--t: 1.25">10</li>
+    <li class="coin" style="--t: 2.25">11</li>
+    <li class="coin silver" style="--t: 1.5">12</li>
+    <li class="coin" style="--t: 1.75">13</li>
+    <li class="coin silver" style="--t: 1.25">14</li>
+    <li class="coin silver" style="--t: 1.5">15</li>
+    <li class="coin" style="--t: 2.25">16</li>
+  </ol>
+</div>
