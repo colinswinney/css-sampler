@@ -8,12 +8,18 @@ const { id, condition } = Astro.props;
 const checkId = `support-${id}`;
 // @supports can't detect some features, such as style queries, so a condition may also be a full at-rule prelude.
 const rule = condition.startsWith('@') ? condition : `@supports ${condition}`;
-const css = `${rule} { #${checkId} .yes { display: inline; } #${checkId} .no { display: none; } }`;
+const css = `${rule} { #${checkId} .yes { display: flex; } #${checkId} .no { display: none; } }`;
 ---
 
 <p class="support-check" id={checkId}>
-  <span class="yes">✓ Your browser supports this. You are seeing the real thing.</span>
-  <span class="no">✗ Your browser does not support this yet. The demos show the fallback.</span>
+  <span class="yes">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path d="M6.75 12.5l3.5 3.5 7-7.5" /></svg>
+    Your browser supports this. You are seeing the real thing.
+  </span>
+  <span class="no">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path d="M8 8l8 8M16 8l-8 8" /></svg>
+    Your browser does not support this yet. The demos show the fallback.
+  </span>
 </p>
 <style is:inline set:html={css}></style>
 
@@ -25,7 +31,48 @@ const css = `${rule} { #${checkId} .yes { display: inline; } #${checkId} .no { d
     container-type: scroll-state;
   }
 
+  .yes,
+  .no {
+    display: flex;
+    align-items: start;
+    gap: 0.5em;
+  }
+
   .yes {
     display: none;
+    --tone: light-dark(#1b7a36, #4cc46c);
+  }
+
+  .no {
+    --tone: light-dark(#b3261e, #ff8a80);
+  }
+
+  .icon {
+    flex: none;
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  .icon circle {
+    fill: var(--tone);
+  }
+
+  .icon path {
+    fill: none;
+    stroke: light-dark(#ffffff, #141519);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Forced colors leave SVG fill and stroke alone, so the icon would keep colors that may vanish on the user's background. */
+  @media (forced-colors: active) {
+    .icon circle {
+      fill: CanvasText;
+    }
+
+    .icon path {
+      stroke: Canvas;
+    }
   }
 </style>
