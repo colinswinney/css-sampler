@@ -80,7 +80,7 @@ const fonts = ['--font-commissioner', '--font-atkinson-mono'] as const;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
-    {fonts.map((cssVariable) => <Font cssVariable={cssVariable} />)}
+    {fonts.map((cssVariable) => <Font cssVariable={cssVariable} preload />)}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
