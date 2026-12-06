@@ -1,0 +1,141 @@
+<style>
+  :root {
+    --distance: 75;
+  }
+
+  @counter-style beeps {
+    system: fixed 0;
+    symbols: "no beeps" "slow beeps" "fast beeps" "one long tone";
+  }
+
+  .park {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .road {
+    position: relative;
+    block-size: 4.5rem;
+    border-block-end: 3px solid light-dark(#45464f, #c9c7c0);
+  }
+
+  .wall {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: repeating-linear-gradient(-45deg, light-dark(#1d1e24, #f4f2ec) 0 3px, transparent 0 8px);
+  }
+
+  /* 200cm of road fills the space the car can travel. */
+  .car {
+    position: absolute;
+    inset-block-end: 0.35rem;
+    inset-inline-start: calc((1 - var(--distance) / 200) * (100% - 7rem));
+    inline-size: 6rem;
+    block-size: 2.4rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.2rem 1.6rem 0.4rem 0.4rem;
+    background: #d6246e;
+  }
+
+  .car::before,
+  .car::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -0.7rem;
+    inline-size: 1.3rem;
+    aspect-ratio: 1;
+    border: 4px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .car::before { inset-inline-start: 0.6rem; }
+  .car::after { inset-inline-end: 0.6rem; }
+
+  .screen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem 1.5rem;
+  }
+
+  .bars {
+    display: flex;
+    align-items: end;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bars li {
+    --on: 0;
+    inline-size: 1.25rem;
+    block-size: calc(0.75rem + var(--n) * 0.6rem);
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.3rem;
+    background: color-mix(in oklch, var(--tone) calc(var(--on) * 100%), transparent);
+  }
+
+  .bars li:nth-child(1) { --n: 1; --tone: #2f9e44; }
+  .bars li:nth-child(2) { --n: 2; --tone: #a6c72a; }
+  .bars li:nth-child(3) { --n: 3; --tone: #f08c00; }
+  .bars li:nth-child(4) { --n: 4; --tone: #e03131; }
+
+  .status {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    counter-reset: cm var(--distance);
+  }
+
+  .status .cm::after {
+    content: counter(cm) " cm";
+    font-weight: 800;
+  }
+
+  .status .beep::after {
+    content: "–";
+    font-weight: 800;
+  }
+
+  /* Each range runs from far to near, so start is bigger than end. Bar n lights between 180 - 30n and 150 - 30n. */
+  @supports (width: calc(progress(1px, 0px, 2px) * 1px)) {
+    .bars li {
+      --on: progress(var(--distance), 180 - 30 * var(--n), 150 - 30 * var(--n));
+    }
+
+    .status {
+      counter-reset: cm var(--distance) beep round(up, progress(var(--distance), 150, 30) * 3, 1);
+    }
+
+    .status .beep::after {
+      content: counter(beep, beeps);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .car {
+      transition: inset-inline-start 0.25s ease;
+    }
+  }
+</style>
+
+<figure class="park">
+  <div class="road" aria-hidden="true">
+    <div class="car"></div>
+    <div class="wall"></div>
+  </div>
+  <figcaption class="screen">
+    <ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    <p class="status">Gap to the wall: <span class="cm"></span><br>Sensor: <span class="beep"></span></p>
+  </figcaption>
+</figure>

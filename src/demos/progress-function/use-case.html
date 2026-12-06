@@ -1,0 +1,84 @@
+<style>
+  :root {
+    --width: 70%;
+    --full-at: 36rem;
+  }
+
+  .page {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 44rem);
+  }
+
+  .column {
+    container-type: inline-size;
+    inline-size: var(--width);
+    min-inline-size: 15rem;
+    max-inline-size: 100%;
+    border: 2px dashed light-dark(#45464f, #c9c7c0);
+    border-radius: 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+    border-radius: 0.85rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    font-size: clamp(1.25rem, 8.333cqi - 0.25rem, 2.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  .readout {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    color: light-dark(#45464f, #c9c7c0);
+    font-family: ui-monospace, monospace;
+    font-size: 0.9rem;
+  }
+
+  .readout::after {
+    content: "–";
+  }
+
+  /* 1.25rem at a column of 18rem, growing to 2.75rem when the column reaches --full-at. */
+  @supports (width: calc(progress(1px, 0px, 2px) * 1px)) {
+    .column > * {
+      --grow: progress(100cqi, 18rem, var(--full-at));
+    }
+
+    .card {
+      padding: calc(1rem + 0.75rem * var(--grow));
+    }
+
+    .card h2 {
+      font-size: calc(1.25rem + 1.5rem * var(--grow));
+    }
+
+    .readout {
+      counter-reset: grow round(var(--grow) * 100);
+    }
+
+    .readout::after {
+      content: counter(grow) "%";
+    }
+  }
+</style>
+
+<div class="page">
+  <div class="column">
+    <article class="card">
+      <h2>Slow-roasted tomatoes with garlic and thyme</h2>
+      <p>Roast them low for three hours. They keep for a week in olive oil, and they make any sandwich better.</p>
+    </article>
+    <p class="readout">How far the heading has grown: </p>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<style>
+  :root {
+    --light: 0;
+    --strength: 1;
+  }
+
+  /* Two shadow layers that grow with the level. --light and --strength come from the element that calls it. Dark mode needs darker shadows to show on a dark page. */
+  @function --elevation(--level <number>) {
+    result:
+      calc(var(--light) * var(--level) * 1px) calc(var(--level) * 1px) calc(var(--level) * 2px) light-dark(rgb(0 0 0 / calc(0.14 * var(--strength))), rgb(0 0 0 / calc(0.4 * var(--strength)))),
+      calc(var(--light) * var(--level) * 3px) calc(var(--level) * 4px) calc(var(--level) * 8px) light-dark(rgb(0 0 0 / calc(0.12 * var(--strength))), rgb(0 0 0 / calc(0.45 * var(--strength))));
+  }
+
+  /* In dark mode, higher surfaces get a little lighter, because shadows are hard to see on a dark page. */
+  @function --surface(--level <number>) returns <color> {
+    result: light-dark(#ffffff, color-mix(in oklab, #2d2e36, #ffffff calc(var(--level) * 1.25%)));
+  }
+
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.5rem;
+    inline-size: min(100%, 36rem);
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
+  }
+
+  .levels li {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+
+  .levels h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .levels code {
+    color: light-dark(#45464f, #e4e2dc);
+    font-size: 0.85rem;
+  }
+
+  .levels .card { box-shadow: --elevation(1); background: --surface(1); }
+  .levels .header { box-shadow: --elevation(2); background: --surface(2); }
+  .levels .menu { box-shadow: --elevation(4); background: --surface(4); }
+  .levels .dialog { box-shadow: --elevation(8); background: --surface(8); }
+</style>
+
+<ul class="levels" aria-label="Surfaces at four levels">
+  <li class="card"><h3>Card</h3><code>--elevation(1)</code></li>
+  <li class="header"><h3>Sticky header</h3><code>--elevation(2)</code></li>
+  <li class="menu"><h3>Menu</h3><code>--elevation(4)</code></li>
+  <li class="dialog"><h3>Dialog</h3><code>--elevation(8)</code></li>
+</ul>

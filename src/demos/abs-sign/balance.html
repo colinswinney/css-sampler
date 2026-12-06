@@ -1,0 +1,161 @@
+<style>
+  :root {
+    --left: 3;
+    --right: 7;
+  }
+
+  /* sign() of the difference is -1, 0 or 1, so as a counter it picks one of these three sentences. */
+  @counter-style heavier {
+    system: fixed -1;
+    symbols: "The left pan is heavier by" "Both pans weigh the same, a difference of" "The right pan is heavier by";
+  }
+
+  .scale {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    counter-reset: left var(--left) right var(--right);
+  }
+
+  .stand {
+    --tilt: 0deg;
+    position: relative;
+    inline-size: min(100%, 20rem);
+    block-size: 11rem;
+  }
+
+  .post {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block: 1.5rem 0;
+    inline-size: 0.6rem;
+    translate: -50% 0;
+    border-radius: 0.3rem 0.3rem 0 0;
+    background: light-dark(#45464f, #c9c7c0);
+  }
+
+  .post::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    inline-size: 5rem;
+    block-size: 0.6rem;
+    translate: -50% 0;
+    border-radius: 0.3rem;
+    background: inherit;
+  }
+
+  .beam {
+    position: absolute;
+    inset-inline: 2.8rem;
+    inset-block-start: 1.25rem;
+    block-size: 0.6rem;
+    rotate: var(--tilt);
+    border-radius: 0.3rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  /* Each pan hangs from one end of the beam, and turns back by the same angle so it stays level. */
+  .pan {
+    position: absolute;
+    inset-block-start: 0.3rem;
+    inline-size: 5.5rem;
+    translate: -50% 0;
+    rotate: calc(var(--tilt) * -1);
+    transform-origin: 50% 0;
+    display: grid;
+    justify-items: center;
+  }
+
+  .pan.left { inset-inline-start: 0; }
+  .pan.right { inset-inline-start: 100%; }
+
+  .pan .string {
+    inline-size: 2px;
+    block-size: 3rem;
+    background: light-dark(#45464f, #c9c7c0);
+  }
+
+  .pan .weight {
+    display: grid;
+    place-items: center;
+    min-inline-size: 3.25rem;
+    min-block-size: 2.25rem;
+    padding-inline: 0.4rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem 0.5rem 0.25rem 0.25rem;
+    background: light-dark(#ffec99, #5c4b00);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pan.left .weight::after { content: counter(left) " kg"; }
+  .pan.right .weight::after { content: counter(right) " kg"; }
+
+  .pan .dish {
+    inline-size: 100%;
+    block-size: 0.5rem;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    background: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .verdict {
+    margin: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .verdict::after {
+    content: "–";
+    font-weight: 800;
+  }
+
+  /* A balance tips all the way to the heavier side, however small the difference. That is sign(). */
+  @supports (width: abs(-1px)) and (width: calc(sign(-1px) * 1px)) {
+    .stand {
+      --tilt: calc(sign(var(--right) - var(--left)) * 12deg);
+    }
+
+    .verdict {
+      counter-reset: side sign(var(--right) - var(--left)) gap abs(var(--right) - var(--left));
+    }
+
+    .verdict::after {
+      content: counter(side, heavier) " " counter(gap) " kg.";
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .beam,
+    .pan {
+      transition: rotate 0.4s ease-in-out;
+    }
+  }
+</style>
+
+<figure class="scale">
+  <div class="stand">
+    <div class="post" aria-hidden="true"></div>
+    <div class="beam">
+      <div class="pan left"><span class="string"></span><span class="weight"><span class="visually-hidden">Left pan: </span></span><span class="dish"></span></div>
+      <div class="pan right"><span class="string"></span><span class="weight"><span class="visually-hidden">Right pan: </span></span><span class="dish"></span></div>
+    </div>
+  </div>
+  <figcaption class="verdict"></figcaption>
+</figure>

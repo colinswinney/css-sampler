@@ -1,0 +1,78 @@
+<style>
+  :root {
+    --tile: 16px;
+    --hue: 200;
+  }
+
+  /* Each function returns background layers, so it goes in the background shorthand. */
+  @function --stripes(--ink <color>, --paper <color>, --size <length>) {
+    result: repeating-linear-gradient(45deg, var(--ink) 0 calc(var(--size) / 4), var(--paper) 0 calc(var(--size) / 2));
+  }
+
+  @function --dots(--ink <color>, --paper <color>, --size <length>) {
+    result: radial-gradient(circle closest-side, var(--ink) 0 55%, transparent 65%) 0 0 / var(--size) var(--size), var(--paper);
+  }
+
+  @function --checks(--ink <color>, --paper <color>, --size <length>) {
+    result: repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0 / var(--size) var(--size);
+  }
+
+  @function --grid(--ink <color>, --paper <color>, --size <length>) {
+    result:
+      linear-gradient(var(--ink) 0 2px, transparent 0) 0 0 / var(--size) var(--size),
+      linear-gradient(90deg, var(--ink) 0 2px, var(--paper) 0) 0 0 / var(--size) var(--size);
+  }
+
+  .book {
+    --ink: oklch(0.45 0.13 var(--hue));
+    --paper: oklch(0.92 0.05 var(--hue));
+    --ink-2: oklch(0.45 0.13 calc(var(--hue) + 150));
+    --paper-2: oklch(0.92 0.05 calc(var(--hue) + 150));
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(8rem, 40%), 1fr));
+    gap: 1rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    list-style: none;
+  }
+
+  .book li {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+  }
+
+  .swatch {
+    aspect-ratio: 4 / 3;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem;
+    background: var(--paper);
+  }
+
+  .book code {
+    font-size: 0.85rem;
+  }
+
+  /* Older browsers can't test an at-rule, so this tests whether a call to a dashed function parses. */
+  @supports (color: --x()) {
+    .stripes { background: --stripes(var(--ink), var(--paper), var(--tile)); }
+    .dots { background: --dots(var(--ink), var(--paper), var(--tile)); }
+    .checks { background: --checks(var(--ink), var(--paper), var(--tile)); }
+    .grid { background: --grid(var(--ink), var(--paper), var(--tile)); }
+    .wide-stripes { background: --stripes(var(--ink-2), var(--paper-2), calc(var(--tile) * 2)); }
+    .big-checks { background: --checks(var(--ink-2), var(--paper-2), calc(var(--tile) * 2)); }
+  }
+</style>
+
+<ul class="book" aria-label="Pattern swatches">
+  <li><div class="swatch stripes"></div><code>--stripes()</code></li>
+  <li><div class="swatch dots"></div><code>--dots()</code></li>
+  <li><div class="swatch checks"></div><code>--checks()</code></li>
+  <li><div class="swatch grid"></div><code>--grid()</code></li>
+  <li><div class="swatch wide-stripes"></div><code>--stripes(), 2× size</code></li>
+  <li><div class="swatch big-checks"></div><code>--checks(), 2× size</code></li>
+</ul>

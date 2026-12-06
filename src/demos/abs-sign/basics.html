@@ -1,0 +1,140 @@
+<style>
+  :root {
+    --value: -30;
+  }
+
+  .size-and-side {
+    display: grid;
+    gap: 1.25rem;
+    inline-size: min(100%, 30rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* The line runs from -50 to 50, so one unit is 1% of its width and 0 sits at 50%. */
+  .line {
+    position: relative;
+    block-size: 5rem;
+    margin-inline: 0.75rem;
+  }
+
+  .track {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 2.6rem;
+    block-size: 2px;
+    background: light-dark(#45464f, #c9c7c0);
+  }
+
+  .zero {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 2rem;
+    inline-size: 2px;
+    block-size: 1.25rem;
+    translate: -50% 0;
+    background: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .pin {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--value) * 1% + 50%);
+    translate: -50% 0;
+    inline-size: 0;
+    block-size: 0;
+    border-inline: 0.55rem solid transparent;
+    border-block-start: 0.85rem solid light-dark(#1d1e24, #f4f2ec);
+  }
+
+  /* The arrow starts at 0. abs() sets its length and sign() flips it to the left. */
+  .arrow {
+    position: absolute;
+    inset-block-start: 2.1rem;
+    inset-inline-start: 50%;
+    inline-size: 0;
+    block-size: 1rem;
+    transform-origin: 0 50%;
+    background: light-dark(#d6246e, #ff7aa8);
+    clip-path: polygon(0 30%, calc(100% - 0.6rem) 30%, calc(100% - 0.6rem) 0, 100% 50%, calc(100% - 0.6rem) 100%, calc(100% - 0.6rem) 70%, 0 70%);
+  }
+
+  .ends {
+    position: absolute;
+    inset-inline: -0.75rem;
+    inset-block-end: 0;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    counter-reset: value var(--value);
+  }
+
+  .results dt {
+    font-family: ui-monospace, monospace;
+    font-size: 0.95rem;
+  }
+
+  .results dd {
+    margin: 0;
+    font-weight: 800;
+    text-align: end;
+  }
+
+  .results .value::after { content: counter(value); }
+  .results .abs::after,
+  .results .sign::after { content: "–"; }
+
+  /* A literal value, not var(), because a declaration with var() always parses. */
+  @supports (width: abs(-1px)) and (width: calc(sign(-1px) * 1px)) {
+    .arrow {
+      inline-size: calc(abs(var(--value)) * 1%);
+      scale: sign(var(--value)) 1;
+    }
+
+    .results {
+      counter-reset: value var(--value) abs abs(var(--value)) sign sign(var(--value));
+    }
+
+    .results .abs::after { content: counter(abs); }
+    .results .sign::after { content: counter(sign); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pin,
+    .arrow {
+      transition: 0.25s ease;
+      transition-property: inset-inline-start, inline-size, scale;
+    }
+  }
+</style>
+
+<section class="size-and-side" aria-label="The size and the sign of a value">
+  <div class="line" aria-hidden="true">
+    <div class="track"></div>
+    <div class="zero"></div>
+    <div class="arrow"></div>
+    <div class="pin"></div>
+    <p class="ends"><span>-50</span><span>0</span><span>50</span></p>
+  </div>
+  <dl class="results">
+    <dt>value (the triangle)</dt>
+    <dd class="value"></dd>
+    <dt>abs(value): the arrow's length</dt>
+    <dd class="abs"></dd>
+    <dt>sign(value): its direction</dt>
+    <dd class="sign"></dd>
+  </dl>
+</section>

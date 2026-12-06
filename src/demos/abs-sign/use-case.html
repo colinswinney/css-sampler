@@ -1,0 +1,124 @@
+<style>
+  :root {
+    --change: 12;
+  }
+
+  /* sign() is -1, 0 or 1, so as a counter it picks one of these three words. */
+  @counter-style trend {
+    system: fixed -1;
+    symbols: "Down" "Flat" "Up";
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem;
+    inline-size: min(100%, 40rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stat {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .stat h3 {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .stat .total {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge {
+    --s: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.2rem 0.65rem 0.2rem 0.45rem;
+    border: 2px solid currentColor;
+    border-radius: 2rem;
+    color: light-dark(#45464f, #c9c7c0);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    counter-reset: raw var(--d);
+  }
+
+  .badge::after {
+    content: counter(raw) "%";
+  }
+
+  /* Points right. sign() turns it up for a rise and down for a fall. */
+  .arrow {
+    inline-size: 1.1rem;
+    aspect-ratio: 1;
+    background: currentColor;
+    clip-path: polygon(0 40%, 55% 40%, 55% 15%, 100% 50%, 55% 85%, 55% 60%, 0 60%);
+  }
+
+  .visitors .badge { --d: var(--change); }
+
+  /* A literal value, not var(), because a declaration with var() always parses. */
+  @supports (width: abs(-1px)) and (width: calc(sign(-1px) * 1px)) {
+    .badge {
+      --s: sign(var(--d));
+      /* Hue 145 is green and 25 is red. abs() drops the chroma to 0 for no change, which gives gray. */
+      color: light-dark(
+        oklch(0.41 calc(abs(var(--s)) * 0.13) calc(85 + var(--s) * 60)),
+        oklch(0.86 calc(abs(var(--s)) * 0.1) calc(85 + var(--s) * 60))
+      );
+      background: light-dark(
+        oklch(0.96 calc(abs(var(--s)) * 0.03) calc(85 + var(--s) * 60)),
+        oklch(0.3 calc(abs(var(--s)) * 0.04) calc(85 + var(--s) * 60))
+      );
+      counter-reset: trend var(--s) size abs(var(--d));
+    }
+
+    .badge::after {
+      content: counter(trend, trend) " " counter(size) "%";
+    }
+
+    .arrow {
+      rotate: calc(var(--s) * -90deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow {
+      transition: rotate 0.25s ease;
+    }
+  }
+</style>
+
+<ul class="stats" aria-label="This week, compared with last week">
+  <li class="stat visitors">
+    <h3>Visitors</h3>
+    <p class="total">18,240</p>
+    <p class="badge"><span class="arrow" aria-hidden="true"></span></p>
+  </li>
+  <li class="stat" style="--d: -4">
+    <h3>Sign-ups</h3>
+    <p class="total">312</p>
+    <p class="badge"><span class="arrow" aria-hidden="true"></span></p>
+  </li>
+  <li class="stat" style="--d: 0">
+    <h3>Refunds</h3>
+    <p class="total">9</p>
+    <p class="badge"><span class="arrow" aria-hidden="true"></span></p>
+  </li>
+</ul>

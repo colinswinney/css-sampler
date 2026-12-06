@@ -1,0 +1,64 @@
+<style>
+  :root {
+    --ratio: 1.25;
+    --base: 1rem;
+  }
+
+  /* The function reads --ratio and --base from the element that calls it. */
+  @function --step(--n <number>) returns <length> {
+    result: calc(var(--base) * pow(var(--ratio), var(--n)));
+  }
+
+  .scale {
+    display: grid;
+    gap: 0.6rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    list-style: none;
+  }
+
+  .scale li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+  }
+
+  .scale code {
+    flex: 0 0 6.5rem;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.85rem;
+  }
+
+  .scale span {
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* Each first line is the same scale, worked out by hand for a ratio of 1.25. */
+  .s4 { font-size: 2.441rem; font-size: --step(4); }
+  .s3 { font-size: 1.953rem; font-size: --step(3); }
+  .s2 { font-size: 1.563rem; font-size: --step(2); }
+  .s1 { font-size: 1.25rem; font-size: --step(1); }
+  .s0 { font-size: 1rem; font-size: --step(0); }
+  .s-1 { font-size: 0.8rem; font-size: --step(-1); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scale span {
+      transition: font-size 0.2s ease;
+    }
+  }
+</style>
+
+<ul class="scale" aria-label="A type scale from one function">
+  <li><code>--step(4)</code><span class="s4">Figs</span></li>
+  <li><code>--step(3)</code><span class="s3">Figs</span></li>
+  <li><code>--step(2)</code><span class="s2">Figs</span></li>
+  <li><code>--step(1)</code><span class="s1">Figs</span></li>
+  <li><code>--step(0)</code><span class="s0">Figs</span></li>
+  <li><code>--step(-1)</code><span class="s-1">Figs</span></li>
+</ul>

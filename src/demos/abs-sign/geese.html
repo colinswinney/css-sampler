@@ -1,0 +1,94 @@
+<style>
+  :root {
+    --lead: 5;
+    --spread: 1.5;
+  }
+
+  .sky {
+    container-type: inline-size;
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    padding: 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .flock {
+    --unit: min(1.25rem, 4.2cqi);
+    display: grid;
+    justify-items: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .goose {
+    --back: 0;
+    --tilt: 0deg;
+    --lead-share: 0;
+    inline-size: calc(var(--unit) * 2.6);
+    block-size: calc(var(--unit) * 1.15);
+    translate: calc(var(--back) * var(--unit) * -1) 0;
+    rotate: var(--tilt);
+    /* Each channel moves from the ink color toward pink. Firefox 159 rejects sibling-index() inside a color-mix() percentage, but takes it in rgb() channels. */
+    color: light-dark(
+      rgb(calc(29 + 185 * var(--lead-share)) calc(30 + 6 * var(--lead-share)) calc(36 + 74 * var(--lead-share))),
+      rgb(calc(244 + 11 * var(--lead-share)) calc(242 - 120 * var(--lead-share)) calc(236 - 68 * var(--lead-share)))
+    );
+  }
+
+  .goose svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: currentColor;
+  }
+
+  /* abs() sets how far each goose trails behind the leader. sign() tilts the two wings of the V toward the tip. */
+  @supports (width: abs(-1px)) and (width: calc(sign(-1px) * 1px)) and (width: calc(sibling-index() * 1px)) {
+    .goose {
+      --offset: calc(sibling-index() - var(--lead));
+      --back: calc(abs(var(--offset)) * var(--spread));
+      --tilt: calc(sign(var(--offset)) * -8deg);
+      --lead-share: calc(1 - abs(sign(var(--offset))));
+    }
+  }
+
+  .defs {
+    position: absolute;
+  }
+
+  .sky figcaption {
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .goose {
+      transition: translate 0.3s ease, rotate 0.3s ease, color 0.3s ease;
+    }
+  }
+</style>
+
+<figure class="sky">
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <symbol id="bird" viewBox="0 0 52 23">
+      <path d="M3 15c7-9 15-11 23-2 8-9 16-7 23 2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="15" r="4"/>
+    </symbol>
+  </svg>
+  <ol class="flock" aria-hidden="true">
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+    <li class="goose"><svg><use href="#bird"/></svg></li>
+  </ol>
+  <figcaption>Nine geese fly to the right. The lead goose is the one furthest ahead.</figcaption>
+</figure>

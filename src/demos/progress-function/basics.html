@@ -1,0 +1,176 @@
+<style>
+  :root {
+    --value: 35;
+    --start: 20;
+    --end: 80;
+  }
+
+  .where {
+    display: grid;
+    gap: 1.25rem;
+    inline-size: min(100%, 30rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* The line runs from -20 to 120, so one unit is 1/140 of its width. */
+  .line {
+    --at: calc((var(--value) + 20) / 140 * 100%);
+    position: relative;
+    block-size: 4.5rem;
+    margin-inline: 0.75rem;
+  }
+
+  .track {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 2rem;
+    block-size: 0.5rem;
+    border-radius: 0.25rem;
+    background: #8a8b94;
+  }
+
+  .range {
+    position: absolute;
+    inset-block-start: 1.75rem;
+    inset-inline-start: calc((var(--start) + 20) / 140 * 100%);
+    inline-size: calc((var(--end) - var(--start)) / 140 * 100%);
+    block-size: 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.25rem;
+    background: #d6246e;
+  }
+
+  .pin {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: var(--at);
+    translate: -50% 0;
+    inline-size: 0;
+    block-size: 0;
+    border-inline: 0.55rem solid transparent;
+    border-block-start: 0.85rem solid light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .ends {
+    position: absolute;
+    inset-inline: -0.75rem;
+    inset-block-end: 0;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .bar p {
+    margin: 0;
+    font-family: ui-monospace, monospace;
+    font-size: 0.9rem;
+  }
+
+  .meter {
+    block-size: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .fill {
+    inline-size: 0;
+    block-size: 100%;
+    background: light-dark(#d6246e, #ff7aa8);
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 1rem;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    counter-reset: value var(--value) start var(--start) end var(--end);
+  }
+
+  .results dt {
+    font-family: ui-monospace, monospace;
+    font-size: 0.95rem;
+  }
+
+  .results dd {
+    margin: 0;
+    font-weight: 800;
+    text-align: end;
+  }
+
+  .results .value::after { content: counter(value); }
+  .results .start::after { content: counter(start); }
+  .results .end::after { content: counter(end); }
+  .results .progress::after { content: "–"; }
+
+  /* A literal value, not var(), because a declaration with var() always parses. */
+  @supports (width: calc(progress(1px, 0px, 2px) * 1px)) {
+    .where {
+      --p: progress(var(--value), var(--start), var(--end));
+    }
+
+    .fill {
+      inline-size: calc(var(--p) * 100%);
+    }
+
+    /* Counters print whole numbers, so the result is split into its ones and its hundredths. */
+    .results {
+      --hundredths: round(var(--p) * 100);
+      --ones: round(down, var(--hundredths) / 100);
+      counter-reset:
+        value var(--value)
+        start var(--start)
+        end var(--end)
+        ones var(--ones)
+        rest calc(var(--hundredths) - var(--ones) * 100);
+    }
+
+    .results .progress::after {
+      content: counter(ones) "." counter(rest, decimal-leading-zero);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pin,
+    .range,
+    .fill {
+      transition: 0.25s ease;
+      transition-property: inset-inline-start, inline-size;
+    }
+  }
+</style>
+
+<section class="where" aria-label="Where a value sits between start and end">
+  <div class="line" aria-hidden="true">
+    <div class="track"></div>
+    <div class="range"></div>
+    <div class="pin"></div>
+    <p class="ends"><span>-20</span><span>50</span><span>120</span></p>
+  </div>
+  <div class="bar" aria-hidden="true">
+    <p>progress() as a bar, from 0 to 1</p>
+    <div class="meter"><div class="fill"></div></div>
+  </div>
+  <dl class="results">
+    <dt>value (the triangle)</dt>
+    <dd class="value"></dd>
+    <dt>start</dt>
+    <dd class="start"></dd>
+    <dt>end</dt>
+    <dd class="end"></dd>
+    <dt>progress(value, start, end)</dt>
+    <dd class="progress"></dd>
+  </dl>
+</section>

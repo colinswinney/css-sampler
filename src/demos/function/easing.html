@@ -1,0 +1,125 @@
+<style>
+  :root {
+    --curve: ease-in-out;
+    --power: 3;
+  }
+
+  @function --ease-in(--t <number>, --p <number>) returns <number> {
+    result: pow(var(--t), var(--p));
+  }
+
+  @function --ease-out(--t <number>, --p <number>) returns <number> {
+    result: calc(1 - pow(1 - var(--t), var(--p)));
+  }
+
+  /* Calls --ease-out on each half, mirrored: sign() picks the half and abs() measures from the middle. */
+  @function --ease-in-out(--t <number>, --p <number>) returns <number> {
+    --u: calc(var(--t) * 2 - 1);
+    result: calc(0.5 + 0.5 * sign(var(--u)) * --ease-out(abs(var(--u)), var(--p)));
+  }
+
+  .chart {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 24rem);
+    margin: 0;
+    padding: 1.25rem 1.25rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .plot {
+    position: relative;
+    inline-size: min(100%, 15rem);
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border-inline-start: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-block-end: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: linear-gradient(to top left, transparent calc(50% - 1px), #8a8b94 0 calc(50% + 1px), transparent 0);
+    list-style: none;
+  }
+
+  .plot li {
+    --y: var(--t);
+    position: absolute;
+    inset-inline-start: calc(var(--t) * 100%);
+    inset-block-end: calc(var(--y) * 100%);
+    inline-size: 0.75rem;
+    aspect-ratio: 1;
+    translate: -50% 50%;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: #d6246e;
+  }
+
+  /* Each dot's time, from 0 to 1. Browsers without sibling-index() keep these. */
+  .plot li:nth-child(1) { --t: 0; }
+  .plot li:nth-child(2) { --t: 0.05; }
+  .plot li:nth-child(3) { --t: 0.1; }
+  .plot li:nth-child(4) { --t: 0.15; }
+  .plot li:nth-child(5) { --t: 0.2; }
+  .plot li:nth-child(6) { --t: 0.25; }
+  .plot li:nth-child(7) { --t: 0.3; }
+  .plot li:nth-child(8) { --t: 0.35; }
+  .plot li:nth-child(9) { --t: 0.4; }
+  .plot li:nth-child(10) { --t: 0.45; }
+  .plot li:nth-child(11) { --t: 0.5; }
+  .plot li:nth-child(12) { --t: 0.55; }
+  .plot li:nth-child(13) { --t: 0.6; }
+  .plot li:nth-child(14) { --t: 0.65; }
+  .plot li:nth-child(15) { --t: 0.7; }
+  .plot li:nth-child(16) { --t: 0.75; }
+  .plot li:nth-child(17) { --t: 0.8; }
+  .plot li:nth-child(18) { --t: 0.85; }
+  .plot li:nth-child(19) { --t: 0.9; }
+  .plot li:nth-child(20) { --t: 0.95; }
+  .plot li:nth-child(21) { --t: 1; }
+
+  @supports (width: calc(sibling-index() * 1px)) {
+    .plot li {
+      --t: calc((sibling-index() - 1) / 20);
+    }
+  }
+
+  /* Older browsers can't test an at-rule, so this tests whether a call to a dashed function parses. The select then picks which function each dot calls. */
+  @supports (color: --x()) {
+    .plot li {
+      --y: --ease-in-out(var(--t), var(--power));
+    }
+
+    @container style(--curve: ease-in) {
+      .plot li {
+        --y: --ease-in(var(--t), var(--power));
+      }
+    }
+
+    @container style(--curve: ease-out) {
+      .plot li {
+        --y: --ease-out(var(--t), var(--power));
+      }
+    }
+  }
+
+  .chart figcaption {
+    color: light-dark(#45464f, #c9c7c0);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .plot li {
+      transition: inset-block-end 0.3s ease;
+    }
+  }
+</style>
+
+<figure class="chart">
+  <ol class="plot" aria-hidden="true">
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+  </ol>
+  <figcaption>Each dot is one call to the function. Time runs from left to right, and progress from bottom to top. The gray line is linear.</figcaption>
+</figure>

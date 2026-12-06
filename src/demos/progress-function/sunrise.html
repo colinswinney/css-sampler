@@ -1,0 +1,115 @@
+<style>
+  :root {
+    --hour: 6.5;
+  }
+
+  .day {
+    display: grid;
+    gap: 0;
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  .sky {
+    --light: 1;
+    --glow: 0;
+    --sun-x: 50%;
+    --sun-y: 80%;
+    position: relative;
+    block-size: 13rem;
+    background:
+      radial-gradient(120% 60% at 50% 100%, color-mix(in oklch, #ff8a3d calc(var(--glow) * 100%), transparent), transparent 70%),
+      color-mix(in oklch, #9fd2f5 calc(var(--light) * 100%), #141a3c);
+    overflow: hidden;
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    opacity: calc(1 - var(--light));
+    background:
+      radial-gradient(circle at 12% 18%, #fff 0 2px, transparent 3px),
+      radial-gradient(circle at 30% 40%, #fff 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 52% 12%, #fff 0 2px, transparent 3px),
+      radial-gradient(circle at 70% 32%, #fff 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 88% 16%, #fff 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 52%, #fff 0 1.5px, transparent 2.5px);
+  }
+
+  .sun {
+    position: absolute;
+    inset-inline-start: var(--sun-x);
+    inset-block-end: var(--sun-y);
+    inline-size: 3rem;
+    aspect-ratio: 1;
+    translate: -50% 50%;
+    border-radius: 50%;
+    background: #ffd23f;
+    box-shadow: 0 0 2rem 0.5rem color-mix(in oklch, #ffd23f 60%, transparent);
+  }
+
+  .hills {
+    position: absolute;
+    inset-inline: -10%;
+    inset-block-end: 0;
+    block-size: 26%;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: color-mix(in oklch, #3f7d3a calc(var(--light) * 100%), #0f2414);
+  }
+
+  /* Each part of the scene reads the same hour through its own window of time. */
+  @supports (width: calc(progress(1px, 0px, 2px) * 1px)) {
+    .sky {
+      --light: min(progress(var(--hour), 5, 8), progress(var(--hour), 20.5, 17.5));
+      --glow: max(
+        min(progress(var(--hour), 4.5, 6.5), progress(var(--hour), 9, 6.5)),
+        min(progress(var(--hour), 15.5, 18.5), progress(var(--hour), 21, 18.5))
+      );
+      --arc: progress(var(--hour), 5, 21);
+      --sun-x: calc(5% + 90% * var(--arc));
+      --sun-y: calc(-14% + 90% * sin(var(--arc) * 180deg));
+    }
+  }
+
+  .clock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-block-start: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: light-dark(#ffffff, #2d2e36);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .time {
+    --whole: round(down, var(--hour), 1);
+    counter-reset: h var(--whole) m round(down, (var(--hour) - var(--whole)) * 60, 1);
+    font-weight: 800;
+  }
+
+  .time::after {
+    content: counter(h, decimal-leading-zero) ":" counter(m, decimal-leading-zero);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sun {
+      transition: inset 0.3s ease;
+    }
+  }
+</style>
+
+<figure class="day">
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="hills"></div>
+  </div>
+  <figcaption class="clock">
+    <span>The sky at <span class="time"></span></span>
+  </figcaption>
+</figure>

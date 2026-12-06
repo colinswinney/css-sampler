@@ -1,0 +1,80 @@
+<style>
+  :root {
+    --push: 4.5;
+    --spacing: 3;
+  }
+
+  .run {
+    container-type: inline-size;
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* One unit is the width of a domino. A domino is 6 units tall, and the widest row needs 43 units. */
+  .row {
+    --u: min(1.25rem, 2.25cqi);
+    --lean: asin(calc((var(--spacing) - 1) / 6));
+    display: flex;
+    align-items: end;
+    gap: calc((var(--spacing) - 1) * var(--u));
+    block-size: calc(7 * var(--u));
+    margin: 0;
+    padding: 0 calc(6 * var(--u)) 0 0;
+    border-block-end: 3px solid light-dark(#45464f, #c9c7c0);
+    list-style: none;
+  }
+
+  .row li {
+    flex: none;
+    inline-size: var(--u);
+    block-size: calc(6 * var(--u));
+    transform-origin: 100% 100%;
+    border-radius: calc(var(--u) / 4);
+    background:
+      radial-gradient(circle closest-side at 50% 25%, light-dark(#ffffff, #1d1e24) 0 55%, transparent 65%),
+      radial-gradient(circle closest-side at 50% 75%, light-dark(#ffffff, #1d1e24) 0 55%, transparent 65%),
+      linear-gradient(transparent calc(50% - 1px), light-dark(#ffffff, #1d1e24) 0 calc(50% + 1px), transparent 0),
+      light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .row li:last-child {
+    --lean: 90deg;
+  }
+
+  /* Domino n falls while the push moves from n - 1 to n. */
+  @supports (width: calc(progress(1px, 0px, 2px) * 1px)) {
+    .row li {
+      rotate: calc(progress(var(--push), sibling-index() - 1, sibling-index()) * var(--lean));
+    }
+  }
+
+  .count {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    counter-reset: down round(down, var(--push), 1);
+  }
+
+  .count::after {
+    content: counter(down) " of 10";
+    font-weight: 800;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .row li {
+      transition: rotate 0.2s ease-in;
+    }
+  }
+</style>
+
+<figure class="run">
+  <ol class="row" aria-hidden="true">
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+  </ol>
+  <figcaption class="count">Dominoes knocked over: </figcaption>
+</figure>

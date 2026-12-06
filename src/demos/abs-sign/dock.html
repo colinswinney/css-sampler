@@ -1,0 +1,91 @@
+<style>
+  :root {
+    --focus: 3.4;
+    --reach: 2;
+  }
+
+  .shelf {
+    container-type: inline-size;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+  }
+
+  .dock {
+    --tile: min(3rem, 8cqi);
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: calc(var(--tile) * 0.2);
+    block-size: calc(var(--tile) * 2.4);
+    margin: 0;
+    padding: calc(var(--tile) * 0.2) calc(var(--tile) * 0.3);
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: light-dark(#ffffff, #2d2e36);
+    list-style: none;
+  }
+
+  .dock li {
+    --grow: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: calc(var(--tile) * (1 + var(--grow) * 0.8));
+    aspect-ratio: 1;
+    border: 2px solid #1d1e24;
+    border-radius: 22%;
+    background: var(--bg);
+    color: #1d1e24;
+    font-size: calc(var(--tile) * (0.45 + var(--grow) * 0.35));
+    font-weight: 800;
+  }
+
+  .dock li:nth-child(1) { --bg: #ffc9c9; }
+  .dock li:nth-child(2) { --bg: #ffd8a8; }
+  .dock li:nth-child(3) { --bg: #ffec99; }
+  .dock li:nth-child(4) { --bg: #b2f2bb; }
+  .dock li:nth-child(5) { --bg: #a5d8ff; }
+  .dock li:nth-child(6) { --bg: #d0bfff; }
+  .dock li:nth-child(7) { --bg: #fcc2d7; }
+
+  /* abs() gives each tile its distance from the focus, on either side. Tiles past the reach stay small. */
+  @supports (width: abs(-1px)) and (width: calc(sibling-index() * 1px)) {
+    .dock li {
+      --grow: max(0, 1 - abs(sibling-index() - var(--focus)) / var(--reach));
+    }
+  }
+
+  .dock .name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .shelf figcaption {
+    margin-block-start: 0.75rem;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dock li {
+      transition: inline-size 0.2s ease, font-size 0.2s ease;
+    }
+  }
+</style>
+
+<figure class="shelf">
+  <ul class="dock">
+    <li><span aria-hidden="true">M</span><span class="name">Mail</span></li>
+    <li><span aria-hidden="true">P</span><span class="name">Photos</span></li>
+    <li><span aria-hidden="true">N</span><span class="name">Notes</span></li>
+    <li><span aria-hidden="true">C</span><span class="name">Calendar</span></li>
+    <li><span aria-hidden="true">W</span><span class="name">Weather</span></li>
+    <li><span aria-hidden="true">B</span><span class="name">Books</span></li>
+    <li><span aria-hidden="true">S</span><span class="name">Settings</span></li>
+  </ul>
+  <figcaption>Apps in a dock. The ones nearest the focus point grow.</figcaption>
+</figure>
