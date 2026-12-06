@@ -57,7 +57,7 @@ demos:
     fallback: The car sits on a flat line. The controls do nothing.
     height: 292
     controls:
-      - { type: range, prop: --loop, label: Loop radius, min: 1.5, max: 4, step: 0.25, value: 3, unit: rem }
+      - { type: range, prop: --loop, label: Loop radius, min: 1.5, max: 3.5, step: 0.25, value: 3, unit: rem }
       - { type: range, prop: --at, label: Car position, min: 0, max: 99, value: 38, unit: "%" }
 related: [path-shape, clip-path, shape-outside, motion-path, border-shape, corner-shape]
 further:
@@ -90,7 +90,7 @@ The shape starts at the `from` point. Then each command draws from where the las
 - `line to` draws a straight line. `hline` draws only across, and `vline` only up or down.
 - `curve to <point> with <control>` draws a curve that bends toward a control point. Add a second control point after a `/` for a cubic curve.
 - `smooth to` draws a curve whose first control point mirrors the last one, so two curves join without a corner.
-- `arc to <point> of <radius>` draws part of an ellipse. Add `cw` or `ccw` to pick the direction, and `large` for the long way round.
+- `arc to <point> of <radius>` draws part of an ellipse. Add `cw` or `ccw` to pick the direction, and `large` for the long way around.
 - `move to` lifts the pen and starts a new part of the shape.
 - `close` draws a line back to the start.
 

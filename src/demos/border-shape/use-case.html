@@ -60,8 +60,10 @@
 
   /* Every crumb is an arrow, and each one after the first has a notch for the arrow before it. Clicks follow the shape, so the crumbs can overlap without one stealing the other's clicks. */
   @supports (border-shape: none) {
+    /* Every crumb overlaps the one before it by the same amount, and the list's padding makes room, so a crumb that wraps to a new line starts where Home does. */
     .crumbs ol {
       gap: 0.5rem 0;
+      padding-inline-start: calc(var(--tip) - 0.35rem);
     }
 
     /* The list items stay rectangles, so they pass clicks through to the shaped links. */
@@ -69,7 +71,7 @@
       pointer-events: none;
     }
 
-    .crumbs li + li {
+    .crumbs li {
       margin-inline-start: calc(var(--tip) * -1 + 0.35rem);
     }
 

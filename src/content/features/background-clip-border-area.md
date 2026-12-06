@@ -18,7 +18,7 @@ demos:
     fallback: The box has a plain purple border and no gradient. The select does nothing, and the border width still works.
     height: 228
     controls:
-      - { type: select, prop: --clip, label: background-clip, options: [border-area, border-box, padding-box, content-box], value: border-area }
+      - { type: select, prop: --clip, label: background-clip, options: [border-area, border-box, padding-box], value: border-area }
       - { type: range, prop: --width, label: Border width, min: 2, max: 30, value: 14, unit: px }
   - slug: use-case
     title: Gradient outline buttons

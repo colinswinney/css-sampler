@@ -36,7 +36,7 @@ demos:
     fallback: The seal is a circle from border-radius, with a thick colored border. The circle size does nothing.
     height: 288
     controls:
-      - { type: range, prop: --inner, label: Inner circle, min: 32, max: 46, value: 36, unit: "%" }
+      - { type: range, prop: --inner, label: Inner circle, min: 34, max: 46, value: 36, unit: "%" }
       - { type: color, prop: --seal, label: Seal color, value: "#b8770b" }
   - slug: contours
     title: Contour map
@@ -103,7 +103,7 @@ These are from tests in Chrome for Testing 157, and the spec may still change:
 - `border-image` is not drawn.
 - A `dashed` outline stays a rectangle. A `solid` or `auto` outline follows the shape.
 - `border-radius` and `corner-shape` do nothing on a box with a border shape.
-- `path()` parses, but the computed value is `none`. Use `shape()` instead.
+- `path()` works too, but its coordinates are pixels, so the shape doesn't stretch with the box. `shape()` can use percentages.
 
 ### Animation
 
