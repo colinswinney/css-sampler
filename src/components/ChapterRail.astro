@@ -132,8 +132,6 @@ const { chapters } = Astro.props;
   }
 
   a {
-    position: relative;
-    z-index: 1;
     display: inline-flex;
     align-items: center;
     min-block-size: 2.75rem;
@@ -171,12 +169,21 @@ const { chapters } = Astro.props;
       inset-block-end: anchor(bottom);
       inset-inline-start: anchor(self-start);
       inset-inline-end: anchor(self-end);
+      z-index: -1;
       border-radius: 999px;
       background: var(--ink);
     }
 
     a[aria-current='true'] {
       background: none;
+    }
+
+    /* While the fill slides, it covers only part of the new chip. White text with difference blending turns dark over the strip and light over the fill, so every letter stays readable. */
+    @media (max-width: 63.999rem) and (not (forced-colors: active)) {
+      a[aria-current='true'] .title {
+        color: #fff;
+        mix-blend-mode: difference;
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
