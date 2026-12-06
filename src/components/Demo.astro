@@ -115,8 +115,10 @@ const codepen = JSON.stringify({
 </script>
 
 <style>
+  /* minmax(0, 1fr) stops the longest code line from widening the column, so the code scrolls inside its own panel. */
   .demo {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     padding-block: 3rem;
   }
@@ -205,6 +207,7 @@ const codepen = JSON.stringify({
 
   .sources {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
 
