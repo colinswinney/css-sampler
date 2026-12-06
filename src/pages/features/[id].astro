@@ -40,8 +40,8 @@ const chapters = [
   { id: 'overview', label: 'Overview' },
   ...demos.map((demo, i) => ({ id: demo.slug, label: demoLabels[i], detail: demo.title })),
   { id: 'how-it-works', label: 'How it works' },
-  ...(related.length ? [{ id: 'related-features', label: 'Related' }] : []),
   ...(further.length ? [{ id: 'further-reading', label: 'Further reading' }] : []),
+  ...(related.length ? [{ id: 'related-features', label: 'Related' }] : []),
 ];
 ---
 
@@ -77,8 +77,6 @@ const chapters = [
         <Content />
       </section>
 
-      {related.length > 0 && <RelatedFeatures ids={related} pages={pages} />}
-
       {
         further.length > 0 && (
           <section class="further" id="further-reading" aria-labelledby="further-title">
@@ -93,6 +91,8 @@ const chapters = [
           </section>
         )
       }
+
+      {related.length > 0 && <RelatedFeatures ids={related} pages={pages} />}
     </div>
   </div>
 </Base>
