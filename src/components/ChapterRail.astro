@@ -281,14 +281,31 @@ const { chapters } = Astro.props;
         animation-timeline: scroll(root);
       }
 
+      /* On the side rail, the progress fills the rail's own outline from the top, down both sides at once. */
       @media (min-width: 64rem) {
         .chapters::before {
-          inset-block: 1.25rem auto;
-          inset-inline: auto calc(100% + 0.35rem);
-          inline-size: 2px;
-          block-size: calc(100% - 2.5rem);
-          transform-origin: 50% 0;
-          animation-name: reading-progress-down;
+          content: none;
+        }
+
+        ol {
+          position: relative;
+        }
+
+        ol::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          padding: 1.5px;
+          border-radius: inherit;
+          /* The soft edge trails the fill, so nothing shows at the top of the page and the ring closes at the end. */
+          background: linear-gradient(var(--accent) calc(var(--read) * 1.03 - 3%), transparent calc(var(--read) * 1.03));
+          /* Two layers, the content box cut out of the border box, leave only the ring. */
+          mask:
+            linear-gradient(#000 0 0) content-box exclude,
+            linear-gradient(#000 0 0);
+          pointer-events: none;
+          animation: rail-read linear both;
+          animation-timeline: scroll(root);
         }
       }
     }
@@ -300,9 +317,16 @@ const { chapters } = Astro.props;
     }
   }
 
-  @keyframes reading-progress-down {
-    from {
-      scale: 1 0;
+  /* Registered, so the gradient stop can animate. */
+  @property --read {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+
+  @keyframes rail-read {
+    to {
+      --read: 100%;
     }
   }
 
