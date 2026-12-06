@@ -1,0 +1,96 @@
+<style>
+  :root {
+    --see: 45%;
+  }
+
+  .haunt {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+  }
+
+  .room {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: end;
+    gap: 1rem;
+    padding: 1.5rem 1rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: repeating-linear-gradient(90deg, #7a2e45 0 1.25rem, #d9a441 0 2.5rem);
+  }
+
+  .ghost {
+    --sheet: #ffffff;
+    position: relative;
+    inline-size: min(7rem, 36vw);
+    aspect-ratio: 7 / 9;
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    background: var(--sheet);
+    /* The scalloped hem: a row of circles cut out of the bottom edge. */
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 0.7rem) no-repeat,
+      radial-gradient(circle at 50% 100%, transparent 0.7rem, #000 calc(0.7rem + 1px)) bottom / 1.75rem 1.4rem repeat-x;
+  }
+
+  .ghost::before,
+  .ghost::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 32%;
+    inline-size: 16%;
+    aspect-ratio: 2 / 3;
+    border-radius: 50%;
+    background: #1d1e24;
+  }
+
+  .ghost::before {
+    inset-inline-start: 28%;
+  }
+
+  .ghost::after {
+    inset-inline-end: 28%;
+  }
+
+  .faded {
+    opacity: var(--see);
+  }
+
+  @supports (color: alpha(from red / 50%)) {
+    .clear {
+      background: alpha(from var(--sheet) / var(--see));
+    }
+  }
+
+  .names {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  .names li {
+    display: grid;
+    flex: 1;
+  }
+
+  .names span {
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+</style>
+
+<figure class="haunt">
+  <div class="room" role="img" aria-label="Two ghosts on striped wallpaper. The left ghost fades as a whole, eyes and all. The right ghost's sheet fades, but its eyes stay solid.">
+    <div class="ghost faded"></div>
+    <div class="ghost clear"></div>
+  </div>
+  <ul class="names">
+    <li><code>opacity</code><span>The eyes fade too</span></li>
+    <li><code>alpha()</code><span>Only the sheet fades</span></li>
+  </ul>
+</figure>

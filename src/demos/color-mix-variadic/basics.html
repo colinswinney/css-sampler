@@ -1,0 +1,104 @@
+<style>
+  :root {
+    --red: 50;
+    --yellow: 30;
+    --blue: 20;
+  }
+
+  .studio {
+    --paint-1: #d7263d;
+    --paint-2: #f4c430;
+    --paint-3: #1b4fd8;
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 32rem);
+    margin: 0;
+  }
+
+  .paints {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .paints li {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    counter-reset: share var(--share);
+    font-weight: 600;
+  }
+
+  .paints li::before {
+    content: "";
+    inline-size: 100%;
+    block-size: 3rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.6rem;
+    background: var(--paint);
+  }
+
+  .paints li::after {
+    content: counter(share) "%";
+    color: light-dark(#45464f, #c9c7c0);
+    font-family: ui-monospace, monospace;
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .mix {
+    display: grid;
+    grid-template-rows: 8rem auto;
+    overflow: clip;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.9rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .result {
+    background: repeating-linear-gradient(45deg, light-dark(#d9d6ce, #4a4b55) 0 6px, transparent 0 12px);
+  }
+
+  .mix p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    border-block-start: 2px solid light-dark(#1d1e24, #f4f2ec);
+    counter-reset: total calc(var(--red) + var(--yellow) + var(--blue));
+  }
+
+  .mix p::after {
+    content: "Total " counter(total) "%";
+    font-family: ui-monospace, monospace;
+  }
+
+  @supports (color: color-mix(in oklab, red, blue, lime)) {
+    /* A checkerboard under the mix shows any alpha that a total under 100% leaves. */
+    .result {
+      background:
+        linear-gradient(color-mix(in oklab,
+          var(--paint-1) calc(var(--red) * 1%),
+          var(--paint-2) calc(var(--yellow) * 1%),
+          var(--paint-3) calc(var(--blue) * 1%)) 0 0),
+        repeating-conic-gradient(light-dark(#d9d6ce, #4a4b55) 0 25%, transparent 0 50%) 0 / 1.25rem 1.25rem;
+    }
+  }
+</style>
+
+<section class="studio" aria-labelledby="mix-title">
+  <ul class="paints" aria-label="Paints">
+    <li style="--paint: var(--paint-1); --share: var(--red)">Red</li>
+    <li style="--paint: var(--paint-2); --share: var(--yellow)">Yellow</li>
+    <li style="--paint: var(--paint-3); --share: var(--blue)">Blue</li>
+  </ul>
+  <div class="mix">
+    <div class="result"></div>
+    <p><strong id="mix-title">One color-mix(), three paints</strong></p>
+  </div>
+</section>

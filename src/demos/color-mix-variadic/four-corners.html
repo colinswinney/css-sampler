@@ -1,0 +1,67 @@
+<style>
+  :root {
+    --tl: #ff5a36;
+    --br: #2a6fdb;
+  }
+
+  .mesh {
+    --tr: #ffd23f;
+    --bl: #7b2cbf;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+    inline-size: min(100%, 20rem);
+    padding: 3px;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.9rem;
+    background: linear-gradient(to bottom right, var(--tl), var(--br));
+  }
+
+  .tiles div {
+    aspect-ratio: 1;
+    border-radius: 0.2rem;
+  }
+
+  .mesh figcaption {
+    max-inline-size: 26rem;
+    color: light-dark(#45464f, #c9c7c0);
+    text-align: center;
+  }
+
+  @supports (color: color-mix(in oklab, red, blue, lime)) {
+    .tiles {
+      background: light-dark(#ffffff, #2d2e36);
+    }
+
+    /* Each tile weighs the four corners by how close it sits to each one. The four shares always add up to 100%. */
+    .tiles div {
+      background: color-mix(in oklab,
+        var(--tl) calc((7 - var(--x)) * (7 - var(--y)) * 100% / 49),
+        var(--tr) calc(var(--x) * (7 - var(--y)) * 100% / 49),
+        var(--bl) calc((7 - var(--x)) * var(--y) * 100% / 49),
+        var(--br) calc(var(--x) * var(--y) * 100% / 49));
+    }
+  }
+</style>
+
+<figure class="mesh">
+  <div class="tiles" role="img" aria-label="A square of 64 tiles that blends four corner colors: top left, top right, bottom left and bottom right.">
+    <div style="--x: 0; --y: 0"></div><div style="--x: 1; --y: 0"></div><div style="--x: 2; --y: 0"></div><div style="--x: 3; --y: 0"></div><div style="--x: 4; --y: 0"></div><div style="--x: 5; --y: 0"></div><div style="--x: 6; --y: 0"></div><div style="--x: 7; --y: 0"></div>
+    <div style="--x: 0; --y: 1"></div><div style="--x: 1; --y: 1"></div><div style="--x: 2; --y: 1"></div><div style="--x: 3; --y: 1"></div><div style="--x: 4; --y: 1"></div><div style="--x: 5; --y: 1"></div><div style="--x: 6; --y: 1"></div><div style="--x: 7; --y: 1"></div>
+    <div style="--x: 0; --y: 2"></div><div style="--x: 1; --y: 2"></div><div style="--x: 2; --y: 2"></div><div style="--x: 3; --y: 2"></div><div style="--x: 4; --y: 2"></div><div style="--x: 5; --y: 2"></div><div style="--x: 6; --y: 2"></div><div style="--x: 7; --y: 2"></div>
+    <div style="--x: 0; --y: 3"></div><div style="--x: 1; --y: 3"></div><div style="--x: 2; --y: 3"></div><div style="--x: 3; --y: 3"></div><div style="--x: 4; --y: 3"></div><div style="--x: 5; --y: 3"></div><div style="--x: 6; --y: 3"></div><div style="--x: 7; --y: 3"></div>
+    <div style="--x: 0; --y: 4"></div><div style="--x: 1; --y: 4"></div><div style="--x: 2; --y: 4"></div><div style="--x: 3; --y: 4"></div><div style="--x: 4; --y: 4"></div><div style="--x: 5; --y: 4"></div><div style="--x: 6; --y: 4"></div><div style="--x: 7; --y: 4"></div>
+    <div style="--x: 0; --y: 5"></div><div style="--x: 1; --y: 5"></div><div style="--x: 2; --y: 5"></div><div style="--x: 3; --y: 5"></div><div style="--x: 4; --y: 5"></div><div style="--x: 5; --y: 5"></div><div style="--x: 6; --y: 5"></div><div style="--x: 7; --y: 5"></div>
+    <div style="--x: 0; --y: 6"></div><div style="--x: 1; --y: 6"></div><div style="--x: 2; --y: 6"></div><div style="--x: 3; --y: 6"></div><div style="--x: 4; --y: 6"></div><div style="--x: 5; --y: 6"></div><div style="--x: 6; --y: 6"></div><div style="--x: 7; --y: 6"></div>
+    <div style="--x: 0; --y: 7"></div><div style="--x: 1; --y: 7"></div><div style="--x: 2; --y: 7"></div><div style="--x: 3; --y: 7"></div><div style="--x: 4; --y: 7"></div><div style="--x: 5; --y: 7"></div><div style="--x: 6; --y: 7"></div><div style="--x: 7; --y: 7"></div>
+  </div>
+  <figcaption>Each tile mixes four corner colors, so the colors blend across and down at the same time.</figcaption>
+</figure>

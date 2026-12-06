@@ -1,0 +1,71 @@
+<style>
+  :root {
+    --ridge: #24415c;
+    --mist: 22%;
+  }
+
+  .valley {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+  }
+
+  .scene {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: clip;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    /* A dusk sky in the dark theme stays light enough that the ridges keep 3:1 against it. */
+    background: linear-gradient(light-dark(#d7e3ee, #9b93b8), light-dark(#f7efe4, #c4a3a8));
+  }
+
+  .ridge {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    background: var(--ridge);
+  }
+
+  .ridge:nth-child(1) {
+    block-size: 72%;
+    clip-path: polygon(0 40%, 12% 22%, 24% 34%, 38% 8%, 52% 30%, 66% 14%, 80% 36%, 92% 20%, 100% 30%, 100% 100%, 0 100%);
+  }
+
+  .ridge:nth-child(2) {
+    block-size: 58%;
+    clip-path: polygon(0 30%, 16% 48%, 30% 18%, 46% 44%, 60% 26%, 74% 52%, 88% 24%, 100% 42%, 100% 100%, 0 100%);
+  }
+
+  .ridge:nth-child(3) {
+    block-size: 42%;
+    clip-path: polygon(0 52%, 10% 30%, 26% 56%, 42% 26%, 56% 50%, 72% 22%, 86% 48%, 100% 28%, 100% 100%, 0 100%);
+  }
+
+  .ridge:nth-child(4) {
+    block-size: 26%;
+    clip-path: polygon(0 40%, 18% 62%, 34% 30%, 50% 58%, 64% 36%, 80% 64%, 100% 34%, 100% 100%, 0 100%);
+  }
+
+  .valley figcaption {
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  @supports (color: alpha(from red / 50%)) {
+    /* --far counts from the front ridge, so each step back loses another share of alpha. */
+    .ridge {
+      background: alpha(from var(--ridge) / calc(100% - var(--far) * var(--mist)));
+    }
+  }
+</style>
+
+<figure class="valley">
+  <div class="scene" role="img" aria-label="Four mountain ridges, fading into mist as they get farther away">
+    <div class="ridge" style="--far: 3"></div>
+    <div class="ridge" style="--far: 2"></div>
+    <div class="ridge" style="--far: 1"></div>
+    <div class="ridge" style="--far: 0"></div>
+  </div>
+  <figcaption>All four ridges share one color. Each one farther back has less alpha, so more of the sky shows through.</figcaption>
+</figure>

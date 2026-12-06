@@ -1,0 +1,76 @@
+<style>
+  :root {
+    --line: 70%;
+    --stripe: 6%;
+  }
+
+  .plans {
+    inline-size: min(100%, 30rem);
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.75rem;
+    overflow: clip;
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+    font-size: 0.95rem;
+  }
+
+  .plans caption {
+    padding-block-end: 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-align: start;
+  }
+
+  .plans th,
+  .plans td {
+    padding: 0.6rem 0.55rem;
+    border-block-end: 2px solid currentColor;
+    background-clip: padding-box;
+    text-align: start;
+  }
+
+  .plans tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  .plans thead th {
+    font-size: 1rem;
+  }
+
+  .plans tbody th {
+    font-weight: 600;
+  }
+
+  /* The chosen plan swaps its colors. Its lines and stripes follow, because they come from currentColor. */
+  .plans .pick {
+    background-color: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#f4f2ec, #1d1e24);
+    font-weight: 700;
+  }
+
+  @supports (color: alpha(from red / 50%)) {
+    .plans th,
+    .plans td {
+      border-block-end-color: alpha(from currentColor / var(--line));
+    }
+
+    .plans tbody tr:nth-child(odd) > * {
+      background-image: linear-gradient(alpha(from currentColor / var(--stripe)) 0 0);
+    }
+  }
+</style>
+
+<table class="plans">
+  <caption>Compare plans</caption>
+  <thead>
+    <tr><th scope="col">Plan</th><th scope="col">Free</th><th scope="col" class="pick">Pro</th><th scope="col">Team</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td>$0</td><td class="pick">$9</td><td>$29</td></tr>
+    <tr><th scope="row">Projects</th><td>3</td><td class="pick">50</td><td>Any</td></tr>
+    <tr><th scope="row">Storage</th><td>1 GB</td><td class="pick">50 GB</td><td>1 TB</td></tr>
+    <tr><th scope="row">Support</th><td>Forum</td><td class="pick">Email</td><td>Phone</td></tr>
+  </tbody>
+</table>

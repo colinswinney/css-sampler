@@ -1,0 +1,89 @@
+<style>
+  :root {
+    --brand: #6b4ce6;
+    --tint: 6;
+  }
+
+  .inbox {
+    --bg: light-dark(#ffffff, #2d2e36);
+    --fg: light-dark(#1d1e24, #f4f2ec);
+    --surface: color-mix(in oklab, var(--bg), var(--brand) calc(var(--tint) * 1%));
+    --raised: color-mix(in oklab, var(--bg), var(--brand) calc(var(--tint) * 1.5%));
+    --line: color-mix(in oklab, var(--fg) 80%, var(--brand));
+    display: grid;
+    gap: 0.9rem;
+    inline-size: min(100%, 30rem);
+    padding: 1.25rem;
+    border: 2px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    color: var(--fg);
+  }
+
+  /* Each surface takes most of the background, a share of the brand color, and a touch of the text color. */
+  @supports (color: color-mix(in oklab, red, blue, lime)) {
+    .inbox {
+      --surface: color-mix(in oklab, var(--bg), var(--brand) calc(var(--tint) * 1%), var(--fg) 2%);
+      --raised: color-mix(in oklab, var(--bg), var(--brand) calc(var(--tint) * 1.5%), var(--fg) 4%);
+      --line: color-mix(in oklab, var(--bg), var(--fg) 65%, var(--brand) 15%);
+    }
+  }
+
+  .inbox h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .messages {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .messages li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.7rem 0.85rem;
+    border: 2px solid var(--line);
+    border-radius: 0.7rem;
+    background: var(--raised);
+  }
+
+  .messages p {
+    margin: 0;
+  }
+
+  .button {
+    justify-self: start;
+    min-block-size: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid var(--fg);
+    border-radius: 0.6rem;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .button:focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 3px;
+  }
+</style>
+
+<section class="inbox" aria-labelledby="inbox-title">
+  <h2 id="inbox-title">Team updates</h2>
+  <ul class="messages">
+    <li><strong>Ada</strong><p>The new palette is ready for review.</p></li>
+    <li><strong>Grace</strong><p>I moved the launch call to Thursday.</p></li>
+    <li><strong>Linus</strong><p>Dark mode tokens now match the light ones.</p></li>
+  </ul>
+  <a class="button" href="#all-updates">See all updates</a>
+</section>

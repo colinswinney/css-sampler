@@ -1,0 +1,60 @@
+<style>
+  :root {
+    --keep: 0.7;
+    --step: 6px;
+  }
+
+  .echo {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .word {
+    margin: 0;
+    padding-inline-end: calc(var(--step) * 6);
+    padding-block-end: calc(var(--step) * 6);
+    color: light-dark(#1d1e24, #f4f2ec);
+    font-size: clamp(3.5rem, 18vw, 7rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+
+  .echo figcaption {
+    max-inline-size: 28rem;
+    color: light-dark(#45464f, #c9c7c0);
+    text-align: center;
+  }
+
+  @supports (color: alpha(from red / 50%)) {
+    /* Each echo starts from the one before, and the alpha keyword carries its fade forward. */
+    .word {
+      --e1: alpha(from currentColor / calc(alpha * var(--keep)));
+      --e2: alpha(from var(--e1) / calc(alpha * var(--keep)));
+      --e3: alpha(from var(--e2) / calc(alpha * var(--keep)));
+      --e4: alpha(from var(--e3) / calc(alpha * var(--keep)));
+      --e5: alpha(from var(--e4) / calc(alpha * var(--keep)));
+      --e6: alpha(from var(--e5) / calc(alpha * var(--keep)));
+      /* The first eight shadows draw a halo in the frame color, which keeps each letter apart from the first echo. */
+      --halo: var(--demo-bg);
+      text-shadow:
+        0.04em 0 0 var(--halo), -0.04em 0 0 var(--halo), 0 0.04em 0 var(--halo), 0 -0.04em 0 var(--halo),
+        0.03em 0.03em 0 var(--halo), -0.03em 0.03em 0 var(--halo), 0.03em -0.03em 0 var(--halo), -0.03em -0.03em 0 var(--halo),
+        var(--step) var(--step) 0 var(--e1),
+        calc(var(--step) * 2) calc(var(--step) * 2) 0 var(--e2),
+        calc(var(--step) * 3) calc(var(--step) * 3) 0 var(--e3),
+        calc(var(--step) * 4) calc(var(--step) * 4) 0 var(--e4),
+        calc(var(--step) * 5) calc(var(--step) * 5) 0 var(--e5),
+        calc(var(--step) * 6) calc(var(--step) * 6) 0 var(--e6);
+    }
+  }
+</style>
+
+<figure class="echo">
+  <p class="word">Echo</p>
+  <figcaption>Six shadows trail the word. Each one keeps part of the alpha of the shadow before it.</figcaption>
+</figure>

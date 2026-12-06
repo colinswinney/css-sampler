@@ -1,0 +1,126 @@
+<style>
+  :root {
+    --base: #2a9d8f;
+    --step: 120;
+  }
+
+  .harmony {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+  }
+
+  .wheel {
+    position: relative;
+    inline-size: min(100%, 17rem);
+    aspect-ratio: 1;
+    container-type: inline-size;
+  }
+
+  /* The same color at both ends, with longer hue, goes once around the whole wheel. */
+  .ring {
+    position: absolute;
+    inset: 9cqi;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: repeating-linear-gradient(45deg, light-dark(#d9d6ce, #4a4b55) 0 6px, transparent 0 12px);
+    mask: radial-gradient(closest-side, transparent calc(100% - 13cqi), #000 calc(100% - 13cqi + 1px));
+  }
+
+  .dot {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: calc(17cqi - var(--n) * 1.6cqi);
+    aspect-ratio: 1;
+    border: 3px solid light-dark(#ffffff, #2d2e36);
+    border-radius: 50%;
+    outline: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: light-dark(#ffffff, #2d2e36);
+    transform: rotate(calc(var(--step) * var(--n) * 1deg)) translateY(-35cqi);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    counter-reset: turn calc(var(--step) * var(--n));
+    font-family: ui-monospace, monospace;
+    font-size: 0.9rem;
+  }
+
+  .legend li::before {
+    content: "";
+    inline-size: 1.4rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: var(--swatch, transparent);
+  }
+
+  .legend li::after {
+    content: "h + " counter(turn);
+  }
+
+  .harmony figcaption {
+    max-inline-size: 30rem;
+    color: light-dark(#45464f, #c9c7c0);
+    text-align: center;
+  }
+
+  .base {
+    --swatch: var(--base);
+  }
+
+  .dot.base {
+    background: var(--base);
+  }
+
+  @supports (color: oklch(from red l c h)) {
+    .ring {
+      background: conic-gradient(in oklch longer hue, var(--base), var(--base));
+    }
+
+    .dot,
+    .legend li {
+      --swatch: oklch(from var(--base) l c calc(h + var(--step) * var(--n)));
+    }
+
+    .dot {
+      background: var(--swatch);
+    }
+  }
+</style>
+
+<figure class="harmony">
+  <div class="wheel" role="img" aria-label="A hue wheel with six dots, each one hue step farther around the wheel">
+    <div class="ring"></div>
+    <div class="dot" style="--n: 5"></div>
+    <div class="dot" style="--n: 4"></div>
+    <div class="dot" style="--n: 3"></div>
+    <div class="dot" style="--n: 2"></div>
+    <div class="dot" style="--n: 1"></div>
+    <div class="dot base" style="--n: 0"></div>
+  </div>
+  <ul class="legend" aria-label="Hue of each dot">
+    <li class="base" style="--n: 0"></li>
+    <li style="--n: 1"></li>
+    <li style="--n: 2"></li>
+    <li style="--n: 3"></li>
+    <li style="--n: 4"></li>
+    <li style="--n: 5"></li>
+  </ul>
+  <figcaption>Each dot sits at the angle its hue was turned. When steps land on the same angle, the dots stack, so 120 makes a triangle and 180 a pair.</figcaption>
+</figure>

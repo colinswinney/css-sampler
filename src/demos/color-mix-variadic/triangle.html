@@ -1,0 +1,79 @@
+<style>
+  :root {
+    --space: oklab;
+    --top: #ffd000;
+  }
+
+  .triangle {
+    --left: #e0115f;
+    --right: #0096ff;
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+  }
+
+  .rows,
+  .row {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: flex;
+  }
+
+  .row li {
+    inline-size: min(2.4rem, 11vw);
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+  }
+
+  .row .corner {
+    background: color-mix(in oklab, var(--top) calc(var(--t) * 100% / 6), var(--left) calc(var(--l) * 100% / 6));
+  }
+
+  .row .corner:last-child {
+    background: var(--right);
+  }
+
+  .row .corner:only-child {
+    background: var(--top);
+  }
+
+  .triangle figcaption {
+    max-inline-size: 28rem;
+    color: light-dark(#45464f, #c9c7c0);
+    text-align: center;
+  }
+
+  @supports (color: color-mix(in oklab, red, blue, lime)) {
+    /* Each dot gives the three corners shares that add up to 100%. */
+    .row li,
+    .row .corner {
+      background: color-mix(in var(--space),
+        var(--top) calc(var(--t) * 100% / 6),
+        var(--left) calc(var(--l) * 100% / 6),
+        var(--right) calc(var(--r) * 100% / 6));
+    }
+  }
+</style>
+
+<figure class="triangle">
+  <ol class="rows" role="img" aria-label="A triangle of 28 dots. The corners are the top color, magenta at the bottom left and blue at the bottom right. Every other dot mixes all three.">
+    <li><ol class="row"><li class="corner" style="--t: 6; --l: 0; --r: 0"></li></ol></li>
+    <li><ol class="row"><li style="--t: 5; --l: 1; --r: 0"></li><li style="--t: 5; --l: 0; --r: 1"></li></ol></li>
+    <li><ol class="row"><li style="--t: 4; --l: 2; --r: 0"></li><li style="--t: 4; --l: 1; --r: 1"></li><li style="--t: 4; --l: 0; --r: 2"></li></ol></li>
+    <li><ol class="row"><li style="--t: 3; --l: 3; --r: 0"></li><li style="--t: 3; --l: 2; --r: 1"></li><li style="--t: 3; --l: 1; --r: 2"></li><li style="--t: 3; --l: 0; --r: 3"></li></ol></li>
+    <li><ol class="row"><li style="--t: 2; --l: 4; --r: 0"></li><li style="--t: 2; --l: 3; --r: 1"></li><li style="--t: 2; --l: 2; --r: 2"></li><li style="--t: 2; --l: 1; --r: 3"></li><li style="--t: 2; --l: 0; --r: 4"></li></ol></li>
+    <li><ol class="row"><li style="--t: 1; --l: 5; --r: 0"></li><li style="--t: 1; --l: 4; --r: 1"></li><li style="--t: 1; --l: 3; --r: 2"></li><li style="--t: 1; --l: 2; --r: 3"></li><li style="--t: 1; --l: 1; --r: 4"></li><li style="--t: 1; --l: 0; --r: 5"></li></ol></li>
+    <li><ol class="row"><li class="corner" style="--t: 0; --l: 6; --r: 0"></li><li style="--t: 0; --l: 5; --r: 1"></li><li style="--t: 0; --l: 4; --r: 2"></li><li style="--t: 0; --l: 3; --r: 3"></li><li style="--t: 0; --l: 2; --r: 4"></li><li style="--t: 0; --l: 1; --r: 5"></li><li class="corner" style="--t: 0; --l: 0; --r: 6"></li></ol></li>
+  </ol>
+  <figcaption>Every dot is one color-mix() of the same three colors in different shares. The color space decides what the middle looks like.</figcaption>
+</figure>

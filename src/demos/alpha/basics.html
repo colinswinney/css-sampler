@@ -1,0 +1,77 @@
+<style>
+  :root {
+    --color: #2a6fdb;
+    --a: 50%;
+  }
+
+  .levels {
+    display: grid;
+    gap: 0.9rem;
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .levels li {
+    display: grid;
+    overflow: clip;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* Black and white stripes show what the color lets through. */
+  .bar {
+    block-size: 3.5rem;
+    background: repeating-linear-gradient(90deg, #ffffff 0 1.5rem, #1d1e24 0 3rem);
+  }
+
+  .bar::after {
+    content: "";
+    display: block;
+    block-size: 100%;
+    background: var(--layer, transparent);
+  }
+
+  .label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border-block-start: 2px solid light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .label code {
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  .full {
+    --layer: var(--color);
+  }
+
+  @supports (color: alpha(from red / 50%)) {
+    .levels {
+      --see: alpha(from var(--color) / var(--a));
+    }
+
+    .some {
+      --layer: var(--see);
+    }
+
+    /* The alpha keyword is the origin's own alpha, so this halves whatever the row above has. */
+    .half {
+      --layer: alpha(from var(--see) / calc(alpha / 2));
+    }
+  }
+</style>
+
+<ul class="levels" aria-label="One color at three alpha values">
+  <li class="full"><div class="bar"></div><p class="label"><strong>Solid</strong><code>var(--color)</code></p></li>
+  <li class="some"><div class="bar"></div><p class="label"><strong>Your alpha</strong><code>alpha(from var(--color) / var(--a))</code></p></li>
+  <li class="half"><div class="bar"></div><p class="label"><strong>Half of that</strong><code>alpha(from var(--see) / calc(alpha / 2))</code></p></li>
+</ul>

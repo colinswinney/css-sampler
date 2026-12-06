@@ -1,0 +1,123 @@
+<style>
+  :root {
+    --years: 15;
+  }
+
+  .poster {
+    --paper: #fbf6ea;
+    --ink: #1d1e24;
+    --sun: #ff5a36;
+    --sea: #1d5fd1;
+    --hill: #11a36b;
+    --sky: #ffc83d;
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 0.9rem;
+    inline-size: min(100%, 18rem);
+    margin: 0;
+    padding: 1rem 1rem 1.1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.4rem;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 0.6rem 1.5rem rgb(0 0 0 / 25%);
+  }
+
+  .art {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: clip;
+    border-radius: 0.25rem;
+    background: var(--sky);
+  }
+
+  .sun {
+    position: absolute;
+    inset-block-start: 14%;
+    inset-inline-start: 50%;
+    inline-size: 46%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun);
+    translate: -50% 0;
+  }
+
+  .hill,
+  .sea {
+    position: absolute;
+    inset-inline: -20%;
+    border-radius: 50% 50% 0 0;
+  }
+
+  .hill {
+    inset-block: 52% -30%;
+    inset-inline-end: 25%;
+    background: var(--hill);
+  }
+
+  .sea {
+    inset-block: 66% -40%;
+    inset-inline-start: 10%;
+    background: var(--sea);
+  }
+
+  .poster h2 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .poster p {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Sunlight makes a print lighter and grayer, drifts its hues, and yellows the paper. */
+  :root {
+    --f: (var(--years) / 40);
+  }
+
+  @supports (color: oklch(from red l c h)) {
+    .poster {
+      background: oklch(from var(--paper) calc(l - var(--f) * 0.06) calc(c + var(--f) * 0.035) h);
+      color: oklch(from var(--ink) calc(l + var(--f) * 0.08) calc(c + var(--f) * 0.02) h);
+    }
+
+    .art > *,
+    .art {
+      --faded: oklch(from var(--color) calc(l + (0.93 - l) * var(--f) * 0.7) calc(c * (1 - var(--f) * 0.75)) calc(h - var(--f) * 20));
+      background: var(--faded);
+    }
+
+    .art {
+      --color: var(--sky);
+    }
+
+    .sun {
+      --color: var(--sun);
+    }
+
+    .hill {
+      --color: var(--hill);
+    }
+
+    .sea {
+      --color: var(--sea);
+    }
+  }
+</style>
+
+<figure class="poster">
+  <div class="art" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="hill"></div>
+    <div class="sea"></div>
+  </div>
+  <figcaption>
+    <h2>Coast road</h2>
+    <p>Open-air concerts every Friday in June</p>
+  </figcaption>
+</figure>

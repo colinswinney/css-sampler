@@ -1,0 +1,136 @@
+<style>
+  :root {
+    --brand: #e0457b;
+    --tint: 15;
+  }
+
+  .card {
+    display: grid;
+    gap: 0.9rem;
+    inline-size: min(100%, 30rem);
+    padding: 1.5rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  .badge {
+    justify-self: start;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .button {
+    display: inline-grid;
+    place-items: center;
+    min-block-size: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.6rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .primary {
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  .secondary {
+    background: transparent;
+    color: inherit;
+  }
+
+  .button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .button:focus-visible {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 3px;
+  }
+
+  /* In xyz-d65, y is the luminance that WCAG contrast uses. Scaling x, y and z together changes only how light the color is. */
+  :root {
+    --to-ink: min(1, 0.05 / y);
+    --to-solid: min(1, 0.095 / y);
+    --to-deep: min(1, 0.045 / y);
+    --lift: max(0, (0.55 - y) / (1 - y));
+    --keep: (var(--tint) / 100);
+    --to-shade: min(1, (0.012 + 0.06 * var(--keep)) / y);
+  }
+
+  @supports (color: color(from red xyz-d65 x y z)) {
+    .card {
+      --solid: color(from var(--brand) xyz-d65 calc(x * var(--to-solid)) calc(y * var(--to-solid)) calc(z * var(--to-solid)));
+      --deep: color(from var(--brand) xyz-d65 calc(x * var(--to-deep)) calc(y * var(--to-deep)) calc(z * var(--to-deep)));
+      --ink: light-dark(
+        color(from var(--brand) xyz-d65 calc(x * var(--to-ink)) calc(y * var(--to-ink)) calc(z * var(--to-ink))),
+        color(from var(--brand) xyz-d65 calc(x + (0.9505 - x) * var(--lift)) calc(y + (1 - y) * var(--lift)) calc(z + (1.089 - z) * var(--lift)))
+      );
+      --wash: light-dark(
+        color(from var(--brand) xyz-d65 calc(x * var(--keep) + 0.9505 * (1 - var(--keep))) calc(y * var(--keep) + 1 - var(--keep)) calc(z * var(--keep) + 1.089 * (1 - var(--keep)))),
+        color(from var(--brand) xyz-d65 calc(x * var(--to-shade)) calc(y * var(--to-shade)) calc(z * var(--to-shade)))
+      );
+      border-color: var(--ink);
+      background: var(--wash);
+    }
+
+    .card h2,
+    .secondary {
+      color: var(--ink);
+    }
+
+    .badge,
+    .primary {
+      border-color: var(--solid);
+      background: var(--solid);
+      color: #ffffff;
+    }
+
+    .primary:hover {
+      border-color: var(--deep);
+      background: var(--deep);
+    }
+
+    .secondary {
+      border-color: var(--ink);
+    }
+
+    .button:focus-visible {
+      outline-color: var(--ink);
+    }
+  }
+</style>
+
+<article class="card" aria-labelledby="workshop-title">
+  <p class="badge">New dates</p>
+  <h2 id="workshop-title">Color workshop</h2>
+  <p>Build a full palette from one brand color. Saturday at 10:00, online.</p>
+  <div class="actions">
+    <a class="button primary" href="#book">Book a seat</a>
+    <a class="button secondary" href="#program">See the program</a>
+  </div>
+</article>

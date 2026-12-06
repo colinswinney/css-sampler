@@ -1,0 +1,72 @@
+<style>
+  :root {
+    --neon: #ff2d95;
+    --glow: 70%;
+  }
+
+  .wall {
+    display: grid;
+    place-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+    padding: 2.5rem 1rem 1.25rem;
+    border-radius: 1rem;
+    background: #121318;
+    color: #f4f2ec;
+  }
+
+  .sign {
+    margin: 0;
+    padding: 0.4rem 1.2rem 0.5rem;
+    border: 0.2rem solid #f4f2ec;
+    border-radius: 1.5rem;
+    color: #f4f2ec;
+    font-family: system-ui, sans-serif;
+    font-size: clamp(2.4rem, 13vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.05;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .wall figcaption {
+    color: #c9c7c0;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* The tube mixes toward white in xyz-d65 until its luminance, y, reaches 0.6. That keeps the letters above 7:1 on the dark wall. */
+  :root {
+    --lift: max(0, (0.6 - y) / (1 - y));
+  }
+
+  @supports (color: oklch(from red l c h)) {
+    .wall {
+      --tube: color(from var(--neon) xyz-d65 calc(x + (0.9505 - x) * var(--lift)) calc(y + (1 - y) * var(--lift)) calc(z + (1.089 - z) * var(--lift)));
+      --halo: oklch(from var(--neon) l c h / calc(alpha * var(--glow)));
+      --haze: oklch(from var(--neon) l c h / calc(alpha * var(--glow) * 0.35));
+      background:
+        radial-gradient(closest-side, oklch(from var(--neon) 0.3 calc(c * 0.5) h / calc(var(--glow) * 0.6)), transparent),
+        #121318;
+    }
+
+    .sign {
+      border-color: var(--tube);
+      color: var(--tube);
+      box-shadow:
+        0 0 0.3em var(--halo),
+        inset 0 0 0.3em var(--halo);
+      text-shadow:
+        0 0 0.08em var(--halo),
+        0 0 0.4em var(--haze),
+        0 0 0.9em var(--haze);
+    }
+  }
+</style>
+
+<figure class="wall">
+  <p class="sign">Open<br>late</p>
+  <figcaption>The tube, the glow and the light on the wall all come from one color.</figcaption>
+</figure>

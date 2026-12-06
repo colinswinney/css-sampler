@@ -1,0 +1,82 @@
+<style>
+  :root {
+    --melt: 40%;
+  }
+
+  .melt {
+    --s1: #e40303;
+    --s2: #ff8c00;
+    --s3: #ffed00;
+    --s4: #008026;
+    --s5: #004dff;
+    --s6: #750787;
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 28rem);
+    margin: 0;
+  }
+
+  .stripes {
+    display: grid;
+    aspect-ratio: 3 / 2;
+    overflow: clip;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+  }
+
+  .stripes div {
+    background: var(--own);
+  }
+
+  .average {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .average::before {
+    content: "";
+    flex: none;
+    inline-size: 3rem;
+    block-size: 2rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem;
+    background: repeating-linear-gradient(45deg, light-dark(#d9d6ce, #4a4b55) 0 6px, transparent 0 12px);
+  }
+
+  @supports (color: color-mix(in oklab, red, blue, lime)) {
+    .melt {
+      --avg: color-mix(in oklab, var(--s1), var(--s2), var(--s3), var(--s4), var(--s5), var(--s6));
+    }
+
+    /* Each stripe keeps its own color, less the Melt amount, and shares the rest equally among all six. */
+    .stripes div {
+      background: color-mix(in oklab,
+        var(--own) calc(100% - var(--melt)),
+        var(--s1) calc(var(--melt) / 6),
+        var(--s2) calc(var(--melt) / 6),
+        var(--s3) calc(var(--melt) / 6),
+        var(--s4) calc(var(--melt) / 6),
+        var(--s5) calc(var(--melt) / 6),
+        var(--s6) calc(var(--melt) / 6));
+    }
+
+    .average::before {
+      background: var(--avg);
+    }
+  }
+</style>
+
+<figure class="melt">
+  <div class="stripes" role="img" aria-label="Six horizontal stripes: red, orange, yellow, green, blue and violet, each melting toward their shared average">
+    <div style="--own: var(--s1)"></div>
+    <div style="--own: var(--s2)"></div>
+    <div style="--own: var(--s3)"></div>
+    <div style="--own: var(--s4)"></div>
+    <div style="--own: var(--s5)"></div>
+    <div style="--own: var(--s6)"></div>
+  </div>
+  <figcaption class="average">The average of all six, from one color-mix()</figcaption>
+</figure>

@@ -1,0 +1,100 @@
+<style>
+  :root {
+    --base: #2a6fdb;
+    --turn: 180;
+  }
+
+  .family {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 40rem);
+    margin: 0;
+  }
+
+  .family h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatches li {
+    display: grid;
+    grid-template-rows: 4.5rem auto;
+    overflow: clip;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* A swatch with no color shows hatching, so no one mistakes it for a real result. */
+  .chip {
+    background: repeating-linear-gradient(45deg, light-dark(#d9d6ce, #4a4b55) 0 6px, transparent 0 12px);
+  }
+
+  .label {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0.5rem 0.65rem 0.6rem;
+    border-block-start: 2px solid light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .label strong {
+    font-size: 0.95rem;
+  }
+
+  .label code {
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .base .chip {
+    background: var(--base);
+  }
+
+  @supports (color: hsl(from red h s l)) {
+    .turned .chip {
+      background: oklch(from var(--base) l c calc(h + var(--turn)));
+    }
+
+    .lighter .chip {
+      background: hsl(from var(--base) h s calc(l + 25));
+    }
+
+    .darker .chip {
+      background: hsl(from var(--base) h s calc(l - 25));
+    }
+
+    .muted .chip {
+      background: oklch(from var(--base) l calc(c * 0.3) h);
+    }
+
+    /* The checkerboard sits under the color, so the half that shows through is visible. */
+    .see-through .chip {
+      background:
+        linear-gradient(rgb(from var(--base) r g b / 50%) 0 0),
+        repeating-conic-gradient(light-dark(#d9d6ce, #4a4b55) 0 25%, transparent 0 50%) 0 / 1rem 1rem;
+    }
+  }
+</style>
+
+<section class="family" aria-labelledby="family-title">
+  <h2 id="family-title">Six colors from one</h2>
+  <ul class="swatches">
+    <li class="base"><div class="chip"></div><p class="label"><strong>Base</strong><code>var(--base)</code></p></li>
+    <li class="turned"><div class="chip"></div><p class="label"><strong>Hue turned</strong><code>oklch(from … l c calc(h + turn))</code></p></li>
+    <li class="lighter"><div class="chip"></div><p class="label"><strong>Lighter</strong><code>hsl(from … h s calc(l + 25))</code></p></li>
+    <li class="darker"><div class="chip"></div><p class="label"><strong>Darker</strong><code>hsl(from … h s calc(l - 25))</code></p></li>
+    <li class="muted"><div class="chip"></div><p class="label"><strong>Muted</strong><code>oklch(from … l calc(c * 0.3) h)</code></p></li>
+    <li class="see-through"><div class="chip"></div><p class="label"><strong>Half see-through</strong><code>rgb(from … r g b / 50%)</code></p></li>
+  </ul>
+</section>
