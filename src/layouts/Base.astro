@@ -10,9 +10,11 @@ interface Props {
   description: string;
   /** A feature page's Baseline level, which colors the rule under the header. */
   status?: BaselineLevel;
+  /** A feature page's id, for the support button in the header. */
+  support?: string;
 }
 
-const { title, description, status } = Astro.props;
+const { title, description, status, support } = Astro.props;
 const fullTitle = title ? `${title} · CSS Sampler` : 'CSS Sampler: CSS and HTML, shown off';
 const fonts = ['--font-commissioner', '--font-atkinson-mono'] as const;
 ---
@@ -82,7 +84,7 @@ const fonts = ['--font-commissioner', '--font-atkinson-mono'] as const;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header status={status} />
+    <Header status={status} support={support} />
     <main id="main">
       <slot />
     </main>

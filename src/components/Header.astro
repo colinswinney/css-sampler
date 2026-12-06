@@ -2,14 +2,17 @@
 import InspectToggle from './InspectToggle.astro';
 import InspectNote from './InspectNote.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import SupportBadge from './SupportBadge.astro';
 import type { BaselineLevel } from '../lib/baseline';
 import { url } from '../lib/url';
 
 interface Props {
   status?: BaselineLevel;
+  /** A feature page's id, which adds the button that shows whether this browser supports the feature. */
+  support?: string;
 }
 
-const { status } = Astro.props;
+const { status, support } = Astro.props;
 ---
 
 <header class="site-header" data-status={status}>
@@ -29,6 +32,7 @@ const { status } = Astro.props;
       </ul>
     </nav>
     <InspectToggle />
+    {support && <SupportBadge id={support} />}
     <ThemeToggle />
   </div>
   <div class="header-note wrap">
@@ -107,7 +111,11 @@ const { status } = Astro.props;
     view-transition-name: site-theme;
   }
 
-  .bar > :global(:is(.inspect-toggle, .theme-toggle)) {
+  .bar > :global(.support-badge) {
+    view-transition-name: site-support;
+  }
+
+  .bar > :global(:is(.support-badge, .inspect-toggle, .theme-toggle)) {
     flex-shrink: 0;
   }
 
@@ -271,6 +279,13 @@ const { status } = Astro.props;
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+  }
+
+  /* The support button needs about 2rem more than the bar has below 24rem. The same sentence sits under the page summary. */
+  @media (max-width: 24rem) {
+    .bar > :global(.support-badge) {
+      display: none;
     }
   }
 

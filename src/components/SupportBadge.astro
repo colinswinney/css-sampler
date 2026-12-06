@@ -1,0 +1,88 @@
+---
+import SupportIcon from './SupportIcon.astro';
+import { supportText } from '../lib/support';
+
+interface Props {
+  /** The feature's id. The page's SupportCheck sets the rule and script that show .yes or .no here. */
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div class="support-badge" data-support-check={id}>
+  <button class="support-toggle button" type="button" popovertarget="support-popover">
+    <span class="yes"><SupportIcon kind="yes" /><span class="visually-hidden">Supported in your browser</span></span>
+    <span class="no"><SupportIcon kind="no" /><span class="visually-hidden">Not supported in your browser</span></span>
+  </button>
+  <div class="support-popover" id="support-popover" popover>
+    <p class="yes">{supportText.yes}</p>
+    <p class="no">{supportText.no}</p>
+  </div>
+</div>
+
+<style>
+  .support-badge {
+    /* A scroll-state query, such as the one on that feature's page, matches only inside a scroll-state container. */
+    container-type: scroll-state;
+  }
+
+  .support-toggle {
+    inline-size: 2.75rem;
+    padding: 0;
+    font-size: 1rem;
+  }
+
+  .yes,
+  .no {
+    display: flex;
+  }
+
+  .yes {
+    display: none;
+  }
+
+  .support-popover {
+    max-inline-size: min(20rem, 100vw - 2rem);
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 0.5rem;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .support-popover p {
+    margin: 0;
+  }
+
+  /* Browsers without the popover API would show the text in the header. The same sentence is on the page under the summary. */
+  @supports not selector(:popover-open) {
+    .support-popover {
+      display: none;
+    }
+  }
+
+  @supports (position-area: block-end) {
+    .support-popover {
+      inset: auto;
+      margin-block-start: 0.5rem;
+      /* span-inline-start lets the popover reach the screen's edge, so keep the same gap as the fallback. */
+      margin-inline-start: 1rem;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-inline;
+    }
+  }
+
+  /* Without anchor positioning, the popover sits under the header at the inline end, close to the button. */
+  @supports not (position-area: block-end) {
+    .support-popover {
+      position: fixed;
+      inset: auto;
+      inset-block-start: calc(var(--header-size) + 0.5rem);
+      inset-inline-end: 1rem;
+    }
+  }
+</style>
