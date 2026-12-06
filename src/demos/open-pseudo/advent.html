@@ -1,0 +1,130 @@
+<style>
+  :root {
+    --swing: 80deg;
+    --door: #9e1f19;
+  }
+
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 0.75rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 0.75rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    list-style: none;
+  }
+
+  .door {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+    background: light-dark(#fff4d6, #1d1e24);
+  }
+
+  /* The treat sits behind the door. */
+  .door p {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    hyphens: auto;
+  }
+
+  /* The summary covers the whole window, so an open door is as easy to close as a shut one. */
+  /* perspective sits on the face's parent, because it only reaches direct children. */
+  summary {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    perspective: 30rem;
+    border-radius: 0.5rem;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The face inside the summary is the door. Its left edge is the hinge. */
+  .face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem;
+    background: var(--door);
+    transform-origin: left;
+  }
+
+  /* The number sits on a fixed white badge, so it keeps its contrast whatever the door color. */
+  .num {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    border: 2px solid #1d1e24;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1d1e24;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .door:open .face {
+    rotate: y calc(-1 * var(--swing));
+  }
+
+  /* Without :open the door can't swing, so an open door shrinks to a strip at its hinge and the treat shows. */
+  @supports not selector(:open) {
+    .door[open] .face {
+      inset-inline-end: auto;
+      inline-size: 1rem;
+    }
+
+    .door[open] .num {
+      opacity: 0;
+    }
+  }
+
+  summary:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 3px;
+  }
+
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .face {
+      transition: rotate 0.5s ease-out;
+    }
+  }
+</style>
+
+<ul class="calendar" aria-label="Advent calendar">
+  <li><details class="door" open><summary><span class="face"><span class="num"><span class="sr">Day </span>1</span></span></summary><p>Hot cocoa</p></details></li>
+  <li><details class="door" open><summary><span class="face"><span class="num"><span class="sr">Day </span>2</span></span></summary><p>A snow day</p></details></li>
+  <li><details class="door" open><summary><span class="face"><span class="num"><span class="sr">Day </span>3</span></span></summary><p>Gingerbread</p></details></li>
+  <li><details class="door" open><summary><span class="face"><span class="num"><span class="sr">Day </span>4</span></span></summary><p>A sled ride</p></details></li>
+  <li><details class="door" open><summary><span class="face"><span class="num"><span class="sr">Day </span>5</span></span></summary><p>Fresh socks</p></details></li>
+  <li><details class="door"><summary><span class="face"><span class="num"><span class="sr">Day </span>6</span></span></summary><p>A paper star</p></details></li>
+  <li><details class="door"><summary><span class="face"><span class="num"><span class="sr">Day </span>7</span></span></summary><p>Clementines</p></details></li>
+  <li><details class="door"><summary><span class="face"><span class="num"><span class="sr">Day </span>8</span></span></summary><p>A good book</p></details></li>
+</ul>

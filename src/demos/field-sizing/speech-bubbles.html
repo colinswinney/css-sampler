@@ -1,0 +1,104 @@
+<style>
+  :root {
+    --sizing: content;
+    --max: 16ch;
+  }
+
+  .comic {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+    padding: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.25rem;
+    background: light-dark(#fff8e1, #2d2e36);
+  }
+
+  .panel {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 0;
+  }
+
+  .panel:nth-child(2) {
+    justify-items: end;
+  }
+
+  /* No width and no rows: the bubble grows wide until --max, then wraps and grows taller. */
+  .bubble {
+    field-sizing: var(--sizing);
+    min-inline-size: 3ch;
+    max-inline-size: min(100%, var(--max));
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25rem;
+    background: light-dark(#ffffff, #1d1e24);
+    color: inherit;
+    font: 700 1rem/1.4 "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif;
+    resize: none;
+  }
+
+  .bubble:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 3px;
+  }
+
+  /* The tail sits under the bubble and points at the speaker. */
+  .tail {
+    inline-size: 1.25rem;
+    block-size: 1rem;
+    margin-inline: 1.5rem;
+    margin-block-start: -3px;
+    background: light-dark(#1d1e24, #f4f2ec);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  .panel:nth-child(2) .tail {
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  .face {
+    display: grid;
+    place-items: center;
+    inline-size: 4rem;
+    aspect-ratio: 1;
+    margin-block-start: 0.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: light-dark(#ffd8a8, #6b4420);
+    font-weight: 700;
+    color: light-dark(#1d1e24, #ffffff);
+  }
+
+  .panel:nth-child(2) .face {
+    background: light-dark(#b8e0c8, #24543a);
+  }
+
+  label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<div class="comic">
+  <div class="panel">
+    <label for="mo">Mo says</label>
+    <textarea class="bubble" id="mo">Is it still raining out there?</textarea>
+    <span class="tail"></span>
+    <span class="face" aria-hidden="true">Mo</span>
+  </div>
+  <div class="panel">
+    <label for="jo">Jo says</label>
+    <textarea class="bubble" id="jo">Yes!</textarea>
+    <span class="tail"></span>
+    <span class="face" aria-hidden="true">Jo</span>
+  </div>
+</div>

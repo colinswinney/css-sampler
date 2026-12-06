@@ -1,0 +1,200 @@
+<style>
+  :root {
+    --ring: 4px;
+    --style: solid;
+  }
+
+  body {
+    place-items: start center;
+  }
+
+  .things {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 24rem);
+  }
+
+  .thing {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  details,
+  select,
+  dialog {
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: inherit;
+    font: inherit;
+  }
+
+  /* One selector matches the open state of all three elements. */
+  :open {
+    border: var(--ring) var(--style) light-dark(#1747a6, #9cc0ff);
+  }
+
+  /* The badge says the same thing in words, so color is not the only signal. The empty alt text keeps it out of screen readers, which already hear expanded or collapsed. */
+  .thing::after {
+    content: "closed" / "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: light-dark(#e6e4de, #3a3b45);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* Inside the details border, so the badge never hides its corner, even at the widest ring. */
+  .thing:has(> details)::after {
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    pointer-events: none;
+  }
+
+  .thing:has(> :open)::after {
+    content: "open" / "";
+    background: light-dark(#1747a6, #9cc0ff);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  details {
+    padding: 0 0.75rem;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-block-size: 2.75rem;
+    padding-inline-end: 4.5rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* display: flex drops the built-in marker, so this chevron shows the summary opens. It points right while closed and down while open. */
+  summary::before {
+    content: "";
+    flex: none;
+    inline-size: 0.5rem;
+    aspect-ratio: 1;
+    border-block-end: 3px solid currentColor;
+    border-inline-end: 3px solid currentColor;
+    rotate: -45deg;
+  }
+
+  details[open] > summary::before {
+    rotate: 45deg;
+    translate: 0 -0.15rem;
+  }
+
+  details p {
+    margin: 0 0 0.75rem;
+  }
+
+  label {
+    font-weight: 700;
+  }
+
+  select,
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.9rem;
+  }
+
+  button {
+    justify-self: start;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :is(summary, select, button):focus-visible {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 3px;
+  }
+
+  button:focus-visible {
+    outline-color: light-dark(#1747a6, #9cc0ff);
+  }
+
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    ::picker(select) {
+      border: 2px solid light-dark(#45464f, #c9c7c0);
+      border-radius: 0.75rem;
+      background: light-dark(#ffffff, #2d2e36);
+    }
+
+    option {
+      min-block-size: 2.75rem;
+      padding-inline: 0.75rem;
+    }
+
+    option:focus-visible {
+      outline: 3px solid light-dark(#1747a6, #9cc0ff);
+      outline-offset: -3px;
+    }
+  }
+
+  dialog {
+    inline-size: min(90vw, 20rem);
+    padding: 1rem;
+  }
+
+  dialog h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+  }
+
+  dialog p {
+    margin: 0 0 0.75rem;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background: #1d1e24b3;
+  }
+</style>
+
+<div class="things">
+  <div class="thing">
+    <details open>
+      <summary>Opening hours</summary>
+      <p>Tuesday to Sunday, from noon until 10 pm.</p>
+    </details>
+  </div>
+  <div class="thing">
+    <label for="seats">Table for</label>
+    <select id="seats">
+      <option>1 person</option>
+      <option selected>2 people</option>
+      <option>4 people</option>
+      <option>6 people</option>
+    </select>
+  </div>
+  <div class="thing">
+    <button type="button" commandfor="booked" command="show-modal">Book the table</button>
+    <dialog id="booked" aria-labelledby="booked-title">
+      <h1 id="booked-title">Table booked</h1>
+      <p>See you on Friday at 7 pm. This dialog matches :open too.</p>
+      <form method="dialog">
+        <button autofocus>Close</button>
+      </form>
+    </dialog>
+  </div>
+</div>

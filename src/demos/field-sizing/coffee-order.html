@@ -1,0 +1,83 @@
+<style>
+  /* One full-width column, so a wide field can't stretch the column past the frame. */
+  body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root {
+    --sizing: content;
+    --max: 24ch;
+  }
+
+  .order {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.25rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .order p {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 3.2;
+  }
+
+  /* Each select fits the option you picked, not the longest one. */
+  .order select {
+    field-sizing: var(--sizing);
+    max-inline-size: min(100%, var(--max));
+    block-size: 2.75rem;
+    padding: 0.25rem 0.75rem;
+    border: 2px solid light-dark(#6b3e1f, #e8c49a);
+    border-radius: 999px;
+    background: light-dark(#f7ead9, #3d2a1c);
+    color: light-dark(#4a2a12, #ffe9cf);
+    font: inherit;
+    font-weight: 700;
+    text-overflow: ellipsis;
+  }
+
+  .order select:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+
+  .order option {
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+</style>
+
+<form class="order" aria-labelledby="order-title">
+  <h2 id="order-title">Your order</h2>
+  <p>
+    I would like a
+    <select aria-label="Size">
+      <option>small</option>
+      <option>large</option>
+      <option selected>ridiculously enormous</option>
+    </select>
+    <select aria-label="Milk">
+      <option>whole milk</option>
+      <option>oat milk</option>
+      <option>no milk</option>
+      <option selected>half oat, half almond milk</option>
+    </select>
+    <select aria-label="Drink">
+      <option>latte</option>
+      <option>flat white</option>
+      <option selected>cappuccino with extra foam</option>
+    </select>
+    <select aria-label="Where">
+      <option selected>to go</option>
+      <option>to drink here</option>
+    </select>, please.
+  </p>
+</form>

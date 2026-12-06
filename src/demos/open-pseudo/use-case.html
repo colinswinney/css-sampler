@@ -1,0 +1,214 @@
+<style>
+  :root {
+    --turn: 180deg;
+    --lift: 12px;
+  }
+
+  body {
+    place-items: start center;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 0.75rem;
+    inline-size: min(100%, 36rem);
+    margin: 0;
+    padding: 0.75rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* While any filter in the bar is open, the bar lifts off the page. */
+  .bar:has(:open) {
+    box-shadow: 0 var(--lift) calc(var(--lift) * 2) light-dark(#1d1e2440, #000000a0);
+    translate: 0 calc(var(--lift) / -3);
+  }
+
+  .filter {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .filter label,
+  .more-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  select,
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  summary {
+    list-style: none;
+    font-weight: 600;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The chevron points down while closed. :open turns it by --turn. */
+  summary::after {
+    content: "";
+    inline-size: 0.55rem;
+    aspect-ratio: 1;
+    border-block-end: 3px solid currentColor;
+    border-inline-end: 3px solid currentColor;
+    rotate: 45deg;
+    translate: 0 -0.15rem;
+  }
+
+  details:open > summary::after {
+    rotate: calc(45deg + var(--turn));
+    translate: 0 0.15rem;
+  }
+
+  /* An open trigger fills in, so it stands out from the closed ones. */
+  select:open,
+  details:open > summary {
+    border-color: light-dark(#1747a6, #9cc0ff);
+    background: light-dark(#1747a6, #9cc0ff);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  details:open > summary {
+    border-end-end-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .panel {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid light-dark(#1747a6, #9cc0ff);
+    border-block-start: 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .panel label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    cursor: pointer;
+  }
+
+  .panel input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: light-dark(#1747a6, #9cc0ff);
+  }
+
+  :is(select, summary):focus-visible,
+  .panel label:has(:focus-visible) {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 3px;
+  }
+
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker-icon {
+      content: "";
+      inline-size: 0.55rem;
+      aspect-ratio: 1;
+      border-block-end: 3px solid currentColor;
+      border-inline-end: 3px solid currentColor;
+      rotate: 45deg;
+      translate: 0 -0.15rem;
+    }
+
+    select:open::picker-icon {
+      rotate: calc(45deg + var(--turn));
+      translate: 0 0.15rem;
+    }
+
+    ::picker(select) {
+      margin-block: 0.25rem;
+      border: 2px solid light-dark(#1747a6, #9cc0ff);
+      border-radius: 0.5rem;
+      background: light-dark(#ffffff, #2d2e36);
+      color: light-dark(#1d1e24, #f4f2ec);
+    }
+
+    option {
+      min-block-size: 2.75rem;
+      padding-inline: 0.75rem;
+    }
+
+    option:focus-visible {
+      outline: 3px solid light-dark(#1747a6, #9cc0ff);
+      outline-offset: -3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar,
+    summary::after,
+    select::picker-icon {
+      transition: rotate 0.2s, translate 0.2s, box-shadow 0.2s;
+    }
+  }
+</style>
+
+<form class="bar" aria-label="Filter boots">
+  <div class="filter">
+    <label for="size">Size</label>
+    <select id="size">
+      <option>Any</option>
+      <option>38</option>
+      <option selected>40</option>
+      <option>42</option>
+      <option>44</option>
+    </select>
+  </div>
+  <div class="filter">
+    <label for="sort">Sort by</label>
+    <select id="sort">
+      <option selected>Newest</option>
+      <option>Price, low to high</option>
+      <option>Price, high to low</option>
+    </select>
+  </div>
+  <div class="filter">
+    <span class="more-label" aria-hidden="true">Extras</span>
+    <details open>
+      <summary>More filters</summary>
+      <fieldset class="panel">
+        <legend class="sr">More filters</legend>
+        <label><input type="checkbox" checked> Waterproof</label>
+        <label><input type="checkbox"> Vegan leather</label>
+        <label><input type="checkbox"> On sale</label>
+      </fieldset>
+    </details>
+  </div>
+</form>

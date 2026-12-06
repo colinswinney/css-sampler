@@ -1,0 +1,86 @@
+<style>
+  :root {
+    --accent: #3b7bdc;
+  }
+
+  .card {
+    color-scheme: light;
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    padding: 1rem 1.25rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #1d1e24);
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  /* The switch turns the card dark. The switch itself follows color-scheme too. */
+  .card:has(#night:checked) {
+    color-scheme: dark;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  input[switch] {
+    flex: none;
+    inline-size: 3.25rem;
+    block-size: 1.5rem;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  @supports (hanging-punctuation: first) and (transition-behavior: allow-discrete) {
+    input[switch] {
+      border-radius: 999px;
+      outline: 2px solid light-dark(#45464f, #c9c7c0);
+      outline-offset: 2px;
+    }
+  }
+
+  .toggle:has(:focus-visible) {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+
+  .page {
+    margin: 0;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid light-dark(#8a8b93, #6c6d76);
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+  }
+
+  .page h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+  }
+
+  .page p {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: background-color 0.3s, color 0.3s;
+    }
+  }
+</style>
+
+<article class="card" aria-labelledby="chapter">
+  <label class="toggle">Night reading <input type="checkbox" switch id="night" checked></label>
+  <div class="page">
+    <h2 id="chapter">Chapter 3: The lighthouse</h2>
+    <p>The lamp turned all night. From the cliff path, Ina counted the flashes, four short and one long, until the boat came around the point.</p>
+  </div>
+</article>

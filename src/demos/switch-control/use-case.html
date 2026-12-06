@@ -1,0 +1,88 @@
+<style>
+  :root {
+    --accent: #3b7bdc;
+    --size: 22px;
+  }
+
+  .settings {
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 0;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    overflow: clip;
+  }
+
+  legend {
+    float: inline-start;
+    inline-size: 100%;
+    padding: 0.75rem 1rem 0.25rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .setting {
+    clear: both;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 3.5rem;
+    padding: 0.5rem 1rem;
+    border-block-start: 1px solid light-dark(#8a8b93, #6c6d76);
+    cursor: pointer;
+  }
+
+  .setting strong {
+    display: block;
+  }
+
+  .setting small {
+    display: block;
+    font-size: 0.85rem;
+  }
+
+  /* A switch takes any size. --size is its height, and its width follows. */
+  input[switch] {
+    flex: none;
+    inline-size: calc(var(--size) * 2.2);
+    block-size: var(--size);
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  @supports (hanging-punctuation: first) and (transition-behavior: allow-discrete) {
+    input[switch] {
+      border-radius: 999px;
+      outline: 2px solid light-dark(#45464f, #c9c7c0);
+      outline-offset: 2px;
+    }
+  }
+
+  .setting:has(:focus-visible) {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: -4px;
+  }
+</style>
+
+<!-- Each row is a label, so the whole row is the target. aria-labelledby keeps the name to the setting, and the note becomes the description. -->
+<fieldset class="settings">
+  <legend>Connections</legend>
+  <label class="setting">
+    <span><strong id="wifi-name">Wi-Fi</strong><small id="wifi-note">Joins saved networks</small></span>
+    <input type="checkbox" switch checked aria-labelledby="wifi-name" aria-describedby="wifi-note">
+  </label>
+  <label class="setting">
+    <span><strong id="bt-name">Bluetooth</strong><small id="bt-note">Headphones and watch</small></span>
+    <input type="checkbox" switch aria-labelledby="bt-name" aria-describedby="bt-note">
+  </label>
+  <label class="setting">
+    <span><strong id="air-name">Airplane mode</strong><small id="air-note">Turns off every radio</small></span>
+    <input type="checkbox" switch aria-labelledby="air-name" aria-describedby="air-note">
+  </label>
+  <label class="setting">
+    <span><strong id="power-name">Low power mode</strong><small id="power-note">Fewer updates in the background</small></span>
+    <input type="checkbox" switch checked aria-labelledby="power-name" aria-describedby="power-note">
+  </label>
+</fieldset>

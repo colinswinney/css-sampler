@@ -1,0 +1,109 @@
+<style>
+  :root {
+    --part: 46%;
+    --curtain: #8c1d2f;
+  }
+
+  .stage {
+    position: relative;
+    inline-size: min(100%, 30rem);
+    min-block-size: 15rem;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: light-dark(#fff4d6, #1d1e24);
+  }
+
+  .curtain {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 50%;
+    background:
+      repeating-linear-gradient(90deg, #0000 0 1rem, #00000033 1rem 1.5rem, #0000 1.5rem 2.5rem),
+      var(--curtain);
+  }
+
+  .curtain.left {
+    inset-inline-start: 0;
+  }
+
+  .curtain.right {
+    inset-inline-end: 0;
+  }
+
+  /* :has() lets the curtains react to the details element's open state. */
+  .stage:has(.show:open) .curtain.left {
+    translate: calc(-1 * var(--part) * 2) 0;
+  }
+
+  .stage:has(.show:open) .curtain.right {
+    translate: calc(var(--part) * 2) 0;
+  }
+
+  /* Without :open the curtains could never part, so they are left out and the play shows on a bare stage. */
+  @supports not selector(:open) {
+    .curtain {
+      display: none;
+    }
+  }
+
+  .show {
+    padding-block-end: 4.25rem;
+  }
+
+  /* The button sits at the foot of the stage, above the curtains. */
+  .show summary {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: 0.75rem;
+    inset-inline: 0;
+    display: grid;
+    place-items: center;
+    inline-size: fit-content;
+    min-block-size: 2.75rem;
+    margin-inline: auto;
+    padding: 0.4rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 999px;
+    background: light-dark(#ffffff, #2d2e36);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .show summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .show summary:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 3px;
+  }
+
+  .act {
+    max-inline-size: 12rem;
+    margin: 2.5rem auto 0;
+    text-align: center;
+  }
+
+  .act strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .curtain {
+      transition: translate 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+    }
+  }
+</style>
+
+<div class="stage">
+  <span class="curtain left" aria-hidden="true"></span>
+  <span class="curtain right" aria-hidden="true"></span>
+  <details class="show" open>
+    <summary>Curtains</summary>
+    <p class="act"><strong>The Hedgehog Who Sailed</strong>A play in one act, tonight at eight.</p>
+  </details>
+</div>

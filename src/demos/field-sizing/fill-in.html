@@ -1,0 +1,79 @@
+<style>
+  /* One full-width column, so a wide field can't stretch the column past the frame. */
+  body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root {
+    --sizing: content;
+    --min: 3ch;
+  }
+
+  .story {
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    padding: 1.25rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+  }
+
+  .story p {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    line-height: 3;
+  }
+
+  /* Each blank is an underline that fits the word. 2.75rem keeps an empty blank big enough to tap. */
+  .story input {
+    field-sizing: var(--sizing);
+    min-inline-size: max(2.75rem, var(--min));
+    max-inline-size: 100%;
+    block-size: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    border-block-end: 3px solid light-dark(#1747a6, #9cc0ff);
+    border-radius: 0.25rem 0.25rem 0 0;
+    background: light-dark(#eef2fb, #1d1e24);
+    color: light-dark(#1747a6, #9cc0ff);
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .story input::placeholder {
+    color: light-dark(#45464f, #c9c7c0);
+    font-style: italic;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  .story input:focus-visible {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 2px;
+  }
+</style>
+
+<form class="story" aria-labelledby="story-title">
+  <h2 id="story-title">A very short story</h2>
+  <p>
+    Once upon a time, a
+    <input aria-label="Adjective" placeholder="adjective" value="brave">
+    <input aria-label="Animal" placeholder="animal" value="hedgehog">
+    sailed to
+    <input aria-label="City" placeholder="city" value="Rio de Janeiro">
+    in a
+    <input aria-label="Container" placeholder="container" value="teacup">
+    and ate
+    <input aria-label="Number" placeholder="number" value="7" inputmode="numeric">
+    <input aria-label="Food, plural" placeholder="food, plural">
+    for breakfast.
+  </p>
+</form>

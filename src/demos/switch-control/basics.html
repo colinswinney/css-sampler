@@ -1,0 +1,74 @@
+<style>
+  :root {
+    --accent: #3b7bdc;
+    --dir: ltr;
+  }
+
+  .pair {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 24rem);
+    margin: 0;
+    padding: 1rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  legend {
+    padding: 0 0.25rem;
+    font-weight: 700;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .row small {
+    display: block;
+    font-size: 0.85rem;
+  }
+
+  input {
+    flex: none;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  /* The same input, with switch added. direction moves the "on" side of a switch. */
+  input[switch] {
+    direction: var(--dir);
+  }
+
+  /* An outline drawn around the switch, because WebKit's pale "off" track can't be styled. The test matches Safari 17.4 and later. */
+  @supports (hanging-punctuation: first) and (transition-behavior: allow-discrete) {
+    input[switch] {
+      border-radius: 999px;
+      outline: 2px solid light-dark(#45464f, #c9c7c0);
+      outline-offset: 2px;
+    }
+  }
+
+  .row:has(:focus-visible) {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+</style>
+
+<fieldset class="pair">
+  <legend>Two settings</legend>
+  <label class="row">
+    <input type="checkbox" checked aria-labelledby="receipt" aria-describedby="receipt-code">
+    <span><span id="receipt">Email me the receipt</span> <small id="receipt-code">type="checkbox"</small></span>
+  </label>
+  <label class="row">
+    <input type="checkbox" switch checked aria-labelledby="wifi" aria-describedby="wifi-code">
+    <span><span id="wifi">Wi-Fi</span> <small id="wifi-code">type="checkbox" switch</small></span>
+  </label>
+</fieldset>

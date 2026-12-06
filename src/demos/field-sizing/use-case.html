@@ -1,0 +1,76 @@
+<style>
+  :root {
+    --max: 6;
+    --sizing: content;
+  }
+
+  .reply {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .quote {
+    margin: 0;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 4px solid light-dark(#45464f, #c9c7c0);
+  }
+
+  .quote p {
+    margin: 0;
+  }
+
+  label {
+    font-weight: 700;
+  }
+
+  /* A fixed width keeps the box from jumping sideways. Only the height follows the text. */
+  textarea {
+    field-sizing: var(--sizing);
+    inline-size: 100%;
+    min-block-size: calc(2lh + 1.25rem);
+    max-block-size: calc(var(--max) * 1lh + 1.25rem);
+    padding: 0.5rem 0.75rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #1d1e24);
+    color: inherit;
+    font: inherit;
+    line-height: 1.5;
+    resize: none;
+  }
+
+  textarea:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+</style>
+
+<form class="reply" aria-label="Reply to Sam">
+  <blockquote class="quote">
+    <p><strong>Sam:</strong> Does anyone know a good walk near the lake?</p>
+  </blockquote>
+  <label for="reply">Your reply</label>
+  <textarea id="reply" name="reply" aria-describedby="reply-hint">Try the north shore path from the boathouse.
+It is flat for the first two miles.
+After the bridge it climbs to a viewpoint.
+Take water, because the café there closes at four.
+Allow about three hours, or four with lunch.
+The last mile back is muddy after rain.
+Boots are better than sneakers.
+Dogs are fine, but keep them on a leash near the sheep.
+There is a bus back from the far end if you get tired.
+It leaves every hour, on the hour.
+Have a good walk!</textarea>
+  <p class="hint" id="reply-hint">The box grows with the text. Past the line limit, it scrolls.</p>
+</form>

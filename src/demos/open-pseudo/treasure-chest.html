@@ -1,0 +1,104 @@
+<style>
+  :root {
+    --lid: 70deg;
+    --glow: #ffd23f;
+  }
+
+  .chest {
+    inline-size: min(100%, 18rem);
+    text-align: center;
+  }
+
+  summary {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    list-style: none;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 3px;
+  }
+
+  .art {
+    position: relative;
+    inline-size: 8rem;
+    block-size: 12rem;
+  }
+
+  .glow {
+    position: absolute;
+    inset: 4.5rem 0.5rem 2rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    opacity: 0;
+  }
+
+  .base,
+  .lid {
+    position: absolute;
+    inset-inline: 0;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    background:
+      linear-gradient(90deg, transparent 45%, #c9a227 45% 55%, transparent 55%),
+      repeating-linear-gradient(0deg, #8a4b22 0 0.8rem, #6e3a18 0.8rem 0.9rem);
+  }
+
+  .base {
+    inset-block-end: 0;
+    block-size: 3.5rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+
+  /* The hinge is the lid's back corner, where it meets the base. */
+  .lid {
+    inset-block-end: 3.5rem;
+    block-size: 2rem;
+    border-radius: 2rem 2rem 0 0;
+    transform-origin: left bottom;
+  }
+
+  .chest:open .lid {
+    rotate: calc(-1 * var(--lid));
+  }
+
+  .chest:open .glow {
+    opacity: 1;
+  }
+
+  .loot {
+    margin: 0.5rem 0 0;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lid,
+    .glow {
+      transition: rotate 0.5s cubic-bezier(0.3, 1.4, 0.6, 1), opacity 0.4s;
+    }
+  }
+</style>
+
+<details class="chest" open>
+  <summary>
+    <span class="art" aria-hidden="true">
+      <span class="glow"></span>
+      <span class="base"></span>
+      <span class="lid"></span>
+    </span>
+    Treasure chest
+  </summary>
+  <p class="loot">Inside: 40 gold coins, a ruby the size of an egg and a map with an X on it.</p>
+</details>

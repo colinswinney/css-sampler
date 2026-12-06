@@ -1,0 +1,78 @@
+<style>
+  :root {
+    --sizing: content;
+    --min: 8ch;
+  }
+
+  .fields {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 1rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* justify-items: start stops the grid from stretching each field to the full width. */
+  .field {
+    display: grid;
+    justify-items: start;
+    gap: 0.25rem;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    field-sizing: var(--sizing);
+    min-inline-size: var(--min);
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px dashed light-dark(#1747a6, #9cc0ff);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #1d1e24);
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+  }
+
+  /* WebKit ignores min-block-size on a native select, so the select gets a fixed height. */
+  select {
+    block-size: 2.75rem;
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  :is(input, select, textarea):focus-visible {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 2px;
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+</style>
+
+<form class="fields" aria-label="Your table booking">
+  <label class="field">First name
+    <input name="name" value="Ada" autocomplete="given-name">
+  </label>
+  <label class="field">Time
+    <select name="time">
+      <option>Noon</option>
+      <option selected>7 pm</option>
+      <option>Half past eight in the evening</option>
+    </select>
+  </label>
+  <label class="field">Note for the kitchen
+    <textarea name="note">No nuts, please.
+We are bringing a cake.</textarea>
+  </label>
+  <p class="hint">The dashed line is each field's edge. Type in a field, or pick another time.</p>
+</form>
