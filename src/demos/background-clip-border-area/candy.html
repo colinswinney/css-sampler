@@ -1,0 +1,41 @@
+<style>
+  :root {
+    --stripe: 10px;
+    --angle: 45deg;
+  }
+
+  .card {
+    inline-size: min(100%, 22rem);
+    margin: 0;
+    padding: 1.5rem;
+    border: 1.1rem solid #c8312b;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+    text-align: center;
+  }
+
+  .card h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.6rem;
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  /* Two layers: the stripes only under the border, and a plain fill only inside it. */
+  @supports (background-clip: border-area) {
+    .card {
+      border-color: transparent;
+      background:
+        repeating-linear-gradient(var(--angle), #c8312b 0 var(--stripe), #fff5f0 0 calc(var(--stripe) * 2)) border-area,
+        light-dark(#ffffff, #2d2e36) padding-box;
+    }
+  }
+</style>
+
+<article class="card">
+  <h2>Gift card</h2>
+  <p>$25 to spend at Sweet Corner</p>
+</article>

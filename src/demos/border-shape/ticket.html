@@ -1,0 +1,81 @@
+<style>
+  :root {
+    --notch: 1.25rem;
+    --width: 3px;
+  }
+
+  .ticket {
+    display: flex;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    overflow: clip;
+    border: var(--width) solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+    box-shadow: 0.4rem 0.4rem 0 light-dark(#c74b3c, #ff9b8a);
+    /* A notch on each side. The stripe and the shadow follow the notches, and overflow: clip cuts the stripe along the same edge. */
+    border-shape: shape(
+      from 0 0,
+      hline to 100%,
+      vline to calc(50% - var(--notch)),
+      arc by 0 calc(var(--notch) * 2) of var(--notch),
+      vline to 100%,
+      hline to 0,
+      vline to calc(50% + var(--notch)),
+      arc by 0 calc(var(--notch) * -2) of var(--notch),
+      close
+    );
+  }
+
+  .main {
+    flex: 1;
+    min-inline-size: 0;
+    padding: 1.25rem 1.25rem 1.25rem calc(var(--notch) + 1rem);
+  }
+
+  .main p {
+    margin: 0;
+  }
+
+  .main h2 {
+    margin: 0.1rem 0 0.35rem;
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+
+  .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .stub {
+    display: grid;
+    place-content: center;
+    flex: none;
+    inline-size: calc(var(--notch) + 4.5rem);
+    margin: 0;
+    padding-inline-end: var(--notch);
+    border-inline-start: 3px dashed light-dark(#5f5a4e, #a19c8f);
+    background: repeating-linear-gradient(-45deg, light-dark(#ffd9cf, #5a2a22) 0 0.5rem, light-dark(#ffeae4, #44221c) 0 1rem);
+    text-align: center;
+    font-weight: 800;
+  }
+
+  .stub span {
+    display: block;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+</style>
+
+<article class="ticket">
+  <div class="main">
+    <p class="eyebrow">Admit one</p>
+    <h2>Night Market</h2>
+    <p>Saturday, July 18, 7 PM · Pier 4</p>
+  </div>
+  <p class="stub">Row <span>F12</span></p>
+</article>

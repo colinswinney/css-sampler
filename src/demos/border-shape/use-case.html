@@ -1,0 +1,103 @@
+<style>
+  :root {
+    --tip: 1rem;
+    --width: 2px;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .crumbs a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
+    border: var(--width) solid light-dark(#5f5a4e, #a19c8f);
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    background: light-dark(#e3ecfb, #263752);
+    text-decoration: underline;
+  }
+
+  .crumbs a[aria-current="page"] {
+    border-color: light-dark(#1d1e24, #f4f2ec);
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 700;
+  }
+
+  /* The outline follows the arrow too. */
+  /* The next crumb comes later in the HTML and would paint over this outline's right point. */
+  .crumbs a:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid light-dark(#1e56c6, #8fb4ff);
+    outline-offset: 3px;
+  }
+
+  @supports not (border-shape: none) {
+    .crumbs li + li::before {
+      content: "›" / "";
+      margin-inline-end: 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    .crumbs li {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  /* Every crumb is an arrow, and each one after the first has a notch for the arrow before it. Clicks follow the shape, so the crumbs can overlap without one stealing the other's clicks. */
+  @supports (border-shape: none) {
+    .crumbs ol {
+      gap: 0.5rem 0;
+    }
+
+    /* The list items stay rectangles, so they pass clicks through to the shaped links. */
+    .crumbs li {
+      pointer-events: none;
+    }
+
+    .crumbs li + li {
+      margin-inline-start: calc(var(--tip) * -1 + 0.35rem);
+    }
+
+    .crumbs a {
+      padding-inline: calc(var(--tip) + 0.75rem);
+      pointer-events: auto;
+      border-shape: polygon(
+        0 0,
+        calc(100% - var(--tip)) 0,
+        100% 50%,
+        calc(100% - var(--tip)) 100%,
+        0 100%,
+        var(--tip) 50%
+      );
+    }
+
+    .crumbs li:first-child a {
+      padding-inline-start: 1rem;
+      border-shape: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+    }
+  }
+</style>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#garden">Garden</a></li>
+    <li><a href="#tools">Hand tools</a></li>
+    <li><a href="#trowel" aria-current="page">Steel trowel</a></li>
+  </ol>
+</nav>

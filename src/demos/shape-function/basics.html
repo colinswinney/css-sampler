@@ -1,0 +1,66 @@
+<style>
+  :root {
+    --edge: var(--curve);
+    --depth: 3rem;
+
+    /* Each bottom edge is one command, from the right side back to the left. */
+    --end: 0 calc(100% - var(--depth));
+    --curve: curve to var(--end) with 50% 100%;
+    --cubic: curve to var(--end) with 100% 100% / 0 100%;
+    --slope: line to 0 100%;
+    --arc: arc to var(--end) of 30rem;
+    --arc-cw: arc to var(--end) of 30rem cw;
+  }
+
+  .stage {
+    position: relative;
+    inline-size: min(100%, 24rem);
+    margin: 0;
+  }
+
+  /* The dashed frame is the card's box before clip-path cuts it. */
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 2px dashed light-dark(#6b6658, #a19c8f);
+    border-radius: 4px;
+  }
+
+  .card {
+    position: relative;
+    padding: 1.25rem 1.25rem 7rem;
+    background: light-dark(#1f4f8a, #9cc8f5);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  .card h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  /* Each edge is one command. The bottom edge comes from the select, so only that command changes. */
+  @supports (clip-path: shape(from 0 0, line to 100% 0)) {
+    .card {
+      clip-path: shape(
+        from 0 0,
+        hline to 100%,
+        vline to calc(100% - var(--depth)),
+        var(--edge),
+        close
+      );
+    }
+  }
+</style>
+
+<figure class="stage">
+  <div class="card">
+    <h2>Summer at the lake</h2>
+    <p>Swimming lessons start June 9. Sign up at the boathouse.</p>
+  </div>
+</figure>

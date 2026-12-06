@@ -1,0 +1,69 @@
+<style>
+  :root {
+    --from: #e0457b;
+    --to: #5b7cfa;
+  }
+
+  .hero {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: linear-gradient(160deg in oklab, light-dark(#ffffff, #2d2e36), light-dark(#ece6fb, #3a3150));
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .hero h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.5rem;
+  }
+
+  .hero p {
+    margin: 0 0 1.25rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 3px solid var(--from);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .button:focus-visible {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 3px;
+  }
+
+  /* The inside stays transparent, so the hero's own gradient shows through. The old trick painted a solid fill over a border-box gradient, and that fill had to match whatever sat behind the button. */
+  @supports (background-clip: border-area) {
+    .button {
+      border-color: transparent;
+      background: linear-gradient(90deg in oklab, var(--from), var(--to)) border-area;
+    }
+  }
+</style>
+
+<section class="hero" aria-labelledby="hero-title">
+  <h2 id="hero-title">Learn to bake bread</h2>
+  <p>Six Saturday classes, from your first loaf to sourdough.</p>
+  <div class="actions">
+    <button class="button" type="button">Book a seat</button>
+    <button class="button" type="button">See the classes</button>
+  </div>
+</section>

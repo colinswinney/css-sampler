@@ -1,0 +1,53 @@
+<style>
+  :root {
+    --bulge: 150%;
+  }
+
+  .page {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.25rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .page h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+  }
+
+  .page p {
+    margin: 0;
+  }
+
+  /* The hill is decoration. One shape() both cuts it and tells the text where to wrap. */
+  .hill {
+    float: left;
+    inline-size: min(45%, 13rem);
+    block-size: 17rem;
+    margin-inline-end: 0.75rem;
+    background: linear-gradient(in oklab, #2f7d4f, #9bd17a);
+  }
+
+  @supports (clip-path: shape(from 0 0, line to 100% 0)) {
+    .hill {
+      --hill: shape(
+        from 0 0,
+        hline to 10%,
+        curve to 10% 100% with var(--bulge) 50%,
+        hline to 0,
+        close
+      );
+      clip-path: var(--hill);
+      /* shape-outside measures from the margin box by default, and clip-path from the border box. */
+      shape-outside: var(--hill) border-box;
+      shape-margin: 0.5rem;
+    }
+  }
+</style>
+
+<article class="page">
+  <div class="hill"></div>
+  <h2>The long way home</h2>
+  <p>We took the path over the hill instead of the road. It curves around the old orchard, past the stone wall and the pond where the herons wait. Each line of this story bends with the hill, because the float's shape tells the text where it may go. Make the hill rounder, and the lines in the middle grow shorter. Flatten it, and they reach back toward the edge. At the bottom, the hill ends and the text has the whole width again.</p>
+</article>

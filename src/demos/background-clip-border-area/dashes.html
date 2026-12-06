@@ -1,0 +1,46 @@
+<style>
+  :root {
+    --style: dashed;
+    --width: 10px;
+  }
+
+  @property --turn {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  .frame {
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 20rem);
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    border: var(--width) var(--style) light-dark(#5f5a4e, #a19c8f);
+    border-radius: 1rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  /* The dashes cut holes in the border, and the gradient only shows through the dashes. */
+  @supports (background-clip: border-area) {
+    .frame {
+      border-color: transparent;
+      background: conic-gradient(from var(--turn) in oklch longer hue, oklch(56% 0.2 0), oklch(56% 0.2 0)) border-area;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      --turn: 360deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .frame {
+      animation: spin 6s linear infinite;
+    }
+  }
+</style>
+
+<p class="frame">Party time</p>

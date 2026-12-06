@@ -1,0 +1,85 @@
+<style>
+  :root {
+    --tail-at: 20%;
+    --tail: 0.75rem;
+    --r: 1rem;
+  }
+
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A drop-shadow on the parent follows the clipped shape. A box-shadow on the bubble would be clipped away. */
+  .chat li {
+    display: flex;
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25));
+  }
+
+  .chat .me {
+    justify-content: flex-end;
+  }
+
+  .bubble {
+    max-inline-size: 85%;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--r);
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .me .bubble {
+    background: light-dark(#0b4f8a, #9cc8f5);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Rounded corners in rem, a tail in rem, placed at a percentage of the width. path() only takes pixels, so it couldn't follow the bubble's size. */
+  @supports (clip-path: shape(from 0 0, line to 100% 0)) {
+    .bubble {
+      --at: clamp(var(--r) + var(--tail), var(--tail-at), 100% - var(--r) - var(--tail));
+      padding-block-end: calc(0.6rem + var(--tail));
+      clip-path: shape(
+        from var(--r) 0,
+        hline to calc(100% - var(--r)),
+        arc by var(--r) var(--r) of var(--r) cw,
+        vline to calc(100% - var(--tail) - var(--r)),
+        arc by calc(var(--r) * -1) var(--r) of var(--r) cw,
+        hline to calc(var(--at) + var(--tail)),
+        line to var(--at) 100%,
+        line to calc(var(--at) - var(--tail)) calc(100% - var(--tail)),
+        hline to var(--r),
+        arc by calc(var(--r) * -1) calc(var(--r) * -1) of var(--r) cw,
+        vline to var(--r),
+        arc by var(--r) calc(var(--r) * -1) of var(--r) cw,
+        close
+      );
+    }
+
+    /* Your own messages put the tail the same distance from the right. */
+    .me .bubble {
+      --at: clamp(var(--r) + var(--tail), 100% - var(--tail-at), 100% - var(--r) - var(--tail));
+    }
+  }
+</style>
+
+<ol class="chat" aria-label="Chat with Ana">
+  <li><p class="bubble"><span class="visually-hidden">Ana: </span>Are we still on for the hike on Saturday?</p></li>
+  <li class="me"><p class="bubble"><span class="visually-hidden">You: </span>Yes! I'll bring the snacks.</p></li>
+  <li><p class="bubble"><span class="visually-hidden">Ana: </span>Great. Meet at the trailhead at eight, and wear boots. It rained all week, so the top is muddy.</p></li>
+  <li class="me"><p class="bubble"><span class="visually-hidden">You: </span>See you there.</p></li>
+</ol>

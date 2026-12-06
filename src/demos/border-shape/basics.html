@@ -1,0 +1,71 @@
+<style>
+  :root {
+    --shape: var(--diamond);
+    --width: 10px;
+    --diamond: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    --triangle: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    gap: 2.75rem;
+    margin: 0;
+    /* The outline sits 1.25rem outside the box and takes no layout space, so the frame needs room above it. */
+    padding-block-start: 1.5rem;
+  }
+
+  .box {
+    display: grid;
+    place-items: center;
+    inline-size: 13rem;
+    aspect-ratio: 1;
+    padding-block-start: 2.5rem;
+    border: var(--width) solid light-dark(#b4235a, #f9a8d4);
+    background: linear-gradient(160deg in oklab, light-dark(#ffd2b8, #7a2e55), light-dark(#f9b3d1, #4e1c38));
+    box-shadow: 0.6rem 0.6rem 0 light-dark(#d9437f, #e0457b);
+    outline: 2px solid light-dark(#b4235a, #f9a8d4);
+    outline-offset: 1.25rem;
+    color: light-dark(#1d1e24, #f4f2ec);
+    font-size: 1.4rem;
+    font-weight: 800;
+    /* The border is drawn inside the shape's edge. The background, shadow and outline follow the same edge. */
+    border-shape: var(--shape);
+  }
+
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+
+  .key li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .key li::before {
+    content: "";
+    inline-size: 1.25rem;
+    block-size: 0.9rem;
+  }
+
+  .key .border::before { background: light-dark(#b4235a, #f9a8d4); }
+  .key .shadow::before { background: light-dark(#d9437f, #e0457b); }
+  .key .outline::before { border: 2px solid light-dark(#b4235a, #f9a8d4); }
+</style>
+
+<figure class="stage">
+  <div class="box">Hello</div>
+  <ul class="key" aria-label="Key">
+    <li class="border">border</li>
+    <li class="shadow">box-shadow</li>
+    <li class="outline">outline</li>
+  </ul>
+</figure>

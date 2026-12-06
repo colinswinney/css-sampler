@@ -1,0 +1,54 @@
+<style>
+  :root {
+    --shape: ellipse(50% 38%);
+    --step: 12px;
+  }
+
+  .map {
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 30rem);
+    block-size: 21rem;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: light-dark(#e9efe2, #1f2a22);
+  }
+
+  /* Each box-shadow ring grows from the shape's edge, so every ring takes the shape too. */
+  .peak {
+    display: grid;
+    place-content: center;
+    inline-size: 10rem;
+    aspect-ratio: 1;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    border: 3px solid light-dark(#5a3d1e, #e8c9a4);
+    background: light-dark(#fbf3e4, #3b2c1c);
+    color: light-dark(#1d1e24, #f4f2ec);
+    font-weight: 700;
+    text-align: center;
+    box-shadow:
+      0 0 0 calc(var(--step) * 1) light-dark(#e8dcc0, #4a3a26),
+      0 0 0 calc(var(--step) * 1 + 2px) light-dark(#8a6a43, #b89366),
+      0 0 0 calc(var(--step) * 2) light-dark(#dfe5c3, #3c4228),
+      0 0 0 calc(var(--step) * 2 + 2px) light-dark(#8a6a43, #b89366),
+      0 0 0 calc(var(--step) * 3) light-dark(#d2e2bf, #304028),
+      0 0 0 calc(var(--step) * 3 + 2px) light-dark(#8a6a43, #b89366),
+      0 0 0 calc(var(--step) * 4) light-dark(#c5ddb9, #263a24),
+      0 0 0 calc(var(--step) * 4 + 2px) light-dark(#8a6a43, #b89366),
+      0 0 0 calc(var(--step) * 5) light-dark(#b8d6b2, #1f3520),
+      0 0 0 calc(var(--step) * 5 + 2px) light-dark(#8a6a43, #b89366);
+    border-shape: var(--shape);
+  }
+
+  .peak span {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+</style>
+
+<figure class="map">
+  <p class="peak">Eagle Peak <span>1,204 m</span></p>
+</figure>

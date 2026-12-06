@@ -1,0 +1,61 @@
+<style>
+  :root {
+    --wobble: 7%;
+  }
+
+  .jelly {
+    display: grid;
+    place-items: center;
+    inline-size: min(70vw, 16rem);
+    aspect-ratio: 1;
+    margin: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff3fa, #f6a9d0 60%);
+    color: #1d1e24;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  /* Four curves through the top, right, bottom and left make a circle 80% wide. The wobble moves those points and the curves' control points, so the circle squashes. */
+  @supports (clip-path: shape(from 0 0, line to 100% 0)) {
+    .jelly {
+      --in: calc(10% + var(--wobble));
+      --out: calc(10% - var(--wobble));
+      --hi: calc(22% + var(--wobble));
+      --lo: calc(22% - var(--wobble));
+      clip-path: shape(
+        from 50% var(--in),
+        curve to calc(100% - var(--out)) 50% with calc(50% + var(--hi)) var(--in) / calc(100% - var(--out)) calc(50% - var(--lo)),
+        curve to 50% calc(100% - var(--in)) with calc(100% - var(--out)) calc(50% + var(--lo)) / calc(50% + var(--hi)) calc(100% - var(--in)),
+        curve to var(--out) 50% with calc(50% - var(--hi)) calc(100% - var(--in)) / var(--out) calc(50% + var(--lo)),
+        curve to 50% var(--in) with var(--out) calc(50% - var(--lo)) / calc(50% - var(--hi)) var(--in),
+        close
+      );
+    }
+  }
+
+  /* The keyframe swaps the values, so the jelly stretches tall. Both shapes have the same commands, so the browser blends each point. */
+  @keyframes wobble {
+    to {
+      clip-path: shape(
+        from 50% var(--out),
+        curve to calc(100% - var(--in)) 50% with calc(50% + var(--lo)) var(--out) / calc(100% - var(--in)) calc(50% - var(--hi)),
+        curve to 50% calc(100% - var(--out)) with calc(100% - var(--in)) calc(50% + var(--hi)) / calc(50% + var(--lo)) calc(100% - var(--out)),
+        curve to var(--in) 50% with calc(50% - var(--lo)) calc(100% - var(--out)) / var(--in) calc(50% + var(--hi)),
+        curve to 50% var(--out) with var(--in) calc(50% - var(--hi)) / calc(50% - var(--lo)) var(--out),
+        close
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (clip-path: shape(from 0 0, line to 100% 0)) {
+      .jelly {
+        animation: wobble 0.8s ease-in-out infinite alternate;
+      }
+    }
+  }
+</style>
+
+<p class="jelly">Jelly</p>

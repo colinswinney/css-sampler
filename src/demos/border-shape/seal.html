@@ -1,0 +1,47 @@
+<style>
+  :root {
+    --inner: 36%;
+    --seal: #b8770b;
+  }
+
+  .seal {
+    display: grid;
+    place-content: center;
+    inline-size: 15rem;
+    aspect-ratio: 1;
+    margin: 0;
+    border: 1.25rem solid var(--seal);
+    border-radius: 50%;
+    background: #fff6dc;
+    color: #1d1e24;
+    text-align: center;
+    filter: drop-shadow(0 0.3rem 0.3rem rgb(0 0 0 / 0.3));
+    /* With two shapes, the border is everything between them: a star outside, a circle inside. The border width no longer counts. */
+    border-shape:
+      polygon(50% 0%, 56.7% 7.5%, 65.5% 2.4%, 69.5% 11.7%, 79.4% 9.5%, 80.4% 19.6%, 90.5% 20.6%, 88.3% 30.5%, 97.6% 34.5%, 92.5% 43.3%, 100% 50%, 92.5% 56.7%, 97.6% 65.5%, 88.3% 69.5%, 90.5% 79.4%, 80.4% 80.4%, 79.4% 90.5%, 69.5% 88.3%, 65.5% 97.6%, 56.7% 92.5%, 50% 100%, 43.3% 92.5%, 34.5% 97.6%, 30.5% 88.3%, 20.6% 90.5%, 19.6% 80.4%, 9.5% 79.4%, 11.7% 69.5%, 2.4% 65.5%, 7.5% 56.7%, 0% 50%, 7.5% 43.3%, 2.4% 34.5%, 11.7% 30.5%, 9.5% 20.6%, 19.6% 19.6%, 20.6% 9.5%, 30.5% 11.7%, 34.5% 2.4%, 43.3% 7.5%)
+      circle(var(--inner));
+  }
+
+  .seal span {
+    display: block;
+  }
+
+  .seal .small {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .seal .big {
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+</style>
+
+<p class="seal">
+  <span class="small">County fair</span>
+  <span class="big">Best<br>in show</span>
+  <span class="small">2026</span>
+</p>
