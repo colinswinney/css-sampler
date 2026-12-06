@@ -1,27 +1,41 @@
 ---
+import SupportIcon from './SupportIcon.astro';
+import { supportText } from '../lib/support';
+
 interface Props {
   id: string;
-  condition: string;
+  condition?: string;
+  script?: string;
 }
 
-const { id, condition } = Astro.props;
-const checkId = `support-${id}`;
+const { id, condition, script } = Astro.props;
+// The header's support button carries the same attribute, so one rule and one script answer for both.
+const scope = `[data-support-check="${id}"]`;
+// Doubled, so the rule beats each component's scoped `.yes { display: none }` wherever it sits in the page.
+const strong = scope + scope;
+const show = (selector: string) => `${selector} .yes { display: flex; } ${selector} .no { display: none; }`;
 // @supports can't detect some features, such as style queries, so a condition may also be a full at-rule prelude.
-const rule = condition.startsWith('@') ? condition : `@supports ${condition}`;
-const css = `${rule} { #${checkId} .yes { display: flex; } #${checkId} .no { display: none; } }`;
+const rule = condition && (condition.startsWith('@') ? condition : `@supports ${condition}`);
+const css = [rule && `${rule} { ${show(strong)} }`, script && show(`${strong}.is-supported`)]
+  .filter(Boolean)
+  .join('\n');
+const js =
+  script &&
+  `if (${script}) for (const el of document.querySelectorAll(${JSON.stringify(scope)})) el.classList.add('is-supported');`;
 ---
 
-<p class="support-check" id={checkId}>
+<p class="support-check" data-support-check={id}>
   <span class="yes">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path d="M6.75 12.5l3.5 3.5 7-7.5" /></svg>
-    Your browser supports this. You are seeing the real thing.
+    <SupportIcon kind="yes" />
+    {supportText.yes}
   </span>
   <span class="no">
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path d="M8 8l8 8M16 8l-8 8" /></svg>
-    Your browser does not support this yet. The demos show the fallback.
+    <SupportIcon kind="no" />
+    {supportText.no}
   </span>
 </p>
 <style is:inline set:html={css}></style>
+{js && <script is:inline set:html={js}></script>}
 
 <style>
   .support-check {
@@ -40,39 +54,5 @@ const css = `${rule} { #${checkId} .yes { display: flex; } #${checkId} .no { dis
 
   .yes {
     display: none;
-    --tone: light-dark(#1b7a36, #4cc46c);
-  }
-
-  .no {
-    --tone: light-dark(#b3261e, #ff8a80);
-  }
-
-  .icon {
-    flex: none;
-    inline-size: 1.5em;
-    block-size: 1.5em;
-  }
-
-  .icon circle {
-    fill: var(--tone);
-  }
-
-  .icon path {
-    fill: none;
-    stroke: light-dark(#ffffff, #141519);
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* Forced colors leave SVG fill and stroke alone, so the icon would keep colors that may vanish on the user's background. */
-  @media (forced-colors: active) {
-    .icon circle {
-      fill: CanvasText;
-    }
-
-    .icon path {
-      stroke: Canvas;
-    }
   }
 </style>

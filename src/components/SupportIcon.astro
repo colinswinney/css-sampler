@@ -1,0 +1,51 @@
+---
+interface Props {
+  kind: 'yes' | 'no';
+}
+
+const { kind } = Astro.props;
+---
+
+<svg class="support-icon" data-kind={kind} viewBox="0 0 24 24" aria-hidden="true">
+  <circle cx="12" cy="12" r="12" />
+  {kind === 'yes' ? <path d="M6.75 12.5l3.5 3.5 7-7.5" /> : <path d="M8 8l8 8M16 8l-8 8" />}
+</svg>
+
+<style>
+  .support-icon {
+    flex: none;
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  [data-kind='yes'] {
+    --tone: light-dark(#1b7a36, #4cc46c);
+  }
+
+  [data-kind='no'] {
+    --tone: light-dark(#b3261e, #ff8a80);
+  }
+
+  circle {
+    fill: var(--tone);
+  }
+
+  path {
+    fill: none;
+    stroke: light-dark(#ffffff, #141519);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Forced colors leave SVG fill and stroke alone, so the icon would keep colors that may vanish on the user's background. */
+  @media (forced-colors: active) {
+    circle {
+      fill: CanvasText;
+    }
+
+    path {
+      stroke: Canvas;
+    }
+  }
+</style>

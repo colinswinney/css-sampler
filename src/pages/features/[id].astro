@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { feature } = Astro.props;
-const { title, syntax, summary, webFeature, mdn, supports, demos, further, related } = feature.data;
+const { title, syntax, summary, webFeature, mdn, supports, supportsScript, demos, further, related } = feature.data;
 const pages = new Map(
   (await getCollection('features')).map((entry) => [
     entry.data.webFeature,
@@ -56,7 +56,7 @@ const chapters = [
         </h1>
         <p class="summary">{summary}</p>
         <BaselineStatus id={webFeature} />
-        <SupportCheck id={feature.id} condition={supports} />
+        <SupportCheck id={feature.id} condition={supports} script={supportsScript} />
         <p class="refs">
           <a class="button" href={mdn}>MDN reference</a>
         </p>
