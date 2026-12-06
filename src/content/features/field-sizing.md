@@ -41,7 +41,7 @@ demos:
     title: Speech bubbles
     kind: creative
     description: "Each speech bubble is a textarea with no width and no rows. field-sizing: content makes it grow wider as you type, up to the maximum width. After that, the text wraps and the bubble grows taller. Jo's short reply gets a small bubble. Change the maximum width, then write a longer reply for Jo."
-    fallback: "Each bubble is the default textarea size, about 20 characters wide and two rows tall. Mo's question scrolls inside the bubble, and Jo's reply sits in a mostly empty bubble."
+    fallback: "Each bubble is the default textarea size, two rows tall and about 20 characters wide, but no wider than the Maximum width. Mo's question scrolls inside the bubble, and Jo's reply sits in a mostly empty bubble."
     height: 257
     controls:
       - { type: range, prop: --max, label: Maximum width, min: 8, max: 24, step: 1, value: 16, unit: ch }
