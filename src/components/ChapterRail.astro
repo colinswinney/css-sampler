@@ -33,6 +33,7 @@ const { chapters } = Astro.props;
       { feature: 'scroll-markers', css: 'scroll-target-group' },
       { feature: 'container-scroll-state-queries', css: 'scroll-state(stuck)' },
       { feature: 'scroll-driven-animations', css: 'animation-timeline' },
+      { feature: 'anchor-positioning', css: 'anchor()' },
     ]}
   />
 </nav>
@@ -131,6 +132,8 @@ const { chapters } = Astro.props;
   }
 
   a {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     min-block-size: 2.75rem;
@@ -149,8 +152,38 @@ const { chapters } = Astro.props;
   }
 
   a[aria-current='true'] {
+    anchor-name: --chapter-current;
     background: var(--ink);
     color: var(--paper);
+  }
+
+  /* The same method as the anchor-positioning "Sliding highlight" demo: one fill on the strip reads the current chip's edges with anchor(), so it slides from chip to chip. Without anchor positioning, the current chip keeps its own fill. */
+  @supports (inset: anchor(--chapter-current top)) {
+    ol {
+      position: relative;
+    }
+
+    ol::after {
+      content: '';
+      position: absolute;
+      position-anchor: --chapter-current;
+      inset-block-start: anchor(top);
+      inset-block-end: anchor(bottom);
+      inset-inline-start: anchor(self-start);
+      inset-inline-end: anchor(self-end);
+      border-radius: 999px;
+      background: var(--ink);
+    }
+
+    a[aria-current='true'] {
+      background: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      ol::after {
+        transition: inset 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+    }
   }
 
   .detail {
@@ -183,6 +216,10 @@ const { chapters } = Astro.props;
       inline-size: 12rem;
       padding: 0;
       text-align: end;
+    }
+
+    ol::after {
+      content: none;
     }
 
     ol {
