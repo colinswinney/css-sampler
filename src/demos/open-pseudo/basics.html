@@ -35,9 +35,8 @@
     border: var(--ring) var(--style) light-dark(#1747a6, #9cc0ff);
   }
 
-  /* The badge says the same thing in words, so color is not the only signal. The empty alt text keeps it out of screen readers, which already hear expanded or collapsed. */
-  .thing::after {
-    content: "closed" / "";
+  /* Hidden from screen readers, which already hear expanded or collapsed. The words keep color from being the only signal. */
+  .badge {
     position: absolute;
     inset-block-start: 0;
     inset-inline-end: 0;
@@ -48,17 +47,28 @@
     font-weight: 700;
   }
 
+  .is-open {
+    display: none;
+  }
+
   /* Inside the details border, so the badge never hides its corner, even at the widest ring. */
-  .thing:has(> details)::after {
+  .thing:has(> details) .badge {
     inset-block-start: 1rem;
     inset-inline-end: 1rem;
     pointer-events: none;
   }
 
-  .thing:has(> :open)::after {
-    content: "open" / "";
+  .thing:has(> :open) .badge {
     background: light-dark(#1747a6, #9cc0ff);
     color: light-dark(#ffffff, #1d1e24);
+  }
+
+  .thing:has(> :open) .is-open {
+    display: inline;
+  }
+
+  .thing:has(> :open) .is-closed {
+    display: none;
   }
 
   details {
@@ -177,6 +187,7 @@
       <summary>Opening hours</summary>
       <p>Tuesday to Sunday, from noon until 10 pm.</p>
     </details>
+    <span class="badge" aria-hidden="true"><span class="is-closed">closed</span><span class="is-open">open</span></span>
   </div>
   <div class="thing">
     <label for="seats">Table for</label>
@@ -186,6 +197,7 @@
       <option>4 people</option>
       <option>6 people</option>
     </select>
+    <span class="badge" aria-hidden="true"><span class="is-closed">closed</span><span class="is-open">open</span></span>
   </div>
   <div class="thing">
     <button type="button" commandfor="booked" command="show-modal">Book the table</button>
@@ -196,5 +208,6 @@
         <button autofocus>Close</button>
       </form>
     </dialog>
+    <span class="badge" aria-hidden="true"><span class="is-closed">closed</span><span class="is-open">open</span></span>
   </div>
 </div>

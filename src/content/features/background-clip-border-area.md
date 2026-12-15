@@ -14,7 +14,7 @@ demos:
   - slug: basics
     title: Only under the border
     kind: basics
-    description: "The box has a transparent border and a gradient background. background-clip decides where the background shows. border-box fills the whole box, padding-box stops inside the border, and border-area paints only the border's lines. Change the border width to make the gradient border thicker."
+    description: "The box has a transparent border and a gradient background. `background-clip` decides where the background shows. `border-box` fills the whole box, `padding-box` stops inside the border, and `border-area` paints only the border's lines. Change the border width to make the gradient border thicker."
     fallback: The box has a plain purple border and no gradient. The select does nothing, and the border width still works.
     height: 228
     controls:
@@ -32,7 +32,7 @@ demos:
   - slug: candy
     title: Candy stripe card
     kind: creative
-    description: "Two background layers: a repeating stripe gradient clipped to border-area, and a plain fill clipped to padding-box. So the stripes only show in the border. Change the stripe width and angle."
+    description: "Two background layers: a repeating stripe gradient clipped to `border-area`, and a plain fill clipped to `padding-box`. So the stripes only show in the border. Change the stripe width and angle."
     fallback: The card has a plain red border. The controls do nothing.
     height: 197
     controls:
@@ -41,7 +41,7 @@ demos:
   - slug: dashes
     title: Rainbow dashes
     kind: creative
-    description: "A conic gradient sits behind a transparent dashed border. border-area clips it to the dashes, so each dash gets its own colors, and the gaps stay empty. The gradient turns slowly. Try dotted and double too. Chrome draws round dots, and Safari draws square ones."
+    description: "A conic gradient sits behind a transparent dashed border. `border-area` clips it to the dashes, so each dash gets its own colors, and the gaps stay empty. The gradient turns slowly. Try `dotted` and `double` too. Chrome draws round dots, and Safari draws square ones."
     fallback: The border is a plain gray line in the chosen style, with no colors.
     height: 288
     loops: true
@@ -51,7 +51,7 @@ demos:
   - slug: progress
     title: Progress border
     kind: creative
-    description: "A conic gradient with a hard stop fills part of a circle. Clipped to the round border, it fills the ring from the top, clockwise. The number in the middle comes from the same custom property, through a CSS counter."
+    description: "A conic gradient with a hard stop fills part of a circle. Clipped to the round border, it fills the ring from the top, clockwise. The number in the middle comes from the same custom property. A short script copies it into an `<output>` element, so the number is real text."
     fallback: The ring is plain gray, so only the number shows the progress.
     height: 228
     controls:

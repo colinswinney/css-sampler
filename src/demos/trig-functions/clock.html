@@ -5,6 +5,18 @@
     --light: 225deg;
   }
 
+  @property --h {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 12;
+  }
+
+  @property --m {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+  }
+
   .clock {
     display: grid;
     justify-items: center;
@@ -73,14 +85,9 @@
 
   .time {
     margin: 0;
-    counter-reset: h var(--h) m var(--m);
     font-family: ui-monospace, monospace;
     font-size: 1.25rem;
     font-weight: 700;
-  }
-
-  .time::after {
-    content: counter(h) ":" counter(m, decimal-leading-zero);
   }
 
   .visually-hidden {
@@ -154,5 +161,22 @@
     </div>
     <span class="sun"></span>
   </div>
-  <figcaption class="time"><span class="visually-hidden">The clock shows </span></figcaption>
+  <figcaption class="time"><span class="visually-hidden">The clock shows </span><output>10:10</output></figcaption>
 </figure>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS holds the hour and minute as numbers, but it can't write them into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies the time into an `<output>` element.
+   */
+  const output = document.querySelector('.time output');
+
+  function show() {
+    const style = getComputedStyle(document.documentElement);
+    const minutes = style.getPropertyValue('--m').trim().padStart(2, '0');
+    output.value = `${style.getPropertyValue('--h').trim()}:${minutes}`;
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

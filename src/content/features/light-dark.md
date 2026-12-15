@@ -8,7 +8,7 @@ syntax:
   - { text: black, kind: value }
   - { text: ")", kind: punctuation }
 webFeature: light-dark
-summary: Write each color once with its light and dark values. The color-scheme of each element picks which one shows.
+summary: "Write each color once with its light and dark values. The `color-scheme` of each element picks which one shows."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark
 supports: "(color: light-dark(white, black))"
 tags: [css, color, theming]
@@ -16,8 +16,8 @@ demos:
   - slug: basics
     title: One rule, three themes
     kind: basics
-    description: All three cards share the same CSS. Two of them set their own color-scheme. Switch the demo theme and watch only the first card change. Pick the two background colors to see which card uses which.
-    fallback: The browser drops every light-dark() line, so the cards lose their background and border. To avoid that, set a plain color on the line before each light-dark() value, as the page background in this demo does.
+    description: "All three cards share the same CSS. Two of them set their own `color-scheme`. Switch the demo theme and watch only the first card change. Pick the two background colors to see which card uses which."
+    fallback: "The browser drops every `light-dark()` line, so the cards lose their background and border. To avoid that, set a plain `color` on the line before each `light-dark()` value, as the page background in this demo does."
     height: 340
     controls:
       - { type: color, prop: --card-light, label: Light background, value: "#ffffff" }
@@ -25,8 +25,8 @@ demos:
   - slug: use-case
     title: Theme tokens for a settings panel
     kind: use-case
-    description: A handful of light-dark() tokens style the whole panel. Pick a brand color for each theme. contrast-color() keeps the button text readable, and color-scheme themes the native checkbox, slider and select.
-    fallback: Every token is a light-dark() value, so the panel shows the browser's default colors and loses its border. The form still works.
+    description: "A handful of `light-dark()` tokens style the whole panel. Pick a brand color for each theme. `contrast-color()` keeps the button text readable, and `color-scheme` themes the native checkbox, slider and select."
+    fallback: "Every token is a `light-dark()` value, so the panel shows the browser's default colors and loses its border. The form still works."
     height: 620
     controls:
       - { type: color, prop: --brand-light, label: Brand in light theme, value: "#4338ca" }
@@ -34,8 +34,8 @@ demos:
   - slug: day-night
     title: Day and night
     kind: creative
-    description: A small landscape where every color is a light-dark() pair. Switch the theme to move from day to night. Pick the sky color for each theme, and set how long the colors take to change.
-    fallback: Every color in the scene is a light-dark() value, so the scene shows as an empty box above the caption.
+    description: "A small landscape where every color is a `light-dark()` pair. Switch the theme to move from day to night. Pick the sky color for each theme, and set how long the colors take to change."
+    fallback: "Every color in the scene is a `light-dark()` value, so the scene shows as an empty box above the caption."
     height: 460
     controls:
       - { type: color, prop: --day-sky, label: Day sky, value: "#7cc8ff" }
@@ -44,8 +44,8 @@ demos:
   - slug: hidden-message
     title: Hidden message
     kind: creative
-    description: Two words share one spot, and light-dark() makes one of them transparent. A transparent word is still read aloud, so the same theme signal also sets visibility, which hides the word from screen readers too. Pick the color of each word.
-    fallback: Without light-dark() both words lose their color and take the page's text color, but only one is visible at a time.
+    description: "Two words share one spot, and `light-dark()` makes one of them transparent. A transparent word is still read aloud, so the same theme signal also sets `visibility`, which hides the word from screen readers too. Pick the color of each word."
+    fallback: "Without `light-dark()` both words lose their color and take the page's text color, but only one is visible at a time."
     height: 440
     controls:
       - { type: color, prop: --morning, label: Morning text, value: "#1d1e24" }
@@ -53,7 +53,7 @@ demos:
   - slug: op-art
     title: Op art from one rule
     kind: creative
-    description: Eight nested rings share one CSS rule and alternate color-scheme, so light-dark() flips each one. Two registered color properties resolve light-dark() on :root, so the page theme picks the palette. Switch the theme, then pick the colors and drag the sliders.
+    description: "Eight nested rings share one CSS rule and alternate `color-scheme`, so `light-dark()` flips each one. Two registered color properties resolve `light-dark()` on `:root`, so the page theme picks the palette. Switch the theme, then pick the colors and drag the sliders."
     fallback: The rings lose their colors, so only the text in the middle shows.
     height: 480
     controls:

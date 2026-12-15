@@ -57,17 +57,22 @@
     display: none;
   }
 
-  /* ::after, so the alt text with the chosen reaction is read after the button's name. */
-  summary::after {
-    content: "☺" / "";
+  .pick {
+    display: none;
   }
 
-  .picker:has([value="up"]:checked) summary::after { content: "👍" / ", your reaction: thumbs up"; }
-  .picker:has([value="party"]:checked) summary::after { content: "🎉" / ", your reaction: party"; }
-  .picker:has([value="looking"]:checked) summary::after { content: "👀" / ", your reaction: looking"; }
-  .picker:has([value="thinking"]:checked) summary::after { content: "🤔" / ", your reaction: thinking"; }
-  .picker:has([value="love"]:checked) summary::after { content: "❤️" / ", your reaction: love"; }
-  .picker:has([value="ship"]:checked) summary::after { content: "🚀" / ", your reaction: ship it"; }
+  .picker:has([value="up"]:checked) .pick.up,
+  .picker:has([value="party"]:checked) .pick.party,
+  .picker:has([value="looking"]:checked) .pick.looking,
+  .picker:has([value="thinking"]:checked) .pick.thinking,
+  .picker:has([value="love"]:checked) .pick.love,
+  .picker:has([value="ship"]:checked) .pick.ship {
+    display: inline;
+  }
+
+  .picker:has(:checked) .idle {
+    display: none;
+  }
 
   summary:focus-visible,
   .ring label:has(:focus-visible) {
@@ -153,7 +158,7 @@
   <p class="message"><b>Priya</b>Ship the new pricing page on Friday?</p>
   <div class="room">
     <details class="picker" open>
-      <summary><span class="visually-hidden">React to Priya's message</span></summary>
+      <summary><span class="visually-hidden">React to Priya's message</span><span class="idle" aria-hidden="true">☺</span><span class="pick up"><span aria-hidden="true">👍</span><span class="visually-hidden">, your reaction: thumbs up</span></span><span class="pick party"><span aria-hidden="true">🎉</span><span class="visually-hidden">, your reaction: party</span></span><span class="pick looking"><span aria-hidden="true">👀</span><span class="visually-hidden">, your reaction: looking</span></span><span class="pick thinking"><span aria-hidden="true">🤔</span><span class="visually-hidden">, your reaction: thinking</span></span><span class="pick love"><span aria-hidden="true">❤️</span><span class="visually-hidden">, your reaction: love</span></span><span class="pick ship"><span aria-hidden="true">🚀</span><span class="visually-hidden">, your reaction: ship it</span></span></summary>
       <fieldset class="ring" style="--n: 6">
         <legend class="visually-hidden">Reactions</legend>
         <label style="--i: 0"><input class="visually-hidden" type="radio" name="reaction" value="up"><span aria-hidden="true">👍</span><span class="visually-hidden">Thumbs up</span></label>

@@ -5,7 +5,7 @@ syntax:
   - { text: ": ", kind: punctuation }
   - { text: circle, kind: function }
   - { text: "();", kind: punctuation }
-summary: Give the whole box any shape. border-shape takes a basic shape, such as polygon() or shape(), and the border, background, box-shadow and outline all follow it. Clicks and overflow follow it too. With two shapes, the border fills the space between them.
+summary: "Give the whole box any shape. `border-shape` takes a basic shape, such as `polygon()` or `shape()`, and the border, background, `box-shadow` and outline all follow it. Clicks and overflow follow it too. With two shapes, the border fills the space between them."
 webFeature: border-shape
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-shape
 supports: "(border-shape: circle())"
@@ -14,7 +14,7 @@ demos:
   - slug: basics
     title: Everything takes the shape
     kind: basics
-    description: "One border-shape changes the border, the gradient background, the solid pink box-shadow and the outline at once. The border is drawn inside the shape's edge, as wide as border-width. Pick a shape and change the border width. The two polygons are custom properties, and the CSS panel shows their points."
+    description: "One `border-shape` changes the border, the gradient background, the solid pink `box-shadow` and the outline at once. The border is drawn inside the shape's edge, as wide as `border-width`. Pick a shape and change the border width. The two polygons are custom properties, and the CSS panel shows their points."
     fallback: The box is a square with a straight border, shadow and outline. The shape select does nothing, and the border width still works.
     height: 347
     controls:
@@ -32,8 +32,8 @@ demos:
   - slug: seal
     title: Prize seal
     kind: creative
-    description: "border-shape takes two shapes here: a 20-point star outside and a circle inside. The border color fills the space between them, and the background fills the circle. Make the circle smaller for a wider band, or pick another color."
-    fallback: The seal is a circle from border-radius, with a thick colored border. The circle size does nothing.
+    description: "`border-shape` takes two shapes here: a 20-point star outside and a circle inside. The border color fills the space between them, and the background fills the circle. Make the circle smaller for a wider band, or pick another color."
+    fallback: "The seal is a circle from `border-radius`, with a thick colored border. The circle size does nothing."
     height: 288
     controls:
       - { type: range, prop: --inner, label: Inner circle, min: 34, max: 46, value: 36, unit: "%" }
@@ -41,7 +41,7 @@ demos:
   - slug: contours
     title: Contour map
     kind: creative
-    description: "Ten box-shadows with a spread and no blur make five bands and five contour lines. Each shadow grows out from the shape's edge, so every line takes the shape. Pick a shape for the peak, and change the space between the lines."
+    description: "Ten `box-shadow`s with a spread and no blur make five bands and five contour lines. Each shadow grows out from the shape's edge, so every line takes the shape. Pick a shape for the peak, and change the space between the lines."
     fallback: The peak and its contour lines are squares.
     height: 384
     controls:
@@ -50,7 +50,7 @@ demos:
   - slug: ticket
     title: Ticket with notches
     kind: creative
-    description: "A shape() with two arcs cuts a round notch into each side. The border runs around the notches, and the red shadow follows them. overflow: clip cuts the striped stub along the same edge. Before border-shape, a mask or clip-path made the notches, and it cut off the border and the shadow."
+    description: "A `shape()` with two arcs cuts a round notch into each side. The border runs around the notches, and the red shadow follows them. `overflow: clip` cuts the striped stub along the same edge. Before `border-shape`, a `mask` or `clip-path` made the notches, and it cut off the border and the shadow."
     fallback: The ticket is a rounded rectangle with no notches. The notch size does nothing.
     height: 173
     controls:

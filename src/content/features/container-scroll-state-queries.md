@@ -16,15 +16,15 @@ demos:
   - slug: basics
     title: Stuck headings
     kind: basics
-    description: "Each letter heading sits in a sticky wrapper with container-type: scroll-state. A query on that wrapper asks whether it is stuck, and the heading inside lights up. Scroll the contacts. Then switch the query to stuck: bottom, which never matches here, because the headings stick to the top. With stuck: none, the rule flips, and only the headings that are not stuck light up."
-    fallback: The headings still stick to the top, because position sticky works everywhere. None of them lights up, whatever query you pick.
+    description: "Each letter heading sits in a sticky wrapper with `container-type: scroll-state`. A query on that wrapper asks whether it is stuck, and the heading inside lights up. Scroll the contacts. Then switch the query to `stuck: bottom`, which never matches here, because the headings stick to the top. With `stuck: none`, the rule flips, and only the headings that are not stuck light up."
+    fallback: "The headings still stick to the top, because `position: sticky` works everywhere. None of them lights up, whatever query you pick."
     height: 400
     controls:
       - { type: select, prop: --when, label: Light up when stuck is, options: [top, bottom, none], value: top }
   - slug: use-case
     title: A title bar that steps aside
     kind: use-case
-    description: "A reading app hides its title bar while you read down, and brings it back the moment you scroll up. The article is the scroll-state container. scroll-state(scrolled: bottom) matches when the last scroll went down. Compare it with scrollable: top, which hides the bar whenever you are away from the top, in either direction."
+    description: "A reading app hides its title bar while you read down, and brings it back the moment you scroll up. The article is the scroll-state container. `scroll-state(scrolled: bottom)` matches when the last scroll went down. Compare it with `scrollable: top`, which hides the bar whenever you are away from the top, in either direction."
     fallback: The title bar stays in place at the top the whole time. The article reads the same.
     height: 420
     controls:
@@ -32,7 +32,7 @@ demos:
   - slug: postcards
     title: Postcard rack
     kind: creative
-    description: "Each postcard is a snap target and a scroll-state container. scroll-state(snapped: x) matches the card that the rack has snapped to, and not scroll-state(snapped: x) matches every other card. One container query joins style() and scroll-state() with and, so the Lift control picks which test applies. A lift is only a visual hint, so it never means a card is chosen."
+    description: "Each postcard is a snap target and a scroll-state container. `scroll-state(snapped: x)` matches the card that the rack has snapped to, and `not scroll-state(snapped: x)` matches every other card. One container query joins `style()` and `scroll-state()` with and, so the Lift control picks which test applies. A lift is only a visual hint, so it never means a card is chosen."
     fallback: All the postcards stay tilted the same way, and none of them lifts. The rack still snaps.
     height: 400
     controls:
@@ -41,7 +41,7 @@ demos:
   - slug: treasure-map
     title: Treasure map
     kind: creative
-    description: "The map's ::before and ::after are sticky shadows at its top and bottom. Each one asks the map itself whether it can scroll that way, with scroll-state(scrollable: top) and scrollable: bottom. A shadow shows only while there is more map beyond its edge. Make the map tall enough to fit, and both shadows go away."
+    description: "The map's `::before` and `::after` are sticky shadows at its top and bottom. Each one asks the map itself whether it can scroll that way, with `scroll-state(scrollable: top)` and `scrollable: bottom`. A shadow shows only while there is more map beyond its edge. Make the map tall enough to fit, and both shadows go away."
     fallback: No shadows appear at either end. The scrollbar still shows that the map scrolls.
     height: 440
     controls:
@@ -50,7 +50,7 @@ demos:
   - slug: deep-sea
     title: Deep sea fish
     kind: creative
-    description: "The fish points down while you scroll down, and up while you scroll up, through scroll-state(scrolled: bottom) and scrolled: top. Switch it to scrollable, and it points toward the water you have not seen yet. It points down at the surface, up at the sea floor, and swims level in between."
+    description: "The fish points down while you scroll down, and up while you scroll up, through `scroll-state(scrolled: bottom)` and `scrolled: top`. Switch it to `scrollable`, and it points toward the water you have not seen yet. It points down at the surface, up at the sea floor, and swims level in between."
     fallback: The fish swims level the whole way down. The depth markers still show how deep you are.
     height: 420
     controls:

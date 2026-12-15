@@ -10,7 +10,7 @@ syntax:
   - { text: .slot, kind: value }
   - { text: ")", kind: punctuation }
 webFeature: scope
-summary: Style one part of the page and nothing outside it. @scope picks a root element, and it can stop at a lower limit, so a component's styles never reach the content nested inside it. When two scoped rules tie on specificity, the one with the nearer root wins.
+summary: Style one part of the page and nothing outside it. `@scope` picks a root element, and it can stop at a lower limit, so a component's styles never reach the content nested inside it. When two scoped rules tie on specificity, the one with the nearer root wins.
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope
 supports: "@scope (body)"
 tags: [css, cascade, components]
@@ -18,7 +18,7 @@ demos:
   - slug: basics
     title: Stop at the slot
     kind: basics
-    description: "The card's rules sit in @scope (.card) to (.slot). They set the card's border, its font, and turn its link into a button. The comment inside .slot is the lower limit, so it keeps its own plain look. Set the end to nothing, and the card's styles reach the comment too. Change the hue as well."
+    description: "The card's rules sit in `@scope (.card) to (.slot)`. They set the card's border, its font, and turn its link into a button. The comment inside `.slot` is the lower limit, so it keeps its own plain look. Set the end to nothing, and the card's styles reach the comment too. Change the hue as well."
     fallback: The card and the comment both keep their plain look, and both links stay underlined text. The controls change nothing.
     height: 420
     controls:
@@ -27,7 +27,7 @@ demos:
   - slug: use-case
     title: Nested themes
     kind: use-case
-    description: "Each button takes the opposite color scheme from its panel. The panels nest light, dark, then light again. With @scope (.light) and @scope (.dark), the nearest theme root wins. With plain descendant selectors, both rules match the inner button with the same specificity, so the later rule wins. That button then blends into its light panel. Switch the rules."
+    description: "Each button takes the opposite color scheme from its panel. The panels nest light, dark, then light again. With `@scope (.light)` and `@scope (.dark)`, the nearest theme root wins. With plain descendant selectors, both rules match the inner button with the same specificity, so the later rule wins. That button then blends into its light panel. Switch the rules."
     fallback: Every button takes its panel's own colors, so it blends in. The text on each button stays readable.
     height: 480
     controls:
@@ -35,7 +35,7 @@ demos:
   - slug: posters
     title: Gig posters
     kind: creative
-    description: "Each poster holds its own <style> block with @scope and no selector. The scope root is then the style element's parent, so each block styles only its own poster. All three posters use the same class names, .band, .date and .venue, and no rule leaks into the next poster. Open the demo.html panel to see the style blocks. Turn on the unscoped copy to add the third poster's rules again, with no @scope. They leak into every poster: each band gets a > sign, and the dates turn monospace. Where a poster's own scope sets the same property, such as its background, that rule still wins, because a scoped rule beats an unscoped one of the same specificity."
+    description: "Each poster holds its own `<style>` block with `@scope` and no selector. The scope root is then the style element's parent, so each block styles only its own poster. All three posters use the same class names, `.band`, `.date` and `.venue`, and no rule leaks into the next poster. Open the `demo.html` panel to see the style blocks. Turn on the unscoped copy to add the third poster's rules again, with no `@scope`. They leak into every poster: each band gets a `>` sign, and the dates turn monospace. Where a poster's own scope sets the same property, such as its background, that rule still wins, because a scoped rule beats an unscoped one of the same specificity."
     fallback: The posters lose their own looks. All three show the same plain style, and the text stays readable. With the unscoped copy on, all three take the third poster's red look.
     height: 400
     controls:
@@ -44,7 +44,7 @@ demos:
   - slug: explorer
     title: Pick a scope
     kind: creative
-    description: "Each box is a class: .galaxy, .star, .planet or .moon. Pick a scope, and every box it reaches gets a solid border and a highlighted fill. The root is in scope. A lower limit is not, and neither is anything inside it. Compare (.star) with (.star) to (.moon)."
+    description: "Each box is a class: `.galaxy`, `.star`, `.planet` or `.moon`. Pick a scope, and every box it reaches gets a solid border and a highlighted fill. The root is in scope. A lower limit is not, and neither is anything inside it. Compare `(.star)` with `(.star) to (.moon)`."
     fallback: No box lights up, whatever scope you pick. Every box keeps its dashed border.
     height: 440
     controls:
@@ -52,7 +52,7 @@ demos:
   - slug: midas
     title: Midas touch
     kind: creative
-    description: "Everything in King Midas's study turns to gold, through @scope (.room). A lower limit protects the glass case. Limits are exclusive, so to (.case) keeps the case and its contents safe. With to (.case > *), the limit moves to the case's children, so the case frame turns gold but its contents don't. Move the shine too."
+    description: "Everything in King Midas's study turns to gold, through `@scope (.room)`. A lower limit protects the glass case. Limits are exclusive, so `to (.case)` keeps the case and its contents safe. With `to (.case > *)`, the limit moves to the case's children, so the case frame turns gold but its contents don't. Move the shine too."
     fallback: Nothing turns to gold. Every object keeps its plain gray tile.
     height: 420
     controls:

@@ -4,6 +4,12 @@
     --step: 30;
   }
 
+  @property --turn {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   @function --rotate-hue(--color <color>, --by <number>) returns <color> {
     result: oklch(from var(--color) l c calc(h + var(--by)));
   }
@@ -27,11 +33,10 @@
     justify-items: center;
     gap: 0.5rem;
     font-variant-numeric: tabular-nums;
-    counter-reset: turn calc(var(--k) * var(--step));
+    --turn: calc(var(--k) * var(--step));
   }
 
-  .palette li::after {
-    content: counter(turn) "°";
+  .turn {
     font-size: 0.9rem;
     font-weight: 700;
   }
@@ -68,9 +73,26 @@
 </style>
 
 <ul class="palette" aria-label="Five colors, each a turn around the hue circle from the base color">
-  <li><span class="chip"></span><span class="visually-hidden">Turned by</span></li>
-  <li><span class="chip"></span><span class="visually-hidden">Turned by</span></li>
-  <li><span class="chip"></span><span class="visually-hidden">The base color, turned by</span></li>
-  <li><span class="chip"></span><span class="visually-hidden">Turned by</span></li>
-  <li><span class="chip"></span><span class="visually-hidden">Turned by</span></li>
+  <li><span class="chip"></span><span class="visually-hidden">Turned by </span><span class="turn"><output aria-live="off"></output>°</span></li>
+  <li><span class="chip"></span><span class="visually-hidden">Turned by </span><span class="turn"><output aria-live="off"></output>°</span></li>
+  <li><span class="chip"></span><span class="visually-hidden">The base color, turned by </span><span class="turn"><output aria-live="off"></output>°</span></li>
+  <li><span class="chip"></span><span class="visually-hidden">Turned by </span><span class="turn"><output aria-live="off"></output>°</span></li>
+  <li><span class="chip"></span><span class="visually-hidden">Turned by </span><span class="turn"><output aria-live="off"></output>°</span></li>
 </ul>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out each turn, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each turn into an `<output>` element.
+   */
+  const chips = [...document.querySelectorAll('.palette li')];
+
+  function show() {
+    for (const chip of chips) {
+      chip.querySelector('output').value = getComputedStyle(chip).getPropertyValue('--turn').trim();
+    }
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

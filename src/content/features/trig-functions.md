@@ -12,7 +12,7 @@ syntax:
   - { text: 8rem, kind: value }
   - { text: ");", kind: punctuation }
 webFeature: trig-functions
-summary: sin(), cos(), tan() and their inverses work inside any CSS calculation. Place things around a circle, draw waves, and point an element at a target with atan2(), all in CSS.
+summary: "`sin()`, `cos()`, `tan()` and their inverses work inside any CSS calculation. Place things around a circle, draw waves, and point an element at a target with `atan2()`, all in CSS."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sin
 supports: "(scale: sin(90deg))"
 tags: [css, math, layout]
@@ -20,7 +20,7 @@ demos:
   - slug: basics
     title: A point on a circle
     kind: basics
-    description: "The circle has a radius of 100px. cos() of the angle gives the point's x distance from the center, and sin() gives its y distance. Counters print both numbers in pixels. Drag the angle and watch the two colored legs change."
+    description: "The circle has a radius of `100px`. `cos()` of the angle gives the point's x distance from the center, and `sin()` gives its y distance. The page shows both numbers in pixels. Drag the angle and watch the two colored legs change."
     fallback: The point stays on the right at 0 degrees, and both readouts show a question mark.
     height: 380
     controls:
@@ -28,7 +28,7 @@ demos:
   - slug: use-case
     title: Radial reaction picker
     kind: use-case
-    description: "The picker is a details element, so it opens with a click, Enter or Space. Each reaction gets an equal share of the arc. cos() and sin() turn its angle and the radius into a position. Set the radius and how much of the circle the reactions use."
+    description: "The picker is a `<details>` element, so it opens with a click, Enter or Space. Each reaction gets an equal share of the arc. `cos()` and `sin()` turn its angle and the radius into a position. Set the radius and how much of the circle the reactions use."
     fallback: The reactions sit in a row under the button.
     height: 420
     controls:
@@ -37,7 +37,7 @@ demos:
   - slug: clock
     title: Clock face
     kind: creative
-    description: Each number sits at its own multiple of 30 degrees, placed with sin() and cos(). The sun marker uses the same math on the rim. The drop shadow takes its offset from cos() and sin() of the opposite angle, so it always falls away from the light. Set the time and move the light.
+    description: Each number sits at its own multiple of 30 degrees, placed with `sin()` and `cos()`. The sun marker uses the same math on the rim. The drop shadow takes its offset from `cos()` and `sin()` of the opposite angle, so it always falls away from the light. Set the time and move the light.
     fallback: The dial shows tick marks but no numbers. The shadow falls straight down and the sun is hidden.
     height: 420
     controls:
@@ -47,7 +47,7 @@ demos:
   - slug: oscilloscope
     title: Oscilloscope
     kind: creative
-    description: Each dot moves up or down by sin() of its sibling-index() times one step, minus a phase that keeps turning. Add the 3rd and 5th harmonics and the sine turns toward a square wave. Set the dots per wave and the size of each harmonic.
+    description: Each dot moves up or down by `sin()` of its `sibling-index()` times one step, minus a phase that keeps turning. Add the 3rd and 5th harmonics and the sine turns toward a square wave. Set the dots per wave and the size of each harmonic.
     fallback: The dots sit in a flat line across the screen.
     height: 340
     loops: true
@@ -58,7 +58,7 @@ demos:
   - slug: eyes
     title: All eyes on the fly
     kind: creative
-    description: "Each eye works out how far the fly is across and down from its own center. atan2() turns those two distances into an angle, and rotate turns the pupil to face it. Move the fly."
+    description: "Each eye works out how far the fly is across and down from its own center. `atan2()` turns those two distances into an angle, and `rotate` turns the pupil to face it. Move the fly."
     fallback: Every eye looks straight to the right, whatever the fly does.
     height: 400
     controls:

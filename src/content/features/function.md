@@ -8,7 +8,7 @@ syntax:
   - { text: "--n <number>", kind: value }
   - { text: ")", kind: punctuation }
 webFeature: function
-summary: Write your own CSS functions. An @function rule takes arguments and returns a value through its result descriptor. Then you call it like any built-in function, such as --step(3), wherever that value fits. Repeated math lives in one place, under one name.
+summary: "Write your own CSS functions. An `@function` rule takes arguments and returns a value through its `result` descriptor. Then you call it like any built-in function, such as `--step(3)`, wherever that value fits. Repeated math lives in one place, under one name."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function
 supports: "(color: --x())"
 tags: [css, custom-properties, math]
@@ -16,8 +16,8 @@ demos:
   - slug: basics
     title: Type scale
     kind: basics
-    description: "One function, --step(), turns a step number into a font size: the base size times the ratio to the power of the step. Each line calls it with its own step. The function reads --ratio and --base from the element that calls it, so changing them on :root changes every size at once. Change the ratio and the base size."
-    fallback: "Each line uses a plain font size worked out by hand for a ratio of 1.25, so the scale looks the same at first. The two controls do nothing. Firefox shows this, and so does Safari up to 27.2. The Safari 27.3 beta adds @function."
+    description: "One function, `--step()`, turns a step number into a font size: the base size times the ratio to the power of the step. Each line calls it with its own step. The function reads `--ratio` and `--base` from the element that calls it, so changing them on `:root` changes every size at once. Change the ratio and the base size."
+    fallback: "Each line uses a plain font size worked out by hand for a ratio of 1.25, so the scale looks the same at first. The two controls do nothing. Firefox shows this, and so does Safari up to 27.2. The Safari 27.3 beta adds `@function`."
     height: 312
     controls:
       - { type: range, prop: --ratio, label: Ratio, min: 1.05, max: 1.4, step: 0.01, value: 1.25 }
@@ -25,7 +25,7 @@ demos:
   - slug: use-case
     title: Elevation
     kind: use-case
-    description: "A design system often gives every surface a level, and each level its own shadow. --elevation() builds two shadow layers from the level, and --surface() lightens the surface in dark mode. Each card only names its level. Move the light, or make the shadows stronger, and every level follows."
+    description: "A design system often gives every surface a level, and each level its own shadow. `--elevation()` builds two shadow layers from the level, and `--surface()` lightens the surface in dark mode. Each card only names its level. Move the light, or make the shadows stronger, and every level follows."
     fallback: "Every card has the same small shadow and the same surface, so the levels look alike. The labels still name each level, and the controls do nothing."
     height: 252
     controls:
@@ -43,7 +43,7 @@ demos:
   - slug: easing
     title: Easing curves
     kind: creative
-    description: "Each dot calls an easing function with its own time, from 0 to 1. --ease-in() and --ease-out() use pow(). --ease-in-out() calls --ease-out() on each half of the curve, with sign() and abs() to mirror it. A container style query picks which function the dots call. Pick a curve and change its power."
+    description: "Each dot calls an easing function with its own time, from 0 to 1. `--ease-in()` and `--ease-out()` use `pow()`. `--ease-in-out()` calls `--ease-out()` on each half of the curve, with `sign()` and `abs()` to mirror it. A container style query picks which function the dots call. Pick a curve and change its power."
     fallback: "The dots sit on the straight gray line, as a linear curve. The controls do nothing."
     height: 416
     controls:
@@ -52,7 +52,7 @@ demos:
   - slug: harmony
     title: Color harmonies
     kind: creative
-    description: "--rotate-hue() takes a color and a number of degrees, and returns the color with its hue turned by that much. It uses relative color syntax inside. Each chip calls it with a different turn, so the palette fans out around the hue circle. A step of 30 gives close neighbors, and 90 reaches all the way around. Pick a base color and a step."
+    description: "`--rotate-hue()` takes a color and a number of degrees, and returns the color with its hue turned by that much. It uses relative color syntax inside. Each chip calls it with a different turn, so the palette fans out around the hue circle. A step of 30 gives close neighbors, and 90 reaches all the way around. Pick a base color and a step."
     fallback: "Every chip shows the base color. The angle under each chip still changes with the step."
     height: 209
     controls:

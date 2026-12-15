@@ -4,6 +4,12 @@
     --step: 120;
   }
 
+  @property --turn {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .harmony {
     display: grid;
     gap: 1.25rem;
@@ -56,7 +62,7 @@
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    counter-reset: turn calc(var(--step) * var(--n));
+    --turn: calc(var(--step) * var(--n));
     font-family: ui-monospace, monospace;
     font-size: 0.9rem;
   }
@@ -68,10 +74,6 @@
     border: 2px solid light-dark(#1d1e24, #f4f2ec);
     border-radius: 50%;
     background: var(--swatch, transparent);
-  }
-
-  .legend li::after {
-    content: "h + " counter(turn);
   }
 
   .harmony figcaption {
@@ -115,12 +117,27 @@
     <div class="dot base" style="--n: 0"></div>
   </div>
   <ul class="legend" aria-label="Hue of each dot">
-    <li class="base" style="--n: 0"></li>
-    <li style="--n: 1"></li>
-    <li style="--n: 2"></li>
-    <li style="--n: 3"></li>
-    <li style="--n: 4"></li>
-    <li style="--n: 5"></li>
+    <li class="base" style="--n: 0"><span>h + <output aria-live="off"></output></span></li>
+    <li style="--n: 1"><span>h + <output aria-live="off"></output></span></li>
+    <li style="--n: 2"><span>h + <output aria-live="off"></output></span></li>
+    <li style="--n: 3"><span>h + <output aria-live="off"></output></span></li>
+    <li style="--n: 4"><span>h + <output aria-live="off"></output></span></li>
+    <li style="--n: 5"><span>h + <output aria-live="off"></output></span></li>
   </ul>
   <figcaption>Each dot sits at the angle its hue was turned. When steps land on the same angle, the dots stack, so 120 makes a triangle and 180 a pair.</figcaption>
 </figure>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out each hue turn, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each turn into an `<output>` element.
+   */
+  const items = [...document.querySelectorAll('.legend li')];
+
+  function show() {
+    for (const item of items) item.querySelector('output').value = getComputedStyle(item).getPropertyValue('--turn').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

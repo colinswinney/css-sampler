@@ -4,6 +4,12 @@
     --base: 1;
   }
 
+  @property --px {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .scale {
     display: grid;
     gap: 0.75rem;
@@ -40,43 +46,67 @@
     overflow-wrap: anywhere;
   }
 
+  .result {
+    display: none;
+  }
+
   /* Each step multiplies the base by the ratio n times. One ratio keeps every size in proportion. */
   @supports (width: calc(pow(2, 2) * 1px)) {
     .sample {
       font-size: calc(var(--base) * pow(var(--ratio), var(--n)) * 1rem);
     }
 
-    /* A counter needs a whole number, so the browser rounds the size to the nearest pixel. */
-    .formula::after {
-      counter-reset: px calc(var(--base) * pow(var(--ratio), var(--n)) * 16);
-      content: " = " counter(px) "px";
+    /* An integer property rounds the size to the nearest pixel. */
+    .step {
+      --px: calc(var(--base) * pow(var(--ratio), var(--n)) * 16);
+    }
+
+    .result {
+      display: inline;
     }
   }
 </style>
 
 <ol class="scale" aria-label="Type scale" reversed>
   <li class="step" style="--n: 4">
-    <p class="formula">pow(ratio, 4)</p>
+    <p class="formula">pow(ratio, 4)<span class="result"> = <output aria-live="off"></output>px</span></p>
     <p class="sample">Big ideas</p>
   </li>
   <li class="step" style="--n: 3">
-    <p class="formula">pow(ratio, 3)</p>
+    <p class="formula">pow(ratio, 3)<span class="result"> = <output aria-live="off"></output>px</span></p>
     <p class="sample">Page heading</p>
   </li>
   <li class="step" style="--n: 2">
-    <p class="formula">pow(ratio, 2)</p>
+    <p class="formula">pow(ratio, 2)<span class="result"> = <output aria-live="off"></output>px</span></p>
     <p class="sample">Section heading</p>
   </li>
   <li class="step" style="--n: 1">
-    <p class="formula">pow(ratio, 1)</p>
+    <p class="formula">pow(ratio, 1)<span class="result"> = <output aria-live="off"></output>px</span></p>
     <p class="sample">Lead paragraph</p>
   </li>
   <li class="step" style="--n: 0">
-    <p class="formula">pow(ratio, 0)</p>
+    <p class="formula">pow(ratio, 0)<span class="result"> = <output aria-live="off"></output>px</span></p>
     <p class="sample">Body text for reading</p>
   </li>
   <li class="step" style="--n: -1">
-    <p class="formula">pow(ratio, -1)</p>
+    <p class="formula">pow(ratio, -1)<span class="result"> = <output aria-live="off"></output>px</span></p>
     <p class="sample">Small print and captions</p>
   </li>
 </ol>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out each size, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each size into an `<output>` element.
+   */
+  const steps = [...document.querySelectorAll('.step')];
+  const supported = CSS.supports('width: calc(pow(2, 2) * 1px)');
+
+  function show() {
+    if (!supported) return;
+    for (const step of steps) step.querySelector('output').value = getComputedStyle(step).getPropertyValue('--px').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

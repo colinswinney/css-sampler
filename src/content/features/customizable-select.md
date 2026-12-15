@@ -14,7 +14,7 @@ demos:
   - slug: basics
     title: A branded select
     kind: basics
-    description: appearance base-select on the select and on ::picker(select) turns on the new styling. Then ::picker-icon, option:checked and ::checkmark style the arrow, the chosen option and its tick. Set the brand color and the corner radius.
+    description: "`appearance: base-select` on the select and on `::picker(select)` turns on the new styling. Then `::picker-icon`, `option:checked` and `::checkmark` style the arrow, the chosen option and its tick. Set the brand color and the corner radius."
     fallback: The browser shows its normal select, with a brand-colored focus ring and no other styling.
     height: 400
     controls:
@@ -23,7 +23,7 @@ demos:
   - slug: use-case
     title: Shipping options
     kind: use-case
-    description: Each option holds an icon, a name, a short description and a price. The selectedcontent element copies the chosen option into the button, and CSS hides the description there. The picker is anchored to the select, so position-area sets how it lines up.
+    description: "Each option holds an icon, a name, a short description and a price. The `selectedcontent` element copies the chosen option into the button, and CSS hides the description there. The picker is anchored to the select, so `position-area` sets how it lines up."
     fallback: The browser shows a normal select. Each option reads as one line of text, such as "Express, 2 working days, tracked, $9".
     height: 440
     controls:
@@ -31,7 +31,7 @@ demos:
   - slug: swatches
     title: Paint swatches
     kind: creative
-    description: The open picker is a grid of paint chips, and the wall shows the chosen color with :has(). The grid only applies to select:open::picker(select). Up and Down arrows still move through the options in order. Set the number of columns.
+    description: "The open picker is a grid of paint chips, and the wall shows the chosen color with `:has()`. The grid only applies to `select:open::picker(select)`. Up and Down arrows still move through the options in order. Set the number of columns."
     fallback: The browser shows a normal select with the paint names, and the wall still changes color.
     height: 560
     controls:
@@ -39,7 +39,7 @@ demos:
   - slug: spell-book
     title: Spell book
     kind: creative
-    description: The picker unrolls with @starting-style and transitions on display and overlay. Each spell fades in a little after the one above it, timed by sibling-index(). Set the length of the animation.
+    description: "The picker unrolls with `@starting-style` and transitions on `display` and `overlay`. Each spell fades in a little after the one above it, timed by `sibling-index()`. Set the length of the animation."
     fallback: The browser shows a normal select with the spell names. With reduced motion turned on, the picker opens with no animation.
     height: 480
     controls:
@@ -47,7 +47,7 @@ demos:
   - slug: font-picker
     title: Font picker
     kind: creative
-    description: Each option is set in the typeface it names, so the list previews itself. The button and the sample text follow the chosen option through :has(). Set the size of the options.
+    description: "Each option is set in the typeface it names, so the list previews itself. The button and the sample text follow the chosen option through `:has()`. Set the size of the options."
     fallback: The browser shows a normal select with the typeface names in the default font. The sample text still changes face.
     height: 520
     controls:

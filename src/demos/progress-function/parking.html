@@ -3,9 +3,10 @@
     --distance: 75;
   }
 
-  @counter-style beeps {
-    system: fixed 0;
-    symbols: "no beeps" "slow beeps" "fast beeps" "one long tone";
+  @property --beep {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
   }
 
   .park {
@@ -94,17 +95,15 @@
   .status {
     margin: 0;
     font-variant-numeric: tabular-nums;
-    counter-reset: cm var(--distance);
   }
 
-  .status .cm::after {
-    content: counter(cm) " cm";
+  .status output {
     font-weight: 800;
   }
 
-  .status .beep::after {
-    content: "–";
-    font-weight: 800;
+  /* Every word sits in the HTML. Without progress() the dash shows, and with it a style query picks one word. */
+  .beep > :where([data-beep]:not([data-beep="none"])) {
+    display: none;
   }
 
   /* Each range runs from far to near, so start is bigger than end. Bar n lights between 180 - 30n and 150 - 30n. */
@@ -114,12 +113,17 @@
     }
 
     .status {
-      counter-reset: cm var(--distance) beep round(up, progress(var(--distance), 150, 30) * 3, 1);
+      --beep: round(up, progress(var(--distance), 150, 30) * 3, 1);
     }
 
-    .status .beep::after {
-      content: counter(beep, beeps);
+    .beep > [data-beep="none"] {
+      display: none;
     }
+
+    @container style(--beep: 0) { .beep > [data-beep="0"] { display: inline; } }
+    @container style(--beep: 1) { .beep > [data-beep="1"] { display: inline; } }
+    @container style(--beep: 2) { .beep > [data-beep="2"] { display: inline; } }
+    @container style(--beep: 3) { .beep > [data-beep="3"] { display: inline; } }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -136,6 +140,18 @@
   </div>
   <figcaption class="screen">
     <ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
-    <p class="status">Gap to the wall: <span class="cm"></span><br>Sensor: <span class="beep"></span></p>
+    <p class="status">Gap to the wall: <output class="cm" aria-live="off"></output> cm<br>Sensor: <output class="beep"><span data-beep="none">–</span><span data-beep="0">no beeps</span><span data-beep="1">slow beeps</span><span data-beep="2">fast beeps</span><span data-beep="3">one long tone</span></output></p>
   </figcaption>
 </figure>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS holds the gap in a custom property, but it can't write that value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies the gap into an `<output>` element.
+   */
+  const output = document.querySelector('.cm');
+  const show = () => { output.value = getComputedStyle(document.documentElement).getPropertyValue('--distance').trim(); };
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

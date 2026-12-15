@@ -14,7 +14,7 @@ demos:
   - slug: basics
     title: Dots and arrows
     kind: basics
-    description: scroll-marker-group on the scroller turns on a group of markers. Each slide's ::scroll-marker is one dot, and :target-current marks the slide in view. ::scroll-button() adds the arrows. Move the dots above or below, and set their size.
+    description: "`scroll-marker-group` on the scroller turns on a group of markers. Each slide's `::scroll-marker` is one dot, and `:target-current` marks the slide in view. `::scroll-button()` adds the arrows. Move the dots above or below, and set their size."
     fallback: The slides scroll sideways with a normal scrollbar. There are no dots or arrows.
     height: 360
     controls:
@@ -23,7 +23,7 @@ demos:
   - slug: use-case
     title: Product photos
     kind: use-case
-    description: Each marker is a thumbnail. A marker belongs to its slide, so it reads the slide's --swatch to paint itself. With the tabs keyword, the thumbnails are tabs and the arrow keys move between colors. Set the thumbnail size.
+    description: Each marker is a thumbnail. A marker belongs to its slide, so it reads the slide's `--swatch` to paint itself. With the `tabs` keyword, the thumbnails are tabs and the arrow keys move between colors. Set the thumbnail size.
     fallback: The photos scroll sideways with a normal scrollbar. There are no thumbnails or arrows.
     height: 500
     controls:
@@ -31,7 +31,7 @@ demos:
   - slug: paged-story
     title: A story in pages
     kind: creative
-    description: The story flows into columns that scroll sideways. ::column::scroll-marker gives every column a page number, so nobody has to count the pages. Show more columns at once, and the browser makes more pages and more markers.
+    description: The story flows into columns that scroll sideways. `::column::scroll-marker` gives every column a page number, so nobody has to count the pages. Show more columns at once, and the browser makes more pages and more markers.
     fallback: The story still flows into columns that scroll sideways. There are no page numbers or arrows.
     height: 460
     controls:
@@ -39,7 +39,7 @@ demos:
   - slug: planets
     title: Planet tour
     kind: creative
-    description: A vertical carousel, with the markers before it. Each marker is a planet drawn at its size next to Jupiter, squeezed by pow(). At a curve of 1 the sizes are true to scale, and Mercury almost disappears. Set the curve.
+    description: A vertical carousel, with the markers before it. Each marker is a planet drawn at its size next to Jupiter, squeezed by `pow()`. At a curve of 1 the sizes are true to scale, and Mercury almost disappears. Set the curve.
     fallback: The planets scroll up and down with a normal scrollbar. There are no planet markers or arrows.
     height: 440
     controls:
@@ -47,7 +47,7 @@ demos:
   - slug: recipe
     title: Recipe steps
     kind: creative
-    description: Plain links in the step list point at the steps. scroll-target-group on the list makes them markers, and :target-current marks the step in view as you scroll. A small script copies that state to aria-current. Turn the group off to compare.
+    description: Plain links in the step list point at the steps. `scroll-target-group` on the list makes them markers, and `:target-current` marks the step in view as you scroll. A small script copies that state to `aria-current`. Turn the group off to compare.
     fallback: The links still jump to each step. The list doesn't mark the step in view.
     height: 420
     controls:

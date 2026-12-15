@@ -9,7 +9,7 @@ syntax:
   - { text: switch, kind: attribute }
   - { text: ">", kind: punctuation }
 webFeature: switch-control
-summary: Turn a checkbox into an on and off switch with one attribute. The browser draws the switch, and screen readers announce it as a switch that is on or off. It is still a checkbox underneath, so forms, labels, :checked and the keyboard all work as before.
+summary: Turn a checkbox into an on and off switch with one attribute. The browser draws the switch, and screen readers announce it as a switch that is on or off. It is still a checkbox underneath, so forms, labels, `:checked` and the keyboard all work as before.
 mdn: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox
 supportsScript: "'switch' in HTMLInputElement.prototype"
 tags: [html, forms, accessibility]
@@ -17,8 +17,8 @@ demos:
   - slug: basics
     title: One input, two looks
     kind: basics
-    description: "Both rows use the same input. The second one adds the switch attribute, and the browser draws a switch instead of a box. accent-color colors the checked box and the track of a switch that is on. direction: rtl moves the on side of the switch to the left. Pick a color and a direction, then press each row."
-    fallback: "Both rows show a checkbox. The color still works, and the direction select changes nothing. Chrome, Edge and Firefox don't support the switch attribute yet."
+    description: "Both rows use the same input. The second one adds the `switch` attribute, and the browser draws a switch instead of a box. `accent-color` colors the checked box and the track of a switch that is on. `direction: rtl` moves the on side of the switch to the left. Pick a color and a direction, then press each row."
+    fallback: "Both rows show a checkbox. The color still works, and the direction select changes nothing. Chrome, Edge and Firefox don't support the `switch` attribute yet."
     height: 207
     controls:
       - { type: color, prop: --accent, label: accent-color, value: "#3b7bdc" }
@@ -35,7 +35,7 @@ demos:
   - slug: light-switches
     title: Up or down for on?
     kind: creative
-    description: "writing-mode: vertical-lr stands each switch on its end. In a vertical switch, the on side is the end of the line, so with direction: ltr, down is on, as in the UK. Pick rtl, and up is on, as in the US and Canada. Each bulb lights when its switch is on. Change the light color too."
+    description: "`writing-mode: vertical-lr` stands each switch on its end. In a vertical switch, the on side is the end of the line, so with `direction: ltr`, down is on, as in the UK. Pick `rtl`, and up is on, as in the US and Canada. Each bulb lights when its switch is on. Change the light color too."
     fallback: "Each plate has a checkbox, and the bulb lights when you tick it. The direction select does nothing."
     height: 212
     controls:
@@ -44,7 +44,7 @@ demos:
   - slug: robot
     title: Robot power
     kind: creative
-    description: "The robot's power switch sits on its chest. The Size control sets zoom on the switch, which scales it as one piece and keeps the shape the browser draws. The robot's eyes light up and it smiles while the switch is on, through .robot:has(:checked)."
+    description: "The robot's power switch sits on its chest. The Size control sets `zoom` on the switch, which scales it as one piece and keeps the shape the browser draws. The robot's eyes light up and it smiles while the switch is on, through `.robot:has(:checked)`."
     fallback: "A checkbox powers the robot. The Size control scales the checkbox in the same way."
     height: 296
     controls:
@@ -52,7 +52,7 @@ demos:
   - slug: night-mode
     title: Night reading
     kind: creative
-    description: "The switch sets color-scheme: dark on its card through :has(#night:checked). The card's colors use light-dark(), so they swap. The switch is a native control, so it redraws for the dark scheme too. Its track is darker while it is off. Pick a color for the track while it is on."
+    description: "The switch sets `color-scheme: dark` on its card through `:has(#night:checked)`. The card's colors use `light-dark()`, so they swap. The switch is a native control, so it redraws for the dark scheme too. Its track is darker while it is off. Pick a color for the track while it is on."
     fallback: "A checkbox turns the card dark and light in the same way. The color control colors the checkbox."
     height: 262
     controls:

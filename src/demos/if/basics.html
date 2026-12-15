@@ -61,14 +61,30 @@
     content: if(style(--status: passing): "✓"; style(--status: failing): "✕"; else: "●") / "";
   }
 
-  .badge::after {
-    content: "Running";
-    content: if(style(--status: passing): "Passing"; style(--status: failing): "Failing"; else: "Running");
+  .state {
+    display: none;
+  }
+
+  .running {
+    display: inline;
+    display: if(style(--status: passing) or style(--status: failing): none; else: inline);
+  }
+
+  .passing {
+    display: if(style(--status: passing): inline; else: none);
+  }
+
+  .failing {
+    display: if(style(--status: failing): inline; else: none);
   }
 </style>
 
 <article class="build" aria-label="Latest build">
   <p class="commit">Fix the footer links</p>
   <p class="meta">main · 2 minutes ago</p>
-  <p class="badge"></p>
+  <p class="badge">
+    <span class="state running">Running</span>
+    <span class="state passing">Passing</span>
+    <span class="state failing">Failing</span>
+  </p>
 </article>

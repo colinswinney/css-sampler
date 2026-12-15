@@ -1,5 +1,5 @@
 <style>
-  /* An integer property animates in whole steps, so the counter shows 0 to 100. */
+  /* An integer property animates in whole steps, so the value runs from 0 to 100. */
   @property --done {
     syntax: "<integer>";
     inherits: true;
@@ -71,11 +71,6 @@
     background:
       radial-gradient(closest-side, var(--demo-bg) 72%, transparent 73%),
       conic-gradient(var(--ring) calc(var(--done) * 1%), light-dark(#e2dfd8, #3a3b44) 0);
-    counter-reset: done var(--done);
-  }
-
-  .ring::after {
-    content: counter(done) "%";
     font-family: ui-monospace, Menlo, monospace;
     font-size: 1.6rem;
     font-weight: 700;
@@ -114,5 +109,31 @@
       </ol>
     </div>
   </div>
-  <div class="ring" aria-hidden="true"></div>
+  <div class="ring" role="group" aria-label="Recipe progress"><span><output aria-live="off">0</output>%</span></div>
 </div>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out the percentage as the page scrolls, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies it into an `<output>` element.
+   */
+  const ring = document.querySelector('.ring');
+  const output = ring.querySelector('output');
+  const recipe = document.querySelector('.recipe');
+  let frame = 0;
+
+  function show() {
+    frame = 0;
+    // Without the scroll animation (reduced motion, or no support) the ring sits at 0%, which would be wrong for screen readers.
+    if (ring.getAnimations().length === 0) ring.setAttribute('aria-hidden', 'true');
+    else ring.removeAttribute('aria-hidden');
+    output.value = Math.round(parseFloat(getComputedStyle(ring).getPropertyValue('--done')));
+  }
+
+  recipe.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(show);
+  });
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', show);
+  show();
+</script>

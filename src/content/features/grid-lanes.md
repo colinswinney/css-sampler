@@ -5,7 +5,7 @@ syntax:
   - { text: ": ", kind: punctuation }
   - { text: grid-lanes, kind: value }
 webFeature: grid-lanes
-summary: Masonry layout in plain CSS. You define lanes with grid-template-columns, as in grid. Each item then goes into whichever lane is shortest, so items of different heights pack together with no gaps. fit-tolerance decides how close two lanes must be to count as a tie.
+summary: "Masonry layout in plain CSS. You define lanes with `grid-template-columns`, as in grid. Each item then goes into whichever lane is shortest, so items of different heights pack together with no gaps. `fit-tolerance` decides how close two lanes must be to count as a tie."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes
 supports: "(display: grid-lanes)"
 tags: [css, layout]
@@ -13,8 +13,8 @@ demos:
   - slug: basics
     title: Shortest lane first
     kind: basics
-    description: "Each number shows the tile's place in the HTML. The browser puts each tile at the top of whichever lane is shortest at that moment, so tiles of different heights pack together. Switch the layout to grid to see the gaps that a regular grid leaves. Change the number of lanes, and the tiles find new places. This demo sets fit-tolerance: 0, so even a 1px difference counts. The Bookshelf demo shows what a wider tolerance does."
-    fallback: "The tiles sit in a regular grid. Each row is as tall as its tallest tile, so gaps open below the shorter ones. The layout select does nothing. Safari 26.4 to 27.1 has grid lanes but not fit-tolerance, so a lane less than 1em shorter can lose to the next lane in turn."
+    description: "Each number shows the tile's place in the HTML. The browser puts each tile at the top of whichever lane is shortest at that moment, so tiles of different heights pack together. Switch the layout to `grid` to see the gaps that a regular grid leaves. Change the number of lanes, and the tiles find new places. This demo sets `fit-tolerance: 0`, so even a `1px` difference counts. The Bookshelf demo shows what a wider tolerance does."
+    fallback: "The tiles sit in a regular grid. Each row is as tall as its tallest tile, so gaps open below the shorter ones. The layout select does nothing. Safari 26.4 to 27.1 has grid lanes but not `fit-tolerance`, so a lane less than `1em` shorter can lose to the next lane in turn."
     height: 400
     controls:
       - { type: range, prop: --lanes, label: Lanes, min: 2, max: 5, value: 3 }
@@ -22,7 +22,7 @@ demos:
   - slug: use-case
     title: Recipe board
     kind: use-case
-    description: "Saved recipes have notes of very different lengths. With grid-lanes, a short card no longer leaves a hole beside a long one. repeat(auto-fill, minmax()) works as it does in grid, so the lane width sets how many lanes fit. Tab follows the HTML, and the cards stay close to that order, because each one goes into the shortest lane."
+    description: "Saved recipes have notes of very different lengths. With `grid-lanes`, a short card no longer leaves a hole beside a long one. `repeat(auto-fill, minmax())` works as it does in grid, so the lane width sets how many lanes fit. Tab follows the HTML, and the cards stay close to that order, because each one goes into the shortest lane."
     fallback: "The cards sit in a regular grid. Each card in a row stretches to the height of the tallest one. Tab follows the same order."
     height: 560
     controls:
@@ -31,8 +31,8 @@ demos:
   - slug: bookshelf
     title: Bookshelf
     kind: creative
-    description: "With grid-template-rows instead of grid-template-columns, the lanes run across, like shelves. This is the brick wall style. Each book goes onto the shelf with the most room left. fit-tolerance sets how close two shelves must be to count as a tie. On a tie, the book goes onto the next tied shelf after the one the last book used, so the numbers keep their order. With 0, only the emptiest shelf counts. With infinite, every shelf ties, and the books simply take turns."
-    fallback: "The books fill each shelf from the left, in HTML order, and wrap to the next shelf. The controls do nothing. Safari 26.4 to 27.1 has grid lanes but not fit-tolerance, so the shelves always use the default tolerance and the fit-tolerance select does nothing."
+    description: "With `grid-template-rows` instead of `grid-template-columns`, the lanes run across, like shelves. This is the brick wall style. Each book goes onto the shelf with the most room left. `fit-tolerance` sets how close two shelves must be to count as a tie. On a tie, the book goes onto the next tied shelf after the one the last book used, so the numbers keep their order. With `0`, only the emptiest shelf counts. With `infinite`, every shelf ties, and the books simply take turns."
+    fallback: "The books fill each shelf from the left, in HTML order, and wrap to the next shelf. The controls do nothing. Safari 26.4 to 27.1 has grid lanes but not `fit-tolerance`, so the shelves always use the default tolerance and the `fit-tolerance` select does nothing."
     height: 470
     controls:
       - { type: select, prop: --tolerance, label: fit-tolerance, options: ["0", normal, 3rem, infinite], value: normal }
@@ -40,7 +40,7 @@ demos:
   - slug: photo-wall
     title: Photo wall
     kind: creative
-    description: "The first photo spans more than one lane with grid-column: span, as it would in a grid. The other photos then pack around it. Make the hero photo wider, or change the number of lanes. The span is capped at the lane count, so the photo never needs more lanes than there are."
+    description: "The first photo spans more than one lane with `grid-column: span`, as it would in a grid. The other photos then pack around it. Make the hero photo wider, or change the number of lanes. The span is capped at the lane count, so the photo never needs more lanes than there are."
     fallback: "Multi-column layout builds a similar wall, but the photos run down each column instead of across. The hero photo stays one column wide."
     height: 840
     controls:
@@ -49,8 +49,8 @@ demos:
   - slug: coin-stacks
     title: Coin stacks
     kind: creative
-    description: "Each coin drops onto the lowest stack. The stacks set fit-tolerance: 0. At the default 1em, stacks less than 16px apart would tie, and the coins would just take turns. The container is flipped upside down, so the lanes grow up from the table. Lanes follow the writing direction, so with direction: rtl the first coin lands on the right."
-    fallback: "The coins sit in rows of a regular grid, from the bottom up. Each row is as tall as its thickest coin. Safari 26.4 to 27.1 has grid lanes but not fit-tolerance, so the coins take turns instead of picking the lowest stack."
+    description: "Each coin drops onto the lowest stack. The stacks set `fit-tolerance: 0`. At the default `1em`, stacks less than `16px` apart would tie, and the coins would just take turns. The container is flipped upside down, so the lanes grow up from the table. Lanes follow the writing direction, so with `direction: rtl` the first coin lands on the right."
+    fallback: "The coins sit in rows of a regular grid, from the bottom up. Each row is as tall as its thickest coin. Safari 26.4 to 27.1 has grid lanes but not `fit-tolerance`, so the coins take turns instead of picking the lowest stack."
     height: 320
     controls:
       - { type: range, prop: --stacks, label: Stacks, min: 2, max: 6, value: 4 }

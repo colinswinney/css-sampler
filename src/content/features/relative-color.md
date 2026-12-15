@@ -16,7 +16,7 @@ syntax:
   - { text: h + 180, kind: value }
   - { text: "))", kind: punctuation }
 webFeature: relative-color
-summary: Build a new color from one you already have. Put from and an origin color inside any color function, then keep, change or replace each channel. One brand color can give you a lighter tint, a complement and a see-through version.
+summary: "Build a new color from one you already have. Put `from` and an origin color inside any color function, then keep, change or replace each channel. One brand color can give you a lighter tint, a complement and a see-through version."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors
 supports: "(color: hsl(from red h s l))"
 tags: [css, color]
@@ -24,8 +24,8 @@ demos:
   - slug: basics
     title: Six colors from one
     kind: basics
-    description: "Pick a base color. Every other swatch starts from it with the from keyword, then changes one thing. hsl() adds or takes away lightness. oklch() turns the hue or cuts the chroma. rgb() keeps every channel and sets the alpha. Drag Hue turn to spin the second swatch around the color wheel."
-    fallback: "Only the base swatch shows a color. The other five show gray hatching, and Hue turn does nothing. Chrome 119 to 124 and Safari 16.4 to 17.x support relative color in some functions but not in hsl(), so they show the hatching too."
+    description: "Pick a base color. Every other swatch starts from it with the `from` keyword, then changes one thing. `hsl()` adds or takes away lightness. `oklch()` turns the hue or cuts the chroma. `rgb()` keeps every channel and sets the alpha. Drag Hue turn to spin the second swatch around the color wheel."
+    fallback: "Only the base swatch shows a color. The other five show gray hatching, and Hue turn does nothing. Chrome 119 to 124 and Safari 16.4 to 17.x support relative color in some functions but not in `hsl()`, so they show the hatching too."
     height: 446
     controls:
       - { type: color, prop: --base, label: Base color, value: "#2a6fdb" }
@@ -33,8 +33,8 @@ demos:
   - slug: use-case
     title: Button colors from one brand color
     kind: use-case
-    description: "The badge, heading, buttons, border and card tint all start from one brand color. The demo uses xyz-d65, because its y channel is the luminance that contrast math uses. The solid button scales the brand color down to a luminance of 0.095, so white text on it reaches 7:1. The heading scales down to 0.05. In the dark theme, the heading mixes toward white instead. Pick any brand color, and every pair of text and background stays at 7:1 or more."
-    fallback: "The card uses fixed dark gray and white, with no brand color. Both controls do nothing. Safari 16.4 to 17.x shows the same, because it supports relative color only in lab() and oklab()."
+    description: "The badge, heading, buttons, border and card tint all start from one brand color. The demo uses `xyz-d65`, because its `y` channel is the luminance that contrast math uses. The solid button scales the brand color down to a luminance of 0.095, so white text on it reaches 7:1. The heading scales down to 0.05. In the dark theme, the heading mixes toward white instead. Pick any brand color, and every pair of text and background stays at 7:1 or more."
+    fallback: "The card uses fixed dark gray and white, with no brand color. Both controls do nothing. Safari 16.4 to 17.x shows the same, because it supports relative color only in `lab()` and `oklab()`."
     height: 293
     controls:
       - { type: color, prop: --brand, label: Brand color, value: "#e0457b" }
@@ -42,8 +42,8 @@ demos:
   - slug: harmonies
     title: Color harmonies
     kind: creative
-    description: "Each dot turns the base hue one more step: oklch(from var(--base) l c calc(h + step * n)). The ring behind the dots is a conic gradient from the base color back to itself, with longer hue, so it goes once around the wheel. Each dot sits on the ring where its hue is. Try 120 for a triad and 180 for a pair of complements."
-    fallback: "Only the base dot has a color. The ring and the other dots show gray hatching. Chrome 119 to 121 and Safari 16.4 to 17.x show the same, because they lack relative oklch()."
+    description: "Each dot turns the base hue one more step: `oklch(from var(--base) l c calc(h + step * n))`. The ring behind the dots is a conic gradient from the base color back to itself, with `longer hue`, so it goes once around the wheel. Each dot sits on the ring where its hue is. Try 120 for a triad and 180 for a pair of complements."
+    fallback: "Only the base dot has a color. The ring and the other dots show gray hatching. Chrome 119 to 121 and Safari 16.4 to 17.x show the same, because they lack relative `oklch()`."
     height: 485
     controls:
       - { type: color, prop: --base, label: Base color, value: "#2a9d8f" }
@@ -51,7 +51,7 @@ demos:
   - slug: neon
     title: Neon sign
     kind: creative
-    description: "The tube, its glow and the light on the wall all start from one color. The tube mixes toward white in xyz-d65 until its luminance reaches 0.6, so the letters stay above 7:1 on the dark wall, even in deep blue. The glow keeps the color and takes its alpha from the Glow control."
+    description: "The tube, its glow and the light on the wall all start from one color. The tube mixes toward white in `xyz-d65` until its luminance reaches 0.6, so the letters stay above 7:1 on the dark wall, even in deep blue. The glow keeps the color and takes its alpha from the Glow control."
     fallback: "The sign is plain off-white text in an off-white frame, with no glow. Both controls do nothing. Chrome 119 to 121 and Safari 16.4 to 17.x show the same."
     height: 309
     controls:
@@ -60,7 +60,7 @@ demos:
   - slug: faded-poster
     title: Sun-faded poster
     kind: creative
-    description: "Every color on the poster passes through one oklch() rule. Each year in the sun raises its lightness, cuts its chroma and drifts its hue. The paper gets darker and more yellow, and the ink gets lighter. The title stays above 7:1 on the paper at every age."
+    description: "Every color on the poster passes through one `oklch()` rule. Each year in the sun raises its lightness, cuts its chroma and drifts its hue. The paper gets darker and more yellow, and the ink gets lighter. The title stays above 7:1 on the paper at every age."
     fallback: "The poster keeps its fresh colors at every age, and Years in the sun does nothing. Chrome 119 to 121 and Safari 16.4 to 17.x show the same."
     height: 436
     controls:

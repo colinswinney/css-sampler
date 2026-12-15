@@ -11,7 +11,6 @@
     border: 2px solid light-dark(#1d1e24, #f4f2ec);
     border-radius: 1rem;
     background: light-dark(#ffffff, #2d2e36);
-    counter-reset: used var(--used);
   }
 
   h2 {
@@ -22,10 +21,6 @@
   .amount {
     margin: 0;
     font-size: 1.05rem;
-  }
-
-  .amount strong::before {
-    content: counter(used) " GB";
   }
 
   .bar {
@@ -100,10 +95,25 @@
 
 <section class="quota" aria-labelledby="quota-title">
   <h2 id="quota-title">Storage</h2>
-  <p class="amount"><strong></strong> of 100 GB used</p>
+  <p class="amount"><strong><output class="used" aria-live="off">62</output> GB</strong> of 100 GB used</p>
   <div class="bar" aria-hidden="true"><span></span></div>
   <p class="message ok">You have plenty of room.</p>
   <p class="message warn">You're running low. Clear out old files soon.</p>
   <p class="message full">You're almost out of space. New uploads may fail.</p>
   <button class="upgrade" type="button">Get more storage</button>
 </section>
+
+<script type="module">
+  /**
+   * Why JavaScript: The amount is a plain number that CSS can read but can't write into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies it into an `<output>` element.
+   */
+  const used = document.querySelector('.used');
+
+  function show() {
+    used.value = getComputedStyle(document.documentElement).getPropertyValue('--used').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

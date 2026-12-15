@@ -3,6 +3,12 @@
     --miles: 4086;
   }
 
+  @property --shown-miles {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .dash {
     display: grid;
     justify-items: center;
@@ -12,7 +18,7 @@
     border-radius: 2rem 2rem 1rem 1rem;
     background: radial-gradient(circle at 50% 0%, #3a3b44, #16171c) #16171c;
     color: #f4f2ec;
-    counter-reset: miles var(--miles);
+    --shown-miles: var(--miles);
   }
 
   .dash h2 {
@@ -73,10 +79,6 @@
     margin: 0;
     font-variant-numeric: tabular-nums;
   }
-
-  .reading::after {
-    content: counter(miles) " miles";
-  }
 </style>
 
 <section class="dash" aria-labelledby="odo-title">
@@ -95,5 +97,21 @@
       <div class="strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
     </div>
   </div>
-  <p class="reading"></p>
+  <p class="reading"><output aria-live="off">4086</output> miles</p>
 </section>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS holds the mileage as a number, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies the mileage into an `<output>` element.
+   */
+  const dash = document.querySelector('.dash');
+  const output = dash.querySelector('output');
+
+  function show() {
+    output.value = getComputedStyle(dash).getPropertyValue('--shown-miles').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

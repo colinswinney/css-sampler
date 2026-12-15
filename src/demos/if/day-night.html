@@ -106,7 +106,6 @@
 
   .sky {
     display: grid;
-    counter-reset: hour var(--hour);
     justify-items: center;
     gap: 0.75rem;
     inline-size: min(100%, 30rem);
@@ -121,19 +120,25 @@
     font-weight: 700;
   }
 
-  .label::before {
-    content: counter(hour, decimal-leading-zero) ":00 · ";
+  .greeting {
+    display: none;
   }
 
-  .label::after {
-    content: "Good afternoon";
-    content: if(
-      style(--hour < 5): "Sleep tight";
-      style(--hour < 12): "Good morning";
-      style(--hour < 18): "Good afternoon";
-      style(--hour < 22): "Good evening";
-      else: "Sleep tight"
-    );
+  .morning {
+    display: if(style(--hour >= 5) and style(--hour < 12): inline; else: none);
+  }
+
+  .afternoon {
+    display: inline;
+    display: if(style(--hour >= 12) and style(--hour < 18): inline; else: none);
+  }
+
+  .evening {
+    display: if(style(--hour >= 18) and style(--hour < 22): inline; else: none);
+  }
+
+  .night {
+    display: if(style(--hour < 5) or style(--hour >= 22): inline; else: none);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -155,5 +160,26 @@
       <div class="house"><span></span><span></span><span></span><span></span></div>
     </div>
   </div>
-  <p class="label"></p>
+  <p class="label">
+    <output class="hour" aria-live="off">14</output>:00 ·
+    <span class="greeting morning">Good morning</span>
+    <span class="greeting afternoon">Good afternoon</span>
+    <span class="greeting evening">Good evening</span>
+    <span class="greeting night">Sleep tight</span>
+  </p>
 </div>
+
+<script type="module">
+  /**
+   * Why JavaScript: The hour is a plain number that CSS can read but can't write into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies it into an `<output>` element.
+   */
+  const hour = document.querySelector('.hour');
+
+  function show() {
+    hour.value = getComputedStyle(document.documentElement).getPropertyValue('--hour').trim().padStart(2, '0');
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

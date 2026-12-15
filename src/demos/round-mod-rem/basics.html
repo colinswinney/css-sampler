@@ -5,6 +5,36 @@
     --strategy: nearest;
   }
 
+  @property --shown-value {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --shown-step {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --rounded {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --modulo {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --remainder {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .snap {
     display: grid;
     gap: 1.25rem;
@@ -87,7 +117,8 @@
     gap: 0.4rem 1rem;
     margin: 0;
     font-variant-numeric: tabular-nums;
-    counter-reset: value var(--value) step var(--step);
+    --shown-value: var(--value);
+    --shown-step: var(--step);
   }
 
   .results dt {
@@ -101,18 +132,6 @@
     text-align: end;
   }
 
-  .results dt span::after {
-    content: counter(step);
-  }
-
-  .results .value::after {
-    content: counter(value);
-  }
-
-  .results dd:not(.value)::after {
-    content: "–";
-  }
-
   /* A literal length, not var(), because a var() inside @supports always parses. */
   @supports (width: round(up, 1px, 1px)) and (width: mod(3px, 2px)) {
     .dot {
@@ -120,24 +139,9 @@
     }
 
     .results {
-      counter-reset:
-        value var(--value)
-        step var(--step)
-        rounded round(var(--strategy), var(--value), var(--step))
-        modulo mod(var(--value), var(--step))
-        remainder rem(var(--value), var(--step));
-    }
-
-    .results dd.rounded::after {
-      content: counter(rounded);
-    }
-
-    .results dd.modulo::after {
-      content: counter(modulo);
-    }
-
-    .results dd.remainder::after {
-      content: counter(remainder);
+      --rounded: round(var(--strategy), var(--value), var(--step));
+      --modulo: mod(var(--value), var(--step));
+      --remainder: rem(var(--value), var(--step));
     }
   }
 
@@ -181,12 +185,35 @@
   <p class="key"><span class="raw">The value</span><span class="snapped">The rounded value</span></p>
   <dl class="results">
     <dt>value</dt>
-    <dd class="value"></dd>
-    <dt>round(strategy, value, <span></span>)</dt>
-    <dd class="rounded"></dd>
-    <dt>mod(value, <span></span>)</dt>
-    <dd class="modulo"></dd>
-    <dt>rem(value, <span></span>)</dt>
-    <dd class="remainder"></dd>
+    <dd><output class="value" aria-live="off">–</output></dd>
+    <dt>round(strategy, value, <output class="step" aria-live="off">–</output>)</dt>
+    <dd><output class="rounded" aria-live="off">–</output></dd>
+    <dt>mod(value, <output class="step" aria-live="off">–</output>)</dt>
+    <dd><output class="modulo" aria-live="off">–</output></dd>
+    <dt>rem(value, <output class="step" aria-live="off">–</output>)</dt>
+    <dd><output class="remainder" aria-live="off">–</output></dd>
   </dl>
 </section>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out each result, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each result into an `<output>` element.
+   */
+  const results = document.querySelector('.results');
+  const supported = CSS.supports('width: round(up, 1px, 1px)') && CSS.supports('width: mod(3px, 2px)');
+  const names = { value: '--shown-value', rounded: '--rounded', modulo: '--modulo', remainder: '--remainder' };
+  const plain = ['value'];
+
+  function show() {
+    const style = getComputedStyle(results);
+    for (const [key, prop] of Object.entries(names)) {
+      if (!supported && !plain.includes(key)) continue;
+      results.querySelector(`.${key}`).value = style.getPropertyValue(prop).trim();
+    }
+    for (const output of results.querySelectorAll('.step')) output.value = style.getPropertyValue('--shown-step').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

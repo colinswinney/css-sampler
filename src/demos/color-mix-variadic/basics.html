@@ -24,11 +24,23 @@
     list-style: none;
   }
 
+  /* Registered, so the browser computes each share into a plain number that the script can read. */
+  @property --share {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --total {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .paints li {
     display: grid;
     justify-items: center;
     gap: 0.35rem;
-    counter-reset: share var(--share);
     font-weight: 600;
   }
 
@@ -41,8 +53,7 @@
     background: var(--paint);
   }
 
-  .paints li::after {
-    content: counter(share) "%";
+  .share {
     color: light-dark(#45464f, #c9c7c0);
     font-family: ui-monospace, monospace;
     font-size: 0.9rem;
@@ -70,11 +81,10 @@
     margin: 0;
     padding: 0.55rem 0.8rem;
     border-block-start: 2px solid light-dark(#1d1e24, #f4f2ec);
-    counter-reset: total calc(var(--red) + var(--yellow) + var(--blue));
+    --total: calc(var(--red) + var(--yellow) + var(--blue));
   }
 
-  .mix p::after {
-    content: "Total " counter(total) "%";
+  .total {
     font-family: ui-monospace, monospace;
   }
 
@@ -93,12 +103,34 @@
 
 <section class="studio" aria-labelledby="mix-title">
   <ul class="paints" aria-label="Paints">
-    <li style="--paint: var(--paint-1); --share: var(--red)">Red</li>
-    <li style="--paint: var(--paint-2); --share: var(--yellow)">Yellow</li>
-    <li style="--paint: var(--paint-3); --share: var(--blue)">Blue</li>
+    <li style="--paint: var(--paint-1); --share: var(--red)">Red <span class="share"><output aria-live="off">50</output>%</span></li>
+    <li style="--paint: var(--paint-2); --share: var(--yellow)">Yellow <span class="share"><output aria-live="off">30</output>%</span></li>
+    <li style="--paint: var(--paint-3); --share: var(--blue)">Blue <span class="share"><output aria-live="off">20</output>%</span></li>
   </ul>
   <div class="mix">
     <div class="result"></div>
-    <p><strong id="mix-title">One color-mix(), three paints</strong></p>
+    <p>
+      <strong id="mix-title">One color-mix(), three paints</strong>
+      <span class="total">Total <output aria-live="off">100</output>%</span>
+    </p>
   </div>
 </section>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS adds up the shares, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each number into an `<output>` element.
+   */
+  const items = [...document.querySelectorAll('.paints li')];
+  const total = document.querySelector('.mix p');
+
+  function show() {
+    for (const item of items) {
+      item.querySelector('output').value = getComputedStyle(item).getPropertyValue('--share').trim();
+    }
+    total.querySelector('output').value = getComputedStyle(total).getPropertyValue('--total').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

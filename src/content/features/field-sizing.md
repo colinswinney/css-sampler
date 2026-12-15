@@ -5,7 +5,7 @@ syntax:
   - { text: ": ", kind: punctuation }
   - { text: content, kind: value }
 webFeature: field-sizing
-summary: Let a form field grow and shrink to fit what is in it. With field-sizing set to content, a text input is as wide as its text, a textarea is as tall as its lines, and a select is as wide as the option you picked. Add a minimum and a maximum size, and the field stays inside your layout.
+summary: "Let a form field grow and shrink to fit what is in it. With `field-sizing` set to `content`, a text input is as wide as its text, a textarea is as tall as its lines, and a select is as wide as the option you picked. Add a minimum and a maximum size, and the field stays inside your layout."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing
 supports: "(field-sizing: content)"
 tags: [css, forms, sizing]
@@ -13,8 +13,8 @@ demos:
   - slug: basics
     title: Fields that fit
     kind: basics
-    description: "The dashed line is the edge of each field. With field-sizing: content, the select is as wide as 7 pm, and the textarea is as tall as its two lines. Type a longer name, pick the longest time, or add a line to the note. Switch to fixed to see the default sizes. The name field is wider than Ada, because a minimum width of 8 characters keeps a short or empty field easy to click. Raise the minimum, and the name field and then the select grow wider."
-    fallback: "Every field keeps its default size, as with fixed. The name field is about 20 characters wide, the select is as wide as its longest option, and the textarea shows two rows and scrolls. The field-sizing select changes nothing. The minimum width still works."
+    description: "The dashed line is the edge of each field. With `field-sizing: content`, the select is as wide as 7 pm, and the textarea is as tall as its two lines. Type a longer name, pick the longest time, or add a line to the note. Switch to `fixed` to see the default sizes. The name field is wider than Ada, because a minimum width of 8 characters keeps a short or empty field easy to click. Raise the minimum, and the name field and then the select grow wider."
+    fallback: "Every field keeps its default size, as with `fixed`. The name field is about 20 characters wide, the select is as wide as its longest option, and the textarea shows two rows and scrolls. The `field-sizing` select changes nothing. The minimum width still works."
     height: 416
     controls:
       - { type: select, prop: --sizing, label: field-sizing, options: [content, fixed], value: content }
@@ -22,8 +22,8 @@ demos:
   - slug: use-case
     title: A reply box that grows
     kind: use-case
-    description: "Most comment boxes start small and make you scroll inside them. This one has a fixed width, and field-sizing: content gives it the height of its text. max-block-size stops it at a number of lines, and then it scrolls. This reply is longer than the limit, so the box stops there. Change the maximum, and the box grows or shrinks one line at a time. min-block-size keeps two lines for a short reply. Both limits use the lh unit, so they count lines. Switch to fixed to see the default two rows."
-    fallback: "The box keeps its default height of two rows and scrolls, as with fixed. The Maximum lines control and the field-sizing select change nothing."
+    description: "Most comment boxes start small and make you scroll inside them. This one has a fixed width, and `field-sizing: content` gives it the height of its text. `max-block-size` stops it at a number of lines, and then it scrolls. This reply is longer than the limit, so the box stops there. Change the maximum, and the box grows or shrinks one line at a time. `min-block-size` keeps two lines for a short reply. Both limits use the `lh` unit, so they count lines. Switch to `fixed` to see the default two rows."
+    fallback: "The box keeps its default height of two rows and scrolls, as with `fixed`. The Maximum lines control and the `field-sizing` select change nothing."
     height: 342
     controls:
       - { type: range, prop: --max, label: Maximum lines, min: 3, max: 10, step: 1, value: 6 }
@@ -31,8 +31,8 @@ demos:
   - slug: fill-in
     title: Fill in the blanks
     kind: creative
-    description: "Each blank in the story is an input with field-sizing: content, so the underline is as long as the word in it. Hedgehog gets a long line and 7 gets a short one. An empty blank is as wide as its placeholder text. Type your own words. The minimum width stops a short word from making a tiny blank. Switch to fixed, and every blank is the same width, whatever is in it."
-    fallback: "Every blank is the default width of about 20 characters, so the story has big gaps. Long words scroll inside their blank. The field-sizing select does nothing."
+    description: "Each blank in the story is an input with `field-sizing: content`, so the underline is as long as the word in it. Hedgehog gets a long line and 7 gets a short one. An empty blank is as wide as its placeholder text. Type your own words. The minimum width stops a short word from making a tiny blank. Switch to `fixed`, and every blank is the same width, whatever is in it."
+    fallback: "Every blank is the default width of about 20 characters, so the story has big gaps. Long words scroll inside their blank. The `field-sizing` select does nothing."
     height: 290
     controls:
       - { type: range, prop: --min, label: Minimum width, min: 3, max: 12, step: 1, value: 3, unit: ch }
@@ -40,7 +40,7 @@ demos:
   - slug: speech-bubbles
     title: Speech bubbles
     kind: creative
-    description: "Each speech bubble is a textarea with no width and no rows. field-sizing: content makes it grow wider as you type, up to the maximum width. After that, the text wraps and the bubble grows taller. Jo's short reply gets a small bubble. Change the maximum width, then write a longer reply for Jo."
+    description: "Each speech bubble is a textarea with no width and no rows. `field-sizing: content` makes it grow wider as you type, up to the maximum width. After that, the text wraps and the bubble grows taller. Jo's short reply gets a small bubble. Change the maximum width, then write a longer reply for Jo."
     fallback: "Each bubble is the default textarea size, two rows tall and about 20 characters wide, but no wider than the Maximum width. Mo's question scrolls inside the bubble, and Jo's reply sits in a mostly empty bubble."
     height: 257
     controls:
@@ -49,8 +49,8 @@ demos:
   - slug: coffee-order
     title: Coffee order
     kind: creative
-    description: "The order is a sentence made of selects. Each one has field-sizing: content, so it is as wide as the option you picked, and the sentence reads without gaps. Switch to fixed: each select is then as wide as its longest option, so to go leaves a gap. Three selects start on their longest option. Lower the maximum width, and it cuts them off. That is why a maximum should allow the longest option."
-    fallback: "Each select is as wide as its longest option, so the sentence has gaps after short choices. The field-sizing select does nothing. The maximum width still works."
+    description: "The order is a sentence made of selects. Each one has `field-sizing: content`, so it is as wide as the option you picked, and the sentence reads without gaps. Switch to `fixed`: each select is then as wide as its longest option, so to go leaves a gap. Three selects start on their longest option. Lower the maximum width, and it cuts them off. That is why a maximum should allow the longest option."
+    fallback: "Each select is as wide as its longest option, so the sentence has gaps after short choices. The `field-sizing` select does nothing. The maximum width still works."
     height: 362
     controls:
       - { type: select, prop: --sizing, label: field-sizing, options: [content, fixed], value: content }

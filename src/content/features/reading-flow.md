@@ -5,7 +5,7 @@ syntax:
   - { text: ": ", kind: punctuation }
   - { text: grid-rows, kind: value }
 webFeature: reading-flow
-summary: Make the Tab key follow the layout you see. Grid and flex layouts can place items in a different order from the HTML. reading-flow tells the browser to visit them in the visual order instead, for the keyboard and for screen readers. reading-order moves one item earlier or later.
+summary: "Make the Tab key follow the layout you see. Grid and flex layouts can place items in a different order from the HTML. `reading-flow` tells the browser to visit them in the visual order instead, for the keyboard and for screen readers. `reading-order` moves one item earlier or later."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/reading-flow
 supports: "(reading-flow: grid-rows)"
 tags: [css, layout, accessibility]
@@ -13,7 +13,7 @@ demos:
   - slug: basics
     title: The chef's pick
     kind: basics
-    description: "The chef's pick comes last in the HTML, but the grid puts it in the first row. With reading-flow: normal, Tab follows the HTML, so the chef's pick is the last stop. With grid-rows, Tab follows the rows as you see them. The number on each card is its Tab stop. Move the chef's pick to another column, then click a card and press Tab."
+    description: "The chef's pick comes last in the HTML, but the grid puts it in the first row. With `reading-flow: normal`, Tab follows the HTML, so the chef's pick is the last stop. With `grid-rows`, Tab follows the rows as you see them. The number on each card is its Tab stop. Move the chef's pick to another column, then click a card and press Tab."
     fallback: Tab follows the HTML, so the chef's pick is always the last stop. The numbers show that order, whatever you pick.
     height: 330
     controls:
@@ -22,8 +22,8 @@ demos:
   - slug: use-case
     title: Buttons in reverse
     kind: use-case
-    description: "Many dialogs put the main button first in the HTML. Then flex-direction: row-reverse moves it to the right. With reading-flow: normal, Tab still starts at Publish, on the far right. flex-visual makes Tab go left to right, the way people read. flex-flow follows the flex direction instead, so with row-reverse it goes right to left. Switch the direction to compare."
-    fallback: "Tab follows the HTML: Publish, Save, then Cancel. With row-reverse, that runs right to left. The numbers show that order."
+    description: "Many dialogs put the main button first in the HTML. Then `flex-direction: row-reverse` moves it to the right. With `reading-flow: normal`, Tab still starts at Publish, on the far right. `flex-visual` makes Tab go left to right, the way people read. `flex-flow` follows the flex direction instead, so with `row-reverse` it goes right to left. Switch the direction to compare."
+    fallback: "Tab follows the HTML: Publish, Save, then Cancel. With `row-reverse`, that runs right to left. The numbers show that order."
     height: 260
     controls:
       - { type: select, prop: --flow, label: reading-flow, options: [normal, flex-visual, flex-flow], value: flex-visual }
@@ -31,7 +31,7 @@ demos:
   - slug: snail
     title: Snail shell
     kind: creative
-    description: "The HTML lists the 16 chambers as a spiral, from the outside in. The grid places each one by its row and column. Each chamber's number and color show its Tab stop. With normal, the trail winds in like a snail shell. grid-rows sweeps it across each row, and grid-columns runs it down each column. Change the hue, then press Tab inside the shell."
+    description: "The HTML lists the 16 chambers as a spiral, from the outside in. The grid places each one by its row and column. Each chamber's number and color show its Tab stop. With `normal`, the trail winds in like a snail shell. `grid-rows` sweeps it across each row, and `grid-columns` runs it down each column. Change the hue, then press Tab inside the shell."
     fallback: The trail always winds in as a spiral, and Tab follows it, because the browser keeps the HTML order.
     height: 360
     controls:
@@ -40,7 +40,7 @@ demos:
   - slug: seats
     title: Odd and even seats
     kind: creative
-    description: "Many theaters put odd seats on one side of the aisle and even seats on the other. Both count out from the center. The HTML lists each row by seat number, so with normal, Tab zigzags across the aisle. grid-rows takes each row from left to right. grid-columns takes each column from the front to the back. Pick your seats with Tab and Space."
+    description: "Many theaters put odd seats on one side of the aisle and even seats on the other. Both count out from the center. The HTML lists each row by seat number, so with `normal`, Tab zigzags across the aisle. `grid-rows` takes each row from left to right. `grid-columns` takes each column from the front to the back. Pick your seats with Tab and Space."
     fallback: Tab zigzags across the aisle in seat-number order. The numbers show that order.
     height: 330
     controls:
@@ -48,7 +48,7 @@ demos:
   - slug: golden-ticket
     title: Golden ticket
     kind: creative
-    description: "One person in the queue has a golden ticket, so they board first. They keep their place in line, but reading-order: -1 moves them to the front of the Tab order. reading-order only works inside a reading flow container. With reading-flow: source-order, Tab follows the HTML, except for that reading-order. With normal, reading-order does nothing. Pass the ticket along the line."
+    description: "One person in the queue has a golden ticket, so they board first. They keep their place in line, but `reading-order: -1` moves them to the front of the Tab order. `reading-order` only works inside a reading flow container. With `reading-flow: source-order`, Tab follows the HTML, except for that `reading-order`. With `normal`, `reading-order` does nothing. Pass the ticket along the line."
     fallback: Tab follows the queue from left to right. The ticket holder gets no head start, and the numbers show that order.
     height: 300
     controls:

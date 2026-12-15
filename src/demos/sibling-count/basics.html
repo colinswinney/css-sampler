@@ -32,8 +32,20 @@
     font-weight: 700;
   }
 
-  .tiles > li::before {
-    content: counter(list-item);
+  @property --index {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --count {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .of {
+    display: none;
   }
 
   /* A literal length, not var(), because a var() inside @supports always parses. */
@@ -41,11 +53,12 @@
     .tiles > li {
       --hue: calc(var(--start) + var(--spread) / sibling-count() * (sibling-index() - 1));
       background: light-dark(oklch(88% 0.1 var(--hue)), oklch(38% 0.1 var(--hue)));
-      counter-reset: index sibling-index() count sibling-count();
+      --index: sibling-index();
+      --count: sibling-count();
     }
 
-    .tiles > li::before {
-      content: counter(index) " of " counter(count);
+    .of {
+      display: inline;
     }
   }
 
@@ -80,11 +93,11 @@
 
 <div class="stage">
   <ol class="tiles" aria-label="Tiles">
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
+    <li><span><output class="index" aria-live="off"></output><span class="of"> of <output class="count" aria-live="off"></output></span></span></li>
+    <li><span><output class="index" aria-live="off"></output><span class="of"> of <output class="count" aria-live="off"></output></span></span></li>
+    <li><span><output class="index" aria-live="off"></output><span class="of"> of <output class="count" aria-live="off"></output></span></span></li>
+    <li><span><output class="index" aria-live="off"></output><span class="of"> of <output class="count" aria-live="off"></output></span></span></li>
+    <li><span><output class="index" aria-live="off"></output><span class="of"> of <output class="count" aria-live="off"></output></span></span></li>
   </ol>
   <div class="buttons">
     <button type="button" data-add>Add a tile</button>
@@ -95,21 +108,32 @@
 
 <script>
   /**
-   * Why JavaScript: The Add and Remove buttons change how many tiles there are, so sibling-count() has a new
-   * number to read. The layout itself is all CSS.
+   * Why JavaScript: The Add and Remove buttons change how many tiles there are, so `sibling-count()` has a new
+   * number to read. CSS works out each number but can't write it into the page's text. Text that CSS generates
+   * can't be selected, copied or found with find in page, so the script copies the numbers into `<output>` elements.
    */
   const tiles = document.querySelector('.tiles');
   const status = document.querySelector('.status');
   const MIN = 1;
   const MAX = 12;
+  const supported = CSS.supports('top', 'calc(sibling-index() * 1px)');
+
+  function showNumbers() {
+    [...tiles.children].forEach((tile, position) => {
+      const style = getComputedStyle(tile);
+      tile.querySelector('.index').value = supported ? style.getPropertyValue('--index') : position + 1;
+      tile.querySelector('.count').value = style.getPropertyValue('--count');
+    });
+  }
 
   function report(message) {
     status.textContent = message ?? `${tiles.children.length} tiles`;
+    showNumbers();
   }
 
   document.querySelector('[data-add]').addEventListener('click', () => {
     if (tiles.children.length >= MAX) return report(`${MAX} tiles is the most.`);
-    tiles.append(document.createElement('li'));
+    tiles.append(tiles.firstElementChild.cloneNode(true));
     report();
   });
 
@@ -118,4 +142,6 @@
     tiles.lastElementChild.remove();
     report(tiles.children.length === 1 ? '1 tile' : undefined);
   });
+
+  showNumbers();
 </script>

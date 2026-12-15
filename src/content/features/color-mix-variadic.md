@@ -12,7 +12,7 @@ syntax:
   - { text: blue, kind: value }
   - { text: ")", kind: punctuation }
 webFeature: color-mix-variadic
-summary: color-mix() now takes as many colors as you like, each with its own share. Mix a background, a brand color and the text color in one function, or average a whole palette, without nesting one color-mix() inside another.
+summary: "`color-mix()` now takes as many colors as you like, each with its own share. Mix a background, a brand color and the text color in one function, or average a whole palette, without nesting one `color-mix()` inside another."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
 supports: "(color: color-mix(in oklab, red, blue, lime))"
 tags: [css, color]
@@ -20,7 +20,7 @@ demos:
   - slug: basics
     title: Three paints, one mix
     kind: basics
-    description: "One color-mix() mixes all three paints, each with the share you set. When the shares add up to more than 100%, the browser scales them down to fit. When they add up to less, the rest becomes transparent, and the checkerboard under the mix shows through. Try 20% of each."
+    description: "One `color-mix()` mixes all three paints, each with the share you set. When the shares add up to more than 100%, the browser scales them down to fit. When they add up to less, the rest becomes transparent, and the checkerboard under the mix shows through. Try 20% of each."
     fallback: "The three paints show, but the mix shows only gray hatching. Chrome and Edge show this, because they mix only two colors at a time. Firefox 150 and Safari 27 support three or more."
     height: 345
     controls:
@@ -39,7 +39,7 @@ demos:
   - slug: triangle
     title: Color triangle
     kind: creative
-    description: "Every dot is one color-mix() of the same three corners, in shares that add up to 100%. The dots near a corner take most of that corner's color, and the middle dot takes a third of each. The color space changes the middle. srgb goes dark and muddy, and srgb-linear goes light and pale. oklch stays vivid, but its hues swing around the wheel."
+    description: "Every dot is one `color-mix()` of the same three corners, in shares that add up to 100%. The dots near a corner take most of that corner's color, and the middle dot takes a third of each. The color space changes the middle. `srgb` goes dark and muddy, and `srgb-linear` goes light and pale. `oklch` stays vivid, but its hues swing around the wheel."
     fallback: "Only the three corner dots have color. The other dots are empty rings, and the color space select does nothing. Chrome and Edge show this."
     height: 439
     controls:
@@ -57,7 +57,7 @@ demos:
   - slug: melting-stripes
     title: Melting stripes
     kind: creative
-    description: "Each stripe is one color-mix() of seven colors. It keeps its own color, less the Melt amount, and splits the rest equally among all six stripes. At 100%, every stripe is the average of all six, a dusty pinkish brown. The swatch below shows that average, mixed from the six colors at once."
+    description: "Each stripe is one `color-mix()` of seven colors. It keeps its own color, less the Melt amount, and splits the rest equally among all six stripes. At 100%, every stripe is the average of all six, a dusty pinkish brown. The swatch below shows that average, mixed from the six colors at once."
     fallback: "The stripes keep their own colors, Melt does nothing, and the average swatch shows gray hatching. Chrome and Edge show this."
     height: 395
     controls:

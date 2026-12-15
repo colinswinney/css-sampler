@@ -18,7 +18,7 @@ demos:
   - slug: basics
     title: One flag, three reactions
     kind: basics
-    description: "The notice reads --tone from the root. Inside @container style(--tone: warning) and style(--tone: danger), the border, the icon shape, the button and the text each change in their own way. Pick a tone."
+    description: "The notice reads `--tone` from the root. Inside `@container style(--tone: warning)` and `style(--tone: danger)`, the border, the icon shape, the button and the text each change in their own way. Pick a tone."
     fallback: The notice stays in its calm style, whatever tone you pick.
     height: 320
     controls:
@@ -26,7 +26,7 @@ demos:
   - slug: use-case
     title: Density setting
     kind: use-case
-    description: One --density value controls the padding, the avatars and the message previews of the whole inbox. The pinned list sets its own value, and its messages follow the nearest one, so it stays spacious. Pick a density.
+    description: "One `--density` value controls the padding, the avatars and the message previews of the whole inbox. The pinned list sets its own value, and its messages follow the nearest one, so it stays spacious. Pick a density."
     fallback: The inbox stays at the comfortable density.
     height: 520
     controls:
@@ -34,7 +34,7 @@ demos:
   - slug: weather
     title: Weather card
     kind: creative
-    description: The card reads --weather. The sky, the sun, the cloud, the rain and the text each react to it. Snow turns the raindrops into flakes, and a storm adds lightning. Pick the weather.
+    description: "The card reads `--weather`. The sky, the sun, the cloud, the rain and the text each react to it. Snow turns the raindrops into flakes, and a storm adds lightning. Pick the weather."
     fallback: The card stays sunny, whatever weather you pick.
     height: 440
     loops: true
@@ -43,7 +43,7 @@ demos:
   - slug: poster
     title: Four poster styles
     kind: creative
-    description: The same poster markup takes four looks from one --era value. The title, the background and the decoration each decide how to change. Pick an era.
+    description: "The same poster markup takes four looks from one `--era` value. The title, the background and the decoration each decide how to change. Pick an era."
     fallback: The poster stays in the Swiss style, whatever era you pick.
     height: 480
     controls:
@@ -51,7 +51,7 @@ demos:
   - slug: pet
     title: Pip's moods
     kind: creative
-    description: Pip's eyes, mouth, cheeks and ears each read --mood and change shape. The caption changes too, so the mood is also in the text. Pick a mood and a fur color.
+    description: "Pip's eyes, mouth, cheeks and ears each read `--mood` and change shape. The caption changes too, so the mood is also in the text. Pick a mood and a fur color."
     fallback: Pip stays happy, whatever mood you pick. The fur color still changes.
     height: 380
     loops: true

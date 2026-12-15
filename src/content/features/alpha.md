@@ -10,7 +10,7 @@ syntax:
   - { text: 40%, kind: value }
   - { text: ")", kind: punctuation }
 webFeature: alpha
-summary: Make any color see-through without touching anything else. alpha(from var(--brand) / 40%) keeps the color exactly as it is, in its own color space, and sets only its alpha. It works on custom properties and currentColor, whose channels you can't edit by hand.
+summary: "Make any color see-through without touching anything else. `alpha(from var(--brand) / 40%)` keeps the color exactly as it is, in its own color space, and sets only its alpha. It works on custom properties and `currentColor`, whose channels you can't edit by hand."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/alpha
 supports: "(color: alpha(from red / 50%))"
 tags: [css, color]
@@ -18,7 +18,7 @@ demos:
   - slug: basics
     title: One color, three alphas
     kind: basics
-    description: "Black and white stripes run behind each bar, so you can see what the color lets through. The top bar is the plain color. The middle bar uses alpha() with your value. The bottom bar starts from the middle one and halves its alpha with calc(alpha / 2), because the alpha keyword is the origin's own alpha."
+    description: "Black and white stripes run behind each bar, so you can see what the color lets through. The top bar is the plain color. The middle bar uses `alpha()` with your value. The bottom bar starts from the middle one and halves its alpha with `calc(alpha / 2)`, because the `alpha` keyword is the origin's own alpha."
     fallback: "Only the top bar shows the color. The other two show the bare stripes, and the Alpha control does nothing. Chrome before 152, Firefox before 155 and Safari before 27 show this."
     height: 383
     controls:
@@ -27,7 +27,7 @@ demos:
   - slug: use-case
     title: Lines that follow the text color
     kind: use-case
-    description: "Every line and stripe in the table is alpha(from currentColor / …). The chosen plan swaps its text and background colors. Its lines turn light on their own, because currentColor changes with the text. The demo theme switch flips them all again. Line alpha stays at 60% or more, so the lines keep 3:1 contrast next to striped and plain rows."
+    description: "Every line and stripe in the table is `alpha(from currentColor / …)`. The chosen plan swaps its text and background colors. Its lines turn light on their own, because `currentColor` changes with the text. The demo theme switch flips them all again. Line alpha stays at 60% or more, so the lines keep 3:1 contrast next to striped and plain rows."
     fallback: "Lines use the full text color, and the rows have no stripes. Both controls do nothing."
     height: 309
     controls:
@@ -36,7 +36,7 @@ demos:
   - slug: echo
     title: Echo
     kind: creative
-    description: "Six text shadows trail the word. Each one starts from the shadow before it with alpha(from var(--e1) / calc(alpha * var(--keep))). So the alpha shrinks by the same share at every step, and the whole trail comes from currentColor. Switch the demo theme, and the echoes follow the text."
+    description: "Six text shadows trail the word. Each one starts from the shadow before it with `alpha(from var(--e1) / calc(alpha * var(--keep)))`. So the alpha shrinks by the same share at every step, and the whole trail comes from `currentColor`. Switch the demo theme, and the echoes follow the text."
     fallback: "The word shows with no echoes. Both controls do nothing."
     height: 260
     controls:
@@ -54,8 +54,8 @@ demos:
   - slug: ghosts
     title: Two ghosts
     kind: creative
-    description: "Both ghosts fade by the same amount. The left one uses opacity, which fades the whole element, so its eyes fade too. The right one uses alpha() on its background color only, so its eyes stay solid."
-    fallback: "The right ghost stays solid white. The left ghost still fades, because opacity works everywhere."
+    description: "Both ghosts fade by the same amount. The left one uses `opacity`, which fades the whole element, so its eyes fade too. The right one uses `alpha()` on its background color only, so its eyes stay solid."
+    fallback: "The right ghost stays solid white. The left ghost still fades, because `opacity` works everywhere."
     height: 290
     controls:
       - { type: range, prop: --see, label: See-through, min: 10, max: 100, step: 5, value: 45, unit: "%" }

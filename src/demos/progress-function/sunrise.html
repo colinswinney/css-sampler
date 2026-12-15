@@ -3,6 +3,19 @@
     --hour: 6.5;
   }
 
+  /* The sentinel -1 means the browser can't compute the time, so the script shows a dash. */
+  @property --hours {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: -1;
+  }
+
+  @property --minutes {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: -1;
+  }
+
   .day {
     display: grid;
     gap: 0;
@@ -87,13 +100,9 @@
   }
 
   .time {
-    --whole: round(down, var(--hour), 1);
-    counter-reset: h var(--whole) m round(down, (var(--hour) - var(--whole)) * 60, 1);
+    --hours: round(down, var(--hour), 1);
+    --minutes: round(down, mod(var(--hour), 1) * 60, 1);
     font-weight: 800;
-  }
-
-  .time::after {
-    content: counter(h, decimal-leading-zero) ":" counter(m, decimal-leading-zero);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -110,6 +119,24 @@
     <div class="hills"></div>
   </div>
   <figcaption class="clock">
-    <span>The sky at <span class="time"></span></span>
+    <span>The sky at <output class="time"></output></span>
   </figcaption>
 </figure>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out the hour and minute, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies the time into an `<output>` element.
+   */
+  const output = document.querySelector('.time');
+  const pad = (value) => value.trim().padStart(2, '0');
+
+  function show() {
+    const style = getComputedStyle(output);
+    const hours = style.getPropertyValue('--hours');
+    output.value = Number(hours) < 0 ? '–' : `${pad(hours)}:${pad(style.getPropertyValue('--minutes'))}`;
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

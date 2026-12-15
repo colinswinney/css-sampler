@@ -12,7 +12,7 @@ syntax:
   - { text: 8px, kind: value }
   - { text: ");", kind: punctuation }
 webFeature: round-mod-rem
-summary: Three CSS math functions that work in steps. round() snaps a value to the nearest multiple of a step, and you choose which way it rounds. mod() and rem() return what is left over after a division.
+summary: "Three CSS math functions that work in steps. `round()` snaps a value to the nearest multiple of a step, and you choose which way it rounds. `mod()` and `rem()` return what is left over after a division."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/round
 supports: "(width: round(up, 1px, 1px)) and (width: mod(3px, 2px))"
 tags: [css, math]
@@ -20,7 +20,7 @@ demos:
   - slug: basics
     title: Snap to a step
     kind: basics
-    description: The triangle marks the value and the dot marks round() of it. The table shows round(), mod() and rem() for the same value and step. Drag the value below 0 to see mod() and rem() give different answers. Pick a rounding strategy and change the step.
+    description: "The triangle marks the value and the dot marks `round()` of it. The table shows `round()`, `mod()` and `rem()` for the same value and step. Drag the value below 0 to see `mod()` and `rem()` give different answers. Pick a rounding strategy and change the step."
     fallback: The dot stays on the value, and every result shows a dash.
     height: 420
     controls:
@@ -30,7 +30,7 @@ demos:
   - slug: use-case
     title: Keep text on the grid
     kind: use-case
-    description: "The picture is 16:9, so its height follows the column width and is rarely a whole number of lines. round(up, 56.25cqi, var(--line)) rounds the height up to a whole number of lines, so the text after it stays on the grid. One --line value sets the grid, the text and the rounding step. Pick a line height, then turn the snap off and change the column width to see the text drift off the lines."
+    description: "The picture is 16:9, so its height follows the column width and is rarely a whole number of lines. `round(up, 56.25cqi, var(--line))` rounds the height up to a whole number of lines, so the text after it stays on the grid. One `--line` value sets the grid, the text and the rounding step. Pick a line height, then turn the snap off and change the column width to see the text drift off the lines."
     fallback: The picture keeps its exact 16:9 height, so the text after it can sit between the grid lines.
     height: 440
     controls:
@@ -40,7 +40,7 @@ demos:
   - slug: odometer
     title: Odometer
     kind: creative
-    description: "Every wheel reads the same --miles number. round(down) drops the digits to the wheel's right, and mod(…, 10) keeps the last digit that is left. The wheel then slides its strip of digits to that number. Drag the miles."
+    description: "Every wheel reads the same `--miles` number. `round(down)` drops the digits to the wheel's right, and `mod(…, 10)` keeps the last digit that is left. The wheel then slides its strip of digits to that number. Drag the miles."
     fallback: Every wheel shows 0. The miles are still written under the wheels.
     height: 300
     controls:
@@ -48,7 +48,7 @@ demos:
   - slug: quilt
     title: Quilt
     kind: creative
-    description: "Each square works out its own row with round(up) and its own column with mod(), using sibling-index(). Then mod() of the column plus the shifted row picks one of the colors. A shift of 0 makes stripes, and a shift of 1 with two colors makes a checkerboard. Change the columns, the colors and the shift."
+    description: "Each square works out its own row with `round(up)` and its own column with `mod()`, using `sibling-index()`. Then `mod()` of the column plus the shifted row picks one of the colors. A shift of 0 makes stripes, and a shift of 1 with two colors makes a checkerboard. Change the columns, the colors and the shift."
     fallback: Every square has the same pink color.
     height: 440
     controls:
@@ -58,7 +58,7 @@ demos:
   - slug: pixel-bounce
     title: Pixel bounce
     kind: creative
-    description: The dashed outline moves smoothly. The orange block follows the same path, but round(down) snaps its position to the pixel grid. So the block jumps from cell to cell, like a sprite in an old video game. Make the pixels bigger or smaller.
+    description: "The dashed outline moves smoothly. The orange block follows the same path, but `round(down)` snaps its position to the pixel grid. So the block jumps from cell to cell, like a sprite in an old video game. Make the pixels bigger or smaller."
     fallback: The orange block moves smoothly, on top of the dashed outline.
     height: 340
     loops: true

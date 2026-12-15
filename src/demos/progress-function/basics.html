@@ -5,6 +5,19 @@
     --end: 80;
   }
 
+  /* The sentinel -1 means progress() is not supported, so the script shows a dash. */
+  @property --ones {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: -1;
+  }
+
+  @property --rest {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: -1;
+  }
+
   .where {
     display: grid;
     gap: 1.25rem;
@@ -96,7 +109,6 @@
     gap: 0.4rem 1rem;
     margin: 0;
     font-variant-numeric: tabular-nums;
-    counter-reset: value var(--value) start var(--start) end var(--end);
   }
 
   .results dt {
@@ -110,11 +122,6 @@
     text-align: end;
   }
 
-  .results .value::after { content: counter(value); }
-  .results .start::after { content: counter(start); }
-  .results .end::after { content: counter(end); }
-  .results .progress::after { content: "–"; }
-
   /* A literal value, not var(), because a declaration with var() always parses. */
   @supports (width: calc(progress(1px, 0px, 2px) * 1px)) {
     .where {
@@ -125,20 +132,11 @@
       inline-size: calc(var(--p) * 100%);
     }
 
-    /* Counters print whole numbers, so the result is split into its ones and its hundredths. */
+    /* Registered integers hold whole numbers, so the result is split into its ones and its hundredths. */
     .results {
       --hundredths: round(var(--p) * 100);
       --ones: round(down, var(--hundredths) / 100);
-      counter-reset:
-        value var(--value)
-        start var(--start)
-        end var(--end)
-        ones var(--ones)
-        rest calc(var(--hundredths) - var(--ones) * 100);
-    }
-
-    .results .progress::after {
-      content: counter(ones) "." counter(rest, decimal-leading-zero);
+      --rest: calc(var(--hundredths) - var(--ones) * 100);
     }
   }
 
@@ -165,12 +163,33 @@
   </div>
   <dl class="results">
     <dt>value (the triangle)</dt>
-    <dd class="value"></dd>
+    <dd><output class="value" aria-live="off"></output></dd>
     <dt>start</dt>
-    <dd class="start"></dd>
+    <dd><output class="start" aria-live="off"></output></dd>
     <dt>end</dt>
-    <dd class="end"></dd>
+    <dd><output class="end" aria-live="off"></output></dd>
     <dt>progress(value, start, end)</dt>
-    <dd class="progress"></dd>
+    <dd><output class="progress" aria-live="off"></output></dd>
   </dl>
 </section>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out the result, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each value into an `<output>` element.
+   */
+  const results = document.querySelector('.results');
+  const read = (element, property) => getComputedStyle(element).getPropertyValue(property).trim();
+
+  function show() {
+    for (const name of ['value', 'start', 'end']) {
+      results.querySelector(`.${name}`).value = read(document.documentElement, `--${name}`);
+    }
+    const ones = Number(read(results, '--ones'));
+    const rest = Number(read(results, '--rest'));
+    results.querySelector('.progress').value = ones < 0 ? '–' : `${ones}.${String(rest).padStart(2, '0')}`;
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

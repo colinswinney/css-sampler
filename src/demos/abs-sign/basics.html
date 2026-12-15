@@ -3,6 +3,19 @@
     --value: -30;
   }
 
+  /* none stands for a browser without abs() and sign(). The script shows a dash for it. */
+  @property --abs-value {
+    syntax: "<integer> | none";
+    inherits: true;
+    initial-value: none;
+  }
+
+  @property --sign-value {
+    syntax: "<integer> | none";
+    inherits: true;
+    initial-value: none;
+  }
+
   .size-and-side {
     display: grid;
     gap: 1.25rem;
@@ -79,7 +92,6 @@
     gap: 0.4rem 1rem;
     margin: 0;
     font-variant-numeric: tabular-nums;
-    counter-reset: value var(--value);
   }
 
   .results dt {
@@ -93,10 +105,6 @@
     text-align: end;
   }
 
-  .results .value::after { content: counter(value); }
-  .results .abs::after,
-  .results .sign::after { content: "–"; }
-
   /* A literal value, not var(), because a declaration with var() always parses. */
   @supports (width: abs(-1px)) and (width: calc(sign(-1px) * 1px)) {
     .arrow {
@@ -104,12 +112,10 @@
       scale: sign(var(--value)) 1;
     }
 
-    .results {
-      counter-reset: value var(--value) abs abs(var(--value)) sign sign(var(--value));
+    :root {
+      --abs-value: abs(var(--value));
+      --sign-value: sign(var(--value));
     }
-
-    .results .abs::after { content: counter(abs); }
-    .results .sign::after { content: counter(sign); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -131,10 +137,30 @@
   </div>
   <dl class="results">
     <dt>value (the triangle)</dt>
-    <dd class="value"></dd>
+    <dd><output aria-live="off"></output></dd>
     <dt>abs(value): the arrow's length</dt>
-    <dd class="abs"></dd>
+    <dd><output aria-live="off"></output></dd>
     <dt>sign(value): its direction</dt>
-    <dd class="sign"></dd>
+    <dd><output aria-live="off"></output></dd>
   </dl>
 </section>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out `abs()` and `sign()`, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each result into an `<output>` element.
+   */
+  const outputs = document.querySelectorAll('.results output');
+
+  function show() {
+    const style = getComputedStyle(document.documentElement);
+    const read = (name) => style.getPropertyValue(name).trim();
+    const result = (name) => (read(name) === 'none' ? '–' : read(name));
+    outputs[0].value = read('--value');
+    outputs[1].value = result('--abs-value');
+    outputs[2].value = result('--sign-value');
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

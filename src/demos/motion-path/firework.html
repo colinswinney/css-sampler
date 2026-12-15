@@ -18,6 +18,8 @@
     aspect-ratio: 1;
     border-radius: 1rem;
     background: radial-gradient(circle, #1f2140, #0b0c18 75%);
+    /* At 100% burst a spark's center sits on the edge, so half of it would hang outside the sky. */
+    overflow: clip;
   }
 
   /* Each spark rides a ray() from the middle of the sky. Its angle comes from its number, and closest-side makes 100% the distance to the nearest edge. */

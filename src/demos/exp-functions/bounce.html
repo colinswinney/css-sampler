@@ -3,6 +3,12 @@
     --loss: 0.35;
   }
 
+  @property --pct {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .shot {
     display: grid;
     gap: 0.75rem;
@@ -47,6 +53,10 @@
     background: #ff8a3d;
   }
 
+  .pct {
+    display: none;
+  }
+
   .caption {
     margin: 0;
   }
@@ -57,11 +67,11 @@
     .arc {
       --h: exp(-1 * var(--k) * var(--loss));
       --w: sqrt(var(--h));
+      --pct: calc(var(--h) * 100);
     }
 
-    .arc::after {
-      counter-reset: pct calc(var(--h) * 100);
-      content: counter(pct) "%";
+    .pct {
+      display: block;
       position: absolute;
       inset-block-start: calc(100% + 0.5rem);
       inset-inline: 0;
@@ -75,7 +85,7 @@
     }
 
     @media (width < 30rem) {
-      .arc::after {
+      .pct {
         font-size: 0.75rem;
       }
     }
@@ -84,13 +94,30 @@
 
 <figure class="shot">
   <ol class="bounces" aria-label="Bounce heights">
-    <li class="arc" style="--k: 0"></li>
-    <li class="arc" style="--k: 1"></li>
-    <li class="arc" style="--k: 2"></li>
-    <li class="arc" style="--k: 3"></li>
-    <li class="arc" style="--k: 4"></li>
-    <li class="arc" style="--k: 5"></li>
-    <li class="arc" style="--k: 6"></li>
+    <li class="arc" style="--k: 0"><span class="pct"><output aria-live="off"></output>%</span></li>
+    <li class="arc" style="--k: 1"><span class="pct"><output aria-live="off"></output>%</span></li>
+    <li class="arc" style="--k: 2"><span class="pct"><output aria-live="off"></output>%</span></li>
+    <li class="arc" style="--k: 3"><span class="pct"><output aria-live="off"></output>%</span></li>
+    <li class="arc" style="--k: 4"><span class="pct"><output aria-live="off"></output>%</span></li>
+    <li class="arc" style="--k: 5"><span class="pct"><output aria-live="off"></output>%</span></li>
+    <li class="arc" style="--k: 6"><span class="pct"><output aria-live="off"></output>%</span></li>
   </ol>
   <figcaption class="caption">A ball bounces seven times. The number under each bounce is its height as a share of the first.</figcaption>
 </figure>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out each height, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each percentage into an `<output>` element.
+   */
+  const arcs = [...document.querySelectorAll('.arc')];
+  const supported = CSS.supports('width: calc(exp(1) * 1px)');
+
+  function show() {
+    if (!supported) return;
+    for (const arc of arcs) arc.querySelector('output').value = getComputedStyle(arc).getPropertyValue('--pct').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

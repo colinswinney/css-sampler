@@ -14,7 +14,7 @@ demos:
   - slug: basics
     title: One call, four morphs
     kind: basics
-    description: The button switches the card between a small and a large layout inside document.startViewTransition(). The avatar, name, role and bio each have a view-transition-name, so each one moves on its own. The card's own snapshot is hidden, and its ::view-transition-group draws the border and shadow instead, so they resize cleanly behind the text. Set the duration and the easing.
+    description: The button switches the card between a small and a large layout inside `document.startViewTransition()`. The avatar, name, role and bio each have a `view-transition-name`, so each one moves on its own. The card's own snapshot is hidden, and its `::view-transition-group` draws the border and shadow instead, so they resize cleanly behind the text. Set the duration and the easing.
     fallback: The card switches layout at once, with no animation.
     height: 440
     controls:
@@ -23,7 +23,7 @@ demos:
   - slug: use-case
     title: Filter a list
     kind: use-case
-    description: Each item has a unique view-transition-name and a shared view-transition-class. Items that stay slide to their new spots. Items that leave or arrive have no partner in the other state, so :only-child picks them out for their own effect. Pick that effect and set the duration.
+    description: Each item has a unique `view-transition-name` and a shared `view-transition-class`. Items that stay slide to their new spots. Items that leave or arrive have no partner in the other state, so `:only-child` picks them out for their own effect. Pick that effect and set the duration.
     fallback: The list updates at once, with no animation. The filter works the same.
     height: 400
     controls:
@@ -40,7 +40,7 @@ demos:
   - slug: lights-out
     title: Lights out
     kind: creative
-    description: The old view stays still while the new one is revealed on top of it. A clip-path animation on ::view-transition-new(root) grows the reveal from the light switch. Pick the shape of the reveal and how long it takes.
+    description: The old view stays still while the new one is revealed on top of it. A `clip-path` animation on `::view-transition-new(root)` grows the reveal from the light switch. Pick the shape of the reveal and how long it takes.
     fallback: The room switches between day and night at once.
     height: 440
     controls:

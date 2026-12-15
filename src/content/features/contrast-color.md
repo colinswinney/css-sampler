@@ -10,7 +10,7 @@ syntax:
   - { text: "--bg", kind: property }
   - { text: "));", kind: punctuation }
 webFeature: contrast-color
-summary: Give the browser a background color, and contrast-color() returns black or white, whichever stands out more against it. Text stays readable on a color you don't know in advance, such as a brand color or a color a user picks.
+summary: "Give the browser a background color, and `contrast-color()` returns black or white, whichever stands out more against it. Text stays readable on a color you don't know in advance, such as a brand color or a color a user picks."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color
 supports: "(color: contrast-color(red))"
 tags: [css, color, accessibility]
@@ -18,7 +18,7 @@ demos:
   - slug: basics
     title: Black or white text
     kind: basics
-    description: "The panel's text color is contrast-color() of the panel's background. Pick any color. Light colors get black text and dark colors get white text. Neither one reaches 7:1 on a mid tone, so the demo makes mid tones a little lighter or darker first. The strip under the panel shows your exact color."
+    description: "The panel's text color is `contrast-color()` of the panel's background. Pick any color. Light colors get black text and dark colors get white text. Neither one reaches 7:1 on a mid tone, so the demo makes mid tones a little lighter or darker first. The strip under the panel shows your exact color."
     fallback: The panel keeps the page's own colors, whatever color you pick. Only the strip shows your color.
     height: 400
     controls:
@@ -26,7 +26,7 @@ demos:
   - slug: use-case
     title: Tags from a brand color
     kind: use-case
-    description: "Each tag takes the brand color and turns its hue a little further. Lightness spread also makes the first tags darker and the last ones lighter. contrast-color() picks the text for every tag, so some tags get black text and others get white. Pick a brand color, then change the spread and the turn."
+    description: "Each tag takes the brand color and turns its hue a little further. Lightness spread also makes the first tags darker and the last ones lighter. `contrast-color()` picks the text for every tag, so some tags get black text and others get white. Pick a brand color, then change the spread and the turn."
     fallback: The tags keep the page's own colors, and the brand color shows as a stripe on each tag's left edge.
     height: 340
     controls:
@@ -36,7 +36,7 @@ demos:
   - slug: hsl-lightness
     title: HSL lightness is not luminance
     kind: creative
-    description: "All six chips share one HSL lightness, but they are not equally light. At 50%, yellow is nearly as light as white, and blue is darker than mid gray. contrast-color() measures the real luminance, so yellow and cyan get black text while blue gets white. Each label's background mixes the chip with the opposite of its text color, so the text stays at 7:1. Drag the lightness and watch each hue flip at a different point."
+    description: "All six chips share one HSL lightness, but they are not equally light. At `50%`, yellow is nearly as light as white, and blue is darker than mid gray. `contrast-color()` measures the real luminance, so yellow and cyan get black text while blue gets white. Each label's background mixes the chip with the opposite of its text color, so the text stays at 7:1. Drag the lightness and watch each hue flip at a different point."
     fallback: Every label is white with dark text. The chips still change color.
     height: 400
     controls:
@@ -45,7 +45,7 @@ demos:
   - slug: battery
     title: Battery level
     kind: creative
-    description: "The fill turns from dark red to amber to dark green as the charge goes up. The percentage sits on the fill, and contrast-color() picks its color. It is white near empty and near full, and black from about 15% to 85%. Drag the charge."
+    description: "The fill turns from dark red to amber to dark green as the charge goes up. The percentage sits on the fill, and `contrast-color()` picks its color. It is white near empty and near full, and black from about 15% to 85%. Drag the charge."
     fallback: The fill still changes color. The percentage sits on a white label with dark text.
     height: 300
     controls:
@@ -53,7 +53,7 @@ demos:
   - slug: letter-tiles
     title: Letter tiles
     kind: creative
-    description: "Each tile gets its own hue and lightness from its position, like letters cut from a magazine. contrast-color() picks black or white for every letter. Turn the hue, or shift the lightness to slide each tile past the point where its letter flips."
+    description: "Each tile gets its own hue and lightness from its position, like letters cut from a magazine. `contrast-color()` picks black or white for every letter. Turn the hue, or shift the lightness to slide each tile past the point where its letter flips."
     fallback: Every tile is white with a dark letter and a colored border.
     height: 300
     controls:

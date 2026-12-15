@@ -3,10 +3,23 @@
     --change: 12;
   }
 
-  /* sign() is -1, 0 or 1, so as a counter it picks one of these three words. */
-  @counter-style trend {
-    system: fixed -1;
-    symbols: "Down" "Flat" "Up";
+  /* none stands for a browser without abs() and sign(). The script then shows the raw change. */
+  @property --s {
+    syntax: "<integer> | none";
+    inherits: true;
+    initial-value: none;
+  }
+
+  @property --trend {
+    syntax: "<integer> | none";
+    inherits: true;
+    initial-value: none;
+  }
+
+  @property --size {
+    syntax: "<integer> | none";
+    inherits: true;
+    initial-value: none;
   }
 
   .stats {
@@ -44,7 +57,6 @@
   }
 
   .badge {
-    --s: 0;
     display: inline-flex;
     align-items: center;
     justify-self: start;
@@ -56,11 +68,6 @@
     color: light-dark(#45464f, #c9c7c0);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    counter-reset: raw var(--d);
-  }
-
-  .badge::after {
-    content: counter(raw) "%";
   }
 
   /* Points right. sign() turns it up for a rise and down for a fall. */
@@ -86,11 +93,9 @@
         oklch(0.96 calc(abs(var(--s)) * 0.03) calc(85 + var(--s) * 60)),
         oklch(0.3 calc(abs(var(--s)) * 0.04) calc(85 + var(--s) * 60))
       );
-      counter-reset: trend var(--s) size abs(var(--d));
-    }
-
-    .badge::after {
-      content: counter(trend, trend) " " counter(size) "%";
+      /* sign() plus 1 gives 0, 1 or 2, which matches each word's data-trend. */
+      --trend: calc(var(--s) + 1);
+      --size: abs(var(--d));
     }
 
     .arrow {
@@ -109,16 +114,46 @@
   <li class="stat visitors">
     <h3>Visitors</h3>
     <p class="total">18,240</p>
-    <p class="badge"><span class="arrow" aria-hidden="true"></span></p>
+    <p class="badge">
+      <span class="arrow" aria-hidden="true"></span>
+      <span class="reading"><span class="word" data-trend="0" hidden>Down</span><span class="word" data-trend="1" hidden>Flat</span><span class="word" data-trend="2" hidden>Up</span> <output aria-live="off"></output>%</span>
+    </p>
   </li>
   <li class="stat" style="--d: -4">
     <h3>Sign-ups</h3>
     <p class="total">312</p>
-    <p class="badge"><span class="arrow" aria-hidden="true"></span></p>
+    <p class="badge">
+      <span class="arrow" aria-hidden="true"></span>
+      <span class="reading"><span class="word" data-trend="0" hidden>Down</span><span class="word" data-trend="1" hidden>Flat</span><span class="word" data-trend="2" hidden>Up</span> <output aria-live="off"></output>%</span>
+    </p>
   </li>
   <li class="stat" style="--d: 0">
     <h3>Refunds</h3>
     <p class="total">9</p>
-    <p class="badge"><span class="arrow" aria-hidden="true"></span></p>
+    <p class="badge">
+      <span class="arrow" aria-hidden="true"></span>
+      <span class="reading"><span class="word" data-trend="0" hidden>Down</span><span class="word" data-trend="1" hidden>Flat</span><span class="word" data-trend="2" hidden>Up</span> <output aria-live="off"></output>%</span>
+    </p>
   </li>
 </ul>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out the size and direction of each change, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each number into an `<output>` element and shows the matching word.
+   */
+  const badges = [...document.querySelectorAll('.badge')];
+
+  function show() {
+    for (const badge of badges) {
+      const style = getComputedStyle(badge);
+      const size = style.getPropertyValue('--size').trim();
+      const trend = style.getPropertyValue('--trend').trim();
+      badge.querySelector('output').value = size === 'none' ? style.getPropertyValue('--d').trim() : size;
+      for (const word of badge.querySelectorAll('.word')) word.hidden = word.dataset.trend !== trend;
+    }
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

@@ -4,7 +4,7 @@ syntax:
   - { text: select, kind: tag }
   - { text: ":open", kind: value }
 webFeature: open-pseudo
-summary: Style any element that is open. The :open pseudo-class matches a details element that shows its content, a dialog on screen, and a select or input while its picker is showing. A select has no attribute for that last state, so :open is the only way for CSS to see it.
+summary: "Style any element that is open. The `:open` pseudo-class matches a `<details>` element that shows its content, a `<dialog>` on screen, and a `<select>` or `<input>` while its picker is showing. A `<select>` has no attribute for that last state, so `:open` is the only way for CSS to see it."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:open
 supports: "selector(:open)"
 tags: [css, selectors, forms]
@@ -12,8 +12,8 @@ demos:
   - slug: basics
     title: Open or closed
     kind: basics
-    description: "One :open rule gives the border to all three elements. The details element starts open. Open the select, then book the table to open the dialog. Each one gets the border while it is open, and its badge says so. Change the border width and style."
-    fallback: "Before Firefox 136, Chrome 133 and Safari 26.5, the whole :open rule is dropped. The details element and the select still open and close, but never get the open border, and every badge says closed. The Book the table button uses invoker commands, which arrived in Chrome 135, Firefox 144 and Safari 26.2. Before those versions the button does nothing, so the dialog never opens. This gap includes Chrome 133 to 134 and Firefox 136 to 143, which already support :open. Firefox has no appearance: base-select, so the select there is the usual system menu."
+    description: "One `:open` rule gives the border to all three elements. The `<details>` element starts open. Open the `<select>`, then book the table to open the `<dialog>`. Each one gets the border while it is open, and its badge says so. Change the border width and style."
+    fallback: "Before Firefox 136, Chrome 133 and Safari 26.5, the whole `:open` rule is dropped. The `<details>` element and the `<select>` still open and close, but never get the open border, and every badge says closed. The Book the table button uses invoker commands, which arrived in Chrome 135, Firefox 144 and Safari 26.2. Before those versions the button does nothing, so the `<dialog>` never opens. This gap includes Chrome 133 to 134 and Firefox 136 to 143, which already support `:open`. Firefox has no `appearance: base-select`, so the `<select>` there is the usual system menu."
     height: 284
     controls:
       - { type: range, prop: --ring, label: Border width, min: 2, max: 10, step: 1, value: 4, unit: px }
@@ -21,8 +21,8 @@ demos:
   - slug: use-case
     title: Filter bar
     kind: use-case
-    description: "An open filter fills in, and its arrow turns. For the details element, details:open > summary does it. For the selects, select:open does it, and select:open::picker-icon turns the arrow. A select has no attribute that says its picker is showing, so a [open] selector can't do this. While any filter is open, .bar:has(:open) lifts the whole bar. More filters starts open. Change the arrow turn and the lift, then open a select."
-    fallback: "The filters work, but nothing fills in, the arrows never turn and the bar never lifts. Firefox has no appearance: base-select, so its selects show the usual system menu and arrow. Safari 27.2 fills in an open select but doesn't turn its arrow. It works out the new angle for ::picker-icon, but doesn't redraw the arrow."
+    description: "An open filter fills in, and its arrow turns. For the `<details>` element, `details:open > summary` does it. For the selects, `select:open` does it, and `select:open::picker-icon` turns the arrow. A `<select>` has no attribute that says its picker is showing, so a `[open]` selector can't do this. While any filter is open, `.bar:has(:open)` lifts the whole bar. More filters starts open. Change the arrow turn and the lift, then open a `<select>`."
+    fallback: "The filters work, but nothing fills in, the arrows never turn and the bar never lifts. Firefox has no `appearance: base-select`, so its selects show the usual system menu and arrow. Safari 27.2 fills in an open `<select>` but doesn't turn its arrow. It works out the new angle for `::picker-icon`, but doesn't redraw the arrow."
     height: 302
     controls:
       - { type: range, prop: --turn, label: Arrow turn, min: 0, max: 180, step: 15, value: 180, unit: deg }
@@ -30,7 +30,7 @@ demos:
   - slug: treasure-chest
     title: Treasure chest
     kind: creative
-    description: "The whole chest is the summary of a details element. While the details element is open, .chest:open .lid tips the lid back on its hinge, and a glow rises from inside. The treasure list is the content that opens. Change how far the lid opens and the color of the glow, then press the chest to close it."
+    description: "The whole chest is the `<summary>` of a `<details>` element. While the `<details>` element is open, `.chest:open .lid` tips the lid back on its hinge, and a glow rises from inside. The treasure list is the content that opens. Change how far the lid opens and the color of the glow, then press the chest to close it."
     fallback: The chest opens and closes the treasure list, but the lid stays shut and nothing glows.
     height: 388
     controls:
@@ -39,7 +39,7 @@ demos:
   - slug: advent
     title: Advent calendar
     kind: creative
-    description: "Each window is a details element, and its summary covers the whole window. While the details element is open, .door:open .face swings the door inside the summary open on its left hinge, and the treat behind it shows. The summary stays full size, so an open door is as easy to close as a shut one. Doors 1 to 5 start open. Open the rest with a click, or with Tab and Enter. Change how far the doors swing and their color."
+    description: "Each window is a `<details>` element, and its `<summary>` covers the whole window. While the `<details>` element is open, `.door:open .face` swings the door inside the `<summary>` open on its left hinge, and the treat behind it shows. The `<summary>` stays full size, so an open door is as easy to close as a shut one. Doors 1 to 5 start open. Open the rest with a click, or with Tab and Enter. Change how far the doors swing and their color."
     fallback: "Before Firefox 136, Chrome 133 and Safari 26.5, an open door doesn't swing. It shrinks to a narrow strip at its hinge, so the treat behind it shows. A shut door still covers its treat."
     height: 297
     controls:
@@ -48,7 +48,7 @@ demos:
   - slug: curtain-call
     title: Curtain call
     kind: creative
-    description: "The play is a details element, and its summary is the Curtains button. The curtains are not part of it. .stage:has(.show:open) reaches them, so they part while the details element is open. Change how far the curtains pull back and their color, then press Curtains."
+    description: "The play is a `<details>` element, and its `<summary>` is the Curtains button. The curtains are not part of it. `.stage:has(.show:open)` reaches them, so they part while the `<details>` element is open. Change how far the curtains pull back and their color, then press Curtains."
     fallback: "Before Firefox 136, Chrome 133 and Safari 26.5, the curtains are left out, so the play shows on a bare stage. The button still shows and hides the play text."
     height: 288
     controls:

@@ -8,7 +8,7 @@ syntax:
   - { text: '"M 0 0 C …"', kind: value }
   - { text: ");", kind: punctuation }
 webFeature: motion-path
-summary: Move an element along a path of your own. offset-path draws the path, offset-distance says how far along the element sits, and offset-rotate says which way it faces.
+summary: "Move an element along a path of your own. `offset-path` draws the path, `offset-distance` says how far along the element sits, and `offset-rotate` says which way it faces."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/offset-path
 supports: '(offset-path: path("M 0 0 L 1 1"))'
 tags: [css, animation, shapes]
@@ -16,7 +16,7 @@ demos:
   - slug: basics
     title: Along a path
     kind: basics
-    description: "offset-path: path() gives the arrow the same curve as the dotted line. offset-distance moves it from 0% at the start to 100% at the end. offset-rotate: auto turns it to face along the curve, and reverse turns it to face back. An angle such as 0deg keeps it pointing one way. Drag the distance and pick a rotation."
+    description: "`offset-path: path()` gives the arrow the same curve as the dotted line. `offset-distance` moves it from `0%` at the start to `100%` at the end. `offset-rotate: auto` turns it to face along the curve, and `reverse` turns it to face back. An angle such as `0deg` keeps it pointing one way. Drag the distance and pick a rotation."
     fallback: The arrow sits still in the top corner of the box, whatever you pick.
     height: 300
     controls:
@@ -25,7 +25,7 @@ demos:
   - slug: use-case
     title: Delivery tracker
     kind: use-case
-    description: "One --progress number drives the whole card. It sets the van's offset-distance on the road path, the length of the green road behind it and the number in the status line. offset-anchor puts the van's wheels on the road, not its middle. Drag the progress, and choose whether the van tilts on the hills."
+    description: "One `--progress` number drives the whole card. It sets the van's `offset-distance` on the road path, the length of the green road behind it and the number in the status line. `offset-anchor` puts the van's wheels on the road, not its middle. Drag the progress, and choose whether the van tilts on the hills."
     fallback: The van waits in the corner of the road. The green road and the status line still follow the progress.
     height: 380
     controls:
@@ -34,7 +34,7 @@ demos:
   - slug: orbits
     title: Planet orbits
     kind: creative
-    description: "Each planet rides its own offset-path: circle(), and one animation moves its offset-distance from 0% to 100%. A circle has no end, so the planet keeps going round. The moon sits inside the Earth, so its circle is drawn around the Earth. Set the orbit size and the length of an Earth year."
+    description: "Each planet rides its own `offset-path: circle()`, and one animation moves its `offset-distance` from `0%` to `100%`. A circle has no end, so the planet keeps going round. The moon sits inside the Earth, so its circle is drawn around the Earth. Set the orbit size and the length of an Earth year."
     fallback: The sun shines in the middle, and every planet sits in the top corner of the sky.
     height: 460
     loops: true
@@ -44,7 +44,7 @@ demos:
   - slug: firework
     title: Firework
     kind: creative
-    description: "Twelve sparks each ride a ray() from the middle of the sky. The ray's angle is the spark's number times 30 degrees. closest-side makes 100% the distance to the nearest edge. offset-rotate: auto points each spark along its ray. Set how far the sparks fly and turn every ray at once."
+    description: "Twelve sparks each ride a `ray()` from the middle of the sky. The ray's angle is the spark's number times 30 degrees. `closest-side` makes `100%` the distance to the nearest edge. `offset-rotate: auto` points each spark along its ray. Set how far the sparks fly and turn every ray at once."
     fallback: All twelve sparks sit in one pile in the top corner of the sky.
     height: 440
     loops: true
@@ -54,7 +54,7 @@ demos:
   - slug: ribbon
     title: Text on a curve
     kind: creative
-    description: "Every letter rides the same wave. Its offset-distance is the start plus its number times the gap, and offset-rotate: auto stands it up along the curve. The text is still one sentence for screen readers. Slide the text along the wave and space out the letters."
+    description: "Every letter rides the same wave. Its `offset-distance` is the start plus its number times the gap, and `offset-rotate: auto` stands it up along the curve. The text is still one sentence for screen readers. Slide the text along the wave and space out the letters."
     fallback: The words sit in a straight line above the dashed wave.
     height: 280
     controls:

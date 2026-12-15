@@ -14,7 +14,7 @@ demos:
   - slug: basics
     title: One anchor, nine areas
     kind: basics
-    description: The note names its anchor with position-anchor and picks a cell of the grid around it with position-area. Move the anchor to an edge and position-try-fallbacks flips the note to the side that has room.
+    description: "The note names its anchor with `position-anchor` and picks a cell of the grid around it with `position-area`. Move the anchor to an edge and `position-try-fallbacks` flips the note to the side that has room."
     fallback: The note sits in the top corner of the box and does not follow the anchor.
     height: 400
     controls:
@@ -24,7 +24,7 @@ demos:
   - slug: use-case
     title: Toolbar tooltips
     kind: use-case
-    description: Every tooltip asks to sit above its button. The top toolbar has no room above it, so flip-block moves those tooltips below. All the buttons share one anchor name, and anchor-scope keeps each tooltip on its own button. Hover or focus a button, and press Esc to hide its tooltip.
+    description: "Every tooltip asks to sit above its button. The top toolbar has no room above it, so `flip-block` moves those tooltips below. All the buttons share one anchor name, and `anchor-scope` keeps each tooltip on its own button. Hover or focus a button, and press Esc to hide its tooltip."
     fallback: The tooltips open below their buttons with plain absolute positioning, and never flip.
     height: 360
     controls:
@@ -32,7 +32,7 @@ demos:
   - slug: sliding-highlight
     title: Sliding highlight
     kind: creative
-    description: The checked radio's label takes the anchor name. One pseudo-element on the group reads that label's edges with anchor(), so it slides to whichever mood you pick. The padding is a calc() around each anchor() value.
+    description: "The checked radio's label takes the anchor name. One pseudo-element on the group reads that label's edges with `anchor()`, so it slides to whichever mood you pick. The padding is a `calc()` around each `anchor()` value."
     fallback: The checked label gets a pink fill of its own, with no slide.
     height: 300
     controls:
@@ -49,7 +49,7 @@ demos:
   - slug: moon-calendar
     title: Moon calendar
     kind: creative
-    description: Pick a day to open its card. Every day button opens the same popover, and the button that opens it becomes its anchor. The list of positions puts the sides first. Set position-try-order to most-width and the card moves to whichever option is widest, usually below the day.
+    description: "Pick a day to open its card. Every day button opens the same popover, and the button that opens it becomes its anchor. The list of positions puts the sides first. Set `position-try-order` to `most-width` and the card moves to whichever option is widest, usually below the day."
     fallback: The card opens in the middle of the frame as a normal popover.
     height: 520
     controls:

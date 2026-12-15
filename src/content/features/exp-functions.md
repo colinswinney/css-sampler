@@ -20,7 +20,7 @@ demos:
   - slug: basics
     title: Type scale
     kind: basics
-    description: Each size is the base size times pow(ratio, n), where n is the step. Step 0 is body text, and each step up multiplies by the ratio once more. A counter rounds each size to whole pixels to show the result. Pick a ratio and set the base size.
+    description: "Each size is the base size times `pow(ratio, n)`, where n is the step. Step 0 is body text, and each step up multiplies by the ratio once more. The page shows each size rounded to whole pixels. Pick a ratio and set the base size."
     fallback: Every line shows at the same size, and the pixel sizes are missing.
     height: 620
     controls:
@@ -29,7 +29,7 @@ demos:
   - slug: use-case
     title: Bubble chart by area
     kind: use-case
-    description: People judge a circle by its area, not its width. So each bubble's width is the square root of its share of the top value, found with sqrt(). Switch to sizing by width and the apple bubble grows to 625 times the area of the fig bubble, though it sold only 25 times as many. Set the largest bubble size.
+    description: "People judge a circle by its area, not its width. So each bubble's width is the square root of its share of the top value, found with `sqrt()`. Switch to sizing by width and the apple bubble grows to 625 times the area of the fig bubble, though it sold only 25 times as many. Set the largest bubble size."
     fallback: Every bubble is the same size. The numbers under each bubble still give the values.
     height: 460
     controls:
@@ -38,7 +38,7 @@ demos:
   - slug: ripple
     title: Ripple
     kind: creative
-    description: Each dot knows its column and row. hypot() turns those into a straight-line distance from the center you pick. The distance sets the dot's size, its hue and its animation delay, so the wave spreads out in rings. Move the center and set the wave speed.
+    description: "Each dot knows its column and row. `hypot()` turns those into a straight-line distance from the center you pick. The distance sets the dot's size, its hue and its animation delay, so the wave spreads out in rings. Move the center and set the wave speed."
     fallback: The dots sit in an even grid, all the same size and color, and nothing moves.
     height: 480
     loops: true
@@ -49,7 +49,7 @@ demos:
   - slug: bounce
     title: Bounce trail
     kind: creative
-    description: Each bounce reaches exp(-k × loss) of the first height, where k counts the bounces. The time in the air goes with the square root of the height, so sqrt() sets each arc's width. Set the loss rate. At 0.35, each bounce keeps about 70% of the height before it.
+    description: "Each bounce reaches `exp(-k × loss)` of the first height, where k counts the bounces. The time in the air goes with the square root of the height, so `sqrt()` sets each arc's width. Set the loss rate. At 0.35, each bounce keeps about 70% of the height before it."
     fallback: Every arc reaches the same height and width, and the percentages are missing.
     height: 400
     controls:
@@ -57,7 +57,7 @@ demos:
   - slug: planets
     title: Log scale
     kind: creative
-    description: On a linear scale, the four inner planets crowd together at the left. log() gives every doubling of distance the same length of bar, so each planet gets room. Slide from a linear scale to a log scale.
+    description: "On a linear scale, the four inner planets crowd together at the left. `log()` gives every doubling of distance the same length of bar, so each planet gets room. Slide from a linear scale to a log scale."
     fallback: The bars use a linear scale, whatever you set. The distances are still written next to each planet.
     height: 480
     controls:

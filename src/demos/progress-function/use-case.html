@@ -4,6 +4,13 @@
     --full-at: 36rem;
   }
 
+  /* The sentinel -1 means progress() is not supported, so the script shows a dash. */
+  @property --percent {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: -1;
+  }
+
   .page {
     display: grid;
     gap: 0.75rem;
@@ -45,10 +52,6 @@
     font-size: 0.9rem;
   }
 
-  .readout::after {
-    content: "–";
-  }
-
   /* 1.25rem at a column of 18rem, growing to 2.75rem when the column reaches --full-at. */
   @supports (width: calc(progress(1px, 0px, 2px) * 1px)) {
     .column > * {
@@ -64,11 +67,7 @@
     }
 
     .readout {
-      counter-reset: grow round(var(--grow) * 100);
-    }
-
-    .readout::after {
-      content: counter(grow) "%";
+      --percent: round(var(--grow) * 100);
     }
   }
 </style>
@@ -79,6 +78,27 @@
       <h2>Slow-roasted tomatoes with garlic and thyme</h2>
       <p>Roast them low for three hours. They keep for a week in olive oil, and they make any sandwich better.</p>
     </article>
-    <p class="readout">How far the heading has grown: </p>
+    <p class="readout">How far the heading has grown: <output aria-live="off"></output><span class="unit">%</span></p>
   </div>
 </div>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out the share, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies the value into an `<output>` element.
+   */
+  const column = document.querySelector('.column');
+  const readout = document.querySelector('.readout');
+  const output = readout.querySelector('output');
+  const unit = readout.querySelector('.unit');
+
+  function show() {
+    const percent = Number(getComputedStyle(readout).getPropertyValue('--percent'));
+    output.value = percent < 0 ? '–' : String(percent);
+    unit.hidden = percent < 0;
+  }
+
+  new ResizeObserver(show).observe(column);
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

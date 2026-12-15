@@ -8,7 +8,7 @@ syntax:
   - { text: sibling-count, kind: function }
   - { text: "());", kind: punctuation }
 webFeature: sibling-count
-summary: Two CSS functions that return an element's position among its siblings and how many siblings there are. Stagger, fan out and color a list without nth-child rules or JavaScript.
+summary: Two CSS functions that return an element's position among its siblings and how many siblings there are. Stagger, fan out and color a list without `nth-child` rules or JavaScript.
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sibling-count
 supports: "(top: calc(sibling-index() * 1px))"
 tags: [css, math, layout]
@@ -16,7 +16,7 @@ demos:
   - slug: basics
     title: Index and count
     kind: basics
-    description: Each tile writes its own sibling-index() and sibling-count() into a CSS counter, and takes a hue from the same numbers. Add or remove tiles and every tile updates. Set the starting hue and how far the colors spread.
+    description: Each tile stores its own `sibling-index()` and `sibling-count()` in two registered properties, and takes a hue from the same numbers. A short script copies the two numbers into the tile's text. Add or remove tiles and every tile updates. Set the starting hue and how far the colors spread.
     fallback: Every tile has the same gray color and shows only its number.
     height: 400
     controls:
@@ -25,7 +25,7 @@ demos:
   - slug: use-case
     title: Staggered list
     kind: use-case
-    description: The button shows a list of notifications. Each item's animation-delay is its sibling-index() times one step, so the items arrive one after another. The list could hold 3 items or 30 with no extra CSS. Set the step.
+    description: The button shows a list of notifications. Each item's `animation-delay` is its `sibling-index()` times one step, so the items arrive one after another. The list could hold 3 items or 30 with no extra CSS. Set the step.
     fallback: All the notifications slide in together, with no stagger.
     height: 420
     controls:
@@ -33,7 +33,7 @@ demos:
   - slug: fan
     title: Fan of cards
     kind: creative
-    description: Each card turns by its distance from the middle of the hand, which sibling-index() and sibling-count() give. Draw or play a card and the whole hand spreads out again. Set the angle between cards.
+    description: Each card turns by its distance from the middle of the hand, which `sibling-index()` and `sibling-count()` give. Draw or play a card and the whole hand spreads out again. Set the angle between cards.
     fallback: The cards sit in a straight, overlapping row.
     height: 400
     controls:
@@ -41,7 +41,7 @@ demos:
   - slug: round-table
     title: Round table
     kind: creative
-    description: Each guest takes an equal slice of the circle. The angle comes from sibling-index() and sibling-count(), and cos() and sin() turn it into a position. Add or remove guests and everyone moves round. Set how far the seats sit from the center and where the first seat starts.
+    description: Each guest takes an equal slice of the circle. The angle comes from `sibling-index()` and `sibling-count()`, and `cos()` and `sin()` turn it into a position. Add or remove guests and everyone moves round. Set how far the seats sit from the center and where the first seat starts.
     fallback: The guests sit in a row under the table.
     height: 460
     controls:

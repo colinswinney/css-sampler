@@ -14,7 +14,7 @@ demos:
   - slug: basics
     title: One radius, seven shapes
     kind: basics
-    description: Every tile has the same border-radius. Only corner-shape is different. Drag the sliders to change the radius and the custom superellipse.
+    description: "Every tile has the same `border-radius`. Only `corner-shape` is different. Drag the sliders to change the radius and the custom superellipse."
     fallback: Every tile shows normal rounded corners.
     height: 460
     controls:
@@ -23,7 +23,7 @@ demos:
   - slug: use-case
     title: Price tags, badges and tickets
     kind: use-case
-    description: Small shaped details that used to need clip-path or SVG. Pick a shape for the badge, the price tag's point and the button. Tab to the button to see the focus outline follow it.
+    description: "Small shaped details that used to need `clip-path` or SVG. Pick a shape for the badge, the price tag's point and the button. Tab to the button to see the focus outline follow it."
     fallback: The price tag becomes a rounded pill, and the ticket and badge get rounded corners. Nothing breaks.
     height: 480
     controls:
@@ -31,8 +31,8 @@ demos:
   - slug: morph
     title: One square, many shapes
     kind: creative
-    description: corner-shape can animate. With a 50% radius, the same element moves from a square to a circle, a diamond and a star. Drag the slider to change the speed.
-    fallback: You see a spinning circle, because border-radius 50% still applies.
+    description: "`corner-shape` can animate. With a `50%` radius, the same element moves from a square to a circle, a diamond and a star. Drag the slider to change the speed."
+    fallback: "You see a spinning circle, because `border-radius: 50%` still applies."
     height: 420
     loops: true
     controls:
@@ -48,7 +48,7 @@ demos:
   - slug: retro-dialog
     title: 8-bit dialog box
     kind: creative
-    description: Small notch corners look like pixel steps. Two box-shadow rings follow the notches and make the classic double border, with no images.
+    description: "Small notch corners look like pixel steps. Two `box-shadow` rings follow the notches and make the classic double border, with no images."
     fallback: The dialog gets smooth rounded corners and loses the pixel look, but stays readable.
     height: 380
     controls:

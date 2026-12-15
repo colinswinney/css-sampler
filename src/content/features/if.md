@@ -16,7 +16,7 @@ syntax:
   - { text: 1rem, kind: value }
   - { text: ")", kind: punctuation }
 webFeature: if
-summary: Pick a value inside a single declaration. if() can test a custom property, a media feature or browser support, and an element can test its own custom properties.
+summary: "Pick a value inside a single declaration. `if()` can test a custom property, a media feature or browser support, and an element can test its own custom properties."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/if
 supports: "(color: if(else: red))"
 tags: [css, custom-properties, conditionals]
@@ -24,7 +24,7 @@ demos:
   - slug: basics
     title: Three kinds of test
     kind: basics
-    description: "The badge uses all three tests. style() reads --status to pick the color, the icon and the word. media(any-pointer: coarse) adds padding on touch screens. supports(corner-shape: squircle) picks a larger radius where squircles work. Pick a status."
+    description: "The badge uses all three tests. `style()` reads `--status` to pick the color, the icon and the word. `media(any-pointer: coarse)` adds padding on touch screens. `supports(corner-shape: squircle)` picks a larger radius where squircles work. Pick a status."
     fallback: The badge keeps its plain yellow "Running" look, whatever status you pick.
     height: 260
     controls:
@@ -32,7 +32,7 @@ demos:
   - slug: use-case
     title: Storage meter
     kind: use-case
-    description: "One --used number drives the whole widget. Range tests such as style(--used >= 90) pick the bar color, the message and the upgrade button. The page holds all three messages, and display: if() shows the right one. Drag the amount."
+    description: "One `--used` number drives the whole widget. Range tests such as `style(--used >= 90)` pick the bar color, the message and the upgrade button. The page holds all three messages, and `display: if()` shows the right one. Drag the amount."
     fallback: The bar still grows and shrinks, but it stays green and the first message stays.
     height: 380
     controls:
@@ -40,7 +40,7 @@ demos:
   - slug: day-night
     title: Day and night
     kind: creative
-    description: Each part of the scene reads --hour. The sky, the sun or moon, the stars, the lit windows and the greeting each pick their own value with if(), using and and or to join tests. Drag the hour.
+    description: "Each part of the scene reads `--hour`. The sky, the sun or moon, the stars, the lit windows and the greeting each pick their own value with `if()`, using `and` and `or` to join tests. Drag the hour."
     fallback: The sky stays blue and the sun still moves, but the colors, windows and greeting don't change.
     height: 480
     controls:
@@ -48,7 +48,7 @@ demos:
   - slug: dance
     title: Dance moves
     kind: creative
-    description: if() picks the keyframes for animation-name and the easing to go with them. With reduced motion turned on, it picks a still pose for each move instead. Pick a move and a tempo.
+    description: "`if()` picks the keyframes for `animation-name` and the easing to go with them. With reduced motion turned on, it picks a still pose for each move instead. Pick a move and a tempo."
     fallback: The word stands still in every move.
     height: 320
     loops: true
@@ -58,7 +58,7 @@ demos:
   - slug: reviews
     title: Review wall
     kind: creative
-    description: "Each card reads its rating from data-rating with a typed attr(). Then style(--rating >= --good) compares two custom properties, so every card decides for itself whether it is a top pick. Set the threshold."
+    description: "Each card reads its rating from `data-rating` with a typed `attr()`. Then `style(--rating >= --good)` compares two custom properties, so every card decides for itself whether it is a top pick. Set the threshold."
     fallback: Every card looks the same, and the stars may not fill. The score is still written on each card.
     height: 520
     controls:

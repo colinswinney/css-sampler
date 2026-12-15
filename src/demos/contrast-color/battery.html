@@ -3,6 +3,13 @@
     --charge: 64;
   }
 
+  /* Registered, so the browser computes the value into a plain number that the script can read. */
+  @property --charge {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+  }
+
   .phone {
     display: grid;
     gap: 1rem;
@@ -52,7 +59,6 @@
     padding-inline: 0.75rem;
     border-radius: 0.55rem;
     background: var(--color);
-    counter-reset: charge var(--charge);
   }
 
   .level {
@@ -72,10 +78,6 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-
-  .level::after {
-    content: counter(charge) "%";
   }
 
   /* Mid tones reach at most 4.6:1 with black or white. These move their luminance to 0.095 or 0.31, where one of the two reaches 7:1. */
@@ -112,6 +114,21 @@
 <section class="phone" aria-labelledby="battery-title">
   <h2 id="battery-title">Phone battery</h2>
   <div class="battery">
-    <div class="fill"><span class="vh">Charge:</span><span class="level"></span></div>
+    <div class="fill"><span class="vh">Charge:</span><span class="level"><output aria-live="off">64</output>%</span></div>
   </div>
 </section>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS holds the charge value, but it can't write it into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies the number into an `<output>` element.
+   */
+  const output = document.querySelector('.level output');
+
+  function show() {
+    output.value = getComputedStyle(document.documentElement).getPropertyValue('--charge').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

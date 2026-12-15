@@ -24,7 +24,7 @@ demos:
   - slug: use-case
     title: Shrinking header
     kind: use-case
-    description: A sticky header that shrinks, hides its tagline and gains a shadow over the first stretch of scrolling. animation-range in pixels sets how long that stretch is.
+    description: A sticky header that shrinks, hides its tagline and gains a shadow over the first stretch of scrolling. `animation-range` in pixels sets how long that stretch is.
     fallback: The header stays full size, and the article scrolls under it as normal.
     height: 400
     controls:
@@ -50,7 +50,7 @@ demos:
   - slug: progress-ring
     title: Progress ring
     kind: creative
-    description: The recipe names its scroll timeline, and timeline-scope on the shared parent lets the ring beside it use that name. The ring animates a registered integer property, which fills a conic gradient and counts up in a CSS counter. Drag the slider to make the ring fill before the end.
+    description: The recipe names its scroll timeline, and `timeline-scope` on the shared parent lets the ring beside it use that name. The ring animates a registered integer property, which fills a conic gradient. A short script copies the value into the text. Drag the slider to make the ring fill before the end.
     fallback: The ring stays empty and shows 0%.
     height: 400
     controls:

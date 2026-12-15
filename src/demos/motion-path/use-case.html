@@ -4,6 +4,12 @@
     --tilt: auto;
   }
 
+  @property --done {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .order {
     display: grid;
     gap: 0.75rem;
@@ -109,15 +115,10 @@
     }
   }
 
-  /* The status line prints the same number with a counter, so it always matches the van. */
   .status {
-    counter-reset: done var(--progress);
+    --done: var(--progress);
     margin: 0;
     font-weight: 700;
-  }
-
-  .status::after {
-    content: counter(done) "% of the way to you";
   }
 
   .stops {
@@ -142,9 +143,25 @@
     <span class="place home">🏠</span>
     <div class="van"></div>
   </div>
-  <p class="status">Van </p>
+  <p class="status">Van <output aria-live="off">62</output>% of the way to you</p>
   <ul class="stops">
     <li>Left the depot 9:40</li>
     <li>Due by 12:30</li>
   </ul>
 </section>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS holds the progress as a number, but it can't write it into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies the progress into an `<output>` element.
+   */
+  const status = document.querySelector('.status');
+  const output = status.querySelector('output');
+
+  function show() {
+    output.value = getComputedStyle(status).getPropertyValue('--done').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

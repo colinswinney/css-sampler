@@ -3,6 +3,18 @@
     --angle: 40deg;
   }
 
+  @property --x-dist {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --y-dist {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .lesson {
     display: grid;
     justify-items: center;
@@ -101,8 +113,8 @@
     color: light-dark(#1747a6, #9cc0ff);
   }
 
-  .readout b::after {
-    content: "?";
+  .readout .unit {
+    display: none;
   }
 
   /* y counts up the screen in math and down it in CSS, so the sine is subtracted from top. */
@@ -126,15 +138,12 @@
     }
 
     .readout {
-      counter-reset: x calc(cos(var(--angle)) * 100) y calc(sin(var(--angle)) * 100);
+      --x-dist: calc(cos(var(--angle)) * 100);
+      --y-dist: calc(sin(var(--angle)) * 100);
     }
 
-    .readout .cos b::after {
-      content: counter(x) "px";
-    }
-
-    .readout .sin b::after {
-      content: counter(y) "px";
+    .readout .unit {
+      display: inline;
     }
   }
 </style>
@@ -149,7 +158,26 @@
     <span class="point"></span>
   </div>
   <ul class="readout" aria-label="Where the point sits">
-    <li class="cos">x = cos(angle) × 100px = <b></b></li>
-    <li class="sin">y = sin(angle) × 100px = <b></b></li>
+    <li class="cos">x = cos(angle) × 100px = <output class="x" aria-live="off">?</output><span class="unit">px</span></li>
+    <li class="sin">y = sin(angle) × 100px = <output class="y" aria-live="off">?</output><span class="unit">px</span></li>
   </ul>
 </figure>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out the distances, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each distance into an `<output>` element.
+   */
+  const readout = document.querySelector('.readout');
+  const supported = CSS.supports('scale: sin(90deg)');
+
+  function show() {
+    if (!supported) return;
+    const style = getComputedStyle(readout);
+    readout.querySelector('.x').value = style.getPropertyValue('--x-dist').trim();
+    readout.querySelector('.y').value = style.getPropertyValue('--y-dist').trim();
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

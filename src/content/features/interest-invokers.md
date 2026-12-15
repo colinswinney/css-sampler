@@ -7,7 +7,7 @@ syntax:
   - { text: interestfor, kind: attribute }
   - { text: ">", kind: punctuation }
 webFeature: interest-invokers
-summary: Show a hint, a preview card or any other element when someone shows interest in a link or button. Interest means hover, keyboard focus or a long press. The interestfor attribute wires it up with no script, and CSS sets the delays and styles each state.
+summary: "Show a hint, a preview card or any other element when someone shows interest in a link or button. Interest means hover, keyboard focus or a long press. The `interestfor` attribute wires it up with no script, and CSS sets the delays and styles each state."
 mdn: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers
 supports: "(interest-delay: 0s)"
 tags: [html, overlays, accessibility]
@@ -15,7 +15,7 @@ demos:
   - slug: basics
     title: Link hints
     kind: basics
-    description: "Each link names a popover=\"hint\" with interestfor. Hover a link or tab to it, and its summary opens after the start delay. Move away, and it closes after the end delay. While the hint is wanted, the link matches :interest-source and gets a pink fill. Press Esc to close a hint. Set both delays."
+    description: "Each link names a `popover=\"hint\"` with `interestfor`. Hover a link or tab to it, and its summary opens after the start delay. Move away, and it closes after the end delay. While the hint is wanted, the link matches `:interest-source` and gets a pink fill. Press Esc to close a hint. Set both delays."
     fallback: The hints never open, and the links work as plain links. The delay controls change nothing.
     height: 360
     controls:
@@ -24,7 +24,7 @@ demos:
   - slug: use-case
     title: Typeface hovercards
     kind: use-case
-    description: "Each typeface name links to its Wikipedia page, and interest opens a card with a sample, a date and a short history. The first card waits for the first delay. Once a card is open, a :has(:interest-source) rule gives the other links the next delay, so moving along the line feels quick. The link still works as a link, so the card only adds to what the page already says."
+    description: "Each typeface name links to its Wikipedia page, and interest opens a card with a sample, a date and a short history. The first card waits for the first delay. Once a card is open, a `:has(:interest-source)` rule gives the other links the next delay, so moving along the line feels quick. The link still works as a link, so the card only adds to what the page already says."
     fallback: The cards never open. The paragraph reads the same, and each name stays a link to its Wikipedia page.
     height: 540
     controls:
@@ -33,7 +33,7 @@ demos:
   - slug: paint
     title: Try before you paint
     kind: creative
-    description: "Every swatch names the room with interestfor, and the room is not a popover. While a swatch has interest, a :has(:interest-source) rule repaints the wall with that swatch's paint, and the room matches :interest-target. Move away, and the wall goes back. Press a swatch to keep its paint. Set how long the preview waits."
+    description: "Every swatch names the room with `interestfor`, and the room is not a popover. While a swatch has interest, a `:has(:interest-source)` rule repaints the wall with that swatch's paint, and the room matches `:interest-target`. Move away, and the wall goes back. Press a swatch to keep its paint. Set how long the preview waits."
     fallback: Hover and focus show nothing. Pressing a swatch still paints the wall.
     height: 400
     controls:
@@ -41,7 +41,7 @@ demos:
   - slug: bookshelf
     title: Classics shelf
     kind: creative
-    description: "Each spine is a link to the book's Wikipedia page. Show interest in a book, and :interest-source slides it up off the shelf while a hint gives its author, year and plot. Set how far the book slides and how long it waits."
+    description: "Each spine is a link to the book's Wikipedia page. Show interest in a book, and `:interest-source` slides it up off the shelf while a hint gives its author, year and plot. Set how far the book slides and how long it waits."
     fallback: The books stay on the shelf, and no hint opens. Each spine still links to its Wikipedia page.
     height: 400
     controls:
@@ -50,7 +50,7 @@ demos:
   - slug: recipe
     title: Find the ingredient
     kind: creative
-    description: "Each ingredient in the steps links to its Wikipedia page. Its interestfor names an item in the ingredients list, not a popover. Show interest in a link, and that item matches :interest-target, so it lights up with its amount. Pick how the item shows it."
+    description: "Each ingredient in the steps links to its Wikipedia page. Its `interestfor` names an item in the ingredients list, not a popover. Show interest in a link, and that item matches `:interest-target`, so it lights up with its amount. Pick how the item shows it."
     fallback: No ingredient lights up. The recipe reads the same, and each ingredient stays a link.
     height: 440
     controls:
