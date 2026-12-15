@@ -1,0 +1,119 @@
+<style>
+  :root {
+    --gap: 0.25rem;
+  }
+
+  fieldset {
+    position: relative;
+    inline-size: min(100%, 30rem);
+    block-size: 17rem;
+    margin: 0;
+    padding: 0;
+    border: 2px solid light-dark(#1d1e24, #c9c7c0);
+    border-radius: 1.25rem;
+    background: radial-gradient(ellipse at 50% 40%, #6ec6e8, #2f8fbf) #2f8fbf;
+    overflow: clip;
+  }
+
+  legend {
+    position: absolute;
+    inset-block-start: 0.6rem;
+    inset-inline-start: 0.75rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1e24;
+    font-weight: 700;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Every spot keeps room on its left for the whole line of ducks at the widest Spacing. */
+  .pad {
+    position: absolute;
+    inset-inline-start: max(9.75rem, var(--left));
+    inset-block-start: var(--top);
+    display: grid;
+    place-items: center;
+    min-inline-size: 5rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.6rem;
+    border: 2px solid #1d1e24;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: #9fd68a;
+    color: #1d1e24;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  input:focus-visible + .pad {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px #1d1e24;
+  }
+
+  /* The double border marks the chosen pad without relying on its color. */
+  input:checked + .pad {
+    anchor-name: --pad;
+    border: 6px double #1d1e24;
+    background: #ffd23f;
+  }
+
+  /* Each duck gets a fixed width, so Spacing is the open water between two ducks. --lead is how much wider the mother is than a duckling. */
+  .duck {
+    --lead: 0rem;
+    position: absolute;
+    inset-block-end: 0.5rem;
+    inset-inline-start: 0.5rem;
+    inline-size: 2.25rem;
+    font-size: 2rem;
+    line-height: 1;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .duck.small {
+    --lead: 0.75rem;
+    inline-size: 1.5rem;
+    font-size: 1.4rem;
+  }
+
+  @supports (inset-inline-start: anchor(--pad start)) {
+    /* The mother duck waits beside the chosen pad, and each duckling waits behind her, one duckling width plus Spacing further back. */
+    .duck {
+      position-anchor: --pad;
+      inset-block-start: calc(anchor(center) - 0.6em);
+      inset-inline-end: calc(anchor(start) + 0.25rem + var(--lead) + var(--n) * (1.5rem + var(--gap)));
+      inset-block-end: auto;
+      inset-inline-start: auto;
+    }
+
+    /* Each duckling sets off a little later than the one in front, so they swim in a line. */
+    @media (prefers-reduced-motion: no-preference) {
+      .duck {
+        transition: inset 1.2s ease-in-out;
+        transition-delay: calc(var(--n) * 0.18s);
+      }
+    }
+  }
+</style>
+
+<fieldset>
+  <legend>Swim to</legend>
+  <input type="radio" name="pad" id="pad-reeds" checked>
+  <label class="pad" for="pad-reeds" style="--left: 60%; --top: 3rem">Reeds</label>
+  <input type="radio" name="pad" id="pad-rock">
+  <label class="pad" for="pad-rock" style="--left: 45%; --top: 6.75rem">Rock</label>
+  <input type="radio" name="pad" id="pad-bridge">
+  <label class="pad" for="pad-bridge" style="--left: 68%; --top: 10.25rem">Bridge</label>
+  <input type="radio" name="pad" id="pad-lily">
+  <label class="pad" for="pad-lily" style="--left: 47%; --top: 13.5rem">Lily</label>
+  <span class="duck" style="--n: 0" aria-hidden="true">🦆</span>
+  <span class="duck small" style="--n: 1" aria-hidden="true">🐤</span>
+  <span class="duck small" style="--n: 2" aria-hidden="true">🐤</span>
+  <span class="duck small" style="--n: 3" aria-hidden="true">🐤</span>
+</fieldset>

@@ -1,0 +1,90 @@
+<style>
+  :root {
+    --sky: #8fd3ff;
+    --reveal: inset(100% 0 0 0);
+  }
+
+  .window {
+    display: grid;
+    grid-template-rows: auto 13rem;
+    gap: 0.75rem;
+    inline-size: min(100%, 22rem);
+  }
+
+  summary {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0 1.1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 999px;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* The frame and the slats of the blind sit behind the view, in the same grid cell. */
+  .window::after {
+    content: "";
+    grid-area: 2 / 1;
+    border: 2px solid light-dark(#1d1e24, #c9c7c0);
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0 0.5rem #f4f2ec;
+    background: repeating-linear-gradient(#d8c3a5 0 1.1rem, #8a7458 1.1rem 1.25rem);
+  }
+
+  /* The view outside is the details content. It sits on top of the blind, and its clip-path opens like the blind going up. */
+  .window::details-content {
+    grid-area: 2 / 1;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    margin: calc(0.5rem + 2px);
+    border-radius: 0.2rem;
+    background:
+      radial-gradient(circle at 78% 28%, #ffd23f 0 1.6rem, #ffd23f00 1.7rem),
+      radial-gradient(ellipse 70% 45% at 25% 105%, #2f7d3a 98%, #2f7d3a00),
+      radial-gradient(ellipse 80% 40% at 85% 110%, #3d9a48 98%, #3d9a4800),
+      var(--sky);
+    clip-path: inset(0);
+  }
+
+  .window:not([open])::details-content {
+    clip-path: var(--reveal);
+  }
+
+  .sign {
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    border: 2px solid #1d1e24;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    color: #1d1e24;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .window::details-content {
+      transition: clip-path 0.7s ease-in-out, content-visibility 0.7s;
+      transition-behavior: allow-discrete;
+    }
+  }
+</style>
+
+<details class="window" open>
+  <!-- The label stays the same, and the details element reports whether the view is open. The blind itself shows it too. -->
+  <summary>The view outside</summary>
+  <p class="sign">Today: sunny and 24°C</p>
+</details>

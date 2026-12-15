@@ -1,0 +1,109 @@
+<style>
+  :root {
+    --spread: 1.6;
+    --light: #fff1a8;
+  }
+
+  fieldset {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: end;
+    justify-content: space-around;
+    gap: 0.75rem 0.5rem;
+    inline-size: min(100%, 30rem);
+    block-size: 16rem;
+    margin: 0;
+    padding: 3rem 0.75rem 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #c9c7c0);
+    border-radius: 1.25rem;
+    background: linear-gradient(#17132b 75%, #3a2a1c 75%) #17132b;
+    overflow: clip;
+  }
+
+  legend {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 0.6rem;
+    inset-inline-start: 0.75rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1e24;
+    font-weight: 700;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  label {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.9rem;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    background: #2d2e36;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* The underline marks the chosen performer without relying on the fill, which forced colors mode replaces. */
+  input:checked + label {
+    anchor-name: --star;
+    background: #ffffff;
+    color: #1d1e24;
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  input:focus-visible + label {
+    outline: 3px solid #9cc0ff;
+    outline-offset: 3px;
+  }
+
+  .beam {
+    display: none;
+  }
+
+  @supports (inline-size: anchor-size(--star width)) {
+    /* The beam is centered on the chosen performer, and its width is a multiple of theirs. */
+    .beam {
+      display: block;
+      position: absolute;
+      position-anchor: --star;
+      inset-block-start: 0;
+      inset-block-end: calc(anchor(bottom) - 1rem);
+      inset-inline-start: anchor(center);
+      inline-size: calc(anchor-size(width) * var(--spread));
+      translate: -50% 0;
+      background:
+        radial-gradient(ellipse 50% 1.4rem at 50% calc(100% - 1.4rem), var(--light), transparent),
+        linear-gradient(color-mix(in srgb, var(--light) 15%, transparent), color-mix(in srgb, var(--light) 55%, transparent));
+      clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .beam {
+        transition: inset-inline-start 0.7s cubic-bezier(0.4, 0, 0.2, 1), inline-size 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+  }
+</style>
+
+<fieldset>
+  <legend>Light up</legend>
+  <input type="radio" name="star" id="star-singer" checked>
+  <label for="star-singer">Singer</label>
+  <input type="radio" name="star" id="star-drums">
+  <label for="star-drums">Drums</label>
+  <input type="radio" name="star" id="star-bass">
+  <label for="star-bass">Double bass</label>
+  <div class="beam" aria-hidden="true"></div>
+</fieldset>

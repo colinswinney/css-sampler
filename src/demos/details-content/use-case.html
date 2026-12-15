@@ -1,0 +1,122 @@
+<style>
+  :root {
+    --open-time: 500ms;
+  }
+
+  body {
+    place-items: start center;
+  }
+
+  /* Room for the open review on screens 320px wide and up, so opening it never makes the frame grow. */
+  .page {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    inline-size: 100%;
+    min-block-size: 24rem;
+  }
+
+  @media (width < 30rem) {
+    .page {
+      min-block-size: 35rem;
+    }
+  }
+
+  .review {
+    inline-size: min(100%, 28rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .review h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .review p {
+    margin: 0;
+  }
+
+  .review .byline {
+    margin-block-end: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    margin-block-start: 0.5rem;
+    padding: 0 0.25rem;
+    color: light-dark(#1747a6, #9cc0ff);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A chevron right before the label: it points right when closed and down when open. */
+  summary::before {
+    content: "";
+    inline-size: 0.55em;
+    block-size: 0.55em;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    rotate: -45deg;
+  }
+
+  details[open] summary::before {
+    rotate: 45deg;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  .review details p {
+    margin-block-start: 0.75rem;
+  }
+
+  /* The first paragraph sits outside the details element, so it is never hidden. Only the rest opens. */
+  details::details-content {
+    overflow: clip;
+  }
+
+  details:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      transition: block-size var(--open-time) ease-in-out, content-visibility var(--open-time);
+      /* Only content-visibility is discrete. Firefox has no interpolate-size, so with allow-discrete it would hold block-size at 0 for half the open time. */
+      transition-behavior: normal, allow-discrete;
+    }
+
+    summary::before {
+      transition: rotate 0.3s ease-in-out;
+    }
+  }
+</style>
+
+<div class="page">
+<article class="review" aria-labelledby="review-title">
+  <h2 id="review-title">Great for long walks</h2>
+  <p class="byline">Maya, 4 out of 5 stars</p>
+  <p>I wore these boots on a three-day hike in the hills, mostly on rocky paths and some wet grass. They were comfortable from the first hour, and my feet stayed dry in two rain showers.</p>
+  <details>
+    <summary>Read the whole review</summary>
+    <p>The laces came loose a few times on the first day. A double knot fixed that. They run a little small, so order half a size up if you wear thick socks.</p>
+    <p>One star off for the price, but I would buy them again.</p>
+  </details>
+</article>
+</div>

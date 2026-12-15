@@ -1,0 +1,125 @@
+<style>
+  :root {
+    --depth: 5.5rem;
+    --lining: #f6e3c4;
+  }
+
+  body {
+    place-items: start center;
+  }
+
+  /* Tall enough for every drawer open at the deepest setting, so opening one never moves the frame. */
+  .cabinet {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    inline-size: min(100%, 22rem);
+    min-block-size: 33rem;
+    padding: 0.75rem;
+    border: 2px solid light-dark(#1d1e24, #c9c7c0);
+    border-radius: 0.75rem;
+    background: #4a3220;
+  }
+
+  summary {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: 3rem;
+    border: 2px solid #1d1e24;
+    border-radius: 0.4rem;
+    background: #d9a066;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px #1d1e24;
+  }
+
+  .plate {
+    padding: 0.1rem 0.75rem;
+    border: 2px solid #1d1e24;
+    border-radius: 0.3rem;
+    background: #fffdf6;
+    color: #1d1e24;
+    font-weight: 700;
+  }
+
+  /* The inside of each drawer. Its one grid row slides from 0fr to 1fr, which every browser can interpolate. It sizes from the content, so enlarged text never gets cut off, and Depth is only a minimum. The 0 minimum lets the row shrink past the list's padding, so the drawer shuts all the way instead of stopping a padding short. */
+  .drawer::details-content {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: var(--depth);
+    overflow: clip;
+    margin-inline: 0.5rem;
+    border: 2px solid #1d1e24;
+    border-block-start: 0;
+    border-radius: 0 0 0.4rem 0.4rem;
+    background: var(--lining);
+  }
+
+  .drawer:not([open])::details-content {
+    grid-template-rows: minmax(0, 0fr);
+    min-block-size: 0;
+    border-block-end-width: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .drawer::details-content {
+      transition: grid-template-rows 0.45s cubic-bezier(0.3, 1.2, 0.5, 1), min-block-size 0.45s cubic-bezier(0.3, 1.2, 0.5, 1), border-block-end-width 0.45s, content-visibility 0.45s;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .things {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.6rem;
+    list-style: none;
+  }
+
+  .things li {
+    padding: 0 0.5rem;
+    border: 2px solid #1d1e24;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1e24;
+    font-size: 0.9rem;
+  }
+</style>
+
+<div class="cabinet">
+  <details class="drawer" open>
+    <summary><span class="plate">Socks</span></summary>
+    <ul class="things">
+      <li>Wool pair</li>
+      <li>Striped pair</li>
+      <li>One odd sock</li>
+    </ul>
+  </details>
+  <details class="drawer">
+    <summary><span class="plate">Spoons</span></summary>
+    <ul class="things">
+      <li>Teaspoon</li>
+      <li>Soup spoon</li>
+      <li>Wooden spoon</li>
+    </ul>
+  </details>
+  <details class="drawer">
+    <summary><span class="plate">Secrets</span></summary>
+    <ul class="things">
+      <li>A spare key</li>
+      <li>Birthday money</li>
+    </ul>
+  </details>
+</div>

@@ -1,0 +1,103 @@
+<style>
+  :root {
+    --thickness: 44px;
+    --pad: 0.5rem;
+  }
+
+  .site {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+    padding: 1rem 1.25rem 1.5rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .brand {
+    margin: 0;
+    font-weight: 800;
+  }
+
+  nav ul {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    padding-inline: 0.25rem;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0.25rem;
+  }
+
+  nav a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  /* Without anchor positioning, the current page gets a plain underline. */
+  nav a[aria-current="page"] {
+    box-shadow: inset 0 -4px light-dark(#c2185b, #ff85bd);
+  }
+
+  @supports (inset-inline-start: anchor(--hot start)) {
+    nav a[aria-current="page"] {
+      box-shadow: none;
+    }
+
+    /* The anchor is the link under the pointer or the keyboard focus, or else the current page. */
+    nav a[aria-current="page"],
+    nav a:is(:hover, :focus-visible) {
+      anchor-name: --hot;
+    }
+
+    nav ul:has(a:is(:hover, :focus-visible)) a[aria-current="page"]:not(:hover, :focus-visible) {
+      anchor-name: none;
+    }
+
+    /* One highlight for the whole menu. The border draws the underline, so it still shows in forced colors mode. */
+    nav ul::before {
+      content: "";
+      position: absolute;
+      position-anchor: --hot;
+      inset-block-start: calc(anchor(bottom) - var(--thickness));
+      inset-block-end: anchor(bottom);
+      inset-inline-start: calc(anchor(start) - var(--pad));
+      inset-inline-end: calc(anchor(end) - var(--pad));
+      border-block-end: 4px solid light-dark(#c2185b, #ff85bd);
+      border-radius: 0.4rem 0.4rem 0 0;
+      background: light-dark(#fbd3e6, #702a50);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      nav ul::before {
+        transition: inset 0.3s cubic-bezier(0.3, 1.2, 0.5, 1);
+      }
+    }
+  }
+</style>
+
+<header class="site">
+  <p class="brand">Fern &amp; Field</p>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#home" aria-current="page">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#journal">Journal</a></li>
+      <li><a href="#visit">Visit us</a></li>
+    </ul>
+  </nav>
+</header>

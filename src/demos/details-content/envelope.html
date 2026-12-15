@@ -1,0 +1,107 @@
+<style>
+  :root {
+    --rise: 7rem;
+    --tilt: -3deg;
+  }
+
+  body {
+    place-items: end center;
+  }
+
+  /* The letter and the front of the envelope share one grid cell. The padding leaves room above for the letter to rise. */
+  .envelope {
+    display: grid;
+    inline-size: min(100%, 20rem);
+    padding-block-start: 10rem;
+    background: linear-gradient(#c79a62, #c79a62) bottom / 100% 8rem no-repeat;
+    border-radius: 0.5rem;
+  }
+
+  summary {
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: 1;
+    position: relative;
+    display: grid;
+    place-items: end center;
+    block-size: 8rem;
+    padding-block-end: 1rem;
+    border: 2px solid #1d1e24;
+    border-radius: 0.5rem;
+    background: #ecd1a5;
+    color: #1d1e24;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The two folds of the envelope front meet in a V. */
+  summary::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 35%;
+    background: #1d1e24;
+    clip-path: polygon(0 0, 50% 100%, 100% 0, calc(100% - 3px) 0, 50% calc(100% - 4px), 3px 0);
+  }
+
+  summary:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 4px;
+  }
+
+  /* The letter. It sits inside the envelope and rises out of it when the details element opens. */
+  .envelope::details-content {
+    grid-area: 1 / 1;
+    align-self: end;
+    block-size: 11rem;
+    margin-inline: 1rem;
+    padding: 0.9rem 1rem;
+    border: 2px solid #5c5a55;
+    border-radius: 0.25rem;
+    background: #fffdf6;
+    color: #1d1e24;
+    font-family: Georgia, serif;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  .envelope[open]::details-content {
+    translate: 0 calc(-1 * var(--rise));
+    rotate: var(--tilt);
+  }
+
+  .envelope p {
+    margin: 0;
+  }
+
+  .envelope p + p {
+    margin-block-start: 0.4rem;
+  }
+
+  /* content-visibility only hides the text when the whole close ends, so the words fade while the letter slides back in. */
+  .envelope:not([open]) p {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .envelope::details-content {
+      transition: translate 0.6s cubic-bezier(0.3, 1.2, 0.5, 1), rotate 0.6s ease-out, content-visibility 0.6s;
+      transition-behavior: allow-discrete;
+    }
+
+    .envelope p {
+      transition: opacity 0.4s ease-out;
+    }
+  }
+</style>
+
+<details class="envelope" open>
+  <summary>A letter for you</summary>
+  <p>Dear Ada,</p>
+  <p>The plum tree is in flower again. Come and see it this weekend.</p>
+  <p>Love, Grandpa</p>
+</details>

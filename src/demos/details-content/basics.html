@@ -1,0 +1,71 @@
+<style>
+  :root {
+    --accent: #0f8a7a;
+    --pad: 1rem;
+  }
+
+  details {
+    inline-size: min(100%, 26rem);
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: "";
+    flex-shrink: 0;
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    background: currentColor;
+    clip-path: polygon(0 20%, 50% 75%, 100% 20%, 100% 45%, 50% 100%, 0 45%);
+    rotate: -90deg;
+  }
+
+  details[open] > summary::before {
+    rotate: 0deg;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  /* One box around everything after the summary, with no wrapper element in the HTML. A closed details element hides only what is inside this box, so the panel is styled only while it is open. */
+  details[open]::details-content {
+    margin: 0 0.9rem 0.9rem;
+    padding: var(--pad);
+    border-inline-start: 0.4rem solid var(--accent);
+    border-radius: 0.5rem;
+    background: light-dark(#f3f1ec, #24252c);
+  }
+
+  details p {
+    margin: 0;
+  }
+
+  details p + p {
+    margin-block-start: 0.5rem;
+  }
+</style>
+
+<details open>
+  <summary>How long does the battery last?</summary>
+  <p>About ten hours of music, or six hours of calls.</p>
+  <p>A ten-minute charge gives you one more hour.</p>
+</details>

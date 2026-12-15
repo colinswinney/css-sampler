@@ -1,0 +1,142 @@
+<style>
+  :root {
+    --spread: 0.2;
+    --spark: #ffd23f;
+  }
+
+  .show {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    inline-size: min(100%, 24rem);
+  }
+
+  .sky {
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 17rem;
+    padding-block-end: 2.5rem;
+    border: 2px solid light-dark(#1d1e24, #c9c7c0);
+    border-radius: 1.25rem;
+    background: radial-gradient(circle at 50% 110%, #2c3170, #12142b 70%) #12142b;
+    overflow: clip;
+  }
+
+  .ring,
+  .spark {
+    --radius: min(6.5rem, 34cqi);
+  }
+
+  /* The dashed ring marks where the outer sparks start, so the Start spread control shows at rest. */
+  .ring {
+    grid-area: 1 / 1;
+    inline-size: calc(2 * var(--radius) * var(--spread));
+    aspect-ratio: 1;
+    border: 2px dashed #c9c7c0;
+    border-radius: 50%;
+  }
+
+  .burst {
+    grid-area: 1 / 1;
+    display: none;
+    place-items: center;
+  }
+
+  .show:has(#launch:checked) .burst {
+    display: grid;
+  }
+
+  .spark {
+    --angle: calc(var(--i) * 30deg);
+    grid-area: 1 / 1;
+    inline-size: 0.7rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--spark);
+    box-shadow: 0 0 0.75rem var(--spark);
+    translate: calc(cos(var(--angle)) * var(--radius)) calc(sin(var(--angle)) * var(--radius));
+  }
+
+  .spark:nth-child(even) {
+    --radius: min(4.5rem, 24cqi);
+    inline-size: 0.5rem;
+  }
+
+  /* Each spark starts at a share of its own radius, small and see-through, then flies out. */
+  @starting-style {
+    .spark {
+      translate: calc(cos(var(--angle)) * var(--radius) * var(--spread)) calc(sin(var(--angle)) * var(--radius) * var(--spread));
+      scale: 0.3;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .spark {
+      transition: translate 0.9s cubic-bezier(0.1, 0.8, 0.3, 1), scale 0.9s ease-out, opacity 0.3s ease-out;
+    }
+  }
+
+  .caption {
+    position: absolute;
+    inset-block-end: 0.75rem;
+    inset-inline: 0;
+    margin: 0;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 999px;
+    background: light-dark(#ffffff, #2d2e36);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: light-dark(#1747a6, #9cc0ff);
+  }
+
+  .toggle:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+</style>
+
+<div class="show">
+  <div class="sky">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="burst" aria-hidden="true">
+      <span class="spark" style="--i: 0"></span>
+      <span class="spark" style="--i: 1"></span>
+      <span class="spark" style="--i: 2"></span>
+      <span class="spark" style="--i: 3"></span>
+      <span class="spark" style="--i: 4"></span>
+      <span class="spark" style="--i: 5"></span>
+      <span class="spark" style="--i: 6"></span>
+      <span class="spark" style="--i: 7"></span>
+      <span class="spark" style="--i: 8"></span>
+      <span class="spark" style="--i: 9"></span>
+      <span class="spark" style="--i: 10"></span>
+      <span class="spark" style="--i: 11"></span>
+    </div>
+    <p class="caption">Happy New Year</p>
+  </div>
+  <label class="toggle">
+    <input type="checkbox" id="launch" checked>
+    Launch the firework
+  </label>
+</div>

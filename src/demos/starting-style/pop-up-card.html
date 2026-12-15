@@ -1,0 +1,114 @@
+<style>
+  :root {
+    --fold: 80deg;
+    --hinge: bottom;
+  }
+
+  /* Room under the button for the open card, which sits in the top layer and adds no height of its own. */
+  .desk {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    justify-items: center;
+    min-block-size: 20rem;
+    text-align: center;
+  }
+
+  @media (width < 30rem) {
+    .desk {
+      min-block-size: 25rem;
+    }
+  }
+
+  .desk p {
+    margin: 0;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0 1.1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 999px;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  /* The card is not modal, so it opens under the button and leaves the rest of the desk in view. */
+  .card {
+    inset: auto 0 0.75rem;
+    margin: 0 auto;
+    inline-size: min(100% - 2rem, 21rem);
+    padding: 1.5rem 1.25rem;
+    border: 2px solid #7a1f2b;
+    border-radius: 0.75rem;
+    background: #fff6e5;
+    color: #1d1e24;
+    text-align: center;
+    box-shadow: 0 18px 40px #00000059;
+    transform-origin: var(--hinge);
+  }
+
+  .card h2 {
+    margin: 0 0 0.25rem;
+    color: #7a1f2b;
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+  }
+
+  .card p {
+    margin: 0 0 1rem;
+  }
+
+  .card button {
+    border-color: #7a1f2b;
+    background: #7a1f2b;
+    color: #ffffff;
+  }
+
+  /* The card starts folded flat on its hinge, and unfolds toward you. */
+  @starting-style {
+    .card:popover-open {
+      transform: perspective(40rem) rotateX(var(--fold));
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.25s ease-out;
+    }
+
+    /* The fold back closed needs overlay, so it only plays where overlay is supported. */
+    @supports (overlay: auto) {
+      .card {
+        transition-property: transform, opacity, display, overlay;
+        transition-duration: 0.6s, 0.25s, 0.6s, 0.6s;
+        transition-behavior: allow-discrete;
+      }
+
+      .card:not(:popover-open) {
+        transform: perspective(40rem) rotateX(var(--fold));
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<div class="desk">
+  <p>A card came in the mail.</p>
+  <button type="button" popovertarget="card">Open the card</button>
+</div>
+
+<div class="card" id="card" popover role="dialog" aria-labelledby="card-title">
+  <h2 id="card-title">Happy birthday, Sam!</h2>
+  <p>Another year of great ideas. Cake is in the kitchen.</p>
+  <button type="button" popovertarget="card" popovertargetaction="hide">Close the card</button>
+</div>

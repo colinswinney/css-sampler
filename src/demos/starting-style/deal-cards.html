@@ -1,0 +1,149 @@
+<style>
+  :root {
+    --spin: -90deg;
+    --gap: 0.5rem;
+  }
+
+  .game {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    inline-size: min(100%, 24rem);
+  }
+
+  .table {
+    container-type: inline-size;
+    display: grid;
+    gap: 1.5rem;
+    justify-items: center;
+    inline-size: 100%;
+    padding: 1rem 0.75rem 1.5rem;
+    border: 2px solid light-dark(#1d1e24, #c9c7c0);
+    border-radius: 1.25rem;
+    background: #1f5130;
+  }
+
+  .deck,
+  .card {
+    inline-size: min(3.6rem, (100cqi - 1.5rem - 4 * var(--gap)) / 5);
+    aspect-ratio: 5 / 7;
+    border-radius: 0.4rem;
+  }
+
+  .deck {
+    position: relative;
+    border: 2px solid #ffffff;
+    background: #7a1f2b;
+  }
+
+  /* The top card of the deck shows the start spin, so the control changes something at rest. */
+  .deck::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid #ffffff;
+    border-radius: inherit;
+    background:
+      linear-gradient(#ffffff, #ffffff) 50% 20% / 40% 12% no-repeat,
+      repeating-linear-gradient(45deg, #7a1f2b 0 6px, #9b3442 6px 12px);
+    rotate: var(--spin);
+  }
+
+  .hand {
+    display: flex;
+    justify-content: center;
+    gap: var(--gap);
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: none;
+    place-items: center;
+    border: 2px solid #1d1e24;
+    background: #ffffff;
+    color: #1d1e24;
+    font-size: clamp(1rem, 6cqi, 1.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    rotate: calc((var(--i) - 3) * 6deg);
+    margin-block-start: calc((var(--i) - 3) * (var(--i) - 3) * 0.15rem);
+  }
+
+  .red {
+    color: #a4161a;
+  }
+
+  .game:has(#deal:checked) .card {
+    display: grid;
+  }
+
+  /* Every card starts on the deck: one card width plus a gap for each step from the middle, and up by one card height. */
+  @starting-style {
+    .card {
+      translate: calc((3 - var(--i)) * (100% + var(--gap))) calc(-100% - 1.5rem);
+      rotate: var(--spin);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.3, 1), rotate 0.5s ease-out;
+      transition-delay: calc(var(--i) * 0.12s);
+    }
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 999px;
+    background: light-dark(#ffffff, #2d2e36);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: light-dark(#1747a6, #9cc0ff);
+  }
+
+  .toggle:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<div class="game">
+  <div class="table">
+    <div class="deck" aria-hidden="true"></div>
+    <ul class="hand" aria-label="Your hand">
+      <li class="card" style="--i: 1"><span aria-hidden="true">A<br>♠</span><span class="visually-hidden">Ace of spades</span></li>
+      <li class="card red" style="--i: 2"><span aria-hidden="true">K<br>♥</span><span class="visually-hidden">King of hearts</span></li>
+      <li class="card red" style="--i: 3"><span aria-hidden="true">Q<br>♦</span><span class="visually-hidden">Queen of diamonds</span></li>
+      <li class="card" style="--i: 4"><span aria-hidden="true">J<br>♣</span><span class="visually-hidden">Jack of clubs</span></li>
+      <li class="card" style="--i: 5"><span aria-hidden="true">10<br>♠</span><span class="visually-hidden">Ten of spades</span></li>
+    </ul>
+  </div>
+  <label class="toggle">
+    <input type="checkbox" id="deal" checked>
+    Deal the hand
+  </label>
+</div>

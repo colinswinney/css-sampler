@@ -1,0 +1,136 @@
+<style>
+  :root {
+    --start-scale: 0.85;
+    --start-y: 2rem;
+  }
+
+  .file {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    inline-size: min(100%, 24rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .file h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .file p {
+    margin: 0;
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0 1.1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 999px;
+    background: light-dark(#ffffff, #2d2e36);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 2px;
+  }
+
+  .danger {
+    border-color: light-dark(#8c1d18, #ffb4ab);
+    background: light-dark(#8c1d18, #ffb4ab);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  dialog {
+    inline-size: min(100% - 2rem, 22rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    color: inherit;
+    box-shadow: 0 16px 40px #00000059;
+  }
+
+  dialog h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  dialog p {
+    margin: 0 0 1rem;
+  }
+
+  dialog form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: end;
+  }
+
+  dialog::backdrop {
+    background: rgb(20 21 26 / 0.55);
+  }
+
+  /* Where the dialog and its backdrop start each time the dialog opens. */
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      scale: var(--start-scale);
+      translate: 0 var(--start-y);
+    }
+
+    dialog[open]::backdrop {
+      background-color: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog {
+      transition: opacity 0.3s ease-out, scale 0.3s ease-out, translate 0.3s ease-out;
+    }
+
+    dialog::backdrop {
+      transition: background-color 0.3s ease-out;
+    }
+
+    /* Only browsers with overlay can keep the dialog in the top layer while it leaves, so only they get the exit. */
+    @supports (overlay: auto) {
+      dialog,
+      dialog::backdrop {
+        transition-property: opacity, scale, translate, background-color, display, overlay;
+        transition-behavior: allow-discrete;
+      }
+
+      dialog:not([open]) {
+        opacity: 0;
+        scale: var(--start-scale);
+        translate: 0 var(--start-y);
+      }
+
+      dialog:not([open])::backdrop {
+        background-color: transparent;
+      }
+    }
+  }
+</style>
+
+<div class="file">
+  <h2>Trip notes, draft 3</h2>
+  <p>Last edited two minutes ago.</p>
+  <button type="button" class="danger" commandfor="confirm" command="show-modal">Delete draft</button>
+</div>
+
+<dialog id="confirm" role="alertdialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <h2 id="confirm-title">Delete this draft?</h2>
+  <p id="confirm-message">You can't undo this.</p>
+  <form method="dialog">
+    <button value="keep" autofocus>Keep it</button>
+    <button value="delete" class="danger">Delete</button>
+  </form>
+</dialog>
