@@ -1,0 +1,10 @@
+---
+/** Renders this site's front matter text with `backticks` as <code>, the way Markdown does. web-features descriptions are plain text, so they don't go through it. */
+interface Props {
+  text: string;
+}
+
+const parts = Astro.props.text.split('`');
+---
+
+{parts.map((part, i) => (i % 2 ? <code>{part}</code> : part))}

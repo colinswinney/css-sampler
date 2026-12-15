@@ -59,6 +59,10 @@ export function getDemoSource(feature: string, slug: string): DemoSource {
     );
   }
 
+  if (why && why[1].split('`').length % 2 === 0) {
+    throw new Error(`src/demos/${feature}/${slug}.html: pair every backtick in the Why JavaScript comment`);
+  }
+
   return {
     css: styles.join('\n\n'),
     html: dedent(markup),

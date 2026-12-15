@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import InlineCode from './InlineCode.astro';
 import { getBaseline } from '../lib/baseline';
 import { url } from '../lib/url';
 
@@ -32,7 +33,7 @@ const { level, label, since } = getBaseline(webFeature);
         >{feature.id}<span class="visually-hidden">: {title}</span></a
       ><span class="punct" aria-hidden="true"> {'{'}</span>
     </h3>
-    <p class="summary">{summary}</p>
+    <p class="summary"><InlineCode text={summary} /></p>
     <dl class="declarations">
       <div>
         <dt>baseline</dt>

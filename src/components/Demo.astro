@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import DemoControls from './DemoControls.astro';
 import DemoScheme from './DemoScheme.astro';
+import InlineCode from './InlineCode.astro';
 import { baseCss, getDemoSource } from '../lib/demos';
 import { highlight } from '../lib/highlight';
 import { url } from '../lib/url';
@@ -62,12 +63,12 @@ const codepen = JSON.stringify({
 
   <div class="after">
     <div class="notes">
-      <p class="description" id={`${id}-description`}>{demo.description}</p>
-      <p class="fallback"><strong>Without support:</strong> {demo.fallback}</p>
+      <p class="description" id={`${id}-description`}><InlineCode text={demo.description} /></p>
+      <p class="fallback"><strong>Without support:</strong> <InlineCode text={demo.fallback} /></p>
       {
         source.jsWhy && (
           <p class="why-js">
-            <strong>Why JavaScript:</strong> {source.jsWhy}
+            <strong>Why JavaScript:</strong> <InlineCode text={source.jsWhy} />
           </p>
         )
       }

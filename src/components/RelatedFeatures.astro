@@ -1,6 +1,7 @@
 ---
 import { features } from 'web-features';
 import BaselineBadge from './BaselineBadge.astro';
+import InlineCode from './InlineCode.astro';
 import { url } from '../lib/url';
 
 interface Props {
@@ -43,7 +44,7 @@ const items = ids
               {!item.local && <span class="visually-hidden"> on webstatus.dev</span>}
             </a>
           </h3>
-          <p>{item.description}</p>
+          <p>{item.local ? <InlineCode text={item.description} /> : item.description}</p>
           <p class="where">
             {item.local ? (
               <span class="cta">

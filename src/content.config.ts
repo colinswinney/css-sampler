@@ -28,12 +28,15 @@ const control = z.discriminatedUnion('type', [
   }).refine((c) => c.options.includes(c.value), { message: 'A select value must be one of its options.' }),
 ]);
 
+// Text in backticks renders as <code>, so an unpaired backtick would turn the rest of the sentence into code.
+const prose = z.string().refine((text) => text.split('`').length % 2 === 1, 'Pair every backtick.');
+
 const demo = z.object({
   slug: z.string(),
   title: z.string(),
   kind: z.enum(['basics', 'use-case', 'creative']),
-  description: z.string(),
-  fallback: z.string(),
+  description: prose,
+  fallback: prose,
   height: z.number().default(360),
   loops: z.boolean().default(false),
   controls: z.array(control).min(1, 'Every demo needs at least one control.'),
@@ -52,7 +55,7 @@ const features = defineCollection({
       )
       .min(1),
     webFeature: z.string(),
-    summary: z.string(),
+    summary: prose,
     mdn: z.url(),
     // @supports can't test an HTML feature, such as an attribute, so a page may give a script expression instead.
     supports: z.string().optional(),

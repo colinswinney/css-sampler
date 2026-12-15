@@ -5,6 +5,7 @@ import BaselineStatus from '../../components/BaselineStatus.astro';
 import SupportCheck from '../../components/SupportCheck.astro';
 import ChapterRail from '../../components/ChapterRail.astro';
 import Demo from '../../components/Demo.astro';
+import InlineCode from '../../components/InlineCode.astro';
 import RelatedFeatures from '../../components/RelatedFeatures.astro';
 import { getBaseline } from '../../lib/baseline';
 import { url } from '../../lib/url';
@@ -45,7 +46,7 @@ const chapters = [
 ];
 ---
 
-<Base title={title} description={summary} status={level} support={feature.id}>
+<Base title={title} description={summary.replaceAll('`', '')} status={level} support={feature.id}>
   <div class="feature" data-status={level}>
     <header class="intro" id="overview">
       <div class="wrap">
@@ -54,7 +55,7 @@ const chapters = [
           <span class="eyebrow">{title}</span>
           <code class="syntax" aria-hidden="true">{syntax.map((token) => <><span class={token.kind}>{token.text}</span>{token.text.endsWith('(') && <wbr />}</>)}</code>
         </h1>
-        <p class="summary">{summary}</p>
+        <p class="summary"><InlineCode text={summary} /></p>
         <BaselineStatus id={webFeature} />
         <SupportCheck id={feature.id} condition={supports} script={supportsScript} />
         <p class="refs">
