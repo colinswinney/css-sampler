@@ -1,0 +1,44 @@
+<style>
+  :root {
+    --indent: 2em;
+    --width: 32rem;
+  }
+
+  .sources {
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    /* Firefox 159 sizes a grid item with a hanging indent too wide, so the frame scrolls sideways. Containment here and minmax(0, 1fr) below stop the text from widening the grids. */
+    contain: inline-size;
+  }
+
+  .sources h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+  }
+
+  .sources ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The first line starts at the edge, and every wrapped line is pushed in, so each author's name stands out. */
+  .sources li {
+    text-indent: var(--indent) hanging;
+  }
+</style>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li>Alvarez, M. (2021). <cite>Small gardens in big cities: Growing food on balconies and rooftops</cite>. Riverside Press.</li>
+    <li>Brennan, T., &amp; Okafor, L. (2019). How much light do houseplants need in winter? <cite>Journal of Indoor Plants</cite>, 12(3), 41–58.</li>
+    <li>Chen, Y. (2023). <cite>Water less, grow more: A beginner's guide to plant care</cite> (2nd ed.). Green Leaf Books.</li>
+  </ul>
+</section>

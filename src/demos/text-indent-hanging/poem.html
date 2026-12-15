@@ -1,0 +1,41 @@
+<style>
+  :root {
+    --indent: 2em hanging each-line;
+    --width: 18rem;
+  }
+
+  .poem {
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+  }
+
+  .poem h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+  }
+
+  /*
+    Each line of the poem ends with a br. A line that is too long wraps, and the part that wraps is pushed in.
+    each-line makes every line after a br count as a first line, and hanging indents all the other lines.
+    The control swaps the whole value, so 0 shows the poem with no indent at all.
+  */
+  .poem p {
+    margin: 0 0 1rem;
+    text-indent: var(--indent);
+  }
+
+  .poem p:last-child {
+    margin-block-end: 0;
+  }
+</style>
+
+<article class="poem">
+  <h2>Night Ferry</h2>
+  <p>The ferry leaves at ten past nine,<br>and every light along the shore goes slowly out of sight,<br>one window at a time.</p>
+  <p>We stand beside the railing in the cold,<br>and nobody says much,<br>because the sea is louder than we are tonight.</p>
+</article>

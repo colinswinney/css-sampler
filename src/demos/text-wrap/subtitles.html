@@ -1,0 +1,59 @@
+<style>
+  :root {
+    --wrap: balance;
+    --screen: 100%;
+  }
+
+  .player {
+    inline-size: min(100%, 40rem);
+    margin: 0;
+  }
+
+  .screen {
+    container-type: inline-size;
+    display: grid;
+    align-content: end;
+    justify-items: center;
+    inline-size: var(--screen);
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    padding: 1rem 1rem 1.25rem;
+    border: 2px solid light-dark(#45464f, #9a9caa);
+    border-radius: 0.5rem;
+    /* A night river: the moon, its reflection, the sky and the water. */
+    background:
+      radial-gradient(circle at 78% 22%, #f4e9c1 0 4%, transparent 4.5%),
+      radial-gradient(ellipse 4% 14% at 78% 76%, #f4e9c1 0 60%, transparent 100%),
+      linear-gradient(#0d1424 0 62%, #3d6a8f 62% 100%);
+  }
+
+  .caption {
+    margin: 0;
+    max-inline-size: 30ch;
+    color: #ffffff;
+    font-size: clamp(1rem, 3.5cqi, 1.35rem);
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: var(--wrap);
+  }
+
+  /* Each line gets its own black box, as on a TV. -webkit-box-decoration-break: clone would add side padding, but it stops WebKit 27.2 from balancing. */
+  .caption span {
+    padding-block: 0.1em;
+    background: #000000;
+  }
+
+  .player figcaption {
+    margin-block-start: 0.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+</style>
+
+<figure class="player">
+  <div class="screen">
+    <p class="caption"><span>I told you the old bridge would wash away if the river kept rising.</span></p>
+  </div>
+  <figcaption>A subtitle at the bottom of a film</figcaption>
+</figure>

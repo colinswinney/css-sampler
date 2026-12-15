@@ -1,0 +1,65 @@
+<style>
+  :root {
+    --head: balance;
+    --body: pretty;
+    --width: 30rem;
+  }
+
+  .story {
+    inline-size: min(100%, var(--width));
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .kicker {
+    margin: 0 0 0.25rem;
+    color: light-dark(#1747a6, #9cc0ff);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .dek {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  .story p:not(.kicker, .dek) {
+    margin: 0 0 0.75rem;
+  }
+
+  /* A pull quote repeats a line from the article, so it is hidden from screen readers, which already read that line. */
+  .pull {
+    margin: 1rem 0 0;
+    padding-inline-start: 1rem;
+    border-inline-start: 4px solid light-dark(#1747a6, #9cc0ff);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* Short display text gets balance. Running text gets pretty. */
+  :is(h2, .dek, .pull) {
+    text-wrap: var(--head);
+  }
+
+  .story p:not(.kicker, .dek) {
+    text-wrap: var(--body);
+  }
+</style>
+
+<article class="story">
+  <p class="kicker">Gardening</p>
+  <h2>Six small changes that help houseplants get through the winter</h2>
+  <p class="dek">Shorter days and dry air are hard on plants. A little care helps them last until spring.</p>
+  <p>Move your plants closer to a window, but keep the leaves off the cold glass. A window that faces south gets the most light.</p>
+  <p>Water less often than in summer. Push a finger into the soil, and water only when the top inch is dry. In winter, most houseplants die from too much water, not from too little water.</p>
+  <aside class="pull" aria-hidden="true">In winter, most houseplants die from too much water, not from too little.</aside>
+</article>

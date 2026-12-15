@@ -1,0 +1,69 @@
+<style>
+  :root {
+    --box: trim-both cap alphabetic;
+    --pad: 1.1rem;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-size: 1.25rem;
+  }
+
+  .btn,
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: var(--pad) calc(var(--pad) * 1.4);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .btn {
+    border: 0;
+    background: light-dark(#1747a6, #9cc0ff);
+    color: light-dark(#ffffff, #10131a);
+    cursor: pointer;
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: 3px;
+  }
+
+  /* An icon one cap height tall lines up with the trimmed capitals. */
+  .btn svg {
+    inline-size: 1cap;
+    block-size: 1cap;
+    flex: none;
+  }
+
+  .badge {
+    border: 2px solid light-dark(#7a3b00, #ffc27a);
+    background: light-dark(#fff3e0, #3d2600);
+    color: light-dark(#5c2c00, #ffd9a8);
+  }
+
+  /* text-box-trim does not inherit, so the trim goes on the element that holds the text. */
+  .label {
+    text-box: var(--box);
+  }
+</style>
+
+<div class="toolbar">
+  <button class="btn" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg>
+    <span class="label">Add to cart</span>
+  </button>
+  <span class="badge"><span class="label">New</span></span>
+  <span class="badge"><span class="label">Only 3 left</span></span>
+</div>

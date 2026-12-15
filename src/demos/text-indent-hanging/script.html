@@ -1,0 +1,49 @@
+<style>
+  :root {
+    --indent: 3em;
+  }
+
+  .script {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: 0.95rem;
+    /* Firefox 159 sizes a grid item with a hanging indent too wide, so the frame scrolls sideways. Containment stops the text from widening it. */
+    contain: inline-size;
+  }
+
+  .script h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+
+  .script p {
+    margin: 0 0 0.75rem;
+  }
+
+  /* The speaker's name starts at the edge. Everything they say after the first line is pushed in, so the names form a column. */
+  .line {
+    text-indent: var(--indent) hanging;
+  }
+
+  .line b {
+    color: light-dark(#8a1c15, #ffb3ab);
+  }
+
+  /* Stage directions are pushed in by twice as much on every line, but never past 40% of the width. */
+  .direction {
+    padding-inline-start: min(var(--indent) * 2, 40%);
+    font-style: italic;
+  }
+</style>
+
+<article class="script">
+  <h2>Act one: The bakery, before dawn</h2>
+  <p class="direction">The oven light is on. Rosa ties her apron.</p>
+  <p class="line"><b>ROSA.</b> You are late again. The bread will not shape itself, and the first customers come at six.</p>
+  <p class="line"><b>TOM.</b> The bus broke down by the bridge. I ran the whole way here.</p>
+  <p class="line"><b>ROSA.</b> Then wash your hands and start on the rolls.</p>
+</article>

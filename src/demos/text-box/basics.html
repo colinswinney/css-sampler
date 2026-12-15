@@ -1,0 +1,35 @@
+<style>
+  :root {
+    --trim: trim-both;
+    --edge: cap alphabetic;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  /* The tinted area with the dashed line is the element's box. Trimming makes it hug the letters. */
+  .word {
+    margin: 0;
+    padding: 0;
+    outline: 2px dashed light-dark(#1747a6, #9cc0ff);
+    background: light-dark(#dfe7f7, #2b3a5c);
+    font-size: clamp(3.5rem, 18vw, 7rem);
+    font-weight: 700;
+    line-height: 1.4;
+    text-box: var(--trim) var(--edge);
+  }
+
+  .stage figcaption {
+    max-inline-size: 32ch;
+    text-align: center;
+  }
+</style>
+
+<figure class="stage">
+  <p class="word">Sphinx</p>
+  <figcaption>The tinted box is the paragraph. Its top and bottom follow the text-box value.</figcaption>
+</figure>

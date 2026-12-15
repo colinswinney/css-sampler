@@ -1,0 +1,46 @@
+<style>
+  :root {
+    --wrap: pretty;
+    --bubble: 15rem;
+  }
+
+  .chat {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each bubble is as wide as its longest line, up to the maximum. */
+  .chat li {
+    inline-size: fit-content;
+    max-inline-size: min(100%, var(--bubble));
+    padding: 0.5rem 0.85rem;
+    border: 2px solid light-dark(#6b6d78, #9a9caa);
+    border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+    background: light-dark(#ffffff, #2d2e36);
+    line-height: 1.4;
+    text-wrap: var(--wrap);
+  }
+
+  .chat .me {
+    justify-self: end;
+    border-color: light-dark(#1747a6, #9cc0ff);
+    border-radius: 1.1rem 1.1rem 0.25rem 1.1rem;
+    background: light-dark(#e6edfb, #1f3460);
+  }
+
+  .chat b {
+    display: block;
+    font-size: 0.8rem;
+  }
+</style>
+
+<ol class="chat" aria-label="Chat with Sam">
+  <li><b>Sam</b>Are you still coming to the market with us on Saturday morning?</li>
+  <li class="me"><b>You</b>Yes, I will meet you at the bakery stall by the main gate.</li>
+  <li><b>Sam</b>Great. Bring a bag for the apples, they sell out early.</li>
+  <li class="me"><b>You</b>Will do. See you there at nine.</li>
+</ol>

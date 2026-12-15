@@ -1,0 +1,80 @@
+<style>
+  :root {
+    --box: trim-start cap alphabetic;
+    --num: 3.5rem;
+  }
+
+  .contents {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .contents h2 {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .contents ol {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Both columns start at the top of the row. Trimming moves each top edge to the top of the capital letters, so the rule sits the same distance above both. */
+  .contents li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 1rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 3px solid light-dark(#b3261e, #ff8a80);
+  }
+
+  .num {
+    font-size: var(--num);
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    min-inline-size: 2ch;
+    text-box: var(--box);
+  }
+
+  .title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-box: var(--box);
+  }
+
+  .title small {
+    display: block;
+    margin-block-start: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  /* Screen readers hear "Page 12", not a bare number before the title. */
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<section class="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">In this issue</h2>
+  <ol>
+    <li><span class="num"><span class="visually-hidden">Page </span>12</span><span class="title">The bakers who start work at midnight <small>A night at the oldest bakery in town</small></span></li>
+    <li><span class="num"><span class="visually-hidden">Page </span>28</span><span class="title">Seven bridges in one afternoon <small>A walking route along the river</small></span></li>
+    <li><span class="num"><span class="visually-hidden">Page </span>44</span><span class="title">Grow tomatoes on a small balcony <small>What to plant in pots this spring</small></span></li>
+  </ol>
+</section>

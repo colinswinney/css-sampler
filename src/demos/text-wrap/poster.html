@@ -1,0 +1,59 @@
+<style>
+  :root {
+    --wrap: balance;
+    --size: 2.5rem;
+  }
+
+  .poster {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    container-type: inline-size;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.75rem 1.25rem;
+    border-radius: 0.5rem;
+    background: light-dark(#1f2a44, #f1e3c8);
+    color: light-dark(#fdf6e3, #1f2a44);
+    text-align: center;
+  }
+
+  .poster p {
+    margin: 0;
+  }
+
+  .when {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .poster h2 {
+    margin: 0;
+    /* The cap keeps the longest word inside a narrow poster. */
+    font-size: min(var(--size), 18cqi);
+    font-weight: 800;
+    line-height: 1.05;
+    text-wrap: var(--wrap);
+  }
+
+  .rule {
+    inline-size: 4rem;
+    block-size: 4px;
+    border-radius: 2px;
+    background: light-dark(#f2b84b, #a3471b);
+  }
+
+  .where {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    text-wrap: var(--wrap);
+  }
+</style>
+
+<article class="poster">
+  <p class="when">Friday 9 pm</p>
+  <h2>The Midnight Owls play the old harbor warehouse</h2>
+  <div class="rule"></div>
+  <p class="where">Doors open at eight. Bring a coat, because the warehouse has no heating.</p>
+</article>

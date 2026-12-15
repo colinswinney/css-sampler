@@ -1,0 +1,53 @@
+<style>
+  :root {
+    --indent: 2em;
+    --mode: hanging;
+  }
+
+  .compare {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 22rem);
+    margin: 0;
+  }
+
+  .panel {
+    padding: 0.75rem 1rem 1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .label {
+    margin: 0 0 0.5rem;
+    color: light-dark(#45464f, #c9c7c0);
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+  }
+
+  /* Red marks above and below the paragraph show where the indent is. They sit in the padding, so no letter is drawn on top of them. */
+  .text {
+    --mark: linear-gradient(to right, transparent calc(var(--indent) - 3px), light-dark(#b3261e, #ff8a80) calc(var(--indent) - 3px) calc(var(--indent) - 1px), transparent calc(var(--indent) - 1px));
+    margin: 0;
+    padding-block: 0.6rem;
+    background: var(--mark) top / 100% 0.45rem no-repeat, var(--mark) bottom / 100% 0.45rem no-repeat;
+  }
+
+  .plain .text {
+    text-indent: var(--indent);
+  }
+
+  .pick .text {
+    text-indent: var(--indent) var(--mode);
+  }
+</style>
+
+<figure class="compare">
+  <section class="panel plain" aria-labelledby="plain-label">
+    <p class="label" id="plain-label">No keyword</p>
+    <p class="text">Watch where each line of this paragraph starts. Some lines start at the red marks, and the rest start at the left edge.<br>This line follows a br element, so each-line treats it as a first line.</p>
+  </section>
+  <section class="panel pick" aria-labelledby="pick-label">
+    <p class="label" id="pick-label">With the keyword from the select</p>
+    <p class="text">Watch where each line of this paragraph starts. Some lines start at the red marks, and the rest start at the left edge.<br>This line follows a br element, so each-line treats it as a first line.</p>
+  </section>
+</figure>

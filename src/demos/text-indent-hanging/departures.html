@@ -1,0 +1,56 @@
+<style>
+  :root {
+    --indent: 6ch;
+    --width: 28ch;
+  }
+
+  /* The board keeps its colors in both themes, like a real one. */
+  .board {
+    inline-size: min(100%, calc(var(--width) + 2.5rem));
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    background: #14161c;
+    color: #ffbf47;
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: 1rem;
+    line-height: 1.45;
+    /* Firefox 159 sizes a grid item with a hanging indent too wide, so the board spills out of a narrow frame. Containment stops the text from widening it. */
+    contain: inline-size;
+  }
+
+  .board h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .board ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /*
+    Every character of a monospace font is 1ch wide, so the time and its space take exactly 6ch.
+    hanging keeps each departure's first line at the edge and moves the wrapped stops in by the indent,
+    so at 6ch they line up under the destination.
+  */
+  .board li {
+    padding-block: 0.4rem;
+    border-block-start: 1px dashed #9c7a2c;
+    text-indent: var(--indent) hanging;
+  }
+</style>
+
+<section class="board" aria-labelledby="board-title">
+  <h2 id="board-title">Departures</h2>
+  <!-- Safari stops announcing a list once list-style is none, so role="list" keeps it a list for VoiceOver. -->
+  <ol role="list">
+    <li><time datetime="09:14">09:14</time> Bristol Temple Meads, calling at Reading, Swindon, Chippenham and Bath Spa</li>
+    <li><time datetime="09:22">09:22</time> Oxford, calling at Didcot Parkway</li>
+    <li><time datetime="09:31">09:31</time> Cardiff Central, calling at Reading, Bristol Parkway and Newport</li>
+    <li><time datetime="09:47">09:47</time> Slough</li>
+  </ol>
+</section>

@@ -1,0 +1,89 @@
+<style>
+  :root {
+    --box: trim-both cap alphabetic;
+    --cover: 7rem;
+  }
+
+  .player {
+    position: relative;
+    display: grid;
+    grid-template-columns: min(var(--cover), 40%) minmax(0, 1fr);
+    column-gap: 1.25rem;
+    inline-size: min(100%, 28rem);
+    margin: 0;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* The cover is square, and it grows taller only if the text needs more room than the cover gives. */
+  .cover {
+    align-self: stretch;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border-radius: 0.25rem;
+    background:
+      radial-gradient(circle at 70% 30%, #f4e3b5 0 12%, transparent 13%),
+      linear-gradient(to bottom, light-dark(#13204a, #5a7bd1) 0 62%, light-dark(#2f5d8a, #8fb3d9) 62% 100%);
+  }
+
+  /* The text column is exactly as tall as the cover. The first line goes to the top, the last to the bottom. */
+  .info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* Trimmed, each line's box runs from its cap top to its baseline, so the text meets the cover's edges. */
+  .info p {
+    margin: 0;
+    line-height: 1.5;
+    text-box: var(--box);
+  }
+
+  .label {
+    color: light-dark(#8a1c15, #ffb3ab);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .info .title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .artist {
+    color: light-dark(#3d3f47, #d6d7de);
+  }
+
+  /* Guides at the cover's top and bottom edges, so you can see where the text should start and end. */
+  .player::before,
+  .player::after {
+    position: absolute;
+    inset-inline: 0.5rem;
+    block-size: 2px;
+    background: light-dark(#80838f, #8d909c);
+    content: "";
+  }
+
+  .player::before {
+    inset-block-start: calc(1.25rem - 2px);
+  }
+
+  .player::after {
+    inset-block-end: calc(1.25rem - 2px);
+  }
+</style>
+
+<article class="player">
+  <div class="cover"></div>
+  <div class="info">
+    <p class="label">Now playing</p>
+    <p class="title">Harbor Lights</p>
+    <p class="artist">The Midnight Owls</p>
+  </div>
+</article>
