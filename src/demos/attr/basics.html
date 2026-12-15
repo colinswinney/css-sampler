@@ -1,0 +1,79 @@
+<style>
+  :root {
+    --scale: 1;
+    --fallback: #3b7bdc;
+  }
+
+  .tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 1.5rem 2rem;
+    inline-size: min(100%, 38rem);
+    margin: 0;
+    padding: 1.75rem 1.25rem 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    list-style: none;
+  }
+
+  /* A turned tile reaches past its own box, so the gaps leave room for its corners. */
+  .tiles li {
+    display: grid;
+    justify-items: center;
+    gap: 1.75rem;
+  }
+
+  .tile {
+    inline-size: calc(4rem * var(--scale));
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: var(--fallback);
+  }
+
+  /* Each attr() reads one attribute of the tile and parses it as the type in type(). */
+  @supports (width: attr(x type(<length>), 0px)) {
+    .tile {
+      inline-size: calc(attr(data-size type(<length>), 4rem) * var(--scale));
+      background: attr(data-tint type(<color>), var(--fallback));
+      rotate: attr(data-turn type(<angle>), 0deg);
+    }
+  }
+
+  code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: center;
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      transition: 0.25s ease;
+      transition-property: inline-size, background-color;
+    }
+  }
+</style>
+
+<ul class="tiles" aria-label="Tiles sized, colored and turned by their own attributes">
+  <li>
+    <div class="tile" data-size="3rem" data-tint="#d6246e" data-turn="-10deg"></div>
+    <code>data-size="3rem"<br>data-tint="#d6246e"<br>data-turn="-10deg"</code>
+  </li>
+  <li>
+    <div class="tile" data-size="5rem" data-tint="oklch(70% 0.15 150)" data-turn="0.05turn"></div>
+    <code>data-size="5rem"<br>data-tint="oklch(70% 0.15 150)"<br>data-turn="0.05turn"</code>
+  </li>
+  <li>
+    <div class="tile" data-size="80px" data-tint="banana" data-turn="45deg"></div>
+    <code>data-size="80px"<br>data-tint="banana"<br>data-turn="45deg"</code>
+  </li>
+  <li>
+    <div class="tile"></div>
+    <code>no attributes</code>
+  </li>
+</ul>

@@ -1,0 +1,80 @@
+<style>
+  :root {
+    --fill: stretch;
+    --air: 3rem;
+  }
+
+  .scene {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+  }
+
+  /* The glass has a fixed height, so the water has a height to fill. One full-height row keeps shallow water at the bottom. The clip keeps a spill inside the frame and rounds the water's corners to the glass. */
+  .tank {
+    display: grid;
+    grid-template-rows: 100%;
+    inline-size: 100%;
+    block-size: 14rem;
+    border: 4px solid light-dark(#1d1e24, #f4f2ec);
+    border-block-start-width: 0;
+    border-radius: 0 0 1.25rem 1.25rem;
+    background: light-dark(#ffffff, #2d2e36);
+    overflow: clip;
+  }
+
+  /* The margin is the air at the top. With stretch, the water fills the rest. */
+  .water {
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+    block-size: var(--fill);
+    margin-block-start: var(--air);
+    border-block-start: 4px solid light-dark(#0b4f8a, #8cc8ff);
+    background: linear-gradient(light-dark(#bfe3ff, #123b63), light-dark(#7cc0f5, #0b2a4a));
+  }
+
+  .fish {
+    display: block;
+    inline-size: 3.5rem;
+    margin: 1rem auto 0.75rem;
+  }
+
+  .fish path {
+    fill: light-dark(#c2410c, #ff9b57);
+    stroke: light-dark(#1d1e24, #f4f2ec);
+    stroke-width: 2;
+  }
+
+  .sand {
+    flex: none;
+    margin-block-start: auto;
+    block-size: 0.9rem;
+    background: light-dark(#7a4a12, #d6a756);
+  }
+
+  p {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .water {
+      transition: margin 0.3s ease;
+    }
+  }
+</style>
+
+<figure class="scene">
+  <div class="tank" aria-hidden="true">
+    <div class="water">
+      <svg class="fish" viewBox="0 0 60 32"><path d="M4 16 C14 2 36 2 46 16 C36 30 14 30 4 16 Z M46 16 L58 5 L58 27 Z" /></svg>
+      <span class="sand"></span>
+    </div>
+  </div>
+  <figcaption><p>A fish tank. The water's margin leaves air at the top.</p></figcaption>
+</figure>

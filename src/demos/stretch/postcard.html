@@ -1,0 +1,52 @@
+<style>
+  :root {
+    --max: stretch;
+    --mat: 1.5rem;
+  }
+
+  .postcard {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding-block: var(--mat);
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.5rem;
+    background: light-dark(#fffaf0, #2d2e36);
+    overflow: clip;
+    contain: inline-size;
+  }
+
+  /* The picture is 600px wide. max-inline-size: stretch caps it at the card's width minus its margins. */
+  .postcard svg {
+    display: block;
+    max-inline-size: var(--max);
+    block-size: auto;
+    margin-inline: var(--mat);
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+  }
+
+  figcaption {
+    margin: 0.9rem var(--mat) 0;
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    font-style: italic;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .postcard svg,
+    figcaption {
+      transition: margin 0.25s ease;
+    }
+  }
+</style>
+
+<figure class="postcard">
+  <svg width="600" height="200" viewBox="0 0 600 200" role="img" aria-label="Mountains at sunset over a lake">
+    <rect width="600" height="200" fill="#f6b26b" />
+    <circle cx="450" cy="95" r="34" fill="#fff1c9" />
+    <path d="M0 140 L90 60 L150 110 L230 30 L320 120 L390 70 L480 130 L560 80 L600 110 L600 200 L0 200 Z" fill="#6b4a7a" />
+    <path d="M0 160 L120 110 L200 150 L300 100 L420 155 L520 120 L600 150 L600 200 L0 200 Z" fill="#3c2f5c" />
+    <rect y="165" width="600" height="35" fill="#2b5c87" />
+    <path d="M40 178 h80 M200 186 h120 M380 176 h90 M500 188 h60" stroke="#9cc3e6" stroke-width="3" />
+  </svg>
+  <figcaption>Greetings from the mountains</figcaption>
+</figure>

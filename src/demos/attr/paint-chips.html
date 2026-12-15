@@ -1,0 +1,89 @@
+<style>
+  :root {
+    --step: 12%;
+    --toward: black;
+  }
+
+  .chart {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 1rem;
+    inline-size: min(100%, 38rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    --paint: #8a8b94;
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 0.75rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* The card reads its base paint once. Its chips inherit the color through --paint. */
+  @supports (width: attr(x type(<length>), 0px)) {
+    .card {
+      --paint: attr(data-paint type(<color>), #8a8b94);
+    }
+  }
+
+  .chips {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.4rem;
+    overflow: hidden;
+    list-style: none;
+  }
+
+  .chips li {
+    --n: 0;
+    block-size: 1.5rem;
+    background: color-mix(in oklch, var(--paint), var(--toward) calc(var(--n) * var(--step)));
+  }
+
+  .chips li:nth-child(2) { --n: 1; }
+  .chips li:nth-child(3) { --n: 2; }
+  .chips li:nth-child(4) { --n: 3; }
+  .chips li:nth-child(5) { --n: 4; }
+
+  .card p {
+    margin: 0;
+    font-weight: 800;
+  }
+
+  .card code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8rem;
+    color: light-dark(#45464f, #c9c7c0);
+  }
+</style>
+
+<ul class="chart" aria-label="Paint chart">
+  <li class="card" data-paint="#2a7fb8">
+    <ul class="chips" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ul>
+    <p>Harbor</p>
+    <code>#2a7fb8</code>
+  </li>
+  <li class="card" data-paint="oklch(72% 0.17 45)">
+    <ul class="chips" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ul>
+    <p>Apricot</p>
+    <code>oklch(72% 0.17 45)</code>
+  </li>
+  <li class="card" data-paint="rebeccapurple">
+    <ul class="chips" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ul>
+    <p>Violet</p>
+    <code>rebeccapurple</code>
+  </li>
+  <li class="card" data-paint="hsl(140 45% 45%)">
+    <ul class="chips" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ul>
+    <p>Fern</p>
+    <code>hsl(140 45% 45%)</code>
+  </li>
+</ul>

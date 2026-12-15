@@ -1,0 +1,130 @@
+<style>
+  :root {
+    --kickoff: 1;
+    --today: 3;
+  }
+
+  .plan {
+    display: grid;
+    gap: 0.9rem;
+    inline-size: min(100%, 34rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .tasks {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .task p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .task .when {
+    color: light-dark(#45464f, #c9c7c0);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One column for each of 12 weeks. The lines mark the start of each week. */
+  .track {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    block-size: 1.5rem;
+    border-block-end: 2px solid light-dark(#6f7079, #9a9ba4);
+    background: repeating-linear-gradient(
+      to right,
+      light-dark(#6f7079, #9a9ba4) 0 1px,
+      transparent 1px calc(100% / 12)
+    );
+  }
+
+  .bar {
+    display: none;
+    grid-row: 1;
+    border-radius: 0.35rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+  }
+
+  /* The weeks and colors live in the HTML, so one rule places every bar. data-start counts from the kickoff week. */
+  @supports (width: attr(x type(<length>), 0px)) {
+    .bar {
+      display: block;
+      grid-column: calc(var(--kickoff) + attr(data-start type(<integer>), 1) - 1) / span attr(data-weeks type(<integer>), 1);
+      background: attr(data-color type(<color>), light-dark(#6f7079, #9a9ba4));
+    }
+  }
+
+  /* The current week, as a highlighted column across every track. The fill sits behind the bars so they keep their colors, and the dashed edges sit on top. */
+  .track::before,
+  .track::after {
+    content: "";
+    position: absolute;
+    inset-block: -0.35rem;
+    inset-inline-start: calc((var(--today) - 1) / 12 * 100%);
+    inline-size: calc(100% / 12);
+    box-sizing: border-box;
+  }
+
+  .track::before {
+    z-index: -1;
+    background: light-dark(rgb(255 193 7 / 0.35), rgb(255 214 10 / 0.25));
+  }
+
+  .track::after {
+    border-inline: 2px dashed light-dark(#1d1e24, #f4f2ec);
+  }
+
+  .legend {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .track::before,
+    .track::after {
+      transition: inset-inline-start 0.25s ease;
+    }
+  }
+</style>
+
+<section class="plan" aria-labelledby="plan-title">
+  <h2 id="plan-title">Website relaunch</h2>
+  <ol class="tasks">
+    <li class="task">
+      <p><span>Research</span> <span class="when">plan weeks 1 to 2</span></p>
+      <div class="track"><span class="bar" data-start="1" data-weeks="2" data-color="#3b7bdc"></span></div>
+    </li>
+    <li class="task">
+      <p><span>Design</span> <span class="when">plan weeks 2 to 4</span></p>
+      <div class="track"><span class="bar" data-start="2" data-weeks="3" data-color="#c2185b"></span></div>
+    </li>
+    <li class="task">
+      <p><span>Build</span> <span class="when">plan weeks 4 to 7</span></p>
+      <div class="track"><span class="bar" data-start="4" data-weeks="4" data-color="#2e7d32"></span></div>
+    </li>
+    <li class="task">
+      <p><span>Launch</span> <span class="when">plan week 8</span></p>
+      <div class="track"><span class="bar" data-start="8" data-weeks="1" data-color="#b45309"></span></div>
+    </li>
+  </ol>
+  <p class="legend">The track shows 12 weeks. The plan starts in the kickoff week, and the highlighted column marks this week.</p>
+</section>

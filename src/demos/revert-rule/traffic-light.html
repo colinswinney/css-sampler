@@ -1,0 +1,95 @@
+<style>
+  :root {
+    --signal: stop;
+    --unlit: #3a3b42;
+  }
+
+  .crossing {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .light {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.8rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.5rem;
+    background: #15171d;
+    list-style: none;
+  }
+
+  /* Every lamp starts unlit. */
+  .lamp {
+    inline-size: 3.5rem;
+    aspect-ratio: 1;
+    border: 3px solid #8a8b94;
+    border-radius: 50%;
+    background: var(--unlit);
+  }
+
+  /* Each lamp lights only for its signals. Otherwise revert-rule ignores the rule, and the lamp keeps its unlit color. */
+  .red {
+    background: if(style(--signal: stop) or style(--signal: ready): #ff4b3e; else: revert-rule);
+  }
+
+  .amber {
+    background: if(style(--signal: ready) or style(--signal: slow): #ffb000; else: revert-rule);
+  }
+
+  .green {
+    background: if(style(--signal: go): #2fe07a; else: revert-rule);
+  }
+
+  figcaption {
+    font-weight: 700;
+  }
+
+  /* Every caption is in the HTML. A style query shows the one for the current signal. The plain caption shows when no query matches. */
+  figcaption [data-signal] {
+    display: none;
+  }
+  figcaption [data-signal="none"] {
+    display: inline;
+  }
+  @container style(--signal: stop) {
+    figcaption [data-signal="stop"] { display: inline; }
+    figcaption [data-signal="none"] { display: none; }
+  }
+  @container style(--signal: ready) {
+    figcaption [data-signal="ready"] { display: inline; }
+    figcaption [data-signal="none"] { display: none; }
+  }
+  @container style(--signal: go) {
+    figcaption [data-signal="go"] { display: inline; }
+    figcaption [data-signal="none"] { display: none; }
+  }
+  @container style(--signal: slow) {
+    figcaption [data-signal="slow"] { display: inline; }
+    figcaption [data-signal="none"] { display: none; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lamp {
+      transition: background-color 0.2s ease;
+    }
+  }
+</style>
+
+<figure class="crossing">
+  <ol class="light" aria-hidden="true">
+    <li class="lamp red"></li>
+    <li class="lamp amber"></li>
+    <li class="lamp green"></li>
+  </ol>
+  <figcaption>
+    <span data-signal="none">A traffic light</span>
+    <span data-signal="stop">Signal: Stop</span>
+    <span data-signal="ready">Signal: Get ready</span>
+    <span data-signal="go">Signal: Go</span>
+    <span data-signal="slow">Signal: Slow down</span>
+  </figcaption>
+</figure>

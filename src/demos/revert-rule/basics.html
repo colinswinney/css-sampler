@@ -1,0 +1,95 @@
+<style>
+  :root {
+    --last: rule;
+    --earlier: #b8e6c9;
+  }
+
+  @layer base, components;
+
+  /* Rule 2 of 4. Rule 1 is the browser's own yellow for mark. */
+  @layer base {
+    mark {
+      background: #cfd8ff;
+    }
+  }
+
+  @layer components {
+    /* Rule 3: the earlier rule in this layer. */
+    mark {
+      background: var(--earlier);
+    }
+
+    /* Rule 4: the last rule. A custom property can't hold a keyword such as revert-rule, so a style query picks which version of this rule applies. */
+    @container style(--last: pink) {
+      mark { background: #ffc2d6; }
+    }
+    @container style(--last: rule) {
+      mark { background: revert-rule; }
+    }
+    @container style(--last: layer) {
+      mark { background: revert-layer; }
+    }
+    @container style(--last: origin) {
+      mark { background: revert; }
+    }
+  }
+
+  mark {
+    padding: 0.1em 0.3em;
+    border-radius: 0.3em;
+    color: #1d1e24;
+  }
+
+  .card {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+    padding: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .result {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  ol {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .swatch {
+    flex: none;
+    inline-size: 1.5rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.3rem;
+  }
+
+  code {
+    font-family: ui-monospace, monospace;
+  }
+</style>
+
+<section class="card" aria-label="Which rule colors the mark">
+  <p class="result">This is the <mark>marked text</mark>.</p>
+  <ol>
+    <li><span class="swatch" style="background: Mark"></span> <span>1. The browser's style for <code>mark</code></span></li>
+    <li><span class="swatch" style="background: #cfd8ff"></span> <span>2. <code>@layer base</code></span></li>
+    <li><span class="swatch" style="background: var(--earlier)"></span> <span>3. The earlier rule in <code>@layer components</code></span></li>
+    <li><span class="swatch" style="background: #ffc2d6"></span> <span>4. The last rule, when it sets pink</span></li>
+  </ol>
+</section>

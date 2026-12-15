@@ -1,0 +1,99 @@
+<style>
+  :root {
+    --theme: default;
+  }
+
+  /* The page theme may set --plan-accent. The default theme leaves it unset. */
+  @container style(--theme: ocean) {
+    .pricing { --plan-accent: light-dark(#1f5fbf, #7fb2ff); }
+  }
+  @container style(--theme: forest) {
+    .pricing { --plan-accent: light-dark(#2e7d32, #7fd48a); }
+  }
+
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plan {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 4px solid light-dark(#6f7079, #9a9ba4);
+    border-radius: 0.9rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .plan.featured {
+    border-color: light-dark(#b45309, #f59e0b);
+  }
+
+  /* The theme hook. With no --plan-accent, revert-rule skips this rule, so each plan keeps the border its own rule gave it. */
+  .pricing .plan {
+    border-color: var(--plan-accent, revert-rule);
+  }
+
+  .plan h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .price {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  .price span {
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .plan ul {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+
+  .tag {
+    justify-self: start;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .plan {
+      transition: border-color 0.25s ease;
+    }
+  }
+</style>
+
+<ul class="pricing" aria-label="Plans">
+  <li class="plan">
+    <h2>Starter</h2>
+    <p class="price">$0 <span>a month</span></p>
+    <ul><li>1 project</li><li>Community help</li></ul>
+  </li>
+  <li class="plan featured">
+    <p class="tag">Most popular</p>
+    <h2>Team</h2>
+    <p class="price">$12 <span>a month</span></p>
+    <ul><li>10 projects</li><li>Email help</li></ul>
+  </li>
+  <li class="plan">
+    <h2>Studio</h2>
+    <p class="price">$40 <span>a month</span></p>
+    <ul><li>No project limit</li><li>Phone help</li></ul>
+  </li>
+</ul>

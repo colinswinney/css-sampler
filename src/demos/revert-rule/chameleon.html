@@ -1,0 +1,133 @@
+<style>
+  :root {
+    --perch: leaf;
+    --skin: #4a8f2a;
+  }
+
+  /* Each perch has a color. The chameleon can copy leaves, flowers and rocks, so those perches also set --blend. A branch does not. */
+  .scene {
+    --perch-color: #8b5a2b;
+  }
+  @container style(--perch: leaf) {
+    .scene { --perch-color: #2f8f5b; --blend: #2f8f5b; }
+  }
+  @container style(--perch: flower) {
+    .scene { --perch-color: #e0559a; --blend: #e0559a; }
+  }
+  @container style(--perch: rock) {
+    .scene { --perch-color: #8d8f99; --blend: #8d8f99; }
+  }
+
+  /* The chameleon's own skin. */
+  .chameleon {
+    color: var(--skin);
+  }
+
+  /* Copy the perch. With no --blend, revert-rule ignores this rule, and the skin color above shows. */
+  .scene .chameleon {
+    color: var(--blend, revert-rule);
+  }
+
+  .scene {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 1.25rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .perch {
+    display: grid;
+    justify-items: center;
+    inline-size: 100%;
+  }
+
+  .chameleon {
+    display: block;
+    inline-size: min(100%, 13rem);
+    margin-block-end: -0.6rem;
+  }
+
+  .chameleon .body {
+    fill: currentColor;
+    stroke: light-dark(#1d1e24, #f4f2ec);
+    stroke-width: 2.5;
+  }
+
+  .chameleon .tail {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+
+  .chameleon .line {
+    fill: none;
+    stroke: light-dark(#1d1e24, #f4f2ec);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .branch {
+    inline-size: 100%;
+    block-size: 1.25rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.6rem;
+    background: var(--perch-color);
+  }
+
+  figcaption {
+    font-weight: 700;
+  }
+
+  /* Every caption is in the HTML. The branch caption shows by default, because the scene is a branch until a style query matches. */
+  figcaption [data-perch] {
+    display: none;
+  }
+  figcaption [data-perch="branch"] {
+    display: inline;
+  }
+  @container style(--perch: leaf) {
+    figcaption [data-perch="leaf"] { display: inline; }
+    figcaption [data-perch="branch"] { display: none; }
+  }
+  @container style(--perch: flower) {
+    figcaption [data-perch="flower"] { display: inline; }
+    figcaption [data-perch="branch"] { display: none; }
+  }
+  @container style(--perch: rock) {
+    figcaption [data-perch="rock"] { display: inline; }
+    figcaption [data-perch="branch"] { display: none; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chameleon,
+    .branch {
+      transition: 0.4s ease;
+      transition-property: color, background-color;
+    }
+  }
+</style>
+
+<figure class="scene">
+  <div class="perch" aria-hidden="true">
+    <svg class="chameleon" viewBox="0 0 120 70">
+      <path class="body" d="M34 42 C30 22 60 12 84 20 L106 30 C110 35 106 43 98 45 L82 47 C64 56 42 56 34 42 Z" />
+      <path class="tail" d="M36 44 C22 50 8 44 9 32 C10 21 26 20 27 30 C28 36 20 38 18 32 C17 29 20 27 22 29" />
+      <path class="line" d="M48 51 L44 66 M74 50 L78 66" />
+      <circle cx="94" cy="31" r="6" fill="#ffffff" stroke="#1d1e24" stroke-width="2.5" />
+      <circle cx="95" cy="31" r="2.5" fill="#1d1e24" />
+    </svg>
+    <div class="branch"></div>
+  </div>
+  <figcaption>
+    <span data-perch="branch">The chameleon sits on a branch.</span>
+    <span data-perch="leaf">The chameleon sits on a leaf.</span>
+    <span data-perch="flower">The chameleon sits on a flower.</span>
+    <span data-perch="rock">The chameleon sits on a rock.</span>
+  </figcaption>
+</figure>

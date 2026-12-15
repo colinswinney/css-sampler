@@ -1,0 +1,105 @@
+<style>
+  :root {
+    --bed: #9b5de5;
+  }
+
+  .bed {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: end;
+    gap: 1rem 1.25rem;
+    inline-size: min(100%, 34rem);
+    margin: 0;
+    padding: 1.25rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    list-style: none;
+  }
+
+  .plant {
+    display: grid;
+    justify-items: center;
+  }
+
+  .bloom {
+    position: relative;
+    inline-size: 3.25rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background-image: radial-gradient(circle, #f5c518 0 24%, #1d1e24 25% 29%, transparent 30%);
+  }
+
+  /* The bed's color, for any flower that doesn't name its own. */
+  .bed .bloom {
+    background-color: var(--bed);
+  }
+
+  /* A flower can name its color in data-bloom. A missing or unknown color makes the fallback revert-rule, so this rule steps aside and the bed's color shows. */
+  @supports (width: attr(x type(<length>), 0px)) and (color: revert-rule) {
+    .bed .bloom {
+      background-color: attr(data-bloom type(<color>), revert-rule);
+    }
+  }
+
+  .stem {
+    inline-size: 4px;
+    block-size: 2.5rem;
+    background: light-dark(#2e7d32, #7fd48a);
+  }
+
+  .soil {
+    inline-size: 3.5rem;
+    block-size: 0.7rem;
+    border-radius: 50% 50% 0.2rem 0.2rem / 100% 100% 0.2rem 0.2rem;
+    background: light-dark(#7a4a1f, #c08a4f);
+  }
+
+  code {
+    margin-block-start: 0.4rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bloom {
+      transition: background-color 0.25s ease;
+    }
+  }
+</style>
+
+<ul class="bed" aria-label="Flower bed">
+  <li class="plant">
+    <div class="bloom" data-bloom="tomato"></div>
+    <span class="stem"></span>
+    <span class="soil"></span>
+    <code>tomato</code>
+  </li>
+  <li class="plant">
+    <div class="bloom"></div>
+    <span class="stem"></span>
+    <span class="soil"></span>
+    <code>no color</code>
+  </li>
+  <li class="plant">
+    <div class="bloom" data-bloom="#ffd23f"></div>
+    <span class="stem"></span>
+    <span class="soil"></span>
+    <code>#ffd23f</code>
+  </li>
+  <li class="plant">
+    <div class="bloom" data-bloom="periwinkle"></div>
+    <span class="stem"></span>
+    <span class="soil"></span>
+    <code>periwinkle</code>
+  </li>
+  <li class="plant">
+    <div class="bloom" data-bloom="hotpink"></div>
+    <span class="stem"></span>
+    <span class="soil"></span>
+    <code>hotpink</code>
+  </li>
+</ul>

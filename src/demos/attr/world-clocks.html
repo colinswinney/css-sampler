@@ -1,0 +1,179 @@
+<style>
+  :root {
+    --utc: 13.5;
+  }
+
+  /* Registered as integers, so the computed value is a plain number that the script can read. */
+  @property --hours {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --minutes {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .clocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 1rem;
+    inline-size: min(100%, 36rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .clock {
+    --local: 0;
+    --night: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    padding: 0.9rem 0.5rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    text-align: center;
+  }
+
+  /* Each clock reads its own offset from UTC. mod() wraps the hour into 0 to 24. Night runs from 18:00 to 06:00. */
+  @supports (width: attr(x type(<length>), 0px)) {
+    .clock {
+      --local: mod(var(--utc) + attr(data-offset type(<number>), 0), 24);
+      --hours: round(down, var(--local), 1);
+      --minutes: round(down, mod(var(--local), 1) * 60, 1);
+    }
+  }
+
+  /* abs() came later than typed attr() in Chrome, so night has its own check. */
+  @supports (width: attr(x type(<length>), 0px)) and (width: abs(-1px)) {
+    .clock {
+      --night: clamp(0, (abs(var(--local) - 12) - 6) * 100, 1);
+    }
+  }
+
+  .face {
+    position: relative;
+    inline-size: 5.5rem;
+    aspect-ratio: 1;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: color-mix(in oklch, #fff6d8, #1b2147 calc(var(--night) * 100%));
+    color: color-mix(in oklch, #1d1e24, #fff6d8 calc(var(--night) * 100%));
+  }
+
+  /* Hour marks at 12, 3, 6 and 9. */
+  .face::before {
+    content: "";
+    position: absolute;
+    inset: 0.3rem;
+    border-radius: 50%;
+    background:
+      linear-gradient(currentColor, currentColor) 50% 0 / 3px 0.5rem no-repeat,
+      linear-gradient(currentColor, currentColor) 50% 100% / 3px 0.5rem no-repeat,
+      linear-gradient(currentColor, currentColor) 0 50% / 0.5rem 3px no-repeat,
+      linear-gradient(currentColor, currentColor) 100% 50% / 0.5rem 3px no-repeat;
+  }
+
+  .hand {
+    position: absolute;
+    inset-inline-start: calc(50% - 2px);
+    inset-block-end: 50%;
+    inline-size: 4px;
+    border-radius: 2px;
+    transform-origin: 50% 100%;
+    background: currentColor;
+  }
+
+  .hour {
+    block-size: 28%;
+    rotate: calc(var(--local) * 30deg);
+  }
+
+  .minute {
+    block-size: 40%;
+    inline-size: 3px;
+    rotate: calc(var(--local) * 360deg);
+  }
+
+  .city {
+    margin: 0;
+    font-weight: 800;
+  }
+
+  .offset {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.85rem;
+  }
+
+  .time {
+    display: block;
+    min-block-size: 1.5em;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* display: block above would otherwise beat the hidden attribute. */
+  .time[hidden] {
+    display: none;
+  }
+</style>
+
+<!-- Each time is read next to its city. aria-live="off" stops all four from announcing at once while the slider moves. -->
+<ul class="clocks" aria-label="World clocks">
+  <li class="clock" data-offset="-5">
+    <div class="face" aria-hidden="true"><span class="hand hour"></span><span class="hand minute"></span></div>
+    <p class="city">New York</p>
+    <p class="offset">UTC −5</p>
+    <output class="time" aria-live="off"></output>
+  </li>
+  <li class="clock" data-offset="0">
+    <div class="face" aria-hidden="true"><span class="hand hour"></span><span class="hand minute"></span></div>
+    <p class="city">London</p>
+    <p class="offset">UTC +0</p>
+    <output class="time" aria-live="off"></output>
+  </li>
+  <li class="clock" data-offset="5.5">
+    <div class="face" aria-hidden="true"><span class="hand hour"></span><span class="hand minute"></span></div>
+    <p class="city">Mumbai</p>
+    <p class="offset">UTC +5:30</p>
+    <output class="time" aria-live="off"></output>
+  </li>
+  <li class="clock" data-offset="9">
+    <div class="face" aria-hidden="true"><span class="hand hour"></span><span class="hand minute"></span></div>
+    <p class="city">Tokyo</p>
+    <p class="offset">UTC +9</p>
+    <output class="time" aria-live="off"></output>
+  </li>
+</ul>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS works out each local time, but it can't write a computed value into the page's text.
+   * Text that CSS generates can't be selected, copied or found with find in page, so the script copies each time into an `<output>` element.
+   */
+  const clocks = [...document.querySelectorAll('.clock')];
+  const supported = CSS.supports('width: attr(x type(<length>), 0px)');
+  const pad = (value) => value.trim().padStart(2, '0');
+
+  if (!supported) {
+    for (const output of document.querySelectorAll('.time')) output.hidden = true;
+  }
+
+  function show() {
+    if (!supported) return;
+    for (const clock of clocks) {
+      const style = getComputedStyle(clock);
+      const time = `${pad(style.getPropertyValue('--hours'))}:${pad(style.getPropertyValue('--minutes'))}`;
+      clock.querySelector('.time').value = time;
+    }
+  }
+
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  show();
+</script>

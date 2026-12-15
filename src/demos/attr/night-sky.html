@@ -1,0 +1,106 @@
+<style>
+  :root {
+    --limit: 3;
+  }
+
+  .view {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+  }
+
+  /* --limit is the faintest magnitude you can see. Bright city light lowers it and lights up the sky. */
+  .sky {
+    --glow: calc((6 - var(--limit)) / 5);
+    position: relative;
+    block-size: 17rem;
+    margin: 0;
+    padding: 0;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    list-style: none;
+    background:
+      radial-gradient(140% 70% at 50% 110%, color-mix(in oklch, #b0703a calc(var(--glow) * 70%), transparent), transparent 70%),
+      color-mix(in oklch, #070b22, #3f3a55 calc(var(--glow) * 100%));
+    overflow: hidden;
+  }
+
+  .star {
+    --mag: 3;
+    display: none;
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    inline-size: calc((6.5 - var(--mag)) * 0.12rem + 2px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 calc((6.5 - var(--mag)) * 0.15rem) #d8e4ff;
+    opacity: clamp(0, (var(--limit) - var(--mag)) * 4, 1);
+  }
+
+  /* Every star carries its own place and brightness. The % form of attr() reads a plain number as a percentage. */
+  @supports (width: attr(x type(<length>), 0px)) {
+    .star {
+      --mag: attr(data-mag type(<number>), 3);
+      display: block;
+      inset-inline-start: attr(data-x %, 50%);
+      inset-block-start: attr(data-y %, 50%);
+    }
+  }
+
+  /* The dark backing keeps a label readable where it overlaps a bright star's glow. */
+  .star span {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 100%;
+    padding-inline: 0.2em;
+    border-radius: 0.2em;
+    background: rgb(7 11 34 / 0.75);
+    color: #ffffff;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  figcaption {
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .star {
+      transition: opacity 0.4s ease;
+    }
+  }
+</style>
+
+<figure class="view">
+  <ul class="sky" aria-hidden="true">
+    <li class="star" data-x="27" data-y="20" data-mag="0.5"><span>Betelgeuse</span></li>
+    <li class="star" data-x="68" data-y="24" data-mag="1.6"></li>
+    <li class="star" data-x="49" data-y="10" data-mag="3.4"></li>
+    <li class="star" data-x="40" data-y="53" data-mag="1.8"></li>
+    <li class="star" data-x="49" data-y="50" data-mag="1.7"></li>
+    <li class="star" data-x="58" data-y="47" data-mag="2.2"></li>
+    <li class="star" data-x="51" data-y="64" data-mag="2.8"></li>
+    <li class="star" data-x="52" data-y="70" data-mag="4"></li>
+    <li class="star" data-x="36" data-y="84" data-mag="2.1"></li>
+    <li class="star" data-x="72" data-y="80" data-mag="0.1"><span>Rigel</span></li>
+    <li class="star" data-x="84" data-y="30" data-mag="4.6"></li>
+    <li class="star" data-x="87" data-y="38" data-mag="4.4"></li>
+    <li class="star" data-x="86" data-y="47" data-mag="4.7"></li>
+    <li class="star" data-x="18" data-y="9" data-mag="4.4"></li>
+    <li class="star" data-x="13" data-y="15" data-mag="4.9"></li>
+    <li class="star" data-x="8" data-y="62" data-mag="5.4"></li>
+    <li class="star" data-x="22" data-y="40" data-mag="5.8"></li>
+    <li class="star" data-x="64" data-y="8" data-mag="5.2"></li>
+    <li class="star" data-x="93" data-y="70" data-mag="5.6"></li>
+    <li class="star" data-x="30" data-y="70" data-mag="5.9"></li>
+    <li class="star" data-x="62" data-y="90" data-mag="5.1"></li>
+    <li class="star" data-x="80" data-y="58" data-mag="5.9"></li>
+    <li class="star" data-x="12" data-y="88" data-mag="5.5"></li>
+    <li class="star" data-x="40" data-y="30" data-mag="5.7"></li>
+  </ul>
+  <figcaption>Orion. The darker the sky, the fainter the stars you can see.</figcaption>
+</figure>

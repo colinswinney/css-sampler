@@ -1,0 +1,73 @@
+<style>
+  :root {
+    --width: stretch;
+    --inset: 1rem;
+  }
+
+  .board {
+    inline-size: min(100%, 30rem);
+    padding-block: 1rem;
+    border: 4px solid light-dark(#1d1e24, #8a8b94);
+    border-radius: 0.75rem;
+    background: #15171d;
+    color: #ffc94d;
+    overflow: clip;
+    contain: inline-size;
+  }
+
+  /* A table is only as wide as its content by default. stretch fills the board, minus the margins. */
+  table {
+    inline-size: var(--width);
+    margin-inline: var(--inset);
+    border-collapse: collapse;
+    font-family: ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  caption {
+    padding-block-end: 0.5rem;
+    font-family: system-ui, sans-serif;
+    font-weight: 800;
+    font-variant-caps: all-small-caps;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: 0.4rem;
+    border-block-end: 2px solid #8a7430;
+    text-align: start;
+  }
+
+  th {
+    color: #f4f2ec;
+    font-variant-caps: all-small-caps;
+    font-size: 0.95rem;
+  }
+
+  td:last-child,
+  th:last-child {
+    text-align: end;
+  }
+
+  tbody tr:nth-child(odd) {
+    background: #1f222b;
+  }
+</style>
+
+<div class="board">
+  <table>
+    <caption>Departures</caption>
+    <thead>
+      <tr><th scope="col">Time</th><th scope="col">To</th><th scope="col">Platform</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>09:05</td><td>Harbor</td><td>2</td></tr>
+      <tr><td>09:12</td><td>Airport</td><td>5</td></tr>
+      <tr><td>09:20</td><td>Old Town</td><td>1</td></tr>
+      <tr><td>09:34</td><td>Lakeside</td><td>3</td></tr>
+    </tbody>
+  </table>
+</div>
