@@ -1,0 +1,142 @@
+<style>
+  :root {
+    --duration: 0.8s;
+    --stagger: 0.4s;
+  }
+
+  .machine {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.5rem 1.5rem 0.75rem 0.75rem;
+    background: light-dark(#fdf3e7, #2d2e36);
+  }
+
+  .reels {
+    display: flex;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.6rem;
+    border-radius: 0.9rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    list-style: none;
+  }
+
+  /* Each reel is its own scope. It clips its overflow, so the symbols roll out of sight at its edges. */
+  .reel {
+    display: grid;
+    place-items: center;
+    inline-size: min(4.5rem, 19vw);
+    block-size: 5.5rem;
+    overflow: clip;
+    border: 2px solid #1d1e24;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    font-size: 2.75rem;
+  }
+
+  /* Every reel uses the same name. Each transition only looks inside its own reel. */
+  .symbol {
+    view-transition-name: symbol;
+  }
+
+  .reel:nth-child(2) { --index: 1; }
+  .reel:nth-child(3) { --index: 2; }
+
+  /* The pseudo-elements hang off the reel, so they inherit its index. Later reels roll for longer. */
+  ::view-transition-old(symbol),
+  ::view-transition-new(symbol) {
+    animation-duration: calc(var(--duration) + var(--index, 0) * var(--stagger));
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1.25);
+  }
+
+  ::view-transition-old(symbol) {
+    animation-name: roll-out;
+  }
+
+  ::view-transition-new(symbol) {
+    animation-name: roll-in;
+  }
+
+  @keyframes roll-out {
+    to { translate: 0 -150%; }
+  }
+
+  @keyframes roll-in {
+    from { translate: 0 150%; }
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: light-dark(#9d174d, #f9a8d4);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .result {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="machine">
+  <ul class="reels" aria-hidden="true">
+    <li class="reel"><span class="symbol">🍒</span></li>
+    <li class="reel"><span class="symbol">🍋</span></li>
+    <li class="reel"><span class="symbol">🔔</span></li>
+  </ul>
+  <button type="button">Spin</button>
+  <p class="result" role="status">Cherry, lemon, bell</p>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: A scoped view transition always starts from script. Each reel calls its own
+   * `startViewTransition()`, so all three roll at the same time and stop one after another.
+   */
+  const symbols = [['🍒', 'cherry'], ['🍋', 'lemon'], ['🔔', 'bell'], ['⭐', 'star'], ['🍀', 'clover'], ['💎', 'diamond']];
+  const reels = [...document.querySelectorAll('.reel')];
+  const result = document.querySelector('.result');
+  let spin = 0;
+
+  document.querySelector('button').addEventListener('click', () => {
+    spin += 1;
+    // A fixed pattern instead of a random one, so the same spins give the same symbols.
+    const picks = reels.map((reel, i) => symbols[(spin * (i + 2) + i) % symbols.length]);
+    const names = picks.map(([, name]) => name).join(', ');
+    const show = () => (result.textContent = names[0].toUpperCase() + names.slice(1));
+
+    const rolls = reels.map((reel, i) => {
+      const update = () => (reel.querySelector('.symbol').textContent = picks[i][0]);
+      if (!('startViewTransition' in Element.prototype)) return update();
+      const transition = reel.startViewTransition(update);
+      transition.ready.catch(() => {});
+      return transition.finished;
+    });
+    // The result waits for the last reel, so it doesn't give the answer away.
+    // A second spin skips the first one's transitions, so only the newest spin may write the result.
+    const current = spin;
+    Promise.allSettled(rolls).then(() => { if (current === spin) show(); });
+  });
+</script>

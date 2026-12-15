@@ -1,0 +1,183 @@
+<style>
+  :root {
+    --duration: 0.6s;
+    --lift: 1.4;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(.piece) {
+    animation-duration: var(--duration);
+  }
+
+  /* Only the piece that moves gets the mover class, so only it lifts off the board on the way. */
+  ::view-transition-image-pair(.mover) {
+    animation: lift var(--duration) ease-in-out;
+  }
+
+  @keyframes lift {
+    50% {
+      scale: var(--lift);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+
+  .game {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 20rem);
+  }
+
+  .board {
+    display: grid;
+    grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+    aspect-ratio: 1;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    background: repeating-conic-gradient(#b58863 0 25%, #f0d9b5 0 50%) 0 0 / 25% 25%;
+    container-type: inline-size;
+  }
+
+  .piece {
+    display: grid;
+    place-items: center;
+    font-size: 10cqi;
+    line-height: 1;
+    view-transition-class: piece;
+  }
+
+  .white {
+    color: #ffffff;
+    -webkit-text-stroke: 1.5px #1d1e24;
+    paint-order: stroke fill;
+  }
+
+  .black {
+    color: #1d1e24;
+  }
+
+  .caption {
+    margin: 0;
+    min-block-size: 3lh;
+  }
+
+  nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  nav a[rel="next"] {
+    margin-inline-start: auto;
+  }
+
+  a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+</style>
+
+<main class="game">
+  <div class="board" aria-hidden="true"></div>
+  <p class="caption" id="caption">The start of a short game.</p>
+  <nav aria-label="Moves">
+    <a id="prev" rel="prev" aria-describedby="caption">Previous move</a>
+    <a id="next" rel="next" aria-describedby="caption">Next move</a>
+  </nav>
+</main>
+
+<script>
+  /**
+   * Why JavaScript: CSS can't read the URL. Every move is this one file, so the script reads `?move=`, plays
+   * the game up to that move, and gives each piece its own `view-transition-name`. Each move is a new document,
+   * so the old page passes the control values to the new one as it leaves.
+   */
+  const glyphs = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+  const back = 'rnbqkbnr';
+  const pieces = {};
+  for (const [color, home, pawns] of [['w', 1, 2], ['b', 8, 7]]) {
+    [...back].forEach((type, i) => {
+      const file = 'abcdefgh'[i];
+      const id = type === 'k' || type === 'q' ? `${color}-${type}` : `${color}-${type}-${file}`;
+      pieces[id] = { color, type, square: `${file}${home}` };
+      pieces[`${color}-p-${file}`] = { color, type: 'p', square: `${file}${pawns}` };
+    });
+  }
+
+  const moves = [
+    ['w-p-e', 'e4', 'White moves the king’s pawn to e4.'],
+    ['b-p-e', 'e5', 'Black answers with a pawn to e5.'],
+    ['w-b-f', 'c4', 'The white bishop comes out to c4.'],
+    ['b-n-b', 'c6', 'The black knight jumps to c6.'],
+    ['w-q', 'h5', 'The white queen goes to h5.'],
+    ['b-n-g', 'f6', 'The black knight attacks the queen from f6.'],
+    ['w-q', 'f7', 'The queen takes the pawn on f7. Checkmate.', 'b-p-f'],
+  ];
+
+  const root = document.documentElement;
+  const moveOf = (url) => Math.min(moves.length, Math.max(0, Number.parseInt(new URL(url).searchParams.get('move'), 10) || 0));
+  const move = moveOf(location.href);
+  for (const [id, square, , captured] of moves.slice(0, move)) {
+    pieces[id].square = square;
+    if (captured) delete pieces[captured];
+  }
+
+  // One step forward lifts the piece of the latest move. One step back lifts the piece of the move undone.
+  // navigation.activation is part of the Navigation API. Safari 18.2 to 26.1 lack it, so no piece lifts there.
+  const from = window.navigation?.activation?.from?.url;
+  const was = from ? moveOf(from) : null;
+  const mover = was === move - 1 ? moves[move - 1][0] : was === move + 1 ? moves[move][0] : null;
+
+  const board = document.querySelector('.board');
+  for (const [id, piece] of Object.entries(pieces)) {
+    const el = document.createElement('span');
+    el.className = `piece ${piece.color === 'w' ? 'white' : 'black'}`;
+    el.textContent = `${glyphs[piece.type]}︎`;
+    el.style.gridArea = `${9 - Number(piece.square[1])} / ${'abcdefgh'.indexOf(piece.square[0]) + 1}`;
+    el.style.viewTransitionName = id;
+    if (id === mover) el.style.viewTransitionClass = 'piece mover';
+    board.append(el);
+  }
+
+  document.querySelector('.caption').textContent =
+    move === 0 ? 'The start of a short game. Step through it one move at a time.' : `Move ${move} of ${moves.length}: ${moves[move - 1][2]}`;
+
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  // At the start there is no move to go back to, so the link goes away.
+  if (move === 0) prev.remove();
+  else prev.href = `?move=${move - 1}`;
+  next.href = `?move=${move === moves.length ? 0 : move + 1}`;
+  if (move === moves.length) next.textContent = 'Start again';
+
+  const key = `controls:${location.pathname}`;
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  const carried = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+  sessionStorage.removeItem(key);
+  // Without the Navigation API, the old page can't name the new URL, so any carried values apply.
+  if (carried && (!carried.url || carried.url === location.href)) {
+    root.style.cssText = carried.style;
+    scheme.content = carried.scheme;
+  }
+  addEventListener('pageswap', (event) => {
+    const state = { url: event.activation?.entry?.url, style: root.style.cssText, scheme: scheme.content };
+    sessionStorage.setItem(key, JSON.stringify(state));
+  });
+</script>

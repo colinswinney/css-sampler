@@ -1,0 +1,293 @@
+<style>
+  :root {
+    --duration: 1.5s;
+    --easing: ease-in-out;
+    --scope: all;
+  }
+
+  /* The swap moves only the cards, so the page itself takes no part. */
+  html {
+    view-transition-name: none;
+  }
+
+  /* Pinned to the top, so a card that grows only fills the empty space below. Centered content would shift up at once while the card still animates. */
+  body {
+    place-items: start center;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    align-items: start;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+    /* all hides the names inside the card from the swap's document transition, so the duplicate names don't clash. */
+    view-transition-scope: var(--scope);
+  }
+
+  /* The seats carry the swap names, because view-transition-scope: all also hides the card's own name. */
+  .seat-ada { view-transition-name: ada-seat; }
+  .seat-ben { view-transition-name: ben-seat; }
+
+  /* Stacked cards keep room for their open size. A taller page would resize the frame, and a resize skips the transition. */
+  @media (width < 28rem) {
+    .card {
+      align-content: start;
+      min-block-size: 18.75rem;
+    }
+  }
+
+  /* The same names in both cards are fine. Each transition only looks inside its own card. */
+  .avatar {
+    grid-row: span 2;
+    inline-size: 2.75rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: var(--face);
+    view-transition-name: avatar;
+  }
+
+  .name {
+    inline-size: fit-content;
+    margin: 0;
+    font-weight: 800;
+    view-transition-name: name;
+  }
+
+  .role {
+    inline-size: fit-content;
+    margin: 0;
+    view-transition-name: role;
+  }
+
+  .bio {
+    display: none;
+    grid-column: 1 / -1;
+    margin: 0;
+    view-transition-name: bio;
+  }
+
+  .card.large {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .card.large .avatar {
+    grid-row: auto;
+    inline-size: 5rem;
+  }
+
+  .card.large .bio {
+    display: block;
+  }
+
+  button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-block-size: 2.75rem;
+    margin-block-start: 0.5rem;
+    padding: 0.4rem 1rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .card button {
+    view-transition-name: button;
+  }
+
+  .card.large button {
+    justify-self: center;
+  }
+
+  .mark {
+    inline-size: 0.7em;
+    margin-inline-start: 0.4em;
+    vertical-align: 0.1em;
+  }
+
+  [aria-expanded="true"] .mark {
+    rotate: 180deg;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  #ada { --face: radial-gradient(circle at 50% 38%, #ffd7b5 0 22%, transparent 23%), linear-gradient(#9d174d 0 0) 50% 100% / 70% 45% no-repeat, #f9a8d4; }
+  #ben { --face: radial-gradient(circle at 50% 38%, #8d5524 0 22%, transparent 23%), linear-gradient(#14592a 0 0) 50% 100% / 70% 45% no-repeat, #a7e3b5; }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--duration);
+    animation-timing-function: var(--easing);
+  }
+
+  /* The card itself takes part under the name root. Its group draws the edge, so the edge resizes instead of stretching.
+     An inset outline, not a border: the card's parts sit inside this group, and a border would push them 3px in until the transition ends. */
+  ::view-transition-group(root) {
+    outline: 3px solid light-dark(#1d1e24, #f4f2ec);
+    outline-offset: -3px;
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  ::view-transition-image-pair(root) {
+    display: none;
+  }
+
+  /* The bio only exists in the large card, so it waits for the card to grow before it fades in. */
+  ::view-transition-new(bio) {
+    animation-delay: calc(var(--duration) / 2);
+    animation-duration: calc(var(--duration) / 2);
+  }
+
+  ::view-transition-old(bio) {
+    animation-duration: calc(var(--duration) / 3);
+  }
+
+  .swap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    grid-column: 1 / -1;
+  }
+
+  /* The status keeps room for two lines, so a message can't resize the frame, which would skip a running transition. */
+  .swap p {
+    flex: 1 1 12rem;
+    min-block-size: 2lh;
+    margin: 0;
+  }
+
+  .lights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lights li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .lights li::before {
+    content: "";
+    inline-size: 0.9rem;
+    aspect-ratio: 1;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+  }
+
+  /* A card with a running scoped transition matches :active-view-transition, so each light shows its own card.
+     The state goes through :root, because Chrome 157 leaves a light on after the transition if a nearer ancestor holds the :has(). */
+  :root:has(#ada:active-view-transition) {
+    --ada-moving: light-dark(#14592a, #4cc46c);
+  }
+
+  :root:has(#ben:active-view-transition) {
+    --ben-moving: light-dark(#14592a, #4cc46c);
+  }
+
+  .light-ada::before {
+    background: var(--ada-moving, transparent);
+  }
+
+  .light-ben::before {
+    background: var(--ben-moving, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="pair">
+  <div class="swap">
+    <button type="button" class="swap-button">Swap the cards</button>
+    <p role="status"></p>
+  </div>
+  <ul class="lights" aria-hidden="true">
+    <li class="light-ada">Ada’s card</li>
+    <li class="light-ben">Ben’s card</li>
+  </ul>
+  <div class="seat seat-ada">
+    <article class="card" id="ada">
+      <div class="avatar" aria-hidden="true"></div>
+      <p class="name">Ada Okafor</p>
+      <p class="role">Type designer</p>
+      <p class="bio" id="ada-bio">Ada draws typefaces for street signs that stay readable from far away.</p>
+      <button type="button" aria-expanded="false" aria-controls="ada-bio">More about Ada<svg class="mark" aria-hidden="true" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </article>
+  </div>
+  <div class="seat seat-ben">
+    <article class="card" id="ben">
+      <div class="avatar" aria-hidden="true"></div>
+      <p class="name">Ben Mwangi</p>
+      <p class="role">Sound engineer</p>
+      <p class="bio" id="ben-bio">Ben records rain on tin roofs and sells the sounds to film studios.</p>
+      <button type="button" aria-expanded="false" aria-controls="ben-bio">More about Ben<svg class="mark" aria-hidden="true" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </article>
+  </div>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: A view transition always starts from script. `element.startViewTransition()` snapshots
+   * only that card, so the two cards can animate at the same time. The swap needs `document.startViewTransition()`.
+   */
+  const pair = document.querySelector('.pair');
+  const status = document.querySelector('.swap [role="status"]');
+
+  // The swap is a document transition, so it sees every name on the page unless a card hides its own.
+  document.querySelector('.swap-button').addEventListener('click', () => {
+    const swap = () => { const [first, second] = pair.querySelectorAll('.seat'); first.before(second); };
+    if (!document.startViewTransition) return swap();
+    status.textContent = '';
+    document.startViewTransition(swap).ready.then(
+      () => { status.textContent = 'Swapped with a document transition.'; },
+      () => { status.textContent = 'Skipped the transition: two elements share a name.'; },
+    );
+  });
+
+  for (const card of document.querySelectorAll('.card')) {
+    const button = card.querySelector('button');
+
+    const toggle = () => {
+      const large = card.classList.toggle('large');
+      button.setAttribute('aria-expanded', String(large));
+    };
+
+    button.addEventListener('click', () => {
+      if (!('startViewTransition' in Element.prototype)) return toggle();
+      card.startViewTransition(toggle).ready.catch(() => {});
+    });
+  }
+</script>

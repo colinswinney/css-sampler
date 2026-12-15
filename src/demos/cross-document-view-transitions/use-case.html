@@ -1,0 +1,224 @@
+<style>
+  :root {
+    --duration: 0.6s;
+    --delay: 0s;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--duration);
+  }
+
+  /* The names can wait for the cups, so the eye follows one thing at a time. */
+  ::view-transition-group(.label) {
+    animation-delay: var(--delay);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+
+  .shop {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    inline-size: min(100%, 28rem);
+    min-block-size: 23rem;
+    padding: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .list > p {
+    margin-block-end: 1rem;
+  }
+
+  .teas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .teas a {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    padding: 0.75rem 0.5rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .cup {
+    inline-size: 3.5rem;
+    aspect-ratio: 1;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, var(--tea) 0 62%, #fdf6e3 63%);
+    view-transition-class: cup;
+  }
+
+  .name {
+    inline-size: fit-content;
+    view-transition-class: label;
+  }
+
+  [data-tea="sencha"] { --tea: #3d7a52; }
+  [data-tea="assam"] { --tea: #8a3b12; }
+  [data-tea="earl-grey"] { --tea: #5b4a68; }
+  [data-tea="chamomile"] { --tea: #c99a1e; }
+
+  .detail {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1rem;
+    align-items: center;
+  }
+
+  .detail .cup {
+    inline-size: min(7rem, 30vw);
+  }
+
+  .detail .name {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .detail p,
+  .detail .back {
+    grid-column: 1 / -1;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* The script copies ?tea= into data-tea on the root. Only the matching view renders. */
+  :root[data-tea] .list,
+  .detail {
+    display: none;
+  }
+
+  :root[data-tea="sencha"] #sencha,
+  :root[data-tea="assam"] #assam,
+  :root[data-tea="earl-grey"] #earl-grey,
+  :root[data-tea="chamomile"] #chamomile {
+    display: grid;
+  }
+</style>
+
+<main class="shop">
+  <section class="list">
+    <h1>Pick a tea</h1>
+    <p>Open a tea. Its cup and name move to the next page.</p>
+    <ul class="teas">
+      <li><a id="tea-sencha" href="?tea=sencha" data-tea="sencha"><span class="cup" style="view-transition-name: cup-sencha"></span><span class="name" style="view-transition-name: name-sencha">Sencha</span></a></li>
+      <li><a id="tea-assam" href="?tea=assam" data-tea="assam"><span class="cup" style="view-transition-name: cup-assam"></span><span class="name" style="view-transition-name: name-assam">Assam</span></a></li>
+      <li><a id="tea-earl-grey" href="?tea=earl-grey" data-tea="earl-grey"><span class="cup" style="view-transition-name: cup-earl-grey"></span><span class="name" style="view-transition-name: name-earl-grey">Earl Grey</span></a></li>
+      <li><a id="tea-chamomile" href="?tea=chamomile" data-tea="chamomile"><span class="cup" style="view-transition-name: cup-chamomile"></span><span class="name" style="view-transition-name: name-chamomile">Chamomile</span></a></li>
+    </ul>
+  </section>
+
+  <section class="detail" id="sencha" data-tea="sencha">
+    <span class="cup" style="view-transition-name: cup-sencha"></span>
+    <h1 class="name" style="view-transition-name: name-sencha">Sencha</h1>
+    <p>A Japanese green tea with a fresh, grassy taste. Brew it at 75 °C for one minute.</p>
+    <a class="back" id="back-sencha" href="?focus=sencha">Back to all teas</a>
+  </section>
+  <section class="detail" id="assam" data-tea="assam">
+    <span class="cup" style="view-transition-name: cup-assam"></span>
+    <h1 class="name" style="view-transition-name: name-assam">Assam</h1>
+    <p>A strong black tea from northeast India. It takes milk well. Brew it at 95 °C for four minutes.</p>
+    <a class="back" id="back-assam" href="?focus=assam">Back to all teas</a>
+  </section>
+  <section class="detail" id="earl-grey" data-tea="earl-grey">
+    <span class="cup" style="view-transition-name: cup-earl-grey"></span>
+    <h1 class="name" style="view-transition-name: name-earl-grey">Earl Grey</h1>
+    <p>Black tea with oil of bergamot, a kind of orange. Brew it at 95 °C for three minutes.</p>
+    <a class="back" id="back-earl-grey" href="?focus=earl-grey">Back to all teas</a>
+  </section>
+  <section class="detail" id="chamomile" data-tea="chamomile">
+    <span class="cup" style="view-transition-name: cup-chamomile"></span>
+    <h1 class="name" style="view-transition-name: name-chamomile">Chamomile</h1>
+    <p>Dried flowers, not tea leaves, so it has no caffeine. Brew it at 100 °C for five minutes.</p>
+    <a class="back" id="back-chamomile" href="?focus=chamomile">Back to all teas</a>
+  </section>
+</main>
+
+<script>
+  /**
+   * Why JavaScript: CSS can't read the URL. The list and every tea page are this one file, so the script
+   * reads `?tea=` and shows the matching page. Each Back link names the tea to focus on return in `?focus=`.
+   * The control values live on this document, so the old page passes them to the new one as it leaves.
+   */
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  const teas = ['sencha', 'assam', 'earl-grey', 'chamomile'];
+  const tea = params.get('tea');
+  // An unknown tea shows the list.
+  if (teas.includes(tea)) root.dataset.tea = tea;
+
+  // A new page starts with focus at the top. Only a Back link returns focus to the tea you opened.
+  const back = params.get('focus');
+  if (!root.dataset.tea && teas.includes(back)) {
+    document.getElementById(`tea-${back}`).focus({ focusVisible: params.get('ring') !== '0' });
+  }
+
+  // The new page can't tell a key press from a mouse click, so the link records whether its focus ring showed.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href*="focus="]');
+    if (!link) return;
+    const url = new URL(link.href);
+    url.searchParams.set('ring', link.matches(':focus-visible') ? '1' : '0');
+    link.href = url;
+  });
+
+  const key = `controls:${location.pathname}`;
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  const carried = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+  sessionStorage.removeItem(key);
+  // Without the Navigation API, as in Safari 18.2 to 26.1, the old page can't name the new URL, so any carried values apply.
+  if (carried && (!carried.url || carried.url === location.href)) {
+    root.style.cssText = carried.style;
+    scheme.content = carried.scheme;
+  }
+  addEventListener('pageswap', (event) => {
+    const state = { url: event.activation?.entry?.url, style: root.style.cssText, scheme: scheme.content };
+    sessionStorage.setItem(key, JSON.stringify(state));
+  });
+</script>

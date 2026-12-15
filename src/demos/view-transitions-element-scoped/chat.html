@@ -1,0 +1,179 @@
+<style>
+  :root {
+    --arrive: pop;
+    --duration: 0.5s;
+  }
+
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .phone {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.75rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.5rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  /* The thread is the scope. It scrolls, so every message stays reachable. */
+  .thread {
+    block-size: 11rem;
+    padding: 0.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0.9rem;
+    background: light-dark(#f3f1ec, #24252c);
+  }
+
+  /* The list fills the thread at least, so a short thread's messages can sit at the bottom. */
+  .thread ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-block-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thread:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* An auto margin pushes short threads to the bottom. justify-content: end would put older messages out of scroll reach. */
+  .thread li:first-child {
+    margin-block-start: auto;
+  }
+
+  .thread li {
+    max-inline-size: 85%;
+    padding: 0.35rem 0.7rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#e4e2dc, #3a3b45);
+    view-transition-name: match-element;
+    view-transition-class: bubble;
+  }
+
+  .thread .me {
+    align-self: end;
+    border-color: transparent;
+    background: light-dark(#14592a, #4cc46c);
+    color: light-dark(#ffffff, #10230f);
+  }
+
+  ::view-transition-group(.bubble) {
+    animation-duration: var(--duration);
+  }
+
+  /* A bubble with no old snapshot is the new message. The control picks how it arrives. */
+  ::view-transition-new(.bubble):only-child {
+    animation: var(--arrive) var(--duration) ease-out both;
+  }
+
+  @keyframes pop {
+    from { scale: 0; }
+    70% { scale: 1.1; }
+  }
+
+  @keyframes slide {
+    from { translate: 0 150%; }
+  }
+
+  @keyframes drop {
+    from { translate: 0 -200%; opacity: 0; }
+  }
+
+  button {
+    min-block-size: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="phones">
+  <section class="phone" aria-labelledby="sam">
+    <h2 id="sam">Chat with Sam</h2>
+    <div class="thread" role="log" tabindex="0" aria-label="Messages with Sam">
+      <!-- Safari stops announcing a list once list-style is none, so role="list" keeps it a list for VoiceOver. -->
+      <ol role="list">
+        <li>Are you still coming tonight?</li>
+        <li class="me">Yes, I’ll bring dessert.</li>
+      </ol>
+    </div>
+    <button type="button">Reply to Sam</button>
+  </section>
+  <section class="phone" aria-labelledby="rae">
+    <h2 id="rae">Chat with Rae</h2>
+    <div class="thread" role="log" tabindex="0" aria-label="Messages with Rae">
+      <ol role="list">
+        <li>Did the plants survive the frost?</li>
+        <li class="me">Only the mint did.</li>
+      </ol>
+    </div>
+    <button type="button">Reply to Rae</button>
+  </section>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: A scoped view transition always starts from script. Each thread calls its own
+   * `startViewTransition()`, so both phones can animate a new message at the same time.
+   */
+  // Each chat gets replies that follow its own conversation.
+  const replies = {
+    sam: ['Is lemon tart all right?', 'Running ten minutes late.', 'Found parking.', 'Ring the bell?', 'See you soon.'],
+    rae: ['The basil turned black.', 'I’ll cover the pots next time.', 'Want some mint cuttings?', 'The tomatoes are fine indoors.', 'Roll on spring.'],
+  };
+
+  for (const phone of document.querySelectorAll('.phone')) {
+    const thread = phone.querySelector('.thread');
+    const lines = replies[phone.getAttribute('aria-labelledby')];
+    let sent = 0;
+
+    const send = () => {
+      const bubble = document.createElement('li');
+      bubble.className = 'me';
+      bubble.textContent = lines[sent % lines.length];
+      sent += 1;
+      thread.querySelector('ol').append(bubble);
+      thread.scrollTop = thread.scrollHeight;
+    };
+
+    phone.querySelector('button').addEventListener('click', () => {
+      if (!('startViewTransition' in Element.prototype)) return send();
+      thread.startViewTransition(send).ready.catch(() => {});
+    });
+  }
+</script>

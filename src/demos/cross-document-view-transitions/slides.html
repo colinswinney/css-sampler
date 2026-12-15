@@ -1,0 +1,206 @@
+<style>
+  :root {
+    --distance: 100%;
+    --duration: 0.5s;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Only the slide moves. The controls below it stay still. */
+  .slide {
+    view-transition-name: slide;
+  }
+
+  ::view-transition-group(slide) {
+    animation-duration: var(--duration);
+  }
+
+  ::view-transition-old(slide),
+  ::view-transition-new(slide) {
+    animation-duration: var(--duration);
+    animation-timing-function: ease-in-out;
+  }
+
+  /* The script adds the type when the new page is revealed: forward for a later slide, backward for an earlier one. */
+  :root:active-view-transition-type(forward) {
+    &::view-transition-old(slide) { animation-name: out-to-start; }
+    &::view-transition-new(slide) { animation-name: in-from-end; }
+  }
+
+  :root:active-view-transition-type(backward) {
+    &::view-transition-old(slide) { animation-name: out-to-end; }
+    &::view-transition-new(slide) { animation-name: in-from-start; }
+  }
+
+  @keyframes out-to-start {
+    to { translate: calc(var(--distance) * -1) 0; opacity: 0; }
+  }
+
+  @keyframes in-from-end {
+    from { translate: var(--distance) 0; opacity: 0; }
+  }
+
+  @keyframes out-to-end {
+    to { translate: var(--distance) 0; opacity: 0; }
+  }
+
+  @keyframes in-from-start {
+    from { translate: calc(var(--distance) * -1) 0; opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+
+  .deck {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 28rem);
+  }
+
+  .slide {
+    display: grid;
+    align-content: center;
+    gap: 0.5rem;
+    min-block-size: 15rem;
+    padding: 1.25rem 1.5rem;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: var(--paper);
+  }
+
+  .slide h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .slide p {
+    margin: 0;
+  }
+
+  .count {
+    font-weight: 700;
+  }
+
+  [data-slide="1"] { --paper: light-dark(#fdf3e7, #3a2f24); }
+  [data-slide="2"] { --paper: light-dark(#e6f2ea, #23402c); }
+  [data-slide="3"] { --paper: light-dark(#e8eefc, #232c45); }
+  [data-slide="4"] { --paper: light-dark(#f8e6ef, #45233a); }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  nav a[rel="next"] {
+    margin-inline-start: auto;
+  }
+
+  a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* The script copies ?slide= into data-slide on the root. Only the matching slide renders. */
+  .page {
+    display: none;
+    gap: 0.75rem;
+  }
+
+  :root:not([data-slide]) [data-slide="1"],
+  :root[data-slide="1"] [data-slide="1"],
+  :root[data-slide="2"] [data-slide="2"],
+  :root[data-slide="3"] [data-slide="3"],
+  :root[data-slide="4"] [data-slide="4"] {
+    display: grid;
+  }
+</style>
+
+<main class="deck">
+  <div class="page" data-slide="1">
+    <section class="slide" data-slide="1">
+      <p class="count">Slide 1 of 4</p>
+      <h2>Every slide is a page</h2>
+      <p>Each one has its own URL. Use the links, then the back button.</p>
+    </section>
+    <nav aria-label="Slides"><a id="next-1" rel="next" href="?slide=2">Next</a></nav>
+  </div>
+  <div class="page" data-slide="2">
+    <section class="slide" data-slide="2">
+      <p class="count">Slide 2 of 4</p>
+      <h2>Forward slides left</h2>
+      <p>A later slide comes in from the right, so you move through the deck like a book.</p>
+    </section>
+    <nav aria-label="Slides"><a id="prev-2" rel="prev" href="?slide=1">Previous</a><a id="next-2" rel="next" href="?slide=3">Next</a></nav>
+  </div>
+  <div class="page" data-slide="3">
+    <section class="slide" data-slide="3">
+      <p class="count">Slide 3 of 4</p>
+      <h2>Back slides right</h2>
+      <p>An earlier slide comes in from the left. The back button counts too.</p>
+    </section>
+    <nav aria-label="Slides"><a id="prev-3" rel="prev" href="?slide=2">Previous</a><a id="next-3" rel="next" href="?slide=4">Next</a></nav>
+  </div>
+  <div class="page" data-slide="4">
+    <section class="slide" data-slide="4">
+      <p class="count">Slide 4 of 4</p>
+      <h2>One type per direction</h2>
+      <p>The new page adds a forward or backward type, and CSS picks the keyframes for it.</p>
+    </section>
+    <nav aria-label="Slides"><a id="prev-4" rel="prev" href="?slide=3">Previous</a><a id="first-4" href="?slide=1">Start again</a></nav>
+  </div>
+</main>
+
+<script>
+  /**
+   * Why JavaScript: CSS can't read the URL, or tell which slide you came from. The script reads `?slide=`,
+   * shows that slide, and adds a forward or backward type to the transition. The control values live on
+   * this document, so the old page passes them to the new one as it leaves.
+   */
+  const root = document.documentElement;
+  const slideOf = (url) => Math.min(4, Math.max(1, Number.parseInt(new URL(url).searchParams.get('slide'), 10) || 1));
+  const slide = slideOf(location.href);
+  root.dataset.slide = slide;
+
+  addEventListener('pagereveal', (event) => {
+    // navigation.activation is part of the Navigation API. Safari 18.2 to 26.1 lack it, so they get a plain cross-fade.
+    const from = window.navigation?.activation?.from?.url;
+    if (!event.viewTransition || !from) return;
+    const was = slideOf(from);
+    if (was !== slide) event.viewTransition.types.add(was < slide ? 'forward' : 'backward');
+  });
+
+  const key = `controls:${location.pathname}`;
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  const carried = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+  sessionStorage.removeItem(key);
+  // Without the Navigation API, the old page can't name the new URL, so any carried values apply.
+  if (carried && (!carried.url || carried.url === location.href)) {
+    root.style.cssText = carried.style;
+    scheme.content = carried.scheme;
+  }
+  addEventListener('pageswap', (event) => {
+    const state = { url: event.activation?.entry?.url, style: root.style.cssText, scheme: scheme.content };
+    sessionStorage.setItem(key, JSON.stringify(state));
+  });
+</script>

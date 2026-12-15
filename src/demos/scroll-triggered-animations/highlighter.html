@@ -1,0 +1,121 @@
+<style>
+  :root {
+    --inset: 15%;
+    --speed: 18;
+  }
+
+  .frame {
+    position: relative;
+    inline-size: min(100%, 24rem);
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#fffdf7, #2d2e36);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .sheet {
+    block-size: 18rem;
+    padding: 1rem 1.25rem 10rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sheet:focus-visible {
+    outline: none;
+  }
+
+  .note {
+    margin: 0 0 7rem;
+  }
+
+  .poem {
+    margin: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+  }
+
+  .poem p {
+    margin: 0 0 0.9rem;
+  }
+
+  /* An inline background paints across a wrapped line's pieces in reading order, so the sweep follows the text when it wraps. */
+  .poem span {
+    padding-block: 0.1em;
+    background: linear-gradient(light-dark(#fde68a, #5c4700)) no-repeat 0 0 / 100% 100%;
+  }
+
+  /* The dashed lines mark the trigger range, so they only show where triggers work. */
+  .zone {
+    display: none;
+    position: absolute;
+    inset-block: var(--inset);
+    inset-inline: 0;
+    border-block: 2px dashed light-dark(#5b5d6b, #a9abb8);
+    pointer-events: none;
+  }
+
+  @keyframes sweep {
+    from {
+      background-size: 0% 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+      .zone {
+        display: block;
+      }
+
+      .poem p {
+        timeline-trigger: --verse view(block var(--inset)) contain;
+        /* Trigger names are global. The scope keeps each line on its own trigger. */
+        trigger-scope: --verse;
+      }
+
+      /* The duration follows the line length, so every line sweeps at the same speed. */
+      .poem span {
+        animation: sweep calc(var(--chars) / var(--speed) * 1s) steps(var(--chars)) both;
+        animation-trigger: --verse play-once;
+      }
+    }
+  }
+
+  /* The hint that names the dashed lines shows only where the lines do. */
+  .hint-live {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+      .hint-live {
+        display: inline;
+      }
+
+      .hint-still {
+        display: none;
+      }
+    }
+  }
+</style>
+
+<div class="frame">
+  <div class="sheet" tabindex="0" role="region" aria-label="Poem">
+    <p class="note"><span class="hint-live">Scroll down. The marker highlights each line once, when the line is fully between the dashed lines.</span><span class="hint-still">Scroll down. Here every line is already highlighted.</span></p>
+    <div class="poem">
+      <p><span style="--chars: 26">Low tide at half past six,</span></p>
+      <p><span style="--chars: 26">the harbor lights come on.</span></p>
+      <p><span style="--chars: 26">A gull walks down the pier</span></p>
+      <p><span style="--chars: 25">as if it owns the boards.</span></p>
+      <p><span style="--chars: 25">The boats lean on the mud</span></p>
+      <p><span style="--chars: 20">and wait for the sea</span></p>
+      <p><span style="--chars: 26">to climb back up the sand,</span></p>
+      <p><span style="--chars: 23">the way it always does.</span></p>
+    </div>
+  </div>
+  <div class="zone" aria-hidden="true"></div>
+</div>

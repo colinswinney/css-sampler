@@ -1,0 +1,191 @@
+<style>
+  :root {
+    --line: 70%;
+    --ink: #831843;
+  }
+
+  .frame {
+    position: relative;
+    inline-size: min(100%, 24rem);
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    /* The cover and the pages keep their colors in both themes, like a real passport. */
+    background: #1f3a5f;
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .booklet {
+    display: grid;
+    gap: 0.75rem;
+    block-size: 19rem;
+    padding: 0.75rem 0.75rem 12rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #c9ccd8 transparent;
+  }
+
+  .booklet:focus-visible {
+    outline: none;
+  }
+
+  .booklet > p {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    color: #ffffff;
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 8rem;
+    padding: 0.75rem 1rem;
+    /* A falling stamp starts larger than the page. Clipping keeps its ink on the page and stops the booklet from scrolling sideways. */
+    overflow: clip;
+    border-radius: 0.5rem;
+    background: repeating-linear-gradient(-45deg, #fdf6e3 0 6px, #f6ecd2 6px 7px);
+    color: #1d1e24;
+  }
+
+  .page h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .page p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .stamp {
+    display: grid;
+    place-items: center;
+    inline-size: 6.5rem;
+    aspect-ratio: 1;
+    border: 4px double var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    rotate: var(--tilt, -12deg);
+  }
+
+  .page:nth-child(odd) .stamp {
+    --tilt: 9deg;
+    border-radius: 0.6rem;
+  }
+
+  /* The line marks where the trigger range ends, so it only shows where triggers work. */
+  .line {
+    display: none;
+    position: absolute;
+    inset-block-start: var(--line);
+    inset-inline: 0;
+    block-size: 3px;
+    /* Light and dark dashes, so the line shows on the cover and on the pages. */
+    background: repeating-linear-gradient(90deg, #ffffff 0 10px, #1d1e24 10px 20px);
+    pointer-events: none;
+  }
+
+  /* The stamp starts out of sight above the page, comes down hard, and settles. The page's own heading and date carry the same text, so nothing is lost before it lands. */
+  @keyframes thud {
+    from {
+      opacity: 0;
+      scale: 1.8;
+      rotate: calc(var(--tilt, -12deg) - 15deg);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+    }
+
+    45% {
+      opacity: 1;
+      scale: 0.92;
+      rotate: var(--tilt, -12deg);
+    }
+
+    70% {
+      scale: 1.04;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+      .line {
+        display: block;
+      }
+
+      /* The range runs from the top of the booklet down to the line, so a page enters it when its top crosses the line. */
+      .page {
+        timeline-trigger: --page view(block 0% calc(100% - var(--line))) entry 0% exit 100%;
+        /* Trigger names are global. The scope keeps each page on its own trigger. */
+        trigger-scope: --page;
+      }
+
+      /* Each time the page comes back in, the stamp lands again. Leaving does nothing. */
+      .stamp {
+        animation: thud 0.6s ease-out both;
+        animation-trigger: --page replay none;
+      }
+    }
+  }
+
+  /* The hint that names the dashed lines shows only where the lines do. */
+  .hint-live {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+      .hint-live {
+        display: inline;
+      }
+
+      .hint-still {
+        display: none;
+      }
+    }
+  }
+</style>
+
+<div class="frame">
+  <div class="booklet" tabindex="0" role="region" aria-label="Passport pages">
+    <p><span class="hint-live">Scroll down. Each stamp lands when the top of its page crosses the dashed line.</span><span class="hint-still">Scroll down. Here every stamp is already on its page, with no animation.</span></p>
+    <section class="page">
+      <div>
+        <h3>Lisbon</h3>
+        <p>Arrived by train, 14 March 2026</p>
+      </div>
+      <p class="stamp" aria-hidden="true">Entry<br>Lisbon<br>14 Mar 26</p>
+    </section>
+    <section class="page">
+      <div>
+        <h3>Oslo</h3>
+        <p>Arrived by ferry, 2 May 2026</p>
+      </div>
+      <p class="stamp" aria-hidden="true">Entry<br>Oslo<br>02 May 26</p>
+    </section>
+    <section class="page">
+      <div>
+        <h3>Nairobi</h3>
+        <p>Arrived by air, 19 July 2026</p>
+      </div>
+      <p class="stamp" aria-hidden="true">Entry<br>Nairobi<br>19 Jul 26</p>
+    </section>
+    <section class="page">
+      <div>
+        <h3>Kyoto</h3>
+        <p>Arrived by train, 8 October 2026</p>
+      </div>
+      <p class="stamp" aria-hidden="true">Entry<br>Kyoto<br>08 Oct 26</p>
+    </section>
+  </div>
+  <div class="line" aria-hidden="true"></div>
+</div>

@@ -1,0 +1,165 @@
+<style>
+  :root {
+    --duration: 0.6s;
+    --easing: ease-in-out;
+  }
+
+  /* Both views are this same file, so one rule opts in both documents. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--duration);
+    animation-timing-function: var(--easing);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+
+  .site {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 30rem);
+    min-block-size: 26.5rem;
+    align-content: start;
+    padding: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .brand {
+    margin: 0;
+    font-weight: 800;
+    view-transition-name: brand;
+  }
+
+  .photo {
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background:
+      linear-gradient(160deg, transparent 0 55%, #14592a 55%),
+      linear-gradient(20deg, transparent 0 45%, #3d7a52 45% 60%, transparent 60%),
+      conic-gradient(from 135deg at 50% 30%, #f4f2ec 0 90deg, #8a877f 0),
+      linear-gradient(#9cc8f0, #dcefff);
+    view-transition-name: photo;
+  }
+
+  .trailhead,
+  .summit {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .intro .photo {
+    aspect-ratio: 1;
+  }
+
+  .summit .photo {
+    aspect-ratio: 16 / 7;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    view-transition-name: title;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  a:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  :root:not([data-view="2"]) .summit,
+  :root[data-view="2"] .trailhead {
+    display: none;
+  }
+</style>
+
+<main class="site">
+  <p class="brand">Ridge Trail guide</p>
+  <section class="trailhead">
+    <div class="intro">
+      <div class="photo" role="img" aria-label="A green ridge under a snowy peak"></div>
+      <div>
+        <h1>The trailhead</h1>
+        <p>A 5 km climb through pine woods to a bare summit. Allow three hours there and back.</p>
+      </div>
+    </div>
+    <p><a id="to-summit" href="?view=2">Next page: the summit</a></p>
+  </section>
+  <section class="summit">
+    <div class="photo" role="img" aria-label="A green ridge under a snowy peak"></div>
+    <h1>The summit</h1>
+    <p>On a clear day you can see three lakes from the top. The wind is strong, so bring a jacket.</p>
+    <p><a id="to-trailhead" href="?view=1&amp;focus=to-summit">Back to the trailhead</a></p>
+  </section>
+</main>
+
+<script>
+  /**
+   * Why JavaScript: CSS can't read the URL. Both views are this one file, so the script reads `?view=` and
+   * shows the matching view. The Back link names the link to focus on return in `?focus=`. The control values
+   * live on this document, so the old page passes them to the new one as it leaves.
+   */
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  root.dataset.view = params.get('view') === '2' ? '2' : '1';
+
+  // A new page starts with focus at the top. Only the Back link returns focus to the link you followed.
+  if (root.dataset.view === '1' && params.get('focus') === 'to-summit') {
+    document.getElementById('to-summit').focus({ focusVisible: params.get('ring') !== '0' });
+  }
+
+  // The new page can't tell a key press from a mouse click, so the link records whether its focus ring showed.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href*="focus="]');
+    if (!link) return;
+    const url = new URL(link.href);
+    url.searchParams.set('ring', link.matches(':focus-visible') ? '1' : '0');
+    link.href = url;
+  });
+
+  const key = `controls:${location.pathname}`;
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  const carried = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+  sessionStorage.removeItem(key);
+  // Without the Navigation API, as in Safari 18.2 to 26.1, the old page can't name the new URL, so any carried values apply.
+  if (carried && (!carried.url || carried.url === location.href)) {
+    root.style.cssText = carried.style;
+    scheme.content = carried.scheme;
+  }
+  addEventListener('pageswap', (event) => {
+    const state = { url: event.activation?.entry?.url, style: root.style.cssText, scheme: scheme.content };
+    sessionStorage.setItem(key, JSON.stringify(state));
+  });
+</script>

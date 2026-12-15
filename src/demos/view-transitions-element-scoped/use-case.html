@@ -1,0 +1,179 @@
+<style>
+  :root {
+    --duration: 1s;
+    --easing: ease-in-out;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    align-items: start;
+    gap: 1rem;
+    inline-size: min(100%, 32rem);
+  }
+
+  .panel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-block-end: 0.4rem;
+    font-weight: 700;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-block-size: 2.75rem;
+    padding: 0 0.85rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  label:has(:checked) {
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+  }
+
+  label:has(:focus-visible),
+  button:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  input {
+    accent-color: currentColor;
+  }
+
+  ol {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* match-element names each item after the element itself, so moving the same nodes lets each one glide. */
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.6rem;
+    background: light-dark(#fdf3e7, #3a3b45);
+    view-transition-name: match-element;
+    view-transition-class: task;
+  }
+
+  ::view-transition-group(.task) {
+    animation-duration: var(--duration);
+    animation-timing-function: var(--easing);
+  }
+
+  .count {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  button {
+    justify-self: start;
+    min-block-size: 2.75rem;
+    padding: 0.4rem 1rem;
+    border: 0;
+    border-radius: 0.6rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+</style>
+
+<div class="layout">
+  <section class="panel" aria-labelledby="tasks-title">
+    <h2 id="tasks-title">Chores</h2>
+    <fieldset>
+      <legend>Sort by</legend>
+      <label><input type="radio" name="sort" value="name" checked> Name</label>
+      <label><input type="radio" name="sort" value="time"> Time</label>
+    </fieldset>
+    <ol>
+      <li data-time="30"><span>Bake bread</span><span>30 min</span></li>
+      <li data-time="45"><span>Clean the oven</span><span>45 min</span></li>
+      <li data-time="5"><span>Feed the cat</span><span>5 min</span></li>
+      <li data-time="10"><span>Mop the hall</span><span>10 min</span></li>
+      <li data-time="20"><span>Water the plants</span><span>20 min</span></li>
+    </ol>
+  </section>
+  <section class="panel" aria-labelledby="tea-title">
+    <h2 id="tea-title">Tea break</h2>
+    <p>This panel stays live while the list sorts. Click the button mid-sort.</p>
+    <p class="count" role="status">0 cups</p>
+    <button type="button">Pour a cup</button>
+  </section>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: A scoped view transition always starts from script. `list.startViewTransition()` snapshots
+   * only the list, so the rest of the page keeps taking clicks while the items move.
+   */
+  const list = document.querySelector('ol');
+  const items = [...list.children];
+  const compare = {
+    name: (a, b) => a.textContent.localeCompare(b.textContent),
+    time: (a, b) => a.dataset.time - b.dataset.time,
+  };
+
+  // The same nodes move, because match-element follows each element, not its content.
+  const sort = (by) => list.append(...items.toSorted(compare[by]));
+
+  document.querySelector('fieldset').addEventListener('change', (event) => {
+    const by = event.target.value;
+    if (!('startViewTransition' in Element.prototype)) return sort(by);
+    list.startViewTransition(() => sort(by)).ready.catch(() => {});
+  });
+
+  let cups = 0;
+  const count = document.querySelector('.count');
+  document.querySelector('button').addEventListener('click', () => {
+    cups += 1;
+    count.textContent = `${cups} ${cups === 1 ? 'cup' : 'cups'}`;
+  });
+</script>

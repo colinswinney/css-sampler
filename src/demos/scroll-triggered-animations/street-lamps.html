@@ -1,0 +1,160 @@
+<style>
+  :root {
+    --inset: 30%;
+    --light: #ffd76a;
+  }
+
+  .demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .frame {
+    position: relative;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    /* The street is always at night, in both themes. */
+    background: linear-gradient(#141a33 0 82%, #2a2f45 82%);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .street {
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #a9abb8 transparent;
+  }
+
+  .street:focus-visible {
+    outline: none;
+  }
+
+  ul {
+    display: flex;
+    gap: 3rem;
+    inline-size: max-content;
+    margin: 0;
+    padding: 1.5rem 50% 0;
+    list-style: none;
+  }
+
+  .lamp {
+    display: grid;
+    justify-items: center;
+    inline-size: 4rem;
+    block-size: 13rem;
+    grid-template-rows: 1.5rem 1fr;
+  }
+
+  .bulb {
+    inline-size: 2.5rem;
+    border: 3px solid #c9ccd8;
+    border-radius: 50% 50% 0.4rem 0.4rem;
+    background: #4a5068;
+  }
+
+  .glow {
+    grid-area: 2 / 1;
+    inline-size: 7rem;
+    clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+    background: linear-gradient(var(--light), transparent);
+    opacity: 0;
+  }
+
+  .pole {
+    grid-area: 2 / 1;
+    inline-size: 0.5rem;
+    background: #c9ccd8;
+  }
+
+  /* The dashed lines mark the trigger range, so they only show where triggers work. */
+  .zone {
+    display: none;
+    position: absolute;
+    inset-inline: var(--inset);
+    inset-block: 0;
+    border-inline: 2px dashed #c9ccd8;
+    pointer-events: none;
+  }
+
+  .hint {
+    margin: 0;
+  }
+
+  @keyframes switch-on {
+    to {
+      background: var(--light);
+      box-shadow: 0 0 1.5rem var(--light);
+    }
+  }
+
+  @keyframes beam {
+    to {
+      opacity: 0.55;
+    }
+  }
+
+  @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+    .zone {
+      display: block;
+    }
+
+    /* Each lamp watches its own trip across the street, with the range shrunk by the inset at both sides. */
+    .lamp {
+      timeline-trigger: --lamp view(inline var(--inset)) contain;
+      /* Trigger names are global. The scope keeps each lamp on its own trigger. */
+      trigger-scope: --lamp;
+    }
+
+    /* A change of color and brightness is not motion, so the lamps switch on with reduced motion too. */
+    .bulb {
+      animation: switch-on 0.4s ease-out both;
+      animation-trigger: --lamp play-forwards play-backwards;
+    }
+
+    .glow {
+      animation: beam 0.6s ease-out both;
+      animation-trigger: --lamp play-forwards play-backwards;
+    }
+  }
+
+  /* The hint that names the dashed lines shows only where the lines do. */
+  .hint-live {
+    display: none;
+  }
+
+  @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+    .hint-live {
+      display: inline;
+    }
+
+    .hint-still {
+      display: none;
+    }
+  }
+</style>
+
+<div class="demo">
+  <div class="frame">
+    <div class="street" tabindex="0" role="region" aria-label="A street of eight lamps that scrolls sideways">
+      <ul aria-hidden="true">
+        <li class="lamp"><span class="bulb"></span><span class="glow"></span><span class="pole"></span></li>
+        <li class="lamp"><span class="bulb"></span><span class="glow"></span><span class="pole"></span></li>
+        <li class="lamp"><span class="bulb"></span><span class="glow"></span><span class="pole"></span></li>
+        <li class="lamp"><span class="bulb"></span><span class="glow"></span><span class="pole"></span></li>
+        <li class="lamp"><span class="bulb"></span><span class="glow"></span><span class="pole"></span></li>
+        <li class="lamp"><span class="bulb"></span><span class="glow"></span><span class="pole"></span></li>
+        <li class="lamp"><span class="bulb"></span><span class="glow"></span><span class="pole"></span></li>
+        <li class="lamp"><span class="bulb"></span><span class="glow"></span><span class="pole"></span></li>
+      </ul>
+    </div>
+    <div class="zone" aria-hidden="true"></div>
+  </div>
+  <p class="hint"><span class="hint-live">Scroll the street sideways. A lamp switches on when it is fully between the dashed lines, and off when it leaves.</span><span class="hint-still">Scroll the street sideways. Here the lamps stay off, because this browser has no scroll triggers.</span></p>
+</div>

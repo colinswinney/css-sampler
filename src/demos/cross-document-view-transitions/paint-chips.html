@@ -1,0 +1,260 @@
+<style>
+  :root {
+    --shape: circle;
+    --duration: 0.8s;
+    /* The script moves the reveal's center to the link you followed. */
+    --x: 50%;
+    --y: 50%;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* The old page stays still under the new one, which grows out of the link. */
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: var(--shape) var(--duration) ease-in both;
+  }
+
+  @keyframes circle {
+    from { clip-path: circle(0 at var(--x) var(--y)); }
+    to { clip-path: circle(150% at var(--x) var(--y)); }
+  }
+
+  @keyframes diamond {
+    from { clip-path: polygon(var(--x) var(--y), var(--x) var(--y), var(--x) var(--y), var(--x) var(--y)); }
+    to { clip-path: polygon(var(--x) -150%, 250% var(--y), var(--x) 250%, -150% var(--y)); }
+  }
+
+  @keyframes blinds {
+    from { clip-path: inset(var(--y) 0 calc(100% - var(--y)) 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+
+  main {
+    display: grid;
+    inline-size: min(100%, 28rem);
+  }
+
+  .chart {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    inline-size: min(100%, 28rem);
+    min-block-size: 22rem;
+    padding: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips a {
+    display: grid;
+    gap: 0.3rem;
+    min-block-size: 2.75rem;
+    padding: 0.4rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.6rem;
+    color: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .chips a::before {
+    content: "";
+    block-size: 3rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.3rem;
+    background: var(--paint);
+  }
+
+  /* A white ring between two dark ones, so one of them stands out on every paint color. */
+  a:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px #1d1e24;
+  }
+
+  [data-paint="harbor"] { --paint: #1f5f8b; }
+  [data-paint="moss"] { --paint: #4f7a3a; }
+  [data-paint="brick"] { --paint: #a2412b; }
+  [data-paint="mustard"] { --paint: #d9a520; }
+  [data-paint="plum"] { --paint: #6e2f5e; }
+  [data-paint="fog"] { --paint: #b9c2c9; }
+
+  .wall {
+    display: none;
+    align-content: end;
+    justify-items: start;
+    gap: 0.75rem;
+    min-block-size: 22rem;
+    inline-size: min(100%, 28rem);
+    padding: 1rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: var(--paint);
+  }
+
+  .plate {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.6rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .plate h1 {
+    font-size: 1.4rem;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* The script copies ?paint= into data-paint on the root. Only the matching page renders. */
+  :root[data-paint] .chart {
+    display: none;
+  }
+
+  :root[data-paint="harbor"] #harbor,
+  :root[data-paint="moss"] #moss,
+  :root[data-paint="brick"] #brick,
+  :root[data-paint="mustard"] #mustard,
+  :root[data-paint="plum"] #plum,
+  :root[data-paint="fog"] #fog {
+    display: grid;
+  }
+</style>
+
+<main>
+  <section class="chart">
+    <h1>Paint chart</h1>
+    <p>Pick a color to see a whole wall of it. The new page grows out of the chip you picked.</p>
+    <ul class="chips">
+      <li><a id="chip-harbor" href="?paint=harbor" data-paint="harbor">Harbor</a></li>
+      <li><a id="chip-moss" href="?paint=moss" data-paint="moss">Moss</a></li>
+      <li><a id="chip-brick" href="?paint=brick" data-paint="brick">Brick</a></li>
+      <li><a id="chip-mustard" href="?paint=mustard" data-paint="mustard">Mustard</a></li>
+      <li><a id="chip-plum" href="?paint=plum" data-paint="plum">Plum</a></li>
+      <li><a id="chip-fog" href="?paint=fog" data-paint="fog">Fog</a></li>
+    </ul>
+  </section>
+
+  <section class="wall" id="harbor" data-paint="harbor">
+    <div class="plate"><h1>Harbor</h1><p>A deep sea blue for a study.</p></div>
+    <a class="back" id="back-harbor" href="?focus=harbor">Back to the chart</a>
+  </section>
+  <section class="wall" id="moss" data-paint="moss">
+    <div class="plate"><h1>Moss</h1><p>A soft green for a kitchen.</p></div>
+    <a class="back" id="back-moss" href="?focus=moss">Back to the chart</a>
+  </section>
+  <section class="wall" id="brick" data-paint="brick">
+    <div class="plate"><h1>Brick</h1><p>A warm red for a hallway.</p></div>
+    <a class="back" id="back-brick" href="?focus=brick">Back to the chart</a>
+  </section>
+  <section class="wall" id="mustard" data-paint="mustard">
+    <div class="plate"><h1>Mustard</h1><p>A bright yellow for a front door.</p></div>
+    <a class="back" id="back-mustard" href="?focus=mustard">Back to the chart</a>
+  </section>
+  <section class="wall" id="plum" data-paint="plum">
+    <div class="plate"><h1>Plum</h1><p>A dark purple for a bedroom.</p></div>
+    <a class="back" id="back-plum" href="?focus=plum">Back to the chart</a>
+  </section>
+  <section class="wall" id="fog" data-paint="fog">
+    <div class="plate"><h1>Fog</h1><p>A pale gray for a bathroom.</p></div>
+    <a class="back" id="back-fog" href="?focus=fog">Back to the chart</a>
+  </section>
+</main>
+
+<script>
+  /**
+   * Why JavaScript: CSS can't read the URL, or know where you clicked on the page before. The script reads
+   * `?paint=` and shows that page, and moves the reveal's center to the link you followed. Each Back link names
+   * the chip to focus on return in `?focus=`. The control values live on this document, so the old page passes
+   * them to the new one as it leaves.
+   */
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  const paints = ['harbor', 'moss', 'brick', 'mustard', 'plum', 'fog'];
+  const paint = params.get('paint');
+  // An unknown paint shows the chart.
+  if (paints.includes(paint)) root.dataset.paint = paint;
+
+  // A new page starts with focus at the top. Only a Back link returns focus to the chip you opened.
+  const back = params.get('focus');
+  if (!root.dataset.paint && paints.includes(back)) {
+    document.getElementById(`chip-${back}`).focus({ focusVisible: params.get('ring') !== '0' });
+  }
+
+  let point = null;
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const box = link.getBoundingClientRect();
+    point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    // The new page can't tell a key press from a mouse click, so the link records whether its focus ring showed.
+    if (link.href.includes('focus=')) {
+      const url = new URL(link.href);
+      url.searchParams.set('ring', link.matches(':focus-visible') ? '1' : '0');
+      link.href = url;
+    }
+  });
+
+  const key = `controls:${location.pathname}`;
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  const carried = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+  sessionStorage.removeItem(key);
+  // Without the Navigation API, as in Safari 18.2 to 26.1, the old page can't name the new URL, so any carried values apply.
+  if (carried && (!carried.url || carried.url === location.href)) {
+    root.style.cssText = carried.style;
+    scheme.content = carried.scheme;
+    // The back button follows no link, so the reveal starts from the middle.
+    if (carried.point) {
+      root.style.setProperty('--x', `${carried.point.x}px`);
+      root.style.setProperty('--y', `${carried.point.y}px`);
+    }
+  }
+  addEventListener('pageswap', (event) => {
+    root.style.removeProperty('--x');
+    root.style.removeProperty('--y');
+    const state = { url: event.activation?.entry?.url, style: root.style.cssText, scheme: scheme.content, point };
+    sessionStorage.setItem(key, JSON.stringify(state));
+  });
+</script>

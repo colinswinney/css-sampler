@@ -1,0 +1,169 @@
+<style>
+  :root {
+    --line: 20%;
+  }
+
+  .frame {
+    position: relative;
+    inline-size: min(100%, 28rem);
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .frame:has(.page:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .page {
+    block-size: 20rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .page:focus-visible {
+    outline: none;
+  }
+
+  header {
+    padding: 1.25rem 1.25rem 1rem;
+    border-block-end: 2px solid light-dark(#1d1e24, #f4f2ec);
+    background: light-dark(#e6f2ea, #23402c);
+  }
+
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.3rem;
+  }
+
+  h2:focus {
+    outline: none;
+  }
+
+  header p,
+  article p {
+    margin: 0;
+  }
+
+  article {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 4.5rem;
+  }
+
+  .to-top {
+    position: absolute;
+    inset-block-end: 0.75rem;
+    inset-inline-end: 0.75rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: light-dark(#1d1e24, #f4f2ec);
+    color: light-dark(#ffffff, #1d1e24);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .to-top:focus-visible {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  /* The line marks where the trigger range ends, so it only shows where triggers work. */
+  .line {
+    display: none;
+    position: absolute;
+    inset-block-start: var(--line);
+    inset-inline: 0;
+    border-block-start: 2px dashed light-dark(#5b5d6b, #a9abb8);
+    pointer-events: none;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 150%;
+    }
+  }
+
+  @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+    .line {
+      display: block;
+    }
+
+    /* The range runs from the top of the box down to the line. The article enters it once the header has scrolled past the line. */
+    article {
+      timeline-trigger: --article view(block 0% calc(100% - var(--line))) entry 0% exit 100%;
+    }
+
+    .to-top {
+      animation: appear 0.2s linear both;
+      animation-trigger: --article play-forwards play-backwards;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .to-top {
+        animation: rise 0.35s ease-out both;
+        animation-trigger: --article play-forwards play-backwards;
+      }
+    }
+  }
+
+  /* The hint that names the dashed lines shows only where the lines do. */
+  .hint-live {
+    display: none;
+  }
+
+  @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+    .hint-live {
+      display: inline;
+    }
+
+    .hint-still {
+      display: none;
+    }
+  }
+</style>
+
+<div class="frame">
+  <div class="page" tabindex="0" role="region" aria-label="Article">
+    <header>
+      <h2 tabindex="-1">How to fix a flat tire</h2>
+      <p>A ten-minute job with two levers and a pump.</p>
+    </header>
+    <article>
+      <p><span class="hint-live">Scroll down. Once the header passes the dashed line, a button appears. It takes you back to the top.</span><span class="hint-still">Scroll down. The button at the bottom takes you back to the top.</span></p>
+      <p>Shift to the smallest rear cog, open the brake, and take the wheel out of the frame.</p>
+      <p>Push a tire lever under the bead, opposite the valve, and hook it on a spoke. Run the second lever around the rim.</p>
+      <p>Pull the tube out and pump some air into it. Listen for the hiss, or hold it near your cheek to feel the leak.</p>
+      <p>Check the inside of the tire with your fingertips. A thorn left in the tire will puncture the new tube too.</p>
+      <p>Put a little air in the new tube, fit it, and push the bead back over the rim with your thumbs.</p>
+    </article>
+  </div>
+  <div class="line" aria-hidden="true"></div>
+  <button class="to-top" type="button">Back to top</button>
+</div>
+
+<script>
+  /**
+   * Why JavaScript: A `#top` link would scroll the page around this frame too. The button scrolls only the
+   * article box, then moves focus to the heading.
+   */
+  const page = document.querySelector('.page');
+  document.querySelector('.to-top').addEventListener('click', () => {
+    page.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    document.querySelector('h2').focus({ preventScroll: true });
+  });
+</script>

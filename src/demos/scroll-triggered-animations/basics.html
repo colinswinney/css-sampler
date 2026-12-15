@@ -1,0 +1,195 @@
+<style>
+  :root {
+    --inset: 20%;
+    --actions: play-once;
+  }
+
+  .demo {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+  }
+
+  .frame {
+    position: relative;
+    overflow: clip;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .frame:has(:focus-visible) {
+    outline: 3px solid oklch(60% 0.2 260);
+    outline-offset: 3px;
+  }
+
+  .scroller {
+    block-size: 18rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1rem 8rem;
+  }
+
+  .scroller:focus-visible {
+    outline: none;
+  }
+
+  .hint {
+    margin: 0 0 6rem;
+  }
+
+  ol {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.75rem;
+    background: light-dark(#fdf3e7, #3a3b45);
+  }
+
+  .number {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: light-dark(#9d174d, #f9a8d4);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 800;
+  }
+
+  li p {
+    margin: 0;
+  }
+
+  /* The dashed lines mark the trigger range, so they only show where triggers work. */
+  .zone {
+    display: none;
+    position: absolute;
+    inset-block: var(--inset);
+    inset-inline: 0;
+    border-block: 2px dashed light-dark(#5b5d6b, #a9abb8);
+    pointer-events: none;
+  }
+
+  .caption {
+    margin: 0;
+  }
+
+  .caption span {
+    display: none;
+  }
+
+  .caption .any {
+    display: inline;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caption .any {
+      display: none;
+    }
+
+    .caption .calm {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+      .zone {
+        display: block;
+      }
+
+      .caption .any {
+        display: none;
+      }
+
+      @container style(--actions: play-once) {
+        .caption .once { display: inline; }
+      }
+
+      @container style(--actions: play-forwards play-backwards) {
+        .caption .both { display: inline; }
+      }
+
+      @container style(--actions: replay none) {
+        .caption .replay { display: inline; }
+      }
+
+      @container style(--actions: play pause) {
+        .caption .pause { display: inline; }
+      }
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      translate: 0 1.5rem;
+      scale: 0.92;
+      background-color: light-dark(#fbcfe8, #5b1f3d);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+      li {
+        /* The trigger watches the card's own trip through the box, shrunk by the inset at both ends. */
+        timeline-trigger: --card view(block var(--inset)) contain;
+        /* Trigger names are global. The scope keeps each card on its own trigger. */
+        trigger-scope: --card;
+        animation: rise-in 0.6s ease-out both;
+        animation-trigger: --card var(--actions);
+      }
+    }
+  }
+
+  /* The hint that names the dashed lines shows only where the lines do. */
+  .hint-live {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (timeline-trigger: --t view()) and (animation-trigger: --t play) {
+      .hint-live {
+        display: inline;
+      }
+
+      .hint-still {
+        display: none;
+      }
+    }
+  }
+</style>
+
+<div class="demo">
+  <div class="frame">
+    <div class="scroller" tabindex="0" role="region" aria-label="Scrolling list of cards">
+      <p class="hint"><span class="hint-live">Scroll down. Each card plays its animation when it sits fully between the dashed lines.</span><span class="hint-still">Scroll down. Here every card stays in place, with no animation.</span></p>
+      <ol>
+        <li><span class="number" aria-hidden="true">1</span><p>Unlike a scroll-driven animation, this one runs on the clock once it starts.</p></li>
+        <li><span class="number" aria-hidden="true">2</span><p>Scroll fast or slow. The card still takes 0.6 seconds to rise.</p></li>
+        <li><span class="number" aria-hidden="true">3</span><p>timeline-trigger names the range to watch.</p></li>
+        <li><span class="number" aria-hidden="true">4</span><p>animation-trigger says what to do on the way in and on the way out.</p></li>
+        <li><span class="number" aria-hidden="true">5</span><p>Pick other actions to change what happens when a card leaves the zone.</p></li>
+      </ol>
+    </div>
+    <div class="zone" aria-hidden="true"></div>
+  </div>
+  <p class="caption">
+    <span class="any">Without trigger support, every card stays in place.</span>
+    <span class="calm">With reduced motion, every card stays in place.</span>
+    <span class="once">Plays the first time only.</span>
+    <span class="both">In: play forward. Out: play backward.</span>
+    <span class="replay">In: play from the start. Out: nothing.</span>
+    <span class="pause">In: play. Out: pause where it is.</span>
+  </p>
+</div>
