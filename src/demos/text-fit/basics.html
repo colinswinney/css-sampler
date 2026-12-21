@@ -1,0 +1,35 @@
+<style>
+  :root {
+    --fit: grow;
+    --width: 22rem;
+  }
+
+  .stage {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* The dashed lines mark the content box. text-fit scales each line to fill that width. */
+  .line {
+    margin: 0;
+    border-inline: 2px dashed light-dark(#6b6d78, #9a9caa);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: clip;
+    /* Without this, the nowrap text sets the figure's smallest width, and the figure runs off a narrow screen. */
+    contain: inline-size;
+    text-fit: var(--fit);
+  }
+</style>
+
+<figure class="stage">
+  <p class="line">Fresh bread</p>
+  <p class="line">Fresh bread and cakes</p>
+</figure>

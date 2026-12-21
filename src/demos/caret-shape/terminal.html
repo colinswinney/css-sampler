@@ -1,0 +1,61 @@
+<style>
+  :root {
+    --shape: block;
+  }
+
+  .terminal {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #0d1117;
+    color: #e6edf3;
+    font: 1.05rem / 1.5 ui-monospace, monospace;
+  }
+
+  .terminal p {
+    margin: 0 0 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75ch;
+  }
+
+  .prompt label {
+    color: #7ee787;
+  }
+
+  .prompt input {
+    flex: 1 1 12ch;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: 0 0.25rem;
+    border: 0;
+    /* The line under the prompt shows where the field is, at 3:1 or more against the screen. */
+    border-block-end: 2px solid #6e7681;
+    border-radius: 0;
+    background: transparent;
+    color: #e6edf3;
+    font: inherit;
+    caret-color: #3a6ab0;
+    caret-shape: var(--shape);
+  }
+
+  .prompt input:focus-visible {
+    outline: 2px solid #9cc0ff;
+    outline-offset: 2px;
+  }
+</style>
+
+<section class="terminal" aria-label="Terminal">
+  <p>Last login: Mon Dec 14 09:12 on ttys001</p>
+  <p>Type a command, such as ls or help.</p>
+  <div class="prompt">
+    <label for="command">guest@sampler:~$</label>
+    <input id="command" type="text" value="ls -la" spellcheck="false" autocapitalize="off" autocomplete="off">
+  </div>
+</section>

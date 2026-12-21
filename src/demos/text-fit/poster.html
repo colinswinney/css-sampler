@@ -1,0 +1,42 @@
+<style>
+  :root {
+    --mode: per-line-all;
+    --width: 22rem;
+    --cap: 600%;
+  }
+
+  .poster {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 1.5rem 1.25rem;
+    border-radius: 0.5rem;
+    background: light-dark(#1f2a44, #f1e3c8);
+    color: light-dark(#fdf6e3, #1f2a44);
+  }
+
+  .poster h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    white-space: nowrap;
+    /* Each br is a forced line break. The growth limit caps how far the shortest line can grow, as a multiple of its size. */
+    text-fit: grow var(--mode) var(--cap);
+  }
+
+  .poster p {
+    margin: 0;
+    padding-block-start: 0.75rem;
+    border-block-start: 3px solid light-dark(#f2b84b, #a3471b);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+</style>
+
+<article class="poster">
+  <h2>The<br>Midnight<br>Owls<br>live at the harbor</h2>
+  <p>Friday at 9 pm. Doors open at eight.</p>
+</article>

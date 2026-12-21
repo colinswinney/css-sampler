@@ -1,0 +1,75 @@
+<style>
+  :root {
+    --hue: 280deg;
+  }
+
+  .code {
+    inline-size: min(100%, 34rem);
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font: 0.95rem / 1.6 ui-monospace, monospace;
+    tab-size: 2;
+    /* Long lines wrap, so a narrow screen needs no sideways scroll. */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Each token type takes the hue from the control, turned a third of the way around the color wheel from the last. */
+  ::highlight(keyword) {
+    color: light-dark(oklch(0.4 0.17 var(--hue)), oklch(0.84 0.11 var(--hue)));
+  }
+
+  ::highlight(string) {
+    color: light-dark(oklch(0.4 0.17 calc(var(--hue) + 120deg)), oklch(0.84 0.11 calc(var(--hue) + 120deg)));
+  }
+
+  ::highlight(number) {
+    color: light-dark(oklch(0.4 0.17 calc(var(--hue) + 240deg)), oklch(0.84 0.11 calc(var(--hue) + 240deg)));
+  }
+
+  ::highlight(comment) {
+    color: light-dark(#4d4f59, #c2c0ba);
+  }
+</style>
+
+<pre class="code"><code id="code">// Paint every match with one new Highlight
+const ranges = [];
+for (const node of textNodes) {
+  let at = node.data.indexOf("tide");
+  while (at !== -1) {
+    ranges.push(rangeAt(node, at, 4));
+    at = node.data.indexOf("tide", at + 4);
+  }
+}
+CSS.highlights.set("find", new Highlight(...ranges));</code></pre>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS can't select a word or a string inside a code block.
+   * Only `new Highlight()` and `CSS.highlights` can register each token, so that `::highlight()` can color it without a `span` around every word.
+   */
+  const node = document.querySelector('#code').firstChild;
+  const tokens = {
+    comment: /\/\/.*$/gm,
+    string: /"[^"]*"/g,
+    number: /\b\d+\b/g,
+    keyword: /\b(?:const|let|for|of|while|new)\b/g,
+  };
+
+  if ('highlights' in CSS) {
+    for (const [name, pattern] of Object.entries(tokens)) {
+      const ranges = [...node.data.matchAll(pattern)].map((match) => {
+        const range = new Range();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        return range;
+      });
+      const highlight = new Highlight(...ranges);
+      // The keyword new also sits inside the comment. The comment's higher priority paints on top, so the word keeps the comment color.
+      highlight.priority = name === 'comment' || name === 'string' ? 1 : 0;
+      CSS.highlights.set(name, highlight);
+    }
+  }
+</script>

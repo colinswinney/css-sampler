@@ -1,0 +1,102 @@
+<style>
+  :root {
+    --alpha: 60%;
+  }
+
+  .review {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .review p {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .notes {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .notes li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  /* The swatch is decoration. Its dark border keeps it visible on any panel. */
+  .swatch {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 0.25rem;
+    translate: 0 0.15rem;
+  }
+
+  .ana {
+    --mark: light-dark(#fe8dc5, #50004e);
+  }
+
+  .ben {
+    --mark: light-dark(#19c63c, #923002);
+  }
+
+  .swatch.ana,
+  .swatch.ben {
+    background: var(--mark);
+  }
+
+  /* In each theme, the two colors mix to a color unlike either, so the overlap stands out. Text keeps 7:1 on all three at every opacity. */
+  ::highlight(ana) {
+    background-color: color-mix(in srgb, light-dark(#fe8dc5, #50004e) var(--alpha), transparent);
+  }
+
+  /* Only Ben's highlight sets an underline, so nothing competes with it, and it shows through Ana's background at any opacity. */
+  ::highlight(ben) {
+    background-color: color-mix(in srgb, light-dark(#19c63c, #923002) var(--alpha), transparent);
+    text-decoration: underline 3px light-dark(#174d00, #ffb38a);
+    text-decoration-skip-ink: none;
+    text-underline-offset: 0.2em;
+  }
+</style>
+
+<figure class="review">
+  <p id="draft">Thanks for joining the planning call. The launch date moves to March 14, so the team has two more weeks for testing. Please send your notes by Friday.</p>
+  <ul class="notes">
+    <li><span class="swatch ana" aria-hidden="true"></span><span>Ana marked “The launch date moves to March 14”.</span></li>
+    <li><span class="swatch ben" aria-hidden="true"></span><span>Ben marked “March 14, so the team has two more weeks”.</span></li>
+  </ul>
+</figure>
+
+<script type="module">
+  /**
+   * Why JavaScript: two passages that overlap can't each sit inside their own element, because elements must nest.
+   * Only `new Highlight()` and `CSS.highlights` can register both ranges, so that `::highlight()` can paint where they overlap.
+   */
+  const node = document.querySelector('#draft').firstChild;
+  const passage = (text) => {
+    const range = new Range();
+    const at = node.data.indexOf(text);
+    range.setStart(node, at);
+    range.setEnd(node, at + text.length);
+    return new Highlight(range);
+  };
+
+  if ('highlights' in CSS) {
+    const ana = passage('The launch date moves to March 14');
+    const ben = passage('March 14, so the team has two more weeks');
+    // Where the two overlap, Ana's highlight paints on top of Ben's.
+    ana.priority = 1;
+    CSS.highlights.set('ana', ana);
+    CSS.highlights.set('ben', ben);
+  }
+</script>

@@ -1,0 +1,49 @@
+<style>
+  :root {
+    --mode: consistent;
+    --cap: 150%;
+    --width: 22rem;
+  }
+
+  .rules {
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    background: light-dark(#fff4d6, #2d2e36);
+  }
+
+  .rules h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .rules ol {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rules li {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    /* Each rule wraps at the base size first. Then text-fit scales its lines. */
+    text-fit: grow var(--mode) var(--cap);
+  }
+</style>
+
+<article class="rules">
+  <h2>Studio rules</h2>
+  <ol>
+    <li>Make it by hand.</li>
+    <li>Share what you learn.</li>
+    <li>Fix it before you replace it.</li>
+    <li>Leave the bench cleaner than you found it.</li>
+  </ol>
+</article>

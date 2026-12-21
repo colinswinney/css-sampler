@@ -1,0 +1,95 @@
+<style>
+  :root {
+    --min: 60%;
+    --width: 22rem;
+  }
+
+  .board {
+    container: board / inline-size;
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #111418;
+    color: #ffd166;
+    font-family: ui-monospace, monospace;
+  }
+
+  .board h2 {
+    margin: 0 0 0.5rem;
+    color: #f4f2ec;
+    font-family: system-ui, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .board ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .board li {
+    display: grid;
+    grid-template-columns: 5ch minmax(0, 1fr) 3ch;
+    gap: 0.75rem;
+    align-items: center;
+    padding-block: 0.5rem;
+    border-block-start: 1px solid #5c6470;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .platform {
+    text-align: end;
+  }
+
+  /* On a narrow board, each name gets its own line under the time and platform, so it needs to shrink less. */
+  @container board (inline-size < 19rem) {
+    .board li {
+      grid-template-areas:
+        "time . platform"
+        "to to to";
+      row-gap: 0.25rem;
+    }
+
+    .board time {
+      grid-area: time;
+    }
+
+    .to {
+      grid-area: to;
+    }
+
+    .platform {
+      grid-area: platform;
+    }
+  }
+
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* overflow: clip, not text-overflow: ellipsis. In Chrome 157 an ellipsis stops shrink from painting the smaller text. */
+  .to {
+    white-space: nowrap;
+    overflow: clip;
+    text-fit: shrink var(--min);
+  }
+</style>
+
+<section class="board" aria-labelledby="board-title">
+  <h2 id="board-title">Departures</h2>
+  <ol>
+    <li><time>09:12</time><span class="to">Albany</span><span class="platform"><span class="sr">Platform </span>4</span></li>
+    <li><time>09:20</time><span class="to">New York Penn Station</span><span class="platform"><span class="sr">Platform </span>7</span></li>
+    <li><time>09:34</time><span class="to">Washington via Philadelphia</span><span class="platform"><span class="sr">Platform </span>2</span></li>
+    <li><time>09:41</time><span class="to">Boston South Station</span><span class="platform"><span class="sr">Platform </span>11</span></li>
+  </ol>
+</section>

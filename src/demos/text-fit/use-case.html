@@ -1,0 +1,57 @@
+<style>
+  :root {
+    --cap: 250%;
+    --width: 12rem;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .badge {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    inline-size: min(100%, var(--width));
+    overflow: clip;
+    border: 2px solid light-dark(#8a1f2d, #f5a3ad);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    text-align: center;
+  }
+
+  .hello {
+    margin: 0;
+    padding: 0.4rem 0.5rem;
+    background: light-dark(#8a1f2d, #f5a3ad);
+    color: light-dark(#ffffff, #1d1e24);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .name {
+    align-self: center;
+    margin: 0;
+    padding: 0.75rem 0.75rem 1rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: clip;
+    /* The cap stops a short name from growing taller than the badge can hold. */
+    text-fit: grow var(--cap);
+  }
+</style>
+
+<ul class="badges">
+  <li class="badge"><p class="hello">Hello, my name is</p><p class="name">Jo</p></li>
+  <li class="badge"><p class="hello">Hello, my name is</p><p class="name">Priya</p></li>
+  <li class="badge"><p class="hello">Hello, my name is</p><p class="name">Maximilian</p></li>
+</ul>

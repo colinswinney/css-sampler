@@ -1,0 +1,101 @@
+<style>
+  :root {
+    --line: 3px;
+  }
+
+  .poem {
+    display: grid;
+    gap: 1rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .poem h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .key {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+
+  .stanza {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+  }
+
+  .stanza li {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .scheme {
+    color: light-dark(#45464f, #c9c7c0);
+    font: 700 0.9rem / 1.9 ui-monospace, monospace;
+  }
+
+  ::highlight(rhyme-a) {
+    color: light-dark(#8a1c7c, #f5a3e6);
+    text-decoration: underline solid var(--line);
+  }
+
+  ::highlight(rhyme-b) {
+    color: light-dark(#1b5592, #9cc8ff);
+    text-decoration: underline dotted var(--line);
+  }
+
+  ::highlight(rhyme-c) {
+    color: light-dark(#7a4a00, #ffcc80);
+    text-decoration: underline dashed var(--line);
+  }
+
+  ::highlight(rhyme-d) {
+    color: light-dark(#1a5f34, #95e0a8);
+    text-decoration: underline double var(--line);
+  }
+</style>
+
+<article class="poem">
+  <h2>Harbor at Night</h2>
+  <p class="key">The letter after each line names its rhyme. Lines with the same letter rhyme.</p>
+  <ol class="stanza">
+    <li><span data-rhyme="a" data-sound="ore">The boats come slowly to the shore,</span> <span class="scheme">A</span></li>
+    <li><span data-rhyme="b" data-sound="own">the lamps go on across the town;</span> <span class="scheme">B</span></li>
+    <li><span data-rhyme="a" data-sound="ore">the gulls fall quiet, ask no more,</span> <span class="scheme">A</span></li>
+    <li><span data-rhyme="b" data-sound="own">and one by one the sails come down.</span> <span class="scheme">B</span></li>
+  </ol>
+  <ol class="stanza">
+    <li><span data-rhyme="c" data-sound="ide">The water rises with the tide,</span> <span class="scheme">C</span></li>
+    <li><span data-rhyme="d" data-sound="ear">the far lights blink, then come in near;</span> <span class="scheme">D</span></li>
+    <li><span data-rhyme="c" data-sound="ide">the sea beyond is black and wide,</span> <span class="scheme">C</span></li>
+    <li><span data-rhyme="d" data-sound="ear">and every star is cold and clear.</span> <span class="scheme">D</span></li>
+  </ol>
+</article>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS has no selector for the last few letters of a word.
+   * Only `new Highlight()` and `CSS.highlights` can mark the rhyming sound inside each word, so that `::highlight()` can color it.
+   */
+  const groups = {};
+  for (const line of document.querySelectorAll('[data-rhyme]')) {
+    const node = line.firstChild;
+    const at = node.data.lastIndexOf(line.dataset.sound);
+    const range = new Range();
+    range.setStart(node, at);
+    range.setEnd(node, at + line.dataset.sound.length);
+    (groups[line.dataset.rhyme] ??= []).push(range);
+  }
+  if ('highlights' in CSS) {
+    for (const [group, ranges] of Object.entries(groups)) CSS.highlights.set(`rhyme-${group}`, new Highlight(...ranges));
+  }
+</script>

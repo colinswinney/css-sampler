@@ -1,0 +1,106 @@
+<style>
+  :root {
+    --find: gold;
+  }
+
+  /* The panel takes its width from the frame, not from the search field's default size. */
+  .finder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    inline-size: min(100%, 30rem);
+    contain: inline-size;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+  }
+
+  .search label {
+    font-weight: 600;
+  }
+
+  .search input {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: 0.25rem 0.75rem;
+    border: 2px solid light-dark(#6b6d78, #9a9caa);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #141519);
+    color: inherit;
+    font: inherit;
+  }
+
+  .search input:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+
+  .search p,
+  .text p {
+    margin: 0;
+  }
+
+  .text {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* The underline marks each match without color, and the fixed text color keeps 7:1 on every highlight color. */
+  ::highlight(find) {
+    background-color: var(--find);
+    color: #1d1e24;
+    text-decoration: underline 2px #1d1e24;
+  }
+</style>
+
+<div class="finder">
+  <search class="search">
+    <label for="term">Find</label>
+    <input id="term" type="search" value="tide" autocomplete="off">
+    <p>Matches: <output id="count" for="term">0</output></p>
+  </search>
+  <article class="text" id="text">
+    <p>Check the tide table before you set out. The rocks at the point are only safe at low tide.</p>
+    <p>Twice a day, the tides fill the pools again. Crabs and starfish wait under the weed for the water to return.</p>
+    <p>Turn back when the tide turns, or the path along the cliff will be under water.</p>
+  </article>
+</div>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS has no selector for a run of text inside an element.
+   * Only `new Highlight()` and `CSS.highlights` can register the matches, so that `::highlight(find)` can paint them.
+   */
+  const term = document.querySelector('#term');
+  const count = document.querySelector('#count');
+  const walker = document.createTreeWalker(document.querySelector('#text'), NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  function find() {
+    const word = term.value.trim().toLowerCase();
+    const ranges = [];
+    for (const node of word ? nodes : []) {
+      const text = node.data.toLowerCase();
+      for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + word.length)) {
+        const range = new Range();
+        range.setStart(node, at);
+        range.setEnd(node, at + word.length);
+        ranges.push(range);
+      }
+    }
+    count.value = ranges.length;
+    if ('highlights' in CSS) CSS.highlights.set('find', new Highlight(...ranges));
+  }
+
+  term.addEventListener('input', find);
+  find();
+</script>

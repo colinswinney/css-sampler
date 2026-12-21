@@ -1,0 +1,73 @@
+<style>
+  :root {
+    --shape: block;
+    --cell: 2.75rem;
+  }
+
+  /* The clue takes its width from the frame, not from the input, so the label wraps on a narrow screen. */
+  .clue {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+    contain: inline-size;
+  }
+
+  .clue p {
+    margin: 0;
+  }
+
+  .clue label {
+    font-weight: 600;
+  }
+
+  /*
+    Each letter plus its spacing is exactly one cell wide. A caret at the cell's edge would sit on the dark grid line,
+    so each letter is centered in its cell, and a bar or underscore caret lands on white next to it.
+  */
+  input {
+    --letter: calc(var(--cell) * 0.8);
+    --grid: calc(var(--cell) * 5 + 2px);
+    --inset: calc((var(--cell) - 1ch) / 2);
+    box-sizing: content-box;
+    /* One cell more than the answer leaves room for the caret after the last letter. */
+    inline-size: calc(var(--cell) * 6 - var(--inset));
+    max-inline-size: calc(100% - 2px - var(--inset));
+    block-size: var(--cell);
+    padding: 2px 0 2px calc(2px + var(--inset));
+    border: 0;
+    background:
+      repeating-linear-gradient(to right, #1d1e24 0 2px, transparent 0 var(--cell)) 0 0 / var(--grid) 100% no-repeat,
+      linear-gradient(#1d1e24 0 0) 0 0 / var(--grid) 2px no-repeat,
+      linear-gradient(#1d1e24 0 0) 0 100% / var(--grid) 2px no-repeat,
+      linear-gradient(#ffffff 0 0) 0 0 / var(--grid) 100% no-repeat;
+    color: #1d1e24;
+    font: 700 var(--letter) / 1 ui-monospace, monospace;
+    letter-spacing: calc(var(--cell) - 1ch);
+    text-transform: uppercase;
+    caret-color: #1747a6;
+    caret-shape: var(--shape);
+  }
+
+  /* Chrome makes a block caret as wide as the letter plus its spacing, so with block, each letter starts at its cell's edge and the caret fills one cell. */
+  @supports (caret-shape: block) {
+    @container style(--shape: block) {
+      input {
+        --letter: calc(var(--cell) * 0.95);
+        --inset: 0px;
+        /* The letter shows through the block, so the caret takes a lighter blue. */
+        caret-color: #5b8bd6;
+      }
+    }
+  }
+
+  input:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 3px;
+  }
+</style>
+
+<div class="clue">
+  <p><label for="answer">4 down: The mark that shows where your next letter goes (5)</label></p>
+  <input id="answer" type="text" maxlength="5" value="car" spellcheck="false" autocomplete="off">
+</div>

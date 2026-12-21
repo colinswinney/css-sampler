@@ -1,0 +1,43 @@
+<style>
+  :root {
+    --shape: block;
+    --size: 1.5rem;
+  }
+
+  /* The field takes its width from the frame, not from the input's default size, so it never runs off a narrow screen. */
+  .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    inline-size: min(100%, 24rem);
+    contain: inline-size;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input {
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid light-dark(#6b6d78, #9a9caa);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #141519);
+    color: light-dark(#1d1e24, #f4f2ec);
+    font: var(--size) / 1.3 ui-monospace, monospace;
+    /* A block caret sits behind the letter it covers, so its color keeps that letter readable and still stands out from the field. */
+    caret-color: light-dark(#5b8bd6, #3a6ab0);
+    caret-shape: var(--shape);
+  }
+
+  input:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+</style>
+
+<div class="field">
+  <label for="message">Message</label>
+  <input id="message" type="text" value="Hello, caret">
+</div>

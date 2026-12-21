@@ -1,0 +1,77 @@
+<style>
+  :root {
+    --squiggle: wavy;
+  }
+
+  .editor {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  .editor p {
+    margin: 0;
+  }
+
+  .label {
+    font-weight: 600;
+  }
+
+  .note {
+    min-block-size: 44px;
+    padding: 0.75rem 1rem;
+    border: 2px solid light-dark(#6b6d78, #9a9caa);
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #141519);
+    line-height: 1.7;
+  }
+
+  .note:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+
+  .check {
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  ::highlight(spelling) {
+    text-decoration: underline var(--squiggle) light-dark(#a1231b, #ff9e96) 2px;
+  }
+</style>
+
+<div class="editor">
+  <p class="label" id="note-label">Note to the team</p>
+  <div class="note" id="note" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-labelledby="note-label" aria-describedby="check" spellcheck="false">The new desks arrive on Tuesday. Please seperate the old chairs untill then, so we can recieve the delivery without any trouble.</div>
+  <p class="check" id="check">Words to check (<output id="count" aria-live="off">0</output>): <output id="words" aria-live="off"></output></p>
+</div>
+
+<script type="module">
+  /**
+   * Why JavaScript: CSS can't match words inside a text field, and an extra element around each word would break the editing.
+   * Only `new Highlight()` and `CSS.highlights` can mark a word in place, so that `::highlight(spelling)` can underline it.
+   */
+  const note = document.querySelector('#note');
+  const typos = new Set(['seperate', 'untill', 'recieve', 'definately', 'occured', 'tommorow', 'wich']);
+
+  function check() {
+    const ranges = [];
+    const walker = document.createTreeWalker(note, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      for (const match of node.data.matchAll(/\p{L}+/gu)) {
+        if (!typos.has(match[0].toLowerCase())) continue;
+        const range = new Range();
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + match[0].length);
+        ranges.push(range);
+      }
+    }
+    document.querySelector('#count').value = ranges.length;
+    document.querySelector('#words').value = ranges.map(String).join(', ');
+    if ('highlights' in CSS) CSS.highlights.set('spelling', new Highlight(...ranges));
+  }
+
+  note.addEventListener('input', check);
+  check();
+</script>
