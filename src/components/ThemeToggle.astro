@@ -22,9 +22,16 @@
 
 <script>
   import { toggleColorScheme } from '../scripts/color-scheme';
+  import { runTransition } from '../scripts/view-transition';
 
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
-  button?.addEventListener('click', toggleColorScheme);
+  button?.addEventListener('click', () => {
+    const box = button.getBoundingClientRect();
+    const root = document.documentElement;
+    root.style.setProperty('--reveal-x', `${box.left + box.width / 2}px`);
+    root.style.setProperty('--reveal-y', `${box.top + box.height / 2}px`);
+    runTransition('theme', toggleColorScheme);
+  });
 </script>
 
 <style>

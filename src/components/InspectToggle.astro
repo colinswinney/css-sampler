@@ -22,6 +22,27 @@
 <script>
   const button = document.querySelector<HTMLButtonElement>('.inspect-toggle');
   const root = document.documentElement;
+  const eye = button?.querySelector<SVGSVGElement>('.eye');
+  // CSS can't read the pointer, so script passes the pointer's offset from the eye, and CSS turns it into a direction.
+  if (eye && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    addEventListener(
+      'pointermove',
+      (event) => {
+        x = event.clientX;
+        y = event.clientY;
+        frame ||= requestAnimationFrame(() => {
+          frame = 0;
+          const box = eye.getBoundingClientRect();
+          eye.style.setProperty('--dx', String(Math.round(x - box.left - box.width / 2)));
+          eye.style.setProperty('--dy', String(Math.round(y - box.top - box.height / 2)));
+        });
+      },
+      { passive: true },
+    );
+  }
   if (button) {
     button.addEventListener('click', () => {
       const on = !root.hasAttribute('data-inspect');
@@ -55,8 +76,12 @@
   }
 
   .pupil {
+    /* The pupil looks toward the pointer. It reaches the edge of the eye once the pointer is 160px away, and moves less up and down because the eye is wider than it is tall. */
+    --angle: atan2(var(--dy, 0), var(--dx, 0));
+    --reach: min(1, hypot(var(--dx, 0), var(--dy, 0)) / 160);
     fill: currentColor;
     stroke: none;
+    translate: calc(cos(var(--angle)) * var(--reach) * 3px) calc(sin(var(--angle)) * var(--reach) * 1.75px);
   }
 
   /* Closed: the upper lid folds down onto the lower one, and lashes show under it. */
@@ -93,7 +118,8 @@
       transition:
         transform 0.25s cubic-bezier(0.65, 0, 0.35, 1),
         d 0.25s cubic-bezier(0.65, 0, 0.35, 1),
-        opacity 0.15s ease;
+        opacity 0.15s ease,
+        translate 0.2s ease-out;
     }
   }
 </style>

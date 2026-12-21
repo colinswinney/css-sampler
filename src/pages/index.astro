@@ -11,6 +11,7 @@ const features = (await getCollection('features')).sort((a, b) => a.id.localeCom
 const shownOff = 'shown off.';
 const chipLimit = 20;
 const letters = [...shownOff];
+const places = [...String(features.length)].map((_, i, all) => 10 ** (all.length - 1 - i));
 const allTags = [...new Set(features.flatMap((feature) => feature.data.tags))].sort();
 const statusChoices = [
   { value: 'all', label: 'All' },
@@ -117,7 +118,29 @@ const searchText = (feature: (typeof features)[number]) =>
           <label class="label" for="filter-search">Search by name</label>
           <input class="search" id="filter-search" type="search" name="q" autocomplete="off" spellcheck="false" />
         </div>
-        <p class="count" role="status" data-count>{features.length} features</p>
+        <MadeWith uses={[{ feature: 'round-mod-rem', css: 'mod()' }]}>
+          <p class="count" role="status">
+            <span class="visually-hidden" data-count>{features.length} features</span>
+            <span class="tally" aria-hidden="true">
+              <span class="odometer" style={`--n: ${features.length}`} data-odometer>
+                {
+                  places.map((place) => (
+                    <span class="wheel" style={`--place: ${place}`}>
+                      {/* The last 0 shows when a wheel overshoots past 9. */}
+                      <span class="digits">
+                        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((digit) => (
+                          <span>{digit}</span>
+                        ))}
+                      </span>
+                    </span>
+                  ))
+                }
+              </span>
+              <span class="plain" data-count-plain>{features.length}</span>
+              <span data-count-rest>{' features'}</span>
+            </span>
+          </p>
+        </MadeWith>
       </div>
       <fieldset class="audience">
         <legend class="label">Audience</legend>
@@ -222,6 +245,7 @@ const searchText = (feature: (typeof features)[number]) =>
           return (
             <li
               data-item
+              data-key={`card-${feature.id}`}
               data-status={baseline.level}
               data-tags={feature.data.tags.join(' ')}
               data-audiences={feature.data.audiences.join(' ')}
@@ -251,7 +275,9 @@ const searchText = (feature: (typeof features)[number]) =>
               const baseline = getBaseline(feature.data.webFeature);
               return (
                 <tr
+                  class="is-clickable-card"
                   data-item
+                  data-key={`row-${feature.id}`}
                   data-status={baseline.level}
                   data-tags={feature.data.tags.join(' ')}
                   data-audiences={feature.data.audiences.join(' ')}
@@ -306,6 +332,7 @@ const searchText = (feature: (typeof features)[number]) =>
 
 <script>
   import '../scripts/demo-frames';
+  import { runTransition } from '../scripts/view-transition';
 
   // Filtering is CSS, except text search. Script also sorts cards and rows in the DOM, so tab order follows the visual order, and reports the count.
   const form = document.querySelector<HTMLFormElement>('[data-filters]');
@@ -316,6 +343,9 @@ const searchText = (feature: (typeof features)[number]) =>
   const sortStatus = document.querySelector<HTMLElement>('[data-sort-status]');
   const active = document.querySelector<HTMLElement>('[data-active]');
   const activeList = document.querySelector<HTMLUListElement>('[data-active-list]');
+  const odometer = document.querySelector<HTMLElement>('[data-odometer]');
+  const countPlain = document.querySelector<HTMLElement>('[data-count-plain]');
+  const countRest = document.querySelector<HTMLElement>('[data-count-rest]');
 
   // moveBefore() keeps each card's preview iframe loaded. Removing and reinserting a frame reloads its document.
   const reorder = (container: Element, nodes: Element[]) => {
@@ -367,12 +397,55 @@ const searchText = (feature: (typeof features)[number]) =>
       const shown = (listView?.checked ? rows : cards).filter((item) => getComputedStyle(item).display !== 'none').length;
       const text = shown === cards.length ? `${cards.length} features` : `${shown} of ${cards.length} features`;
       if (count.textContent !== text) count.textContent = text;
+      odometer?.style.setProperty('--n', String(shown));
+      if (countPlain) countPlain.textContent = String(shown);
+      if (countRest) countRest.textContent = shown === cards.length ? ' features' : ` of ${cards.length} features`;
       empty.hidden = shown > 0;
       for (const button of grid.querySelectorAll<HTMLButtonElement>('.tag[data-tag]')) {
         button.setAttribute('aria-pressed', String(button.dataset.tag === tagSelect.value));
       }
       renderActive();
+      shownSettings = wantedSettings = settings();
     };
+
+    // Only cards and rows on screen get a name, because every named element costs a snapshot. A card that scrolls in or out still slides, since it keeps its name from either side.
+    const onScreen = (item: HTMLElement) => {
+      const box = item.getBoundingClientRect();
+      return box.height > 0 && box.bottom > 0 && box.top < innerHeight;
+    };
+    const nameOnScreen = () => {
+      for (const item of items) {
+        if (!item.style.viewTransitionName && onScreen(item)) item.style.viewTransitionName = `finder-${item.dataset.key}`;
+      }
+    };
+    let latest: ViewTransition | undefined;
+    const animate = (change: () => void) => {
+      const transition = runTransition('finder', () => {
+        change();
+        nameOnScreen();
+      });
+      if (!transition) return;
+      latest = transition;
+      nameOnScreen();
+      // A newer transition skips this one, and has already named its own items for its old snapshot.
+      const unname = () => {
+        if (latest !== transition) return;
+        for (const item of items) item.style.viewTransitionName = '';
+      };
+      transition.finished.then(unname, unname);
+    };
+
+    // A control has already changed when its change event fires, and the CSS filters follow it at once. So the control goes back for the snapshot of the old state, then forward inside the transition.
+    const settings = () => ({ audience: audiences.value, tag: tagSelect.value, status: statusSelect.value, sort: sortSelect.value });
+    const applySettings = (state: ReturnType<typeof settings>) => {
+      audiences.value = state.audience;
+      tagSelect.value = state.tag;
+      statusSelect.value = state.status;
+      sortSelect.value = state.sort;
+    };
+    let shownSettings = settings();
+    // Where the page is heading. A second change can arrive before the first transition applies its settings.
+    let wantedSettings = shownSettings;
 
     // One chip per filter that isn't at its default, so people can see why features are missing and undo one filter.
     const filters = () => {
@@ -418,21 +491,36 @@ const searchText = (feature: (typeof features)[number]) =>
       const button = (event.target as Element).closest<HTMLButtonElement>('button[data-clear]');
       if (!button) return;
       const index = [...activeList.querySelectorAll('button')].indexOf(button);
-      clearFilter(button.dataset.clear ?? '');
-      update();
-      // The chip is gone, so focus moves to the chip that took its place, then the one before, then the search box.
-      const left = [...activeList.querySelectorAll<HTMLButtonElement>('button')];
-      (left[index] ?? left[index - 1] ?? search).focus();
+      animate(() => {
+        clearFilter(button.dataset.clear ?? '');
+        update();
+        // The chip is gone, so focus moves to the chip that took its place, then the one before, then the search box.
+        const left = [...activeList.querySelectorAll<HTMLButtonElement>('button')];
+        (left[index] ?? left[index - 1] ?? search).focus();
+      });
     });
 
     form.addEventListener('change', (event) => {
-      if (event.target === sortSelect) sortCards();
-      update();
+      const target = event.target as HTMLInputElement | HTMLSelectElement;
+      if (target === search) return;
+      if (target.name === 'view') {
+        update();
+        return;
+      }
+      const next = (wantedSettings = { ...wantedSettings, [target.name]: target.value });
+      applySettings(shownSettings);
+      animate(() => {
+        applySettings(next);
+        if (target === sortSelect) sortCards();
+        update();
+      });
     });
     form.addEventListener('input', (event) => {
       if (event.target !== search) return;
-      applySearch();
-      update();
+      animate(() => {
+        applySearch();
+        update();
+      });
     });
     // The search box is the form's only text field, so Enter would reload the page with the query in the URL.
     form.addEventListener('submit', (event) => event.preventDefault());
@@ -441,9 +529,14 @@ const searchText = (feature: (typeof features)[number]) =>
       const view = form.querySelector<HTMLInputElement>('input[name="view"]:checked');
       requestAnimationFrame(() => {
         if (view) view.checked = true;
-        applySearch();
-        sortCards();
-        update();
+        const next = settings();
+        applySettings(shownSettings);
+        animate(() => {
+          applySettings(next);
+          applySearch();
+          sortCards();
+          update();
+        });
         // Clear all hides once the filters clear, so focus would fall to the page.
         search.focus();
       });
@@ -451,8 +544,10 @@ const searchText = (feature: (typeof features)[number]) =>
     grid.addEventListener('click', (event) => {
       const button = (event.target as Element).closest<HTMLButtonElement>('.tag[data-tag]');
       if (!button) return;
-      tagSelect.value = button.dataset.tag === tagSelect.value ? 'all' : (button.dataset.tag ?? 'all');
-      update();
+      animate(() => {
+        tagSelect.value = button.dataset.tag === tagSelect.value ? 'all' : (button.dataset.tag ?? 'all');
+        update();
+      });
     });
 
     for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="view"]')) {
@@ -500,12 +595,12 @@ const searchText = (feature: (typeof features)[number]) =>
 
     table.addEventListener('command', (event) => {
       const { command, source } = event as Event & { command: string; source: Element | null };
-      if (command === '--sort' && source instanceof HTMLButtonElement) sortTable(source);
+      if (command === '--sort' && source instanceof HTMLButtonElement) animate(() => sortTable(source));
     });
     // Without invoker commands, a click runs the same sort. With them, a click also fires command, so it would sort twice.
     if (!('commandForElement' in HTMLButtonElement.prototype)) {
       for (const button of table.tHead!.querySelectorAll<HTMLButtonElement>('button.sort')) {
-        button.addEventListener('click', () => sortTable(button));
+        button.addEventListener('click', () => animate(() => sortTable(button)));
       }
     }
 
@@ -786,13 +881,70 @@ const searchText = (feature: (typeof features)[number]) =>
     grid-column: 1 / -1;
   }
 
-  .count {
+  .search-row > :global(:last-child) {
     grid-column: 2;
     grid-row: 1;
+  }
+
+  .count {
     margin: 0;
     color: var(--muted);
     font-family: var(--font-mono);
     font-size: 0.9rem;
+  }
+
+  .tally {
+    white-space: pre;
+  }
+
+  .odometer {
+    display: none;
+  }
+
+  /* Each wheel is a column of digits that rolls straight to its place's digit in the count. */
+  @supports (scale: mod(3, 2)) {
+    .plain {
+      display: none;
+    }
+
+    .odometer {
+      display: inline-flex;
+      vertical-align: top;
+    }
+  }
+
+  .wheel {
+    --digit: mod(round(down, var(--n) / var(--place), 1), 10);
+    /* A wheel above the ones shows only while the count reaches its place, so 9 has no leading zero. */
+    --shown: max(clamp(0, var(--n) - var(--place) + 1, 1), 1 - min(var(--place) - 1, 1));
+    display: block;
+    block-size: 1lh;
+    inline-size: calc(var(--shown) * 1ch);
+    overflow: clip;
+    opacity: var(--shown);
+  }
+
+  .digits {
+    display: block;
+    translate: 0 calc(var(--digit) * -1lh);
+  }
+
+  .digits > span {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wheel {
+      transition:
+        inline-size 0.3s ease-out,
+        opacity 0.3s ease-out;
+    }
+
+    /* A small overshoot, so each digit lands with a click. The tens wheel follows the ones a moment later. */
+    .digits {
+      transition: translate 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
+      transition-delay: calc(min(var(--place) - 1, 1) * 70ms);
+    }
   }
 
   .audience {
@@ -1063,6 +1215,10 @@ const searchText = (feature: (typeof features)[number]) =>
     font-size: 1rem;
   }
 
+  [data-item] {
+    view-transition-class: finder-item;
+  }
+
   .features [data-item][data-miss] {
     display: none;
   }
@@ -1257,8 +1413,10 @@ const searchText = (feature: (typeof features)[number]) =>
     display: none;
   }
 
+  /* On a narrow screen the table scrolls sideways, and each swipe stops at the start of a column. */
   .list-wrap {
     overflow-x: auto;
+    scroll-snap-type: x mandatory;
     border: 1px solid var(--control-line);
     border-radius: var(--radius);
     background: var(--surface);
@@ -1283,6 +1441,7 @@ const searchText = (feature: (typeof features)[number]) =>
   }
 
   .list thead th {
+    scroll-snap-align: start;
     background: var(--surface-2);
     vertical-align: middle;
     font-size: 0.85rem;
@@ -1291,6 +1450,10 @@ const searchText = (feature: (typeof features)[number]) =>
 
   .list tbody th {
     font-weight: 600;
+  }
+
+  .list tbody tr:is([data-is-clickable-card]:hover, :has(a:focus-visible)) > * {
+    background: var(--surface-2);
   }
 
   /* The button fills the header cell, so the cell drops its own padding. */

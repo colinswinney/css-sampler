@@ -1,5 +1,5 @@
 /**
- * Makes a whole card follow the link in its heading, while its text can still be selected by dragging.
+ * Makes a whole card follow the link in its heading, or a table row follow the link in its row header, while its text can still be selected by dragging.
  *
  * A link stretched over the card blocks text selection, so a press on the card is
  * passed to the heading link instead: the "redundant click event" from Inclusive Components.
@@ -10,7 +10,7 @@
  */
 
 const CARD_SELECTOR = '.is-clickable-card';
-const PRIMARY_LINK_SELECTOR = 'h3 a';
+const PRIMARY_LINK_SELECTOR = 'h3 a, th[scope="row"] a';
 
 /** Elements inside a card that handle their own press. */
 const INTERACTIVE_SELECTOR = 'a, button, input, label, select, summary, textarea, [tabindex], [role="button"]';
@@ -52,7 +52,9 @@ document.addEventListener('pointerup', (event) => {
   const start = pressStart;
   pressStart = undefined;
   if (!start || event.button !== 0 || cardFor(event) !== start.card) return;
-  if ((event.target as Element).closest(INTERACTIVE_SELECTOR)) return;
+  // Only controls inside the card count. The card can sit in a focusable scroller, such as the list view's table.
+  const control = (event.target as Element).closest(INTERACTIVE_SELECTOR);
+  if (control && start.card.contains(control)) return;
   if (distance(start, event) > MAX_POINTER_DISTANCE) return;
   if (!(getSelection()?.isCollapsed ?? true)) return;
   if (lastActivation && Date.now() - lastActivation.time < REPEAT_PRESS_COOLDOWN && distance(lastActivation, event) <= MAX_POINTER_DISTANCE) return;

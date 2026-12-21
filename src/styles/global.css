@@ -390,6 +390,90 @@ pre:is(.astro-code, .shiki) {
   }
 }
 
+/* Same-page transitions: only the parts that move have names, so the rest of the page is not a snapshot. Important beats the header's page-to-page names, and cards and rows set their own names inline. */
+:root[data-transition] body *:not([data-item]) {
+  view-transition-name: none !important;
+}
+
+/* Filtering moves the cards, and the search box under them stays live for the next letter. */
+:root[data-transition='finder'] {
+  view-transition-name: none;
+}
+
+:root[data-transition='finder']::view-transition {
+  pointer-events: none;
+}
+
+/* The new theme grows from the toggle in a circle, big enough to reach the farthest corner of the screen. */
+:root[data-transition='theme'] {
+  --reveal-r: hypot(max(var(--reveal-x), 100vw - var(--reveal-x)), max(var(--reveal-y), 100vh - var(--reveal-y)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(.finder-item) {
+    animation-duration: 0.6s;
+    /* A gentle spring that overshoots by about 2%. */
+    animation-timing-function: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
+  }
+
+  ::view-transition-new(.finder-item):only-child {
+    animation: 0.35s ease-out both finder-in;
+  }
+
+  ::view-transition-old(.finder-item):only-child {
+    animation: 0.2s ease-in both finder-out;
+  }
+
+  :root[data-transition='theme']::view-transition-old(root) {
+    animation: none;
+  }
+
+  :root[data-transition='theme']::view-transition-new(root) {
+    animation: 0.6s cubic-bezier(0.65, 0, 0.35, 1) both theme-reveal;
+    mix-blend-mode: normal;
+  }
+
+  /* A feature card grows into the feature page's header. Both snapshots keep their own size and the box clips them, so neither stretches. */
+  ::view-transition-group(feature-intro) {
+    overflow: clip;
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  ::view-transition-old(feature-intro),
+  ::view-transition-new(feature-intro) {
+    inline-size: auto;
+    block-size: auto;
+  }
+
+  ::view-transition-old(feature-intro) {
+    animation-duration: 0.2s;
+  }
+}
+
+@keyframes finder-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes finder-out {
+  to {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y));
+  }
+}
+
 .prose {
   max-inline-size: 68ch;
 }
@@ -426,7 +510,9 @@ pre:is(.astro-code, .shiki) {
 [data-is-clickable-card]:hover:not(:has([data-is-clickable-card-secondary]:hover)) {
   cursor: pointer;
 
+  /* The longhand keeps the link's own underline color. */
   & [data-is-clickable-card-primary] {
-    text-decoration: underline;
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.16em;
   }
 }

@@ -77,6 +77,32 @@ const fonts = ['--font-commissioner', '--font-atkinson-mono'] as const;
         });
       }
     </script>
+    <script is:inline>
+      // A feature card on the home page grows into the feature page's header, and shrinks back into its card on the way back.
+      // Only a card on screen takes part, so a card never flies in from far down the page.
+      if (window.navigation && 'onpagereveal' in window) {
+        const cardFor = (href) => {
+          const path = new URL(href).pathname;
+          const card = [...document.querySelectorAll('.card h3 a')].find((link) => link.pathname === path)?.closest('.card');
+          const box = card?.getBoundingClientRect();
+          return box && box.bottom > 0 && box.top < innerHeight ? card : null;
+        };
+        const name = (card, transition) => {
+          card.style.viewTransitionName = 'feature-intro';
+          const clear = () => (card.style.viewTransitionName = '');
+          transition.finished.then(clear, clear);
+        };
+        addEventListener('pageswap', (event) => {
+          const card = event.viewTransition && event.activation && cardFor(event.activation.entry.url);
+          if (card) name(card, event.viewTransition);
+        });
+        addEventListener('pagereveal', (event) => {
+          const from = navigation.activation?.from?.url;
+          const card = event.viewTransition && from && cardFor(from);
+          if (card) name(card, event.viewTransition);
+        });
+      }
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
