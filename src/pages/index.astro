@@ -261,6 +261,12 @@ const searchText = (feature: (typeof features)[number]) =>
     <div class="list-wrap" role="region" aria-labelledby="features-list-caption" tabindex="0">
       <table class="list" id="features-list" data-list>
         <caption id="features-list-caption" class="visually-hidden">Feature list</caption>
+        <colgroup>
+          <col class="col-names" />
+          <col class="col-feature" />
+          <col class="col-audience" />
+          <col class="col-baseline" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col" aria-sort="ascending" data-sortable>Names</th>
@@ -1422,11 +1428,29 @@ const searchText = (feature: (typeof features)[number]) =>
     background: var(--surface);
   }
 
+  /* Fixed columns, so filtering doesn't resize them and rows slide straight up or down. */
   .list {
     inline-size: 100%;
-    min-inline-size: 40rem;
+    min-inline-size: 50rem;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 0.95rem;
+  }
+
+  .col-names {
+    inline-size: 36%;
+  }
+
+  .col-feature {
+    inline-size: 24%;
+  }
+
+  .col-audience {
+    inline-size: 18%;
+  }
+
+  .col-baseline {
+    inline-size: 22%;
   }
 
   .list :is(th, td) {
@@ -1522,7 +1546,6 @@ const searchText = (feature: (typeof features)[number]) =>
 
   .status {
     display: inline-flex;
-    white-space: nowrap;
     align-items: baseline;
     gap: 0.5rem;
   }
