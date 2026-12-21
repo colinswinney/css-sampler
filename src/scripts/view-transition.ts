@@ -13,6 +13,8 @@ export function runTransition(kind: string, update: () => void) {
   root.dataset.transition = kind;
   const transition = document.startViewTransition(update);
   current = transition;
+  // A newer transition aborts this one before it is ready, which rejects ready. That is expected, not an error.
+  transition.ready.catch(() => {});
   // A newer transition skips this one, and this one's end must not clear the newer one's kind.
   transition.finished.finally(() => {
     if (current !== transition) return;
