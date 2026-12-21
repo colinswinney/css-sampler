@@ -11,6 +11,8 @@ summary: Menus, drawers and overlays that open from a button with no JavaScript.
 mdn: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API
 supports: "selector(:popover-open)"
 tags: [html, overlays, accessibility]
+names: ["popover", "popovertarget"]
+audiences: [ux]
 demos:
   - slug: basics
     title: Auto and manual popovers

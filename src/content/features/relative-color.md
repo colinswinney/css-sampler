@@ -20,6 +20,8 @@ summary: "Build a new color from one you already have. Put `from` and an origin 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Colors/Using_relative_colors
 supports: "(color: hsl(from red h s l))"
 tags: [css, color]
+names: ["from", "oklch(from …)"]
+audiences: [design, engineering]
 demos:
   - slug: basics
     title: Six colors from one

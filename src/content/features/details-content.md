@@ -12,6 +12,8 @@ summary: Style the part of a `details` element that opens and closes. `::details
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content
 supports: "selector(::details-content)"
 tags: [css, selectors, animation]
+names: ["::details-content"]
+audiences: [ux, motion]
 demos:
   - slug: basics
     title: One box for the answer

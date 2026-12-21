@@ -10,7 +10,9 @@ webFeature: text-box
 summary: Trim the space above and below text, so a box ends where the letters end. `text-box` with `trim-both cap alphabetic` cuts the top down to the capital letters and the bottom up to the baseline. Padding, gaps and centering then line up with the letters you see.
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box
 supports: "(text-box: trim-both cap alphabetic)"
-tags: [css, typography]
+tags: [css, typography, spacing]
+names: ["text-box", "text-box-trim", "text-box-edge"]
+audiences: [design]
 demos:
   - slug: basics
     title: Trim the space around text

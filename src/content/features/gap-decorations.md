@@ -10,6 +10,8 @@ summary: "Draw lines in the gaps of a grid or flex layout. `column-rule` used to
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/row-rule
 supports: "(row-rule: 1px solid)"
 tags: [css, layout]
+names: ["row-rule", "column-rule"]
+audiences: [design]
 demos:
   - slug: basics
     title: Lines between the tiles

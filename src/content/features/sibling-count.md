@@ -11,7 +11,9 @@ webFeature: sibling-count
 summary: Two CSS functions that return an element's position among its siblings and how many siblings there are. Stagger, fan out and color a list without `nth-child` rules or JavaScript.
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sibling-count
 supports: "(top: calc(sibling-index() * 1px))"
-tags: [css, math, layout]
+tags: [css, math, layout, animation]
+names: ["sibling-count()", "sibling-index()"]
+audiences: [engineering, motion]
 demos:
   - slug: basics
     title: Index and count

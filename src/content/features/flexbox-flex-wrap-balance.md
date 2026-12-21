@@ -10,6 +10,8 @@ summary: "Wrap flex items onto lines of about the same length. With `wrap`, the 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-wrap
 supports: "(flex-wrap: balance)"
 tags: [css, layout]
+names: ["flex-wrap: balance"]
+audiences: [design]
 demos:
   - slug: basics
     title: Wrap or balance

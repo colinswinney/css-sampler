@@ -12,6 +12,8 @@ summary: "Write each color once with its light and dark values. The `color-schem
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark
 supports: "(color: light-dark(white, black))"
 tags: [css, color, theming]
+names: ["light-dark()"]
+audiences: [design, engineering]
 demos:
   - slug: basics
     title: One rule, three themes

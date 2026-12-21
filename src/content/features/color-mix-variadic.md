@@ -16,6 +16,8 @@ summary: "`color-mix()` now takes as many colors as you like, each with its own 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix
 supports: "(color: color-mix(in oklab, red, blue, lime))"
 tags: [css, color]
+names: ["color-mix()"]
+audiences: [design, engineering]
 demos:
   - slug: basics
     title: Three paints, one mix

@@ -9,6 +9,8 @@ summary: "Add a small space where Chinese or Japanese text meets Latin letters o
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-autospace
 supports: "(text-autospace: normal)"
 tags: [css, typography]
+names: ["text-autospace"]
+audiences: [design]
 demos:
   - slug: basics
     title: Space between scripts

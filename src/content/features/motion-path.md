@@ -12,6 +12,8 @@ summary: "Move an element along a path of your own. `offset-path` draws the path
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/offset-path
 supports: '(offset-path: path("M 0 0 L 1 1"))'
 tags: [css, animation, shapes]
+names: ["offset-path", "offset-distance"]
+audiences: [motion]
 demos:
   - slug: basics
     title: Along a path

@@ -11,7 +11,9 @@ webFeature: column-pseudo
 summary: "Select each column of a multi-column layout. `::column` takes only scroll snap properties, so a scroller can stop at every column, and it can carry a `::scroll-marker`. With `column-wrap` and `column-height`, columns also wrap into rows that fit the screen."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::column
 supports: "selector(::column)"
-tags: [css, layout, scrolling]
+tags: [css, layout, scrolling, selectors]
+names: ["::column", "column-wrap", "column-height"]
+audiences: [design, ux]
 demos:
   - slug: basics
     title: Snap to each column

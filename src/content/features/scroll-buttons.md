@@ -9,7 +9,9 @@ webFeature: scroll-buttons
 summary: "Give any scroll container its own previous and next buttons in CSS. The browser makes them real buttons. Each press scrolls by most of a view, and a button turns disabled when its end is reached. You style them, and you name them in `content`."
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::scroll-button
 supports: "selector(::scroll-button(*))"
-tags: [css, scrolling, carousels]
+tags: [css, scrolling, carousels, selectors]
+names: ["::scroll-button()"]
+audiences: [ux]
 demos:
   - slug: basics
     title: Buttons for any scroller

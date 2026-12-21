@@ -16,6 +16,8 @@ summary: "Three CSS math functions that work in steps. `round()` snaps a value t
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/round
 supports: "(width: round(up, 1px, 1px)) and (width: mod(3px, 2px))"
 tags: [css, math]
+names: ["round()", "mod()", "rem()"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: Snap to a step

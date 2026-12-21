@@ -16,6 +16,8 @@ summary: "`sin()`, `cos()`, `tan()` and their inverses work inside any CSS calcu
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/sin
 supports: "(scale: sin(90deg))"
 tags: [css, math, layout]
+names: ["sin()", "cos()", "tan()", "atan2()"]
+audiences: [engineering, design]
 demos:
   - slug: basics
     title: A point on a circle

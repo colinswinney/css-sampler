@@ -16,6 +16,8 @@ summary: "Split a value into its size and its direction. `abs()` drops the minus
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/abs
 supports: "(width: abs(-1px)) and (width: calc(sign(-1px) * 1px))"
 tags: [css, math]
+names: ["abs()", "sign()"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: Size and direction

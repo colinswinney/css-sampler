@@ -12,6 +12,8 @@ summary: "Write your own CSS functions. An `@function` rule takes arguments and 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function
 supports: "(color: --x())"
 tags: [css, custom-properties, math]
+names: ["@function"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: Type scale

@@ -16,6 +16,8 @@ summary: Five CSS math functions for powers, roots and logarithms. Build a type 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/pow
 supports: "(width: calc(pow(2, 2) * 1px))"
 tags: [css, math, typography]
+names: ["pow()", "sqrt()", "hypot()", "log()", "exp()"]
+audiences: [engineering, design]
 demos:
   - slug: basics
     title: Type scale

@@ -14,6 +14,8 @@ summary: "Give the browser a background color, and `contrast-color()` returns bl
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color
 supports: "(color: contrast-color(red))"
 tags: [css, color, accessibility]
+names: ["contrast-color()"]
+audiences: [design, ux, engineering]
 demos:
   - slug: basics
     title: Black or white text

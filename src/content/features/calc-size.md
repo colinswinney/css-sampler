@@ -14,6 +14,8 @@ summary: "Do math on `auto` and the other size keywords, and animate to and from
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc-size
 supports: "(block-size: calc-size(auto, size)) and (interpolate-size: allow-keywords)"
 tags: [css, sizing, animation]
+names: ["calc-size()", "interpolate-size"]
+audiences: [motion, engineering]
 demos:
   - slug: basics
     title: Math on auto

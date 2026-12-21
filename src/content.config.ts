@@ -66,6 +66,9 @@ const features = defineCollection({
     supportsScript: z.string().optional(),
     // The home page filter writes each tag into a CSS attribute selector.
     tags: z.array(z.string().regex(/^[a-z0-9-]+$/, 'Use lowercase words joined by hyphens.')),
+    // The real names people search for. The home page list sorts each feature by its first name.
+    names: z.array(z.string()).min(1),
+    audiences: z.array(z.enum(['design', 'ux', 'motion', 'engineering'])).min(1),
     demos: z.array(demo).min(1),
     further: z.array(z.object({ title: z.string(), url: z.url() })).default([]),
     related: z.array(z.string()).default([]),

@@ -12,6 +12,8 @@ summary: "Give an element somewhere to start from when it first appears. A trans
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style
 supportsScript: "'CSSStartingStyleRule' in window"
 tags: [css, animation]
+names: ["@starting-style"]
+audiences: [motion]
 demos:
   - slug: basics
     title: Where it starts

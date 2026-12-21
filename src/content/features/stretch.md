@@ -10,6 +10,8 @@ summary: "Make a box fill its container, with its margins still inside. `width: 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/width
 supports: "(width: stretch)"
 tags: [css, layout, sizing]
+names: ["stretch"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: Fill, margins included

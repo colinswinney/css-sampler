@@ -10,6 +10,8 @@ summary: "Remove the margins that children leave at the edges of a box. A card w
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin-trim
 supports: "(margin-trim: block)"
 tags: [css, layout, spacing]
+names: ["margin-trim"]
+audiences: [design, engineering]
 demos:
   - slug: basics
     title: Trim the edges

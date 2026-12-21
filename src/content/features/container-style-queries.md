@@ -13,7 +13,9 @@ webFeature: container-style-queries
 summary: Style an element by the value of a custom property on its parent. Set one flag, and every part of a component picks its own way to react.
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries
 supports: "@container style(--a: 1) or (not (style(--a: 1)))"
-tags: [css, custom-properties, components]
+tags: [css, custom-properties, components, container-queries, conditionals]
+names: ["style()", "@container"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: One flag, three reactions

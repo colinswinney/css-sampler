@@ -9,7 +9,9 @@ webFeature: customizable-select
 summary: Style every part of a native select, from the button to the picker, the options and the checkmark. Options can hold icons and rich text, and the browser still handles the keyboard and form behavior.
 mdn: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select
 supports: "(appearance: base-select)"
-tags: [css, html, forms]
+tags: [css, html, forms, selectors]
+names: ["appearance: base-select", "::picker(select)", "::checkmark", "<selectedcontent>"]
+audiences: [ux, design]
 demos:
   - slug: basics
     title: A branded select

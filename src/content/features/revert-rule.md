@@ -14,6 +14,8 @@ summary: Ignore one declaration, as if its rule were not there. The value comes 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/revert-rule
 supports: "(color: revert-rule)"
 tags: [css, cascade]
+names: ["revert-rule"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: How far back

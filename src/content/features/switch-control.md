@@ -13,6 +13,8 @@ summary: Turn a checkbox into an on and off switch with one attribute. The brows
 mdn: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox
 supportsScript: "'switch' in HTMLInputElement.prototype"
 tags: [html, forms, accessibility]
+names: ["switch"]
+audiences: [ux]
 demos:
   - slug: basics
     title: One input, two looks

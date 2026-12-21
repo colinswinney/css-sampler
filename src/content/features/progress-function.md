@@ -16,6 +16,8 @@ summary: "Find where a value sits between a start and an end. `progress()` retur
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/progress
 supports: "(width: calc(progress(1px, 0px, 2px) * 1px))"
 tags: [css, math]
+names: ["progress()"]
+audiences: [engineering, motion]
 demos:
   - slug: basics
     title: Where a value sits

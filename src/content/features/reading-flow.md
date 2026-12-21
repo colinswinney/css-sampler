@@ -9,6 +9,8 @@ summary: "Make the Tab key follow the layout you see. Grid and flex layouts can 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/reading-flow
 supports: "(reading-flow: grid-rows)"
 tags: [css, layout, accessibility]
+names: ["reading-flow", "reading-order"]
+audiences: [ux]
 demos:
   - slug: basics
     title: The chef's pick

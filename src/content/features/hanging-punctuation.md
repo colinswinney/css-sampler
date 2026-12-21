@@ -9,6 +9,8 @@ summary: "Let punctuation hang outside the edge of a text box, so the letters li
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/hanging-punctuation
 supports: "(hanging-punctuation: first)"
 tags: [css, typography]
+names: ["hanging-punctuation"]
+audiences: [design]
 demos:
   - slug: basics
     title: Quotes and brackets outside the edge

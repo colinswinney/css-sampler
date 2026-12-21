@@ -10,6 +10,8 @@ webFeature: border-shape
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-shape
 supports: "(border-shape: circle())"
 tags: [css, shapes, borders]
+names: ["border-shape"]
+audiences: [design]
 demos:
   - slug: basics
     title: Everything takes the shape

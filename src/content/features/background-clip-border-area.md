@@ -10,6 +10,8 @@ webFeature: background-clip-border-area
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip
 supports: "(background-clip: border-area)"
 tags: [css, borders, backgrounds]
+names: ["background-clip: border-area"]
+audiences: [design]
 demos:
   - slug: basics
     title: Only under the border

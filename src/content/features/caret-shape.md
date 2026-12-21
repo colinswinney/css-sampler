@@ -13,6 +13,8 @@ summary: "Choose the shape of the text caret, the mark that shows where the next
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/caret-shape
 supports: "(caret-shape: block)"
 tags: [css, forms, typography]
+names: ["caret-shape"]
+audiences: [design, ux]
 demos:
   - slug: basics
     title: Three caret shapes

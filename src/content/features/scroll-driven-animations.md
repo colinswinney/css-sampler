@@ -11,6 +11,8 @@ summary: Tie a CSS animation to scrolling instead of the clock. Progress bars, r
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
 supports: "(animation-timeline: view()) and (animation-range: entry)"
 tags: [css, animation, scrolling]
+names: ["animation-timeline", "scroll()", "view()"]
+audiences: [motion]
 demos:
   - slug: basics
     title: scroll() and view()

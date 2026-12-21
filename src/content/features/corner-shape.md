@@ -10,6 +10,8 @@ summary: Bevels, scoops, notches and squircles from one property. Borders, shado
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape
 supports: "(corner-shape: bevel)"
 tags: [css, shapes, borders]
+names: ["corner-shape"]
+audiences: [design]
 demos:
   - slug: basics
     title: One radius, seven shapes

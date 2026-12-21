@@ -11,6 +11,8 @@ summary: "Show a hint, a preview card or any other element when someone shows in
 mdn: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers
 supports: "(interest-delay: 0s)"
 tags: [html, overlays, accessibility]
+names: ["interestfor"]
+audiences: [ux]
 demos:
   - slug: basics
     title: Link hints

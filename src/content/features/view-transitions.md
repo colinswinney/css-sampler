@@ -10,6 +10,8 @@ summary: Animate between two states of a page with one function call. The browse
 mdn: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
 supports: "(view-transition-name: none)"
 tags: [css, javascript, animation]
+names: ["view-transition-name", "startViewTransition()"]
+audiences: [motion, ux]
 demos:
   - slug: basics
     title: One call, four morphs

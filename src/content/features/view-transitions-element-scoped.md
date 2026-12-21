@@ -9,6 +9,8 @@ summary: Run a view transition on one element instead of the whole page. The res
 mdn: https://developer.mozilla.org/en-US/docs/Web/API/Element/startViewTransition
 supportsScript: "'startViewTransition' in Element.prototype"
 tags: [css, javascript, animation]
+names: ["view-transition-scope"]
+audiences: [motion, ux]
 demos:
   - slug: basics
     title: Two cards at once

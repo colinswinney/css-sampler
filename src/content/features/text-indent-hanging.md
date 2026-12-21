@@ -13,6 +13,8 @@ summary: Indent every line of a paragraph except the first. `text-indent` with `
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-indent
 supports: "(text-indent: 1em hanging)"
 tags: [css, typography]
+names: ["text-indent: hanging"]
+audiences: [design]
 demos:
   - slug: basics
     title: Which lines move

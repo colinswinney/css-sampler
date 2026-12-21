@@ -13,6 +13,8 @@ summary: "Scale text so it fills the width of its box. `grow` makes text that is
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-fit
 supports: "(text-fit: grow)"
 tags: [css, typography]
+names: ["text-fit"]
+audiences: [design]
 demos:
   - slug: basics
     title: Grow and shrink

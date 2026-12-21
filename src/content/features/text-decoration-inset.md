@@ -11,6 +11,8 @@ summary: "Move the start and end of an underline, overline or line-through. A po
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-decoration-inset
 supports: "(text-decoration-inset: 1px)"
 tags: [css, typography]
+names: ["text-decoration-inset"]
+audiences: [design]
 demos:
   - slug: basics
     title: Start and end

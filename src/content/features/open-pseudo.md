@@ -8,6 +8,8 @@ summary: "Style any element that is open. The `:open` pseudo-class matches a `<d
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:open
 supports: "selector(:open)"
 tags: [css, selectors, forms]
+names: [":open"]
+audiences: [ux]
 demos:
   - slug: basics
     title: Open or closed

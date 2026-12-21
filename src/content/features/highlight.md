@@ -13,7 +13,9 @@ webFeature: highlight
 summary: "Style any run of text without wrapping it in an element. A script registers ranges of text with `new Highlight()` and `CSS.highlights`. Then `::highlight()` paints them with a color, a background or an underline. The text and the DOM stay as they are, so the highlights suit search results, spelling marks and syntax colors."
 mdn: https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API
 supports: "selector(::highlight(x))"
-tags: [css, javascript, typography]
+tags: [css, javascript, typography, selectors]
+names: ["::highlight()"]
+audiences: [ux, engineering]
 demos:
   - slug: basics
     title: Find on the page

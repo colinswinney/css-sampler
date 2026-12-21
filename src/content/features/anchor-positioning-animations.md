@@ -11,6 +11,8 @@ summary: Let an anchored element glide after its anchor. When the anchor moves, 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/anchor
 supportsScript: "(() => { const a = document.createElement('div'); const t = document.createElement('div'); a.style.cssText = 'position: fixed; visibility: hidden; anchor-name: --support-probe; left: 0; top: 0; width: 10px; height: 1px'; t.style.cssText = 'position: fixed; visibility: hidden; position-anchor: --support-probe; top: 0; width: 1px; height: 1px'; document.body.append(a, t); const run = t.animate([{ left: 'anchor(left)' }, { left: 'anchor(right)' }], 1000); run.pause(); run.currentTime = 500; const half = getComputedStyle(t).left; a.remove(); t.remove(); return half === '5px'; })()"
 tags: [css, layout, animation]
+names: ["anchor()", "anchor-size()"]
+audiences: [motion, ux]
 demos:
   - slug: basics
     title: Follow the anchor

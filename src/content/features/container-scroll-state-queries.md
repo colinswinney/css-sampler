@@ -12,6 +12,8 @@ summary: Style an element by the scroll state of its container. A query can ask 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container
 supports: "@container scroll-state(scrolled: none) or (not scroll-state(scrolled: none))"
 tags: [css, scrolling, container-queries]
+names: ["scroll-state()", "@container"]
+audiences: [ux, engineering]
 demos:
   - slug: basics
     title: Stuck headings

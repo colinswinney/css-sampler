@@ -18,6 +18,8 @@ summary: Read an HTML attribute in any CSS property, as a length, color, angle, 
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/attr
 supports: "(width: attr(x type(<length>), 0px))"
 tags: [css, custom-properties]
+names: ["attr()"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: Three types from three attributes

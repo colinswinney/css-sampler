@@ -14,6 +14,8 @@ summary: "`light-dark()` now picks between two images as well as two colors. Giv
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark
 supports: '(background-image: light-dark(url("a.svg"), url("b.svg")))'
 tags: [css, color, theming, images]
+names: ["light-dark()"]
+audiences: [design, engineering]
 demos:
   - slug: basics
     title: Day and night

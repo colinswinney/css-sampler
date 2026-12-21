@@ -10,6 +10,8 @@ summary: Tie a positioned element to another element anywhere on the page. Toolt
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Anchor_positioning
 supports: "(position-area: block-end)"
 tags: [css, layout, overlays]
+names: ["anchor()", "position-area", "position-anchor", "anchor-name", "@position-try"]
+audiences: [ux, engineering]
 demos:
   - slug: basics
     title: One anchor, nine areas

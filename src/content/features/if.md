@@ -20,6 +20,8 @@ summary: "Pick a value inside a single declaration. `if()` can test a custom pro
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/if
 supports: "(color: if(else: red))"
 tags: [css, custom-properties, conditionals]
+names: ["if()"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: Three kinds of test

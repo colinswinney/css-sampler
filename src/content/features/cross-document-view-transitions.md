@@ -12,6 +12,8 @@ summary: Animate from one page to the next on a normal link click, with no singl
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition
 supportsScript: "'CSSViewTransitionRule' in window"
 tags: [css, animation, navigation]
+names: ["@view-transition"]
+audiences: [motion, ux]
 demos:
   - slug: basics
     title: Two pages, one rule

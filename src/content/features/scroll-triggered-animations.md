@@ -10,6 +10,8 @@ summary: Start a normal, timed CSS animation when an element scrolls into a rang
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-trigger
 supports: "(timeline-trigger: --t view()) and (animation-trigger: --t play)"
 tags: [css, animation, scrolling]
+names: ["animation-trigger", "timeline-trigger"]
+audiences: [motion]
 demos:
   - slug: basics
     title: The trigger zone

@@ -14,6 +14,8 @@ summary: "Make any color see-through without touching anything else. `alpha(from
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/alpha
 supports: "(color: alpha(from red / 50%))"
 tags: [css, color]
+names: ["alpha()"]
+audiences: [design, engineering]
 demos:
   - slug: basics
     title: One color, three alphas

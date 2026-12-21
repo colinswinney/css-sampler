@@ -9,6 +9,8 @@ summary: "Let a form field grow and shrink to fit what is in it. With `field-siz
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing
 supports: "(field-sizing: content)"
 tags: [css, forms, sizing]
+names: ["field-sizing"]
+audiences: [ux]
 demos:
   - slug: basics
     title: Fields that fit

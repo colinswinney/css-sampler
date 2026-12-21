@@ -11,6 +11,8 @@ summary: Choose how the browser breaks text into lines. `balance` makes the line
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap
 supports: "(text-wrap: balance)"
 tags: [css, typography]
+names: ["text-wrap: balance", "text-wrap: pretty"]
+audiences: [design]
 demos:
   - slug: basics
     title: Default, balance and pretty

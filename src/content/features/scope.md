@@ -14,6 +14,8 @@ summary: Style one part of the page and nothing outside it. `@scope` picks a roo
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope
 supports: "@scope (body)"
 tags: [css, cascade, components]
+names: ["@scope"]
+audiences: [engineering]
 demos:
   - slug: basics
     title: Stop at the slot

@@ -9,7 +9,9 @@ webFeature: scroll-markers
 summary: Build a carousel from a scroll container and CSS. The browser makes a dot for each slide and arrow buttons for the ends, and it handles focus, keys and the current state.
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Overflow/Carousels
 supports: "selector(::scroll-marker)"
-tags: [css, scrolling, carousels]
+tags: [css, scrolling, carousels, selectors]
+names: ["scroll-marker-group", "::scroll-marker", ":target-current"]
+audiences: [ux]
 demos:
   - slug: basics
     title: Dots and arrows

@@ -14,6 +14,8 @@ webFeature: shape-function
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape
 supports: "(clip-path: shape(from 0 0, line to 100% 0))"
 tags: [css, shapes]
+names: ["shape()"]
+audiences: [design]
 demos:
   - slug: basics
     title: One edge, one command

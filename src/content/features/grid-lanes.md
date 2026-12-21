@@ -9,6 +9,8 @@ summary: "Masonry layout in plain CSS. You define lanes with `grid-template-colu
 mdn: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes
 supports: "(display: grid-lanes)"
 tags: [css, layout]
+names: ["display: grid-lanes", "fit-tolerance"]
+audiences: [design]
 demos:
   - slug: basics
     title: Shortest lane first
