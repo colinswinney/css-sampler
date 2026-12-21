@@ -186,13 +186,18 @@ const items = ids
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .cta svg {
+    .where svg {
       transition: translate 0.15s ease-out;
     }
 
     .local:hover .cta svg,
     .local:has(a:focus-visible) .cta svg {
       translate: 0.2em 0;
+    }
+
+    .item:not(.local):hover .where svg,
+    .item:not(.local):has(a:focus-visible) .where svg {
+      translate: 0.15em -0.15em;
     }
   }
 </style>
