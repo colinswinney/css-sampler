@@ -1,0 +1,165 @@
+<style>
+  :root {
+    --rows: 3;
+  }
+
+  /* The jukebox is chrome and glass, so it keeps its colors in both themes. */
+  .jukebox {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    row-gap: 0.5rem;
+    inline-size: min(100%, 26rem);
+    padding: 1rem;
+    border: 4px solid #b07a1e;
+    border-radius: 6rem 6rem 1rem 1rem;
+    background: #2b0f16 linear-gradient(#5a1f2b, #2b0f16);
+    color: #fdf6e3;
+  }
+
+  .jukebox h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-block-start: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Each row is 3.25rem tall, so Rows in view sets the height of the window, and one button press moves a whole window. */
+  .songs {
+    grid-row: 2 / span 2;
+    block-size: calc(var(--rows) * 3.25rem + 0.5rem);
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y mandatory;
+    border: 3px solid #e8c36a;
+    border-radius: 0.5rem;
+    background: #fdf6e3;
+    color: #1d1e24;
+  }
+
+  .songs:focus-visible {
+    outline: 3px solid #9db4ff;
+    outline-offset: 3px;
+  }
+
+  .songs li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: center;
+    /* A minimum, not a fixed height, so a song that wraps to more lines pushes the next one down instead of overlapping it. */
+    min-block-size: 3.25rem;
+    border-block-end: 2px dashed #8a5a12;
+    scroll-snap-align: start;
+  }
+
+  .songs b {
+    color: #7a2e12;
+  }
+
+  @supports selector(::scroll-button(*)) {
+    /* A second column for the keys, only where the keys exist. */
+    .jukebox {
+      grid-template-columns: 1fr auto;
+      column-gap: 0.75rem;
+    }
+
+    .songs {
+      scrollbar-width: none;
+    }
+
+    /* Two big piano keys beside the window. */
+    .songs::scroll-button(*) {
+      inline-size: 3.5rem;
+      block-size: 3.5rem;
+      border: 3px solid #1d1e24;
+      border-radius: 0.6rem;
+      background: #fdf6e3 center / 1.5rem no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 3 2 15h16z' fill='%231d1e24'/%3E%3C/svg%3E");
+      box-shadow: 0 0.35rem 0 #1d1e24;
+      cursor: pointer;
+    }
+
+    .songs::scroll-button(up) {
+      content: "" / "Previous songs";
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+    }
+
+    .songs::scroll-button(down) {
+      content: "" / "More songs";
+      grid-column: 2;
+      grid-row: 3;
+      align-self: end;
+      rotate: 180deg;
+      box-shadow: 0 -0.35rem 0 #1d1e24;
+    }
+
+    .songs::scroll-button(*):focus-visible {
+      outline: 3px solid #9db4ff;
+      outline-offset: 3px;
+    }
+
+    .songs::scroll-button(*):active {
+      translate: 0 0.2rem;
+    }
+
+    /* A key you can't press any further sinks into the box and loses its shadow, so the state doesn't rely on color alone. */
+    .songs::scroll-button(*):disabled {
+      border-style: dashed;
+      background-color: #b9b3a3;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .songs {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<section class="jukebox" aria-labelledby="juke-title">
+  <h2 id="juke-title">Diner jukebox</h2>
+  <ol class="songs" tabindex="0" aria-label="Songs">
+    <li><b>A1</b> Blue Moon Diner</li>
+    <li><b>A2</b> Neon on Main Street</li>
+    <li><b>A3</b> Milkshake at Midnight</li>
+    <li><b>A4</b> Dance in the Parking Lot</li>
+    <li><b>A5</b> Rain on the Windshield</li>
+    <li><b>A6</b> Last Bus Home</li>
+    <li><b>B1</b> Coffee, Black</li>
+    <li><b>B2</b> Take the Long Way</li>
+    <li><b>B3</b> Pinball Waltz</li>
+  </ol>
+</section>
+
+<script>
+  /** Why JavaScript: Chrome drops focus to the page when a focused scroll button turns disabled at the end of the list, and CSS can't move focus. This script moves focus to the list instead, so keyboard and screen reader users keep their place. */
+  for (const songs of document.querySelectorAll('.songs')) {
+    let pressed = false;
+    // Any new click or tap starts fresh, so a click elsewhere on the page never pulls focus back.
+    document.addEventListener('pointerdown', () => {
+      pressed = false;
+    }, { capture: true });
+    // A focused scroll button counts as focus on the list, but the list doesn't match :focus. So a press without :focus here is a button press.
+    songs.addEventListener('click', () => {
+      if (!songs.matches(':focus')) pressed = true;
+    });
+    songs.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !songs.matches(':focus')) pressed = true;
+    });
+    songs.addEventListener('focusout', (event) => {
+      if (!pressed || event.relatedTarget) return;
+      pressed = false;
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) songs.focus({ preventScroll: true });
+      });
+    });
+  }
+</script>

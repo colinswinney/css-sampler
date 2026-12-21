@@ -1,0 +1,59 @@
+<style>
+  :root {
+    --frame: gold;
+    --width: 24px;
+  }
+
+  .gallery {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  /* The painting fills the padding box. The frame is a second background layer that shows only under the transparent border. */
+  .frame {
+    inline-size: min(100%, 20rem);
+    aspect-ratio: 5 / 4;
+    margin: 0;
+    border: var(--width) solid transparent;
+    background:
+      radial-gradient(circle at 70% 35%, #ffb347 0 2rem, transparent 2.1rem) padding-box,
+      linear-gradient(#2b4c7e 0 55%, #1d3557 55% 70%, #3d2c1e 70%) padding-box,
+      var(--frame-image) border-box;
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.35);
+  }
+
+  /* Browsers without light-dark() images see the light frame in both themes. */
+  .gallery {
+    --frame-image: repeating-linear-gradient(45deg, #7a5410 0 6px, #a87a1e 6px 12px);
+  }
+
+  @container style(--frame: wood) {
+    .gallery {
+      --frame-image: repeating-linear-gradient(90deg, #6b3f17 0 3px, #7a4a1e 3px 9px, #5e3512 9px 11px);
+    }
+  }
+
+  /* A custom property holds the light-dark() value as it is, so each frame resolves it against its own color-scheme. */
+  @supports (background-image: light-dark(url("a.svg"), url("b.svg"))) {
+    .gallery {
+      --frame-image: light-dark(repeating-linear-gradient(45deg, #7a5410 0 6px, #a87a1e 6px 12px), linear-gradient(135deg, #00d5ff, #c86bff));
+    }
+
+    @container style(--frame: wood) {
+      .gallery {
+        --frame-image: light-dark(repeating-linear-gradient(90deg, #6b3f17 0 3px, #7a4a1e 3px 9px, #5e3512 9px 11px), repeating-linear-gradient(90deg, #e3cfa8 0 3px, #d4bb8c 3px 9px, #c9ad7a 9px 11px));
+      }
+    }
+  }
+
+  .gallery p {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>
+
+<div class="gallery">
+  <div class="frame" role="img" aria-label="A painting of a harbor at dusk: an orange sun over dark blue water."></div>
+  <p>Harbor at Dusk, oil on canvas</p>
+</div>

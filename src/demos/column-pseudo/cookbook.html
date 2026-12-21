@@ -1,0 +1,179 @@
+<style>
+  :root {
+    --break: column;
+    --page: 15rem;
+  }
+
+  /* The book is printed paper, so it keeps its colors in both themes. */
+  .book {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 36rem);
+    padding: 1rem 1.25rem 0.75rem;
+    border: 2px solid #1d1e24;
+    border-radius: 0.5rem 1rem 1rem 0.5rem;
+    background: #fdf6e3;
+    color: #1d1e24;
+    box-shadow: 6px 6px 0 #1d1e24;
+  }
+
+  .book > h2 {
+    margin: 0;
+    font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+    font-size: 1.35rem;
+  }
+
+  .pages {
+    column-width: 14rem;
+    column-gap: 2rem;
+    column-rule: 2px dotted #6b5a3a;
+    column-fill: auto;
+    block-size: var(--page);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    font-size: 0.95rem;
+  }
+
+  .pages:focus-visible {
+    outline: 3px solid #2f56d0;
+    outline-offset: 4px;
+  }
+
+  /* Each recipe starts a new column, or runs on straight after the last one. */
+  .recipe {
+    break-before: var(--break);
+  }
+
+  .recipe h3 {
+    margin: 0 0 0.25rem;
+    font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif;
+    font-size: 1.1rem;
+    color: #7a2e12;
+  }
+
+  .recipe ul,
+  .recipe p {
+    margin: 0 0 0.6rem;
+  }
+
+  .recipe ul {
+    padding-inline-start: 1.1rem;
+  }
+
+  .pages::column {
+    scroll-snap-align: start;
+  }
+
+  @supports selector(::column) {
+    .pages {
+      counter-reset: page;
+      scroll-marker-group: after;
+    }
+
+    /* The browser gives every marker group size containment, so it needs its own height. */
+    .pages::scroll-marker-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      block-size: 5.5rem;
+      align-content: start;
+    }
+
+    /* Each marker is a tiny page. The current one is filled in. */
+    .pages::column::scroll-marker {
+      box-sizing: border-box;
+      content: "" / "Page " counter(page);
+      counter-increment: page;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      padding: 2px;
+      border: 0.6rem solid transparent;
+      border-inline-width: 0.8rem;
+      background: linear-gradient(#fdf6e3 0 0) content-box, linear-gradient(#6b5a3a 0 0) padding-box;
+      cursor: pointer;
+    }
+
+    .pages::column::scroll-marker:target-current {
+      background: linear-gradient(#7a2e12 0 0) padding-box;
+    }
+
+    .pages::column::scroll-marker:focus-visible {
+      outline: 3px solid #2f56d0;
+      outline-offset: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pages {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<article class="book" aria-labelledby="book-title">
+  <h2 id="book-title">Soups for a cold week</h2>
+  <div class="pages" tabindex="0" role="region" aria-label="Recipes">
+    <section class="recipe" aria-labelledby="r1">
+      <h3 id="r1">Tomato soup</h3>
+      <ul>
+        <li>1 kg ripe tomatoes</li>
+        <li>1 onion, 2 cloves garlic</li>
+        <li>500 ml stock</li>
+      </ul>
+      <p>Roast the tomatoes, onion and garlic for 40 minutes. Blend with the stock, then season to taste.</p>
+    </section>
+    <section class="recipe" aria-labelledby="r2">
+      <h3 id="r2">Lentil soup</h3>
+      <ul>
+        <li>200 g red lentils</li>
+        <li>1 carrot, 1 onion</li>
+        <li>1 tsp cumin</li>
+        <li>1 liter stock</li>
+      </ul>
+      <p>Soften the onion and carrot. Add the cumin, lentils and stock, and simmer for 25 minutes, until the lentils fall apart.</p>
+    </section>
+    <section class="recipe" aria-labelledby="r3">
+      <h3 id="r3">Leek and potato</h3>
+      <ul>
+        <li>3 leeks</li>
+        <li>2 potatoes</li>
+      </ul>
+      <p>Simmer in stock until soft, then blend.</p>
+    </section>
+    <section class="recipe" aria-labelledby="r4">
+      <h3 id="r4">Miso noodle soup</h3>
+      <ul>
+        <li>2 tbsp white miso</li>
+        <li>100 g noodles</li>
+        <li>Spring onions, tofu</li>
+      </ul>
+      <p>Cook the noodles. Stir the miso into hot water, never boiling, then add the noodles, tofu and onions.</p>
+    </section>
+  </div>
+</article>
+
+<script>
+  /** Why JavaScript: Chrome drops focus to the page after a column marker scrolls to its column, and CSS can't move focus. This script moves focus to the recipes instead, so keyboard and screen reader users carry on reading from the column they picked. */
+  for (const scroller of document.querySelectorAll('.pages')) {
+    let pressed = false;
+    // Any new click or tap starts fresh, so a click elsewhere on the page never pulls focus back.
+    document.addEventListener('pointerdown', () => {
+      pressed = false;
+    }, { capture: true });
+    // A focused marker counts as focus on the recipe box, but the recipe box doesn't match :focus. So a press without :focus here is a marker press.
+    scroller.addEventListener('click', () => {
+      if (!scroller.matches(':focus')) pressed = true;
+    });
+    scroller.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !scroller.matches(':focus')) pressed = true;
+    });
+    scroller.addEventListener('focusout', (event) => {
+      if (!pressed || event.relatedTarget) return;
+      pressed = false;
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) scroller.focus({ preventScroll: true });
+      });
+    });
+  }
+</script>

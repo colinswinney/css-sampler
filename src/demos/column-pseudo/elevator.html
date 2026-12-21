@@ -1,0 +1,180 @@
+<style>
+  :root {
+    --light: #ffb000;
+  }
+
+  .store {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 30rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  /* The elevator is brushed steel in both themes. Only its edge changes, so it stands out from the page. */
+  .elevator {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 3px solid light-dark(#3a3d46, #8c909c);
+    border-radius: 0.75rem;
+    background: #3a3d46;
+  }
+
+  /* One column per floor, and column-wrap stacks the columns, so the shaft scrolls up and down. */
+  .shaft {
+    columns: 1;
+    column-gap: 0;
+    column-height: 12rem;
+    column-wrap: wrap;
+    row-gap: 0;
+    block-size: 12rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    border-radius: 0.5rem;
+    background: #f4f2ec;
+    color: #1d1e24;
+  }
+
+  /* Without column-wrap, the columns overflow to the side, so they snap on the x axis. */
+  @supports not (column-wrap: wrap) {
+    .shaft {
+      scroll-snap-type: x mandatory;
+    }
+  }
+
+  .shaft:focus-visible {
+    outline: 3px solid #9db4ff;
+    outline-offset: 3px;
+  }
+
+  /* Each floor is exactly one column tall, so it fills a column of its own. */
+  .floor {
+    break-inside: avoid;
+    block-size: 12rem;
+    padding: 0.75rem 1rem;
+    border-block-end: 4px solid #1d1e24;
+  }
+
+  .floor h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  .floor p {
+    margin: 0;
+  }
+
+  .shaft::column {
+    scroll-snap-align: start;
+  }
+
+  .labels {
+    display: none;
+  }
+
+  @supports selector(::column) {
+    .elevator {
+      grid-template-columns: auto auto 1fr;
+    }
+
+    .shaft {
+      counter-reset: floor 5;
+      /* Chrome 135 shipped the group without the tabs keyword, so it keeps the plain group from the first line. */
+      scroll-marker-group: before;
+      scroll-marker-group: before tabs;
+    }
+
+    /* The browser gives every marker group size containment, so it needs its own size. */
+    .shaft::scroll-marker-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      inline-size: 2.75rem;
+      block-size: 12rem;
+    }
+
+    /* Floors are listed from the top, so the count runs down. */
+    .shaft::column::scroll-marker {
+      box-sizing: border-box;
+      content: "" / "Floor " counter(floor);
+      counter-increment: floor -1;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 3px solid #c9ccd3;
+      border-radius: 50%;
+      background: #3a3d46;
+      cursor: pointer;
+    }
+
+    .shaft::column::scroll-marker:target-current {
+      border-color: #ffffff;
+      background: var(--light);
+      box-shadow: 0 0 0.75rem var(--light);
+    }
+
+    .shaft::column::scroll-marker:focus-visible {
+      outline: 3px solid #9db4ff;
+      outline-offset: 2px;
+    }
+
+    /* Printed labels beside the buttons, as in a real elevator. The buttons carry the same names for screen readers. */
+    .labels {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #f4f2ec;
+      font-weight: 700;
+    }
+
+    .labels li {
+      display: grid;
+      place-items: center;
+      block-size: 2.75rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .shaft {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<section class="store" aria-labelledby="store-title">
+  <h2 id="store-title">Department store elevator</h2>
+  <div class="elevator">
+    <ul class="labels" aria-hidden="true">
+      <li>4</li>
+      <li>3</li>
+      <li>2</li>
+      <li>1</li>
+    </ul>
+    <div class="shaft" tabindex="0" role="region" aria-label="Floors">
+      <section class="floor" aria-labelledby="f4">
+        <h3 id="f4">Floor 4: Rooftop café</h3>
+        <p>Coffee, cake and a view of the town.</p>
+      </section>
+      <section class="floor" aria-labelledby="f3">
+        <h3 id="f3">Floor 3: Toys and games</h3>
+        <p>Board games, kites and a train set.</p>
+      </section>
+      <section class="floor" aria-labelledby="f2">
+        <h3 id="f2">Floor 2: Clothes</h3>
+        <p>Winter coats and a fitting room.</p>
+      </section>
+      <section class="floor" aria-labelledby="f1">
+        <h3 id="f1">Floor 1: Shoes</h3>
+        <p>The street doors are here.</p>
+      </section>
+    </div>
+  </div>
+</section>

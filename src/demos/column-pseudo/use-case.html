@@ -1,0 +1,86 @@
+<style>
+  :root {
+    --wrap: wrap;
+    --height: 8rem;
+  }
+
+  .story {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 36rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  /* The box is shorter than the article. Plain multi-column layout fills it and overflows into more columns to the side. */
+  .columns {
+    columns: 2 11rem;
+    column-gap: 2rem;
+    column-rule: 2px solid light-dark(#6b6d78, #a3a1a9);
+    block-size: 18rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    padding: 0.5rem 0.25rem;
+    border: 2px solid light-dark(#6b6d78, #a3a1a9);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    scroll-padding: 0.5rem;
+  }
+
+  /* column-height caps each row of columns. With column-wrap: wrap, the next columns start a new row below instead of overflowing to the side. */
+  .columns {
+    column-height: var(--height);
+    column-wrap: var(--wrap);
+  }
+
+  /* Without wrapping, the columns overflow to the side, so they snap on the x axis. */
+  @container style(--wrap: nowrap) {
+    .columns {
+      scroll-snap-type: x mandatory;
+    }
+  }
+
+  /* Without column-wrap, the columns overflow to the side, so they snap on the x axis. */
+  @supports not (column-wrap: wrap) {
+    .columns {
+      scroll-snap-type: x mandatory;
+    }
+  }
+
+  .columns:focus-visible {
+    outline: 3px solid light-dark(#2f56d0, #9db4ff);
+    outline-offset: 3px;
+  }
+
+  .columns p {
+    margin: 0 0 0.75rem;
+  }
+
+  /* Each column is a snap target, so a scroll always stops at the top of a row. */
+  .columns::column {
+    scroll-snap-align: start;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .columns {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<article class="story" aria-labelledby="tide-title">
+  <h2 id="tide-title">Reading the tide table</h2>
+  <div class="columns" tabindex="0" role="region" aria-label="Article text">
+    <p>Every harbor posts a tide table, and every visitor squints at it. The table lists two high tides and two low tides for each day, with a time and a height for each one.</p>
+    <p>The times move about fifty minutes later each day. That is because the moon, which pulls the tide, rises about fifty minutes later each day too.</p>
+    <p>The heights are measured from a fixed line called chart datum. It is usually close to the lowest tide of the year, so most low tides show a small positive number.</p>
+    <p>A negative height means the water will drop below that line. Those are the best days to explore rock pools, and the worst days to leave a boat on a short mooring.</p>
+    <p>Twice a month, around the new moon and the full moon, the sun and moon pull in line. The tides then rise higher and fall lower than usual. These are spring tides, and they have nothing to do with the season.</p>
+    <p>Between them come neap tides, when the sun and moon pull at right angles. The water barely seems to move all day, and the harbor stays calm.</p>
+    <p>Wind and air pressure change the real tide from the printed one. A strong onshore wind can push the water higher than the table says, so leave a margin.</p>
+  </div>
+</article>

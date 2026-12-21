@@ -1,0 +1,65 @@
+<style>
+  :root {
+    --scheme: dark;
+  }
+
+  /* A registered color resolves light-dark() once, on the element that sets it. So the edge of every scene matches the page, whatever the scene's own color-scheme. */
+  @property --edge {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #1d1e24;
+  }
+
+  .pair {
+    --edge: light-dark(#1d1e24, #f4f2ec);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .scene {
+    display: grid;
+    align-content: end;
+    inline-size: 15rem;
+    block-size: 13rem;
+    overflow: hidden;
+    border: 3px solid var(--edge);
+    border-radius: 1.25rem;
+    /* Browsers without light-dark() images keep this daytime scene in both themes. */
+    background-image:
+      radial-gradient(circle at 75% 28%, #ffd23f 0 1.6rem, transparent 1.7rem),
+      radial-gradient(ellipse 70% 45% at 25% 100%, #4c9a52 0 99%, transparent),
+      linear-gradient(transparent 0 0),
+      linear-gradient(#7cc4ff, #d9f0ff);
+    /* Each layer is its own light-dark(), because one light-dark() picks between two single images. */
+    background-image:
+      light-dark(radial-gradient(circle at 75% 28%, #ffd23f 0 1.6rem, transparent 1.7rem), radial-gradient(circle at 75% 28%, #f4f2ec 0 1.4rem, transparent 1.5rem)),
+      light-dark(radial-gradient(ellipse 70% 45% at 25% 100%, #4c9a52 0 99%, transparent), radial-gradient(ellipse 70% 45% at 25% 100%, #1f3d2a 0 99%, transparent)),
+      light-dark(linear-gradient(transparent 0 0), radial-gradient(circle at 30% 30%, #f4f2ec 0 1.5px, transparent 2px)),
+      light-dark(linear-gradient(#7cc4ff, #d9f0ff), linear-gradient(#0b1430, #23305e));
+    background-size: auto, auto, 2.3rem 1.7rem, auto;
+  }
+
+  .picked {
+    color-scheme: var(--scheme);
+  }
+
+  .scene p {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border-block-start: 3px solid light-dark(#1d1e24, #f4f2ec);
+    background: light-dark(#ffffff, #2d2e36);
+    color: light-dark(#1d1e24, #f4f2ec);
+    font-weight: 600;
+  }
+</style>
+
+<div class="pair">
+  <div class="scene">
+    <p>Follows the theme</p>
+  </div>
+  <div class="scene picked">
+    <p>Has its own <code>color-scheme</code></p>
+  </div>
+</div>

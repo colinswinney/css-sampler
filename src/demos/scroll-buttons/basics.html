@@ -1,0 +1,159 @@
+<style>
+  :root {
+    --direction: ltr;
+  }
+
+  .shelf {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 34rem);
+    direction: var(--direction);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  /* The buttons and the list sit in one row. */
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+
+  .spices {
+    display: flex;
+    flex: 1;
+    min-inline-size: 0;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .spices:focus-visible {
+    outline: 3px solid light-dark(#2f56d0, #9db4ff);
+    outline-offset: 2px;
+  }
+
+  .spices li {
+    flex: none;
+    padding: 0.5rem 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 2rem;
+    background: light-dark(#ffffff, #2d2e36);
+    white-space: nowrap;
+  }
+
+  /* inline-start and inline-end follow the writing direction, so with rtl the buttons swap sides on their own. */
+  .spices::scroll-button(inline-start) {
+    content: "" / "Scroll back";
+    order: -1;
+  }
+
+  .spices::scroll-button(inline-end) {
+    content: "" / "Scroll forward";
+    order: 1;
+  }
+
+  /* The buttons are white in both themes, so one dark arrow works in both. */
+  .spices::scroll-button(*) {
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 2px solid #1d1e24;
+    border-radius: 50%;
+    background: #ffffff center / 1.25rem no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m7 3 7 7-7 7' fill='none' stroke='%231d1e24' stroke-width='3'/%3E%3C/svg%3E");
+    cursor: pointer;
+  }
+
+  /* The arrow image points right. Whichever button sits on the left gets a mirrored copy. */
+  .spices::scroll-button(inline-start) {
+    scale: -1 1;
+  }
+
+  @container style(--direction: rtl) {
+    .spices::scroll-button(inline-start) {
+      scale: none;
+    }
+
+    .spices::scroll-button(inline-end) {
+      scale: -1 1;
+    }
+  }
+
+  .spices::scroll-button(*):focus-visible {
+    outline: 3px solid light-dark(#2f56d0, #9db4ff);
+    outline-offset: 2px;
+  }
+
+  /* A dashed edge marks the end, so the disabled state doesn't rely on color alone. */
+  .spices::scroll-button(*):disabled {
+    border-style: dashed;
+    border-color: #5b5d68;
+    background-color: #e9e7e1;
+    cursor: default;
+  }
+
+  @supports selector(::scroll-button(*)) {
+    .spices {
+      scrollbar-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .spices {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<section class="shelf" aria-labelledby="spice-title">
+  <h2 id="spice-title">Spice rack</h2>
+  <div class="row">
+    <ul class="spices" tabindex="0" aria-label="Spices">
+      <li>Cardamom</li>
+      <li>Cinnamon</li>
+      <li>Cloves</li>
+      <li>Coriander</li>
+      <li>Cumin</li>
+      <li>Fennel</li>
+      <li>Ginger</li>
+      <li>Nutmeg</li>
+      <li>Paprika</li>
+      <li>Saffron</li>
+      <li>Star anise</li>
+      <li>Turmeric</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  /** Why JavaScript: Chrome drops focus to the page when a focused scroll button turns disabled at the end of the list, and CSS can't move focus. This script moves focus to the list instead, so keyboard and screen reader users keep their place. */
+  for (const scroller of document.querySelectorAll('.spices')) {
+    let pressed = false;
+    // Any new click or tap starts fresh, so a click elsewhere on the page never pulls focus back.
+    document.addEventListener('pointerdown', () => {
+      pressed = false;
+    }, { capture: true });
+    // A focused scroll button counts as focus on the list, but the list doesn't match :focus. So a press without :focus here is a button press.
+    scroller.addEventListener('click', () => {
+      if (!scroller.matches(':focus')) pressed = true;
+    });
+    scroller.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !scroller.matches(':focus')) pressed = true;
+    });
+    scroller.addEventListener('focusout', (event) => {
+      if (!pressed || event.relatedTarget) return;
+      pressed = false;
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) scroller.focus({ preventScroll: true });
+      });
+    });
+  }
+</script>

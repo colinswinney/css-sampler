@@ -1,0 +1,167 @@
+<style>
+  :root {
+    --spacing: 11rem;
+    --buttons: split;
+  }
+
+  .history {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 38rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+
+  .timeline {
+    display: flex;
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .timeline:focus-visible {
+    outline: 3px solid light-dark(#2f56d0, #9db4ff);
+    outline-offset: 2px;
+  }
+
+  /* Each event sits on the line, with a dot for its year. */
+  .timeline li {
+    flex: 0 0 min(var(--spacing), 100%);
+    display: grid;
+    grid-template-rows: 1.75rem 1.5rem auto;
+    align-content: start;
+    align-items: center;
+    padding-inline: 0.5rem;
+    background: linear-gradient(light-dark(#5b5d68, #a3a1a9) 0 0) 0 calc(1.75rem + 0.6rem) / 100% 3px no-repeat;
+    scroll-snap-align: start;
+  }
+
+  .timeline li::before {
+    content: "";
+    grid-row: 2;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 50%;
+    background: light-dark(#ffd23f, #c9a227);
+  }
+
+  .timeline b {
+    grid-row: 1;
+    font-size: 1.2rem;
+  }
+
+  .timeline span {
+    grid-row: 3;
+    font-size: 0.95rem;
+  }
+
+  @supports selector(::scroll-button(*)) {
+    .timeline {
+      scrollbar-width: none;
+    }
+
+    /* The buttons are white in both themes, so one dark arrow works in both. */
+    .timeline::scroll-button(*) {
+      flex: none;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 2px solid #1d1e24;
+      border-radius: 0.5rem;
+      background: #ffffff center / 1.25rem no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m7 3 7 7-7 7' fill='none' stroke='%231d1e24' stroke-width='3'/%3E%3C/svg%3E");
+      cursor: pointer;
+    }
+
+    .timeline::scroll-button(inline-start) {
+      content: "" / "Earlier";
+      order: -1;
+      scale: -1 1;
+    }
+
+    .timeline::scroll-button(inline-end) {
+      content: "" / "Later";
+      order: 1;
+    }
+
+    /* Grouped puts both buttons before the timeline, like a toolbar. Tab reaches scroll buttons before the scroller, so this order matches what people see. */
+    @container style(--buttons: grouped) {
+      .timeline::scroll-button(inline-end) {
+        order: -1;
+      }
+    }
+
+    .timeline::scroll-button(*):focus-visible {
+      outline: 3px solid light-dark(#2f56d0, #9db4ff);
+      outline-offset: 2px;
+    }
+
+    /* A dashed edge marks the end, so the disabled state doesn't rely on color alone. */
+    .timeline::scroll-button(*):disabled {
+      border-style: dashed;
+      border-color: #5b5d68;
+      background-color: #e9e7e1;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .timeline {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<section class="history" aria-labelledby="moon-title">
+  <h2 id="moon-title">To the Moon and back</h2>
+  <div class="row">
+    <ol class="timeline" tabindex="0" aria-label="Moon missions">
+      <li><b>1959</b><span>Luna 2 is the first craft to reach the Moon.</span></li>
+      <li><b>1966</b><span>Luna 9 makes the first soft landing.</span></li>
+      <li><b>1968</b><span>Apollo 8 carries the first crew around the Moon.</span></li>
+      <li><b>1969</b><span>Apollo 11 lands the first people on it.</span></li>
+      <li><b>1970</b><span>Lunokhod 1, the first rover, starts to drive.</span></li>
+      <li><b>1972</b><span>Apollo 17 makes the last Apollo landing.</span></li>
+    </ol>
+  </div>
+</section>
+
+<script>
+  /** Why JavaScript: Chrome drops focus to the page when a focused scroll button turns disabled at the end of the timeline, and CSS can't move focus. This script moves focus to the timeline instead, so keyboard and screen reader users keep their place. */
+  for (const timeline of document.querySelectorAll('.timeline')) {
+    let pressed = false;
+    // Any new click or tap starts fresh, so a click elsewhere on the page never pulls focus back.
+    document.addEventListener('pointerdown', () => {
+      pressed = false;
+    }, { capture: true });
+    // A focused scroll button counts as focus on the timeline, but the timeline doesn't match :focus. So a press without :focus here is a button press.
+    timeline.addEventListener('click', () => {
+      if (!timeline.matches(':focus')) pressed = true;
+    });
+    timeline.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !timeline.matches(':focus')) pressed = true;
+    });
+    timeline.addEventListener('focusout', (event) => {
+      if (!pressed || event.relatedTarget) return;
+      pressed = false;
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) timeline.focus({ preventScroll: true });
+      });
+    });
+  }
+</script>

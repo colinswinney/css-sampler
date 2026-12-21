@@ -1,0 +1,124 @@
+<style>
+  :root {
+    --count: 2;
+  }
+
+  .reader {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 34rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  /* Text that doesn't fit the fixed height flows into new columns to the right. Columns never get narrower than 7rem, so small screens show fewer. */
+  .text {
+    columns: var(--count) 7rem;
+    column-gap: 2rem;
+    column-fill: auto;
+    block-size: 13rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    border-block: 2px solid light-dark(#6b6d78, #a3a1a9);
+    padding-block: 0.5rem;
+  }
+
+  .text:focus-visible {
+    outline: 3px solid light-dark(#2f56d0, #9db4ff);
+    outline-offset: 4px;
+  }
+
+  .text p {
+    margin: 0 0 0.75rem;
+  }
+
+  /* Each column the text makes is one snap target. */
+  .text::column {
+    scroll-snap-align: start;
+  }
+
+  @supports selector(::column) {
+    .text {
+      counter-reset: column;
+      scroll-marker-group: after;
+    }
+
+    /* The browser gives every marker group size containment, so it needs its own height. Narrow columns make many markers, so the row wraps. */
+    .text::scroll-marker-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      block-size: 5.5rem;
+      align-content: start;
+    }
+
+    /* The marker box stays 44px so it is easy to hit. Only the dot inside it changes. */
+    .text::column::scroll-marker {
+      box-sizing: border-box;
+      content: "" / "Column " counter(column);
+      counter-increment: column;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      padding: 1rem;
+      border-radius: 50%;
+      background: light-dark(#6b6d78, #a3a1a9) content-box;
+      cursor: pointer;
+    }
+
+    .text::column::scroll-marker:target-current {
+      padding: 0.6rem;
+      background-color: light-dark(#1d1e24, #f4f2ec);
+    }
+
+    .text::column::scroll-marker:focus-visible {
+      outline: 3px solid light-dark(#2f56d0, #9db4ff);
+      outline-offset: -3px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .text {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<article class="reader" aria-labelledby="type-title">
+  <h2 id="type-title">Why newspapers use columns</h2>
+  <div class="text" tabindex="0" role="region" aria-label="Article text">
+    <p>A line of text that runs the full width of a broadsheet page would be more than a meter long. By the time your eye swept back to the start of the next line, it would have lost its place.</p>
+    <p>Printers fixed this early. They cut the page into narrow columns, so each line holds only a handful of words. The eye can take in a whole line at once and drop straight to the next one.</p>
+    <p>Narrow columns also made the type easier to set. A compositor filled one column at a time from a tray of metal letters. When a story ran long, it simply carried on into the next column.</p>
+    <p>Web pages mostly gave up on columns, because a column taller than the screen makes you scroll down, then back up to the top of the next one. A scroller that moves sideways solves that, and each column becomes a page you can snap to.</p>
+    <p>That is what this demo does. The text has a fixed height, so it flows into as many columns as it needs. The browser makes one ::column box for each of them.</p>
+  </div>
+</article>
+
+<script>
+  /** Why JavaScript: Chrome drops focus to the page after a column marker scrolls to its column, and CSS can't move focus. This script moves focus to the article instead, so keyboard and screen reader users carry on reading from the column they picked. */
+  for (const scroller of document.querySelectorAll('.text')) {
+    let pressed = false;
+    // Any new click or tap starts fresh, so a click elsewhere on the page never pulls focus back.
+    document.addEventListener('pointerdown', () => {
+      pressed = false;
+    }, { capture: true });
+    // A focused marker counts as focus on the article, but the article doesn't match :focus. So a press without :focus here is a marker press.
+    scroller.addEventListener('click', () => {
+      if (!scroller.matches(':focus')) pressed = true;
+    });
+    scroller.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !scroller.matches(':focus')) pressed = true;
+    });
+    scroller.addEventListener('focusout', (event) => {
+      if (!pressed || event.relatedTarget) return;
+      pressed = false;
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) scroller.focus({ preventScroll: true });
+      });
+    });
+  }
+</script>

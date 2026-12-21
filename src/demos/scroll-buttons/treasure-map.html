@@ -1,0 +1,176 @@
+<style>
+  :root {
+    --size: 44px;
+  }
+
+  .explorer {
+    display: grid;
+    gap: 0.5rem;
+    inline-size: min(100%, 34rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .view {
+    block-size: 16rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 3px solid #5b3a1a;
+    border-radius: 0.75rem;
+    background: #cfe6f0;
+  }
+
+  .view:focus-visible {
+    outline: 3px solid light-dark(#2f56d0, #9db4ff);
+    outline-offset: 3px;
+  }
+
+  /* The map is old paper, so it keeps its colors in both themes. */
+  .map {
+    position: relative;
+    inline-size: 60rem;
+    block-size: 40rem;
+    margin: 0;
+    background:
+      radial-gradient(ellipse 14rem 9rem at 30% 40%, #c9b27a 0 98%, transparent),
+      radial-gradient(ellipse 12rem 8rem at 72% 65%, #c9b27a 0 98%, transparent),
+      repeating-linear-gradient(0deg, transparent 0 3.9rem, #a8c7d8 3.9rem 4rem),
+      repeating-linear-gradient(90deg, transparent 0 3.9rem, #a8c7d8 3.9rem 4rem),
+      #cfe6f0;
+    color: #1d1e24;
+  }
+
+  .map li {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    padding: 0.25rem 0.6rem;
+    border: 2px solid #5b3a1a;
+    border-radius: 0.4rem;
+    background: #fdf6e3;
+    white-space: nowrap;
+  }
+
+  .map ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @supports selector(::scroll-button(*)) {
+    /* The buttons are grid items of the explorer, so a grid lays them out like a direction pad. They never cover the map. Tab reaches scroll buttons before the scroller, so the pad sits above the map to match. */
+    .explorer {
+      grid-template-columns: 1fr repeat(3, var(--size));
+      grid-template-areas:
+        "title title title title"
+        ". . up ."
+        ". left down right"
+        "view view view view";
+    }
+
+    h2 {
+      grid-area: title;
+    }
+
+    .view {
+      grid-area: view;
+      scrollbar-width: none;
+    }
+
+    .view::scroll-button(*) {
+      inline-size: var(--size);
+      block-size: var(--size);
+      border: 2px solid #1d1e24;
+      border-radius: 0.6rem;
+      background: #ffffff center / 50% no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m3 13 7-7 7 7' fill='none' stroke='%231d1e24' stroke-width='3'/%3E%3C/svg%3E");
+      cursor: pointer;
+    }
+
+    .view::scroll-button(up) {
+      content: "" / "Scroll north";
+      grid-area: up;
+    }
+
+    .view::scroll-button(down) {
+      content: "" / "Scroll south";
+      grid-area: down;
+      rotate: 180deg;
+    }
+
+    .view::scroll-button(left) {
+      content: "" / "Scroll west";
+      grid-area: left;
+      rotate: -90deg;
+    }
+
+    .view::scroll-button(right) {
+      content: "" / "Scroll east";
+      grid-area: right;
+      rotate: 90deg;
+    }
+
+    .view::scroll-button(*):focus-visible {
+      outline: 3px solid light-dark(#2f56d0, #9db4ff);
+      outline-offset: 2px;
+    }
+
+    /* A dashed edge marks a direction you can't go any further, so the state doesn't rely on color alone. */
+    .view::scroll-button(*):disabled {
+      border-style: dashed;
+      border-color: #5b5d68;
+      background-color: #e9e7e1;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .view {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<section class="explorer" aria-labelledby="map-title">
+  <h2 id="map-title">Island map</h2>
+  <div class="view" tabindex="0" role="region" aria-label="Map">
+    <div class="map">
+      <ul>
+        <li style="--x: 3rem; --y: 2rem">Harbor</li>
+        <li style="--x: 9rem; --y: 11rem">Old lighthouse</li>
+        <li style="--x: 15rem; --y: 4rem">Skull Rock</li>
+        <li style="--x: 40rem; --y: 22rem">Palm grove</li>
+        <li style="--x: 48rem; --y: 30rem">X marks the spot</li>
+        <li style="--x: 6rem; --y: 33rem">Shipwreck</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  /** Why JavaScript: Chrome drops focus to the page when a focused scroll button turns disabled at the edge of the map, and CSS can't move focus. This script moves focus to the map instead, so keyboard and screen reader users keep their place. */
+  for (const view of document.querySelectorAll('.view')) {
+    let pressed = false;
+    // Any new click or tap starts fresh, so a click elsewhere on the page never pulls focus back.
+    document.addEventListener('pointerdown', () => {
+      pressed = false;
+    }, { capture: true });
+    // A focused scroll button counts as focus on the map, but the map doesn't match :focus. So a press without :focus here is a button press.
+    view.addEventListener('click', () => {
+      if (!view.matches(':focus')) pressed = true;
+    });
+    view.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !view.matches(':focus')) pressed = true;
+    });
+    view.addEventListener('focusout', (event) => {
+      if (!pressed || event.relatedTarget) return;
+      pressed = false;
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) view.focus({ preventScroll: true });
+      });
+    });
+  }
+</script>

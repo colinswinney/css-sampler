@@ -1,0 +1,59 @@
+<style>
+  :root {
+    --pair: ticks;
+  }
+
+  .card {
+    inline-size: min(100%, 24rem);
+    padding: 1.25rem 1.5rem;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  .todo {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding-inline-start: 1.75rem;
+    font-size: 1.05rem;
+  }
+
+  .todo li {
+    padding-inline-start: 0.35rem;
+  }
+
+  /* Browsers without light-dark() images keep the default discs, which take the text color in both themes. */
+  @supports (list-style-image: light-dark(url("a.svg"), url("b.svg"))) {
+    /* Each pair has a dark marker for light mode and a bright one for dark mode. */
+    .todo li {
+      list-style-image: light-dark(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m3 10 5 5 9-10' fill='none' stroke='%230b6e3a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m3 10 5 5 9-10' fill='none' stroke='%237fe0a0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"));
+    }
+    @container style(--pair: stars) {
+      .todo li {
+        list-style-image: light-dark(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z' fill='%238a5a00'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m10 1.5 2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z' fill='%23ffd23f'/%3E%3C/svg%3E"));
+      }
+    }
+    @container style(--pair: hearts) {
+      .todo li {
+        list-style-image: light-dark(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M10 18S2 12.5 2 7a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.5-8 11-8 11z' fill='%23a3123a'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M10 18S2 12.5 2 7a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.5-8 11-8 11z' fill='%23ff8fab'/%3E%3C/svg%3E"));
+      }
+    }
+  }
+</style>
+
+<section class="card" aria-labelledby="pack-title">
+  <h2 id="pack-title">Packing list</h2>
+  <ul class="todo">
+    <li>Passport and tickets</li>
+    <li>Phone charger</li>
+    <li>Rain jacket</li>
+    <li>Walking shoes</li>
+    <li>A book for the train</li>
+  </ul>
+</section>

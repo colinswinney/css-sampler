@@ -1,0 +1,169 @@
+<style>
+  :root {
+    --per-view: 2;
+  }
+
+  .carousel {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 38rem);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    touch-action: manipulation;
+    padding-block: 0.25rem;
+  }
+
+  .track:focus-visible {
+    outline: 3px solid light-dark(#2f56d0, #9db4ff);
+    outline-offset: 3px;
+  }
+
+  /* Each slide takes an equal share of the track, but never less than 10rem, so small screens show fewer. */
+  .slide {
+    flex: 0 0 max(10rem, calc((100% - (var(--per-view) - 1) * 1rem) / var(--per-view)));
+    display: grid;
+    align-content: end;
+    gap: 0.15rem;
+    min-block-size: 13rem;
+    padding: 1rem;
+    border: 2px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1rem;
+    background:
+      radial-gradient(circle at calc(100% - 3rem) 3rem, var(--leaf) 0 2rem, transparent 2.05rem),
+      light-dark(#ffffff, #2d2e36);
+    scroll-snap-align: start;
+  }
+
+  .slide h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .slide p {
+    margin: 0;
+  }
+
+  @supports selector(::scroll-button(*)) {
+    /* The buttons share the heading's row, so they never cover a slide. */
+    h2 {
+      display: flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding-inline-end: 6.5rem;
+    }
+
+    .track {
+      scrollbar-width: none;
+    }
+
+    /* The buttons are white in both themes, so one dark arrow works in both. */
+    .track::scroll-button(*) {
+      position: absolute;
+      inset-block-start: 0;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border: 2px solid #1d1e24;
+      border-radius: 50%;
+      background: #ffffff center / 1.25rem no-repeat;
+      cursor: pointer;
+    }
+
+    .track::scroll-button(inline-start) {
+      content: "" / "Previous slide";
+      inset-inline-end: 3.5rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M13 3 6 10l7 7' fill='none' stroke='%231d1e24' stroke-width='3'/%3E%3C/svg%3E");
+    }
+
+    .track::scroll-button(inline-end) {
+      content: "" / "Next slide";
+      inset-inline-end: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m7 3 7 7-7 7' fill='none' stroke='%231d1e24' stroke-width='3'/%3E%3C/svg%3E");
+    }
+
+    .track::scroll-button(*):focus-visible {
+      outline: 3px solid light-dark(#2f56d0, #9db4ff);
+      outline-offset: 2px;
+    }
+
+    /* A dashed edge marks the end, so the disabled state doesn't rely on color alone. */
+    .track::scroll-button(*):disabled {
+      border-style: dashed;
+      border-color: #5b5d68;
+      background-color: #e9e7e1;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .track {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+</style>
+
+<section class="carousel" aria-roledescription="carousel" aria-labelledby="teas-title">
+  <h2 id="teas-title">New teas this month</h2>
+  <div class="track" tabindex="0" role="group" aria-label="Slides">
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6" style="--leaf: #8bc34a">
+      <h3>Sencha</h3>
+      <p>Grassy green tea from Shizuoka.</p>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6" style="--leaf: #c98b4b">
+      <h3>Assam</h3>
+      <p>Strong and malty. Good with milk.</p>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6" style="--leaf: #e0b94f">
+      <h3>Chamomile</h3>
+      <p>Whole flowers, for late evenings.</p>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6" style="--leaf: #6f4a3a">
+      <h3>Lapsang</h3>
+      <p>Smoked over pine fires.</p>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6" style="--leaf: #4caf8a">
+      <h3>Peppermint</h3>
+      <p>Bright and cool, with no caffeine.</p>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6" style="--leaf: #d9534f">
+      <h3>Rooibos</h3>
+      <p>Red bush from South Africa.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  /** Why JavaScript: Chrome drops focus to the page when a focused scroll button turns disabled at the end of the track, and CSS can't move focus. This script moves focus to the track instead, so keyboard and screen reader users keep their place. */
+  for (const track of document.querySelectorAll('.track')) {
+    let pressed = false;
+    // Any new click or tap starts fresh, so a click elsewhere on the page never pulls focus back.
+    document.addEventListener('pointerdown', () => {
+      pressed = false;
+    }, { capture: true });
+    // A focused scroll button counts as focus on the track, but the track doesn't match :focus. So a press without :focus here is a button press.
+    track.addEventListener('click', () => {
+      if (!track.matches(':focus')) pressed = true;
+    });
+    track.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !track.matches(':focus')) pressed = true;
+    });
+    track.addEventListener('focusout', (event) => {
+      if (!pressed || event.relatedTarget) return;
+      pressed = false;
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) track.focus({ preventScroll: true });
+      });
+    });
+  }
+</script>

@@ -1,0 +1,80 @@
+<style>
+  :root {
+    --outside: dark;
+    --night: #1b2a5c;
+  }
+
+  /* A registered color resolves light-dark() once, on the room. So the window's outline matches the room, whatever the window's own color-scheme. */
+  @property --edge {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #1d1e24;
+  }
+
+  .room {
+    --edge: light-dark(#1d1e24, #f4f2ec);
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    inline-size: min(100%, 30rem);
+    padding: 1.5rem 1rem 1rem;
+    border: 3px solid var(--edge);
+    border-radius: 1rem;
+    background: light-dark(#e8dcc6, #3a3330);
+    color: light-dark(#1d1e24, #f4f2ec);
+  }
+
+  /* The window has its own color-scheme, so the view outside can differ from the room. */
+  .window {
+    color-scheme: var(--outside);
+    inline-size: min(100%, 18rem);
+    aspect-ratio: 4 / 3;
+    border: 0.75rem solid #6b4423;
+    outline: 3px solid var(--edge);
+    background-color: #7cc4ff;
+    /* Browsers without light-dark() images always see the day. */
+    background-image:
+      linear-gradient(90deg, transparent calc(50% - 0.3rem), #6b4423 0 calc(50% + 0.3rem), transparent 0),
+      linear-gradient(transparent calc(50% - 0.3rem), #6b4423 0 calc(50% + 0.3rem), transparent 0),
+      linear-gradient(transparent 0 0),
+      radial-gradient(circle at 70% 30%, #ffd23f 0 1.5rem, transparent 1.6rem),
+      radial-gradient(ellipse 60% 35% at 30% 100%, #4c9a52 0 99%, transparent),
+      linear-gradient(transparent 0 0),
+      linear-gradient(#7cc4ff, #d9f0ff);
+    background-size: auto, auto, auto, auto, auto, 2rem 2rem, auto;
+  }
+
+  /* A declaration with var() beats the day above even where light-dark() images don't work, then turns invalid and leaves no view at all. The @supports check keeps the day for those browsers. */
+  @supports (background-image: light-dark(url("a.svg"), url("b.svg"))) {
+    .window {
+      background-image:
+        linear-gradient(90deg, transparent calc(50% - 0.3rem), #6b4423 0 calc(50% + 0.3rem), transparent 0),
+        linear-gradient(transparent calc(50% - 0.3rem), #6b4423 0 calc(50% + 0.3rem), transparent 0),
+        light-dark(linear-gradient(transparent 0 0), radial-gradient(circle at 74% 26%, var(--night) 0 1.15rem, transparent 1.2rem)),
+        light-dark(radial-gradient(circle at 70% 30%, #ffd23f 0 1.5rem, transparent 1.6rem), radial-gradient(circle at 70% 30%, #f4f2ec 0 1.3rem, transparent 1.35rem)),
+        light-dark(radial-gradient(ellipse 60% 35% at 30% 100%, #4c9a52 0 99%, transparent), radial-gradient(ellipse 60% 35% at 30% 100%, #14261b 0 99%, transparent)),
+        light-dark(linear-gradient(transparent 0 0), radial-gradient(circle at 30% 40%, #f4f2ec 0 1.5px, transparent 2px)),
+        light-dark(linear-gradient(#7cc4ff, #d9f0ff), linear-gradient(var(--night) 0 45%, #05070f));
+    }
+  }
+
+  .sill {
+    inline-size: min(100%, 21rem);
+    block-size: 0.9rem;
+    margin-block-start: -0.75rem;
+    border: 3px solid var(--edge);
+    border-radius: 0.3rem;
+    background: #8a5a2b;
+  }
+
+  .room p {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>
+
+<div class="room">
+  <div class="window"></div>
+  <div class="sill"></div>
+  <p>The room follows the theme. The window has its own.</p>
+</div>

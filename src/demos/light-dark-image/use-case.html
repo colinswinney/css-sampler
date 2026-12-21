@@ -1,0 +1,68 @@
+<style>
+  :root {
+    --scheme: dark;
+  }
+
+  .partners {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 40rem);
+    padding: 1.25rem;
+    border: 3px solid #1d1e24;
+    border-radius: 1rem;
+    background: #ffffff;
+    color: #1d1e24;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .logos img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* The src is the logo for light backgrounds. Where light-dark() takes images, CSS swaps in the right logo for the strip's own color-scheme. */
+  .larkspur {
+    content: light-dark(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 44'%3E%3Cpath d='M8 36 22 8l14 28z' fill='%235a2ea6'/%3E%3Ctext x='44' y='30' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='%231d1e24'%3ELarkspur%3C/text%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 44'%3E%3Cpath d='M8 36 22 8l14 28z' fill='%23c9b3ff'/%3E%3Ctext x='44' y='30' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='%23f4f2ec'%3ELarkspur%3C/text%3E%3C/svg%3E"));
+  }
+  .harbor {
+    content: light-dark(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 44'%3E%3Ccircle cx='22' cy='22' r='14' fill='none' stroke='%230b6e69' stroke-width='5'/%3E%3Ctext x='46' y='30' font-family='Georgia,serif' font-size='21' font-style='italic' fill='%231d1e24'%3EHarbor %26amp; Pine%3C/text%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 44'%3E%3Ccircle cx='22' cy='22' r='14' fill='none' stroke='%237fe0d6' stroke-width='5'/%3E%3Ctext x='46' y='30' font-family='Georgia,serif' font-size='21' font-style='italic' fill='%23f4f2ec'%3EHarbor %26amp; Pine%3C/text%3E%3C/svg%3E"));
+  }
+  .copperleaf {
+    content: light-dark(url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 44'%3E%3Cpath d='M8 34C8 16 20 8 36 8c0 16-8 26-28 26z' fill='%239a4a12'/%3E%3Ctext x='44' y='30' font-family='system-ui,sans-serif' font-size='21' font-weight='800' letter-spacing='1' fill='%231d1e24'%3ECOPPERLEAF%3C/text%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 44'%3E%3Cpath d='M8 34C8 16 20 8 36 8c0 16-8 26-28 26z' fill='%23ffb27a'/%3E%3Ctext x='44' y='30' font-family='system-ui,sans-serif' font-size='21' font-weight='800' letter-spacing='1' fill='%23f4f2ec'%3ECOPPERLEAF%3C/text%3E%3C/svg%3E"));
+  }
+
+  /* The strip only turns dark where the logos can follow it. Other browsers keep it white, with the dark logos from the HTML. */
+  @supports (content: light-dark(url("a.svg"), url("b.svg"))) {
+    .partners {
+      color-scheme: var(--scheme);
+      border-color: light-dark(#1d1e24, #f4f2ec);
+      background: light-dark(#ffffff, #2d2e36);
+      color: light-dark(#1d1e24, #f4f2ec);
+    }
+  }
+</style>
+
+<section class="partners" aria-labelledby="partners-title">
+  <h2 id="partners-title">Trusted by</h2>
+  <ul class="logos">
+    <li><img class="larkspur" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 44'%3E%3Cpath d='M8 36 22 8l14 28z' fill='%235a2ea6'/%3E%3Ctext x='44' y='30' font-family='system-ui,sans-serif' font-size='21' font-weight='700' fill='%231d1e24'%3ELarkspur%3C/text%3E%3C/svg%3E" alt="Larkspur" width="170" height="44"></li>
+    <li><img class="harbor" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 44'%3E%3Ccircle cx='22' cy='22' r='14' fill='none' stroke='%230b6e69' stroke-width='5'/%3E%3Ctext x='46' y='30' font-family='Georgia,serif' font-size='21' font-style='italic' fill='%231d1e24'%3EHarbor %26amp; Pine%3C/text%3E%3C/svg%3E" alt="Harbor &amp; Pine" width="210" height="44"></li>
+    <li><img class="copperleaf" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 44'%3E%3Cpath d='M8 34C8 16 20 8 36 8c0 16-8 26-28 26z' fill='%239a4a12'/%3E%3Ctext x='44' y='30' font-family='system-ui,sans-serif' font-size='21' font-weight='800' letter-spacing='1' fill='%231d1e24'%3ECOPPERLEAF%3C/text%3E%3C/svg%3E" alt="Copperleaf" width="210" height="44"></li>
+  </ul>
+</section>
