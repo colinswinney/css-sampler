@@ -1,0 +1,51 @@
+<style>
+  :root {
+    --hang: allow-end;
+    --width: 11em;
+  }
+
+  /*
+    The padding leaves room on the right for a mark that hangs past the box.
+    The stage is a size container, so the text box can cap its width at the stage's width on a narrow screen.
+  */
+  .stage {
+    container-type: inline-size;
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* The dashed red lines are the two edges of the text box. A full stop that hangs sits past the right one. */
+  .text {
+    /* content-box, so the width counts only the text, and a whole number of characters fits on each line. */
+    box-sizing: content-box;
+    inline-size: min(var(--width), 100cqi - 4px);
+    margin: 0;
+    border-inline: 2px dashed light-dark(#b3261e, #ff8a80);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    /*
+      Japanese text never starts a line with a full stop or comma. Without hanging, the browser carries the last character over to the next line with it.
+      allow-end lets a stop or comma at the end of a line hang past the edge when it would not fit.
+    */
+    hanging-punctuation: var(--hang);
+  }
+
+  .stage p + p {
+    margin-block-start: 0.75rem;
+  }
+
+  .gloss {
+    max-inline-size: 26rem;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+</style>
+
+<figure class="stage">
+  <p class="text" lang="ja">朝からずっと雨が降った。明日は晴れるといいけど、雨でも友だちと山へ行く。予定は変えない。</p>
+  <p class="gloss">It has rained since the morning. I hope it is sunny tomorrow, but even if it rains, I will go to the mountains with friends. I will not change my plans.</p>
+</figure>

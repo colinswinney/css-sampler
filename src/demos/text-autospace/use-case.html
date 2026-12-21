@@ -1,0 +1,46 @@
+<style>
+  :root {
+    --space: normal;
+    --width: 30rem;
+  }
+
+  .post {
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+    line-height: 1.8;
+    /* Set once on the article. text-autospace inherits, so every heading, paragraph and code element below gets it. */
+    text-autospace: var(--space);
+  }
+
+  .post h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.35rem;
+    line-height: 1.5;
+  }
+
+  .post p {
+    margin: 0 0 0.75rem;
+  }
+
+  .post p:last-child {
+    margin-block-end: 0;
+  }
+
+  .post code {
+    padding: 0.05em 0.25em;
+    border-radius: 0.25em;
+    background: light-dark(#eceae4, #3a3b45);
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.9em;
+  }
+</style>
+
+<article class="post" lang="ja">
+  <h2>CSSのGridで3列のレイアウトを作る</h2>
+  <p>Gridを使うと、2次元のレイアウトを少ないコードで作れます。親の要素に<code>display: grid</code>を指定して、<code>grid-template-columns</code>で列の幅を決めます。</p>
+  <p>たとえば<code>repeat(3, 1fr)</code>と書けば、同じ幅の列が3つ並びます。Flexboxは1方向の並びに向いています。</p>
+</article>

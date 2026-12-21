@@ -1,0 +1,51 @@
+<style>
+  :root {
+    --hang: first;
+    --size: 1.25rem;
+  }
+
+  .song {
+    inline-size: min(100%, 28rem);
+    margin: 0;
+    padding: 1.5rem 2rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-size: var(--size);
+    line-height: 1.5;
+    hanging-punctuation: var(--hang);
+  }
+
+  .song h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1em;
+  }
+
+  .song p {
+    margin: 0;
+  }
+
+  .song .verse + .verse {
+    margin-block-start: 0.9rem;
+  }
+
+  /* The backing vocals sit in parentheses. With first, the opening bracket hangs, so their words line up with the lead line above. */
+  .song .backing {
+    color: light-dark(#5b3a8c, #d2bcff);
+    font-style: italic;
+  }
+</style>
+
+<article class="song">
+  <h2>Harbor Lights</h2>
+  <div class="verse">
+    <p>We left the harbor lights behind</p>
+    <p class="backing">(behind, behind)</p>
+    <p>and sailed until the morning came</p>
+    <p class="backing">(oh, the morning came)</p>
+  </div>
+  <div class="verse">
+    <p>“Come home,” the gulls kept calling out,</p>
+    <p>and every wave would say your name</p>
+    <p class="backing">(would say your name)</p>
+  </div>
+</article>

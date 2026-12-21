@@ -1,0 +1,54 @@
+<style>
+  :root {
+    --hang: first;
+    --size: 1.15rem;
+  }
+
+  /*
+    Every character of a monospace font is 1ch wide, so a quote mark takes as much room as a letter.
+    The ticks along the top are 1ch apart, like the scale on a typewriter. With hanging punctuation, the first letter of every line starts at the first tick.
+  */
+  .telegram {
+    --tick: light-dark(#8a6d1f, #c9a64a);
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.25rem 2.5rem;
+    border-radius: 0.25rem;
+    background: light-dark(#fbf6e7, #2d2e36);
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: var(--size);
+    line-height: 1.7;
+    hanging-punctuation: var(--hang);
+  }
+
+  .telegram h2 {
+    margin: 0 0 0.75rem;
+    padding-block-end: 0.5rem;
+    border-block-end: 2px solid light-dark(#8a6d1f, #c9a64a);
+    font-size: 1em;
+    letter-spacing: 0.3em;
+  }
+
+  .telegram .body {
+    margin: 0;
+    padding: 0.9rem 0 0;
+    background: repeating-linear-gradient(to right, var(--tick) 0 2px, transparent 2px 1ch) top left / 100% 0.5rem no-repeat;
+    list-style: none;
+  }
+
+  .telegram .body li {
+    margin: 0;
+  }
+</style>
+
+<article class="telegram">
+  <h2>TELEGRAM</h2>
+  <!-- Safari stops announcing a list once list-style is none, so role="list" keeps it a list for VoiceOver. -->
+  <ol class="body" role="list">
+    <li>“Arriving Tuesday on the night train.”</li>
+    <li>(Platform four, if the bridge is open.)</li>
+    <li>Please bring the big umbrella.</li>
+    <li>‘All is well,’ says Grandma.</li>
+    <li>[Reply paid to the station.]</li>
+  </ol>
+</article>

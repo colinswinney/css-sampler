@@ -1,0 +1,51 @@
+<style>
+  :root {
+    --hang: first;
+    --quote: 1.6rem;
+  }
+
+  .story {
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    padding: 1.5rem 2rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    /* Set once on the article. hanging-punctuation inherits, so the quote below gets it too. */
+    hanging-punctuation: var(--hang);
+  }
+
+  .story h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .story p {
+    margin: 0 0 1rem;
+  }
+
+  /* The pull quote has no indent, so its letters line up with the paragraphs when the quote mark hangs. */
+  .story blockquote {
+    margin: 0 0 1rem;
+    color: light-dark(#8a1c15, #ffb3ab);
+    font-size: var(--quote);
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  .story blockquote p {
+    margin: 0;
+  }
+</style>
+
+<article class="story">
+  <h2>The last ferry of the season</h2>
+  <p>On the final night of October, the small boat made its last crossing of the year. Most of the passengers were people who live on the island.</p>
+  <blockquote>
+    <p>“We wave at the ferry every evening, and tomorrow there will be nobody to wave at.”</p>
+  </blockquote>
+  <p>The ferry starts again in April, when the cafés open and the days get longer.</p>
+</article>

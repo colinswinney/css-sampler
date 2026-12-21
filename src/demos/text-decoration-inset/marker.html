@@ -1,0 +1,48 @@
+<style>
+  :root {
+    --start: -0.3em;
+    --end: 0.2em;
+  }
+
+  .notes {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .notes h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .notes p {
+    margin: 0;
+  }
+
+  /*
+    A thick underline under each key term looks like a stroke from a marker pen.
+    The start inset is negative, so the stroke begins a little before the word. The end inset is positive, so it stops a little short, like a quick swipe.
+    text-underline-position: under puts the stroke below the letters that dip under the line, such as p and y, so no letter is covered.
+  */
+  .notes mark {
+    background: none;
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: light-dark(#b07400, #e8b500);
+    text-decoration-thickness: 0.25em;
+    text-decoration-skip-ink: none;
+    text-underline-position: under;
+    text-underline-offset: 0.05em;
+    text-decoration-inset: var(--start) var(--end);
+  }
+</style>
+
+<article class="notes">
+  <h2>Study notes: the water cycle</h2>
+  <p>Heat from the sun turns water into vapor. This is called <mark>evaporation</mark>. As the vapor rises, it cools and forms clouds. That step is <mark>condensation</mark>. When the drops in a cloud grow heavy, they fall as rain or snow, which is <mark>precipitation</mark>.</p>
+</article>

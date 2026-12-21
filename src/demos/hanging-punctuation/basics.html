@@ -1,0 +1,50 @@
+<style>
+  :root {
+    --hang: first;
+    --size: 1.5rem;
+  }
+
+  .stage {
+    inline-size: min(100%, 28rem);
+    margin: 0;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  /* The red line is the left edge of the text box. Each line of text should start on it. */
+  .lines {
+    margin: 0;
+    padding: 0;
+    border-inline-start: 2px dashed light-dark(#b3261e, #ff8a80);
+    font-family: Georgia, "Times New Roman", serif;
+    /* Capped by the viewport, so the longest word still fits on a narrow screen. */
+    font-size: min(var(--size), 7vw);
+    line-height: 1.5;
+    list-style: none;
+    /* first lets an opening quote or bracket at the start of the first line hang outside the box. */
+    hanging-punctuation: var(--hang);
+  }
+
+  .lines li {
+    margin-block: 0.25rem;
+  }
+
+  .stage figcaption {
+    margin-block-start: 0.75rem;
+    font-size: 0.9rem;
+  }
+</style>
+
+<figure class="stage">
+  <!-- Safari stops announcing a list once list-style is none, so role="list" keeps it a list for VoiceOver. -->
+  <ul class="lines" role="list">
+    <li>“Double quotes”</li>
+    <li>‘Single quotes’</li>
+    <li>(Parentheses)</li>
+    <li>[Square brackets]</li>
+    <li>«Guillemets»</li>
+    <li>No punctuation</li>
+  </ul>
+  <figcaption>The dashed red line is the left edge of the list. With hanging punctuation, every letter starts on it.</figcaption>
+</figure>

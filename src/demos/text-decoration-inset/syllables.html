@@ -1,0 +1,85 @@
+<style>
+  :root {
+    --gap: auto;
+    --size: 2rem;
+    --display: inline;
+  }
+
+  .entry {
+    inline-size: min(100%, 30rem);
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .entry h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+
+  .entry dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .entry dt {
+    font-family: Georgia, "Times New Roman", serif;
+    /* Capped by the viewport, so the longest word still fits on a narrow screen. */
+    font-size: min(var(--size), 12vw);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .entry dd {
+    margin: 0.15rem 0 0;
+    color: light-dark(#45464f, #c9c7c0);
+  }
+
+  /*
+    Each syllable is its own span with its own underline. With an inset of 0, the underlines meet and look like one line.
+    auto lets the browser pull in both ends a little, so you see where one syllable stops and the next one starts.
+    text-underline-position: under keeps the line below the tail of the y.
+  */
+  .syl {
+    text-decoration-line: underline;
+    text-decoration-color: light-dark(#1747a6, #9cc0ff);
+    text-decoration-thickness: 0.1em;
+    text-decoration-skip-ink: none;
+    text-underline-position: under;
+    text-underline-offset: 0.08em;
+    text-decoration-inset: var(--gap);
+    /* Chrome 157 insets a row of matching underlines as one line. An inline-block keeps each syllable's inset separate. */
+    display: var(--display);
+  }
+
+  /* Each inline-block syllable is read as its own word, so screen readers get the whole word from a hidden copy. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<div class="entry" role="group" aria-labelledby="entry-title">
+  <h2 id="entry-title">Where the syllables break</h2>
+  <dl>
+    <div>
+      <dt><span class="visually-hidden">dictionary</span><span aria-hidden="true"><span class="syl">dic</span><span class="syl">tion</span><span class="syl">ar</span><span class="syl">y</span></span></dt>
+      <dd>Four syllables. A book of words and what they mean.</dd>
+    </div>
+    <div>
+      <dt><span class="visually-hidden">beautiful</span><span aria-hidden="true"><span class="syl">beau</span><span class="syl">ti</span><span class="syl">ful</span></span></dt>
+      <dd>Three syllables. Very pleasant to look at.</dd>
+    </div>
+    <div>
+      <dt><span class="visually-hidden">garden</span><span aria-hidden="true"><span class="syl">gar</span><span class="syl">den</span></span></dt>
+      <dd>Two syllables. Land where plants grow.</dd>
+    </div>
+  </dl>
+</div>

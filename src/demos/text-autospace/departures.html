@@ -1,0 +1,96 @@
+<style>
+  :root {
+    --space: ideograph-numeric;
+    --size: 1.25rem;
+  }
+
+  /* The board keeps its colors in both themes, like a real one. It is a size container, so the rows can rearrange on a narrow screen. */
+  .board {
+    container-type: inline-size;
+    inline-size: min(100%, 32rem);
+    margin: 0;
+    padding: 0.75rem 1rem 1rem;
+    border-radius: 0.5rem;
+    background: #14161c;
+    color: #ffbf47;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+    font-size: var(--size);
+    text-autospace: var(--space);
+  }
+
+  .board table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  .board caption {
+    padding-block-end: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: start;
+  }
+
+  .board th {
+    padding: 0.25em 0.4em;
+    border-block-end: 2px solid #9c7a2c;
+    color: #f4f2ec;
+    font-size: 0.7em;
+    font-weight: 600;
+    text-align: start;
+  }
+
+  .board td {
+    padding: 0.4em 0.4em;
+    border-block-end: 1px dashed #9c7a2c;
+    white-space: nowrap;
+  }
+
+  .board tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  /* Four columns don't fit on a narrow screen, so each departure wraps onto two lines and the column headings go off screen, still read by screen readers. */
+  @container (inline-size < 26rem) {
+    .board thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .board tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.9em;
+      padding: 0.4em 0.4em;
+      border-block-end: 1px dashed #9c7a2c;
+    }
+
+    .board tbody tr:last-child {
+      border-block-end: 0;
+    }
+
+    .board td {
+      padding: 0;
+      border-block-end: 0;
+    }
+  }
+</style>
+
+<section class="board" lang="ja">
+  <!-- Some browsers drop table semantics once CSS changes display on its rows, so the narrow layout keeps them with explicit roles. -->
+  <table role="table">
+    <caption>出発 <span lang="en">Departures</span></caption>
+    <thead role="rowgroup">
+      <tr role="row"><th scope="col" role="columnheader">時刻</th><th scope="col" role="columnheader">列車</th><th scope="col" role="columnheader">行先</th><th scope="col" role="columnheader">番線</th></tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row"><td role="cell">10:45発</td><td role="cell">のぞみ23号</td><td role="cell">新大阪</td><td role="cell">14番線</td></tr>
+      <tr role="row"><td role="cell">10:51発</td><td role="cell">ひかり509号</td><td role="cell">岡山</td><td role="cell">16番線</td></tr>
+      <tr role="row"><td role="cell">11:03発</td><td role="cell">こだま715号</td><td role="cell">名古屋</td><td role="cell">15番線</td></tr>
+      <tr role="row"><td role="cell">11:12発</td><td role="cell">試運転N700S系</td><td role="cell">浜松</td><td role="cell">17番線</td></tr>
+    </tbody>
+  </table>
+</section>

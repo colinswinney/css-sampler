@@ -1,0 +1,53 @@
+<style>
+  :root {
+    --space: normal;
+    --size: 1.125rem;
+  }
+
+  .chat {
+    display: grid;
+    gap: 0.6rem;
+    inline-size: min(100%, 26rem);
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    font-size: var(--size);
+    line-height: 1.6;
+    list-style: none;
+    text-autospace: var(--space);
+  }
+
+  .chat li {
+    max-inline-size: 85%;
+    padding: 0.5rem 0.8rem;
+    border-radius: 1rem 1rem 1rem 0.25rem;
+    background: light-dark(#eceae4, #3a3b45);
+  }
+
+  .chat .me {
+    justify-self: end;
+    border-radius: 1rem 1rem 0.25rem 1rem;
+    background: light-dark(#1747a6, #9cc0ff);
+    color: light-dark(#ffffff, #14161c);
+  }
+
+  /* The name is for screen readers. The side of the bubble shows who wrote it. */
+  .who {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<!-- Safari stops announcing a list once list-style is none, so role="list" keeps it a list for VoiceOver. -->
+<ol class="chat" role="list" aria-label="Chat">
+  <li lang="zh-Hans"><span class="who">小林：</span>明天的meeting改到下午3点了。</li>
+  <li class="me" lang="zh-Hans"><span class="who">我：</span>好的，我把slides发给你。</li>
+  <li lang="zh-Hans"><span class="who">小林：</span>我在 office 楼下等你。</li>
+  <li class="me" lang="zh-Hans"><span class="who">我：</span>记得带上你的laptop和2个充电器。</li>
+</ol>

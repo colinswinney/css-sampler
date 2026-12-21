@@ -1,0 +1,65 @@
+<style>
+  :root {
+    --inset: 0.75em;
+    --bar: 0.18em;
+  }
+
+  .site-nav {
+    inline-size: min(100%, 34rem);
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.7rem 0.9rem 0.9rem;
+    border-radius: 0.5rem;
+    color: inherit;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration-line: none;
+    text-underline-offset: 0.35em;
+  }
+
+  .site-nav a:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.08em;
+  }
+
+  .site-nav a:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+
+  /*
+    The current page gets a thick bar under the middle of its name.
+    The inset pulls in both ends of the underline, so no ::after element or extra markup is needed.
+  */
+  .site-nav a[aria-current="page"] {
+    text-decoration-line: underline;
+    text-decoration-color: light-dark(#b3261e, #ff8a80);
+    text-decoration-thickness: var(--bar);
+    text-decoration-skip-ink: none;
+    text-decoration-inset: var(--inset);
+  }
+</style>
+
+<nav class="site-nav" aria-label="Main">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#recipes" aria-current="page">Recipes</a></li>
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#about">About us</a></li>
+  </ul>
+</nav>
