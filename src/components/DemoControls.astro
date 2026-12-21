@@ -20,7 +20,7 @@ const firstSelect = annotateSelect ? controls.findIndex((control) => control.typ
     const inputId = `${id}${control.prop}`;
     if (control.type === 'color') {
       return (
-        <div class="control">
+        <div class="control swatch">
           <label for={inputId}>{control.label}</label>
           <input id={inputId} type="color" value={control.value} data-prop={control.prop} />
           <output for={inputId}>{control.value}</output>
@@ -68,8 +68,9 @@ const firstSelect = annotateSelect ? controls.findIndex((control) => control.typ
     gap: 0 0.75rem;
   }
 
+  /* The label shares the first column with its range or select, so the control stretches to at least the label's width. */
   .control label {
-    grid-column: 1 / -1;
+    grid-column: 1;
     padding: 0;
     color: var(--muted);
     font-family: var(--label-font);
@@ -79,8 +80,21 @@ const firstSelect = annotateSelect ? controls.findIndex((control) => control.typ
     text-transform: var(--label-case);
   }
 
+  .swatch label {
+    grid-column: 1 / -1;
+  }
+
+  .control :is(input, select) {
+    grid-area: 2 / 1;
+  }
+
+  .control output {
+    grid-area: 2 / 2;
+  }
+
   .control input[type='range'] {
-    inline-size: min(14rem, 60vw);
+    inline-size: 100%;
+    min-inline-size: min(14rem, 60vw);
     min-block-size: 2.75rem;
   }
 
