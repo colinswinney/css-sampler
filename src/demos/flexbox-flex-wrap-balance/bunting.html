@@ -1,0 +1,54 @@
+<style>
+  :root {
+    --wrap: balance;
+    --string: 22rem;
+  }
+
+  .bunting {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+    inline-size: min(100%, var(--string));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A browser without balance would drop a var() value to nowrap, so only supporting browsers read the select. */
+  @supports (flex-wrap: balance) {
+    .bunting {
+      flex-wrap: var(--wrap);
+    }
+  }
+
+  /* Each flag carries its own piece of string, so every line of flags hangs from one string. */
+  .bunting li {
+    flex: none;
+    inline-size: 3.5rem;
+    padding-block-start: 0.25rem;
+    border-block-start: 3px solid light-dark(#45464f, #c9c7c0);
+  }
+
+  .bunting li::before {
+    content: "";
+    display: block;
+    inline-size: 2.75rem;
+    block-size: 3rem;
+    margin-inline: auto;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: var(--flag);
+  }
+
+  .bunting li:nth-child(4n + 1) { --flag: light-dark(#b3123e, #ff8fab); }
+  .bunting li:nth-child(4n + 2) { --flag: light-dark(#1747a6, #9cc0ff); }
+  .bunting li:nth-child(4n + 3) { --flag: light-dark(#0b6b4f, #7fe0c0); }
+  .bunting li:nth-child(4n + 4) { --flag: light-dark(#8a4b00, #ffc46b); }
+</style>
+
+<div role="img" aria-label="Bunting: 10 triangle flags hanging from strings">
+<ul class="bunting" aria-hidden="true">
+  <li></li><li></li><li></li><li></li><li></li>
+  <li></li><li></li><li></li><li></li><li></li>
+</ul>
+</div>

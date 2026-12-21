@@ -1,0 +1,64 @@
+<style>
+  :root {
+    --trim: block;
+    --padding: 1rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    align-items: start;
+    gap: 1rem;
+    inline-size: min(100%, 38rem);
+  }
+
+  /* The cards hold different first and last elements, and each keeps its own default margins. */
+  .card {
+    margin-trim: var(--trim);
+    padding: var(--padding);
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  .card h3 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .card p,
+  .card ul {
+    font-size: 0.95rem;
+  }
+
+  .card ul {
+    padding-inline-start: 1.25rem;
+  }
+
+  .card .tag {
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+</style>
+
+<div class="cards">
+  <article class="card">
+    <h3>Opening hours</h3>
+    <p>Monday to Friday, 9am to 6pm. Saturday, 10am to 4pm.</p>
+  </article>
+  <article class="card">
+    <p class="tag">New</p>
+    <h3>Late openings</h3>
+    <p>Thursdays until 9pm, from January.</p>
+  </article>
+  <article class="card">
+    <h3>Bring along</h3>
+    <ul>
+      <li>Your library card</li>
+      <li>A bag for loans</li>
+    </ul>
+  </article>
+</div>

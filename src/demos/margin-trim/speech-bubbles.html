@@ -1,0 +1,75 @@
+<style>
+  :root {
+    --trim: block;
+    --size: 1rem;
+  }
+
+  .strip {
+    display: grid;
+    gap: 1.5rem;
+    inline-size: min(100%, 26rem);
+  }
+
+  /* The paragraph margins are in em, so they grow with the text, and the trim keeps the bubble snug at every size. */
+  .bubble {
+    position: relative;
+    justify-self: start;
+    max-inline-size: 85%;
+    margin: 0;
+    margin-trim: var(--trim);
+    padding: 0.75em 1em;
+    border: 3px solid light-dark(#1d1e24, #f4f2ec);
+    border-radius: 1.25em;
+    background: light-dark(#ffffff, #2d2e36);
+    font-size: var(--size);
+    font-weight: 600;
+  }
+
+  .bubble p {
+    margin-block: 0.75em;
+  }
+
+  .bubble.reply {
+    justify-self: end;
+    background: light-dark(#fff3c4, #4a3d12);
+  }
+
+  /* The tail is decoration, drawn as a rotated square under the bubble's edge. */
+  .bubble::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -0.6em;
+    inset-inline-start: 1.5em;
+    inline-size: 1em;
+    block-size: 1em;
+    border: solid light-dark(#1d1e24, #f4f2ec);
+    border-width: 0 3px 3px 0;
+    background: inherit;
+    rotate: 45deg;
+  }
+
+  .bubble.reply::after {
+    inset-inline: auto 1.5em;
+  }
+
+  /* Sighted readers tell the speakers apart by the bubbles' sides. The hidden names do that for screen readers. */
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<div class="strip">
+  <div class="bubble">
+    <p><span class="sr">Sam: </span>Did you move my plant again?</p>
+    <p>It was by the window this morning.</p>
+  </div>
+  <div class="bubble reply">
+    <p><span class="sr">Jo: </span>It wanted more sun.</p>
+    <p>We talked it over.</p>
+  </div>
+</div>

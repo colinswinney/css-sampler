@@ -1,0 +1,64 @@
+<style>
+  :root {
+    --wrap: balance;
+    --rows: 8;
+  }
+
+  .menu {
+    inline-size: min(100%, 22rem);
+    padding: 1rem 1.25rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+    text-align: center;
+  }
+
+  /* A column flex container starts a new column when the height runs out. Each tea is one 1.5rem line, so the height fits a whole number of teas. */
+  .teas {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0.25rem 2rem;
+    block-size: calc(var(--rows) * 1.75rem - 0.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A browser without balance would drop a var() value to nowrap, so only supporting browsers read the select. */
+  @supports (flex-wrap: balance) {
+    .teas {
+      flex-wrap: var(--wrap);
+    }
+  }
+
+  .teas li {
+    block-size: 1.5rem;
+    line-height: 1.5rem;
+    white-space: nowrap;
+  }
+</style>
+
+<section class="menu" aria-labelledby="menu-title">
+  <h2 id="menu-title">Loose leaf teas</h2>
+  <ul class="teas" role="list">
+    <li>Sencha</li>
+    <li>Darjeeling</li>
+    <li>Oolong</li>
+    <li>Earl Grey</li>
+    <li>Jasmine</li>
+    <li>Rooibos</li>
+    <li>Genmaicha</li>
+    <li>Assam</li>
+    <li>Chamomile</li>
+    <li>Pu-erh</li>
+    <li>Lapsang</li>
+    <li>Peppermint</li>
+  </ul>
+</section>

@@ -1,0 +1,65 @@
+<style>
+  :root {
+    --width: 30rem;
+    --inset: 0.625rem;
+  }
+
+  .foot {
+    inline-size: min(100%, var(--width));
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+    text-align: center;
+  }
+
+  .foot p {
+    margin: 0.5rem 0 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+
+  /* The rules sit only between links on the same line, so no line starts or ends with a stray divider. */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    column-rule: 2px solid light-dark(#45464f, #c9c7c0);
+    rule-inset: var(--inset);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.25rem;
+    color: light-dark(#1747a6, #9cc0ff);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
+  .links a:focus-visible {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+</style>
+
+<footer class="foot">
+  <nav aria-label="Footer">
+    <ul class="links" role="list">
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#terms">Terms of use</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#cookies">Cookies</a></li>
+      <li><a href="#contact">Contact us</a></li>
+      <li><a href="#careers">Careers</a></li>
+      <li><a href="#press">Press</a></li>
+      <li><a href="#sitemap">Site map</a></li>
+    </ul>
+  </nav>
+  <p>© 2026 Harbor Lane Books</p>
+</footer>

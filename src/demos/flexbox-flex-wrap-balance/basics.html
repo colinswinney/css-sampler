@@ -1,0 +1,50 @@
+<style>
+  :root {
+    --wrap: balance;
+    --width: 24rem;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 0.5rem;
+    border: 2px dashed light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    list-style: none;
+  }
+
+  /* A browser without balance would drop a var() value to nowrap, so only supporting browsers read the select. */
+  @supports (flex-wrap: balance) {
+    .row {
+      flex-wrap: var(--wrap);
+    }
+  }
+
+  .row li {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 4.5rem;
+    block-size: 3rem;
+    border-radius: 0.5rem;
+    background: light-dark(#dce6fb, #2f3f63);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+</style>
+
+<ol class="row" role="list" aria-label="Tiles">
+  <li>1</li>
+  <li>2</li>
+  <li>3</li>
+  <li>4</li>
+  <li>5</li>
+  <li>6</li>
+  <li>7</li>
+  <li>8</li>
+  <li>9</li>
+  <li>10</li>
+</ol>

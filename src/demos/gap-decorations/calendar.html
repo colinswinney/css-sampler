@@ -1,0 +1,127 @@
+<style>
+  :root {
+    --visibility: between;
+    --style: solid;
+  }
+
+  .month {
+    inline-size: min(100%, 26rem);
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  .week,
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  .week {
+    margin-block-end: 0.5rem;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* The month starts on a Tuesday and ends on a Thursday, so the first and last weeks have empty cells. */
+  .days {
+    grid-auto-rows: 2.5rem;
+    rule: 2px var(--style) light-dark(#5c5e6a, #a3a5b0);
+    rule-visibility-items: var(--visibility);
+  }
+
+  .days li {
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .days li:first-child {
+    grid-column-start: 2;
+  }
+
+  .marked {
+    justify-self: center;
+    inline-size: min(2.5rem, 100%);
+    border-radius: 0.5rem;
+    background: light-dark(#1747a6, #9cc0ff);
+    color: light-dark(#ffffff, #1d1e24);
+    font-weight: 700;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .key {
+    inline-size: 1rem;
+    block-size: 1rem;
+    border-radius: 0.25rem;
+    background: light-dark(#1747a6, #9cc0ff);
+  }
+
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<section class="month" aria-labelledby="month-title">
+  <h2 id="month-title">December 2026</h2>
+  <ol class="week" role="list" aria-hidden="true">
+    <li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li><li>Sun</li>
+  </ol>
+  <ol class="days" role="list" aria-labelledby="month-title">
+    <li><span class="sr">Tuesday</span> 1</li>
+    <li><span class="sr">Wednesday</span> 2</li>
+    <li><span class="sr">Thursday</span> 3</li>
+    <li><span class="sr">Friday</span> 4</li>
+    <li><span class="sr">Saturday</span> 5</li>
+    <li><span class="sr">Sunday</span> 6</li>
+    <li><span class="sr">Monday</span> 7</li>
+    <li><span class="sr">Tuesday</span> 8</li>
+    <li><span class="sr">Wednesday</span> 9</li>
+    <li><span class="sr">Thursday</span> 10</li>
+    <li><span class="sr">Friday</span> 11</li>
+    <li><span class="sr">Saturday</span> 12</li>
+    <li><span class="sr">Sunday</span> 13</li>
+    <li><span class="sr">Monday</span> 14</li>
+    <li class="marked"><span class="sr">Tuesday</span> 15<span class="sr">, market day</span></li>
+    <li><span class="sr">Wednesday</span> 16</li>
+    <li><span class="sr">Thursday</span> 17</li>
+    <li><span class="sr">Friday</span> 18</li>
+    <li><span class="sr">Saturday</span> 19</li>
+    <li><span class="sr">Sunday</span> 20</li>
+    <li><span class="sr">Monday</span> 21</li>
+    <li><span class="sr">Tuesday</span> 22</li>
+    <li><span class="sr">Wednesday</span> 23</li>
+    <li><span class="sr">Thursday</span> 24</li>
+    <li><span class="sr">Friday</span> 25</li>
+    <li><span class="sr">Saturday</span> 26</li>
+    <li><span class="sr">Sunday</span> 27</li>
+    <li><span class="sr">Monday</span> 28</li>
+    <li><span class="sr">Tuesday</span> 29</li>
+    <li><span class="sr">Wednesday</span> 30</li>
+    <li><span class="sr">Thursday</span> 31</li>
+  </ol>
+  <p class="legend"><span class="key" aria-hidden="true"></span>Market day</p>
+</section>

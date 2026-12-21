@@ -1,0 +1,74 @@
+<style>
+  :root {
+    --trim: block;
+    --space: 1.25rem;
+  }
+
+  /* Each section's margin collapses through to the edge of the receipt, and margin-trim removes it there too. */
+  .receipt {
+    inline-size: min(100%, 18rem);
+    margin-trim: var(--trim);
+    padding: 1rem 1.25rem;
+    border: 2px dashed light-dark(#45464f, #c9c7c0);
+    background: light-dark(#ffffff, #2d2e36);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.9rem;
+  }
+
+  .receipt section {
+    margin-block: var(--space);
+  }
+
+  .receipt h2 {
+    margin-block: var(--space) 0;
+    font-size: 1rem;
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .receipt dl {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+  }
+
+  .receipt dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .receipt dd {
+    margin: 0;
+  }
+
+  .receipt .total {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 2px solid light-dark(#45464f, #c9c7c0);
+    font-weight: 700;
+  }
+
+  .receipt p {
+    margin-block: 0 var(--space);
+    text-align: center;
+  }
+</style>
+
+<article class="receipt">
+  <section>
+    <h2>Corner Cafe</h2>
+  </section>
+  <section>
+    <dl>
+      <div><dt>Flat white</dt><dd>$4.20</dd></div>
+      <div><dt>Rye toast</dt><dd>$5.50</dd></div>
+      <div><dt>Orange juice</dt><dd>$3.80</dd></div>
+      <div class="total"><dt>Total</dt><dd>$13.50</dd></div>
+    </dl>
+  </section>
+  <section>
+    <p>Thank you, come again</p>
+  </section>
+</article>

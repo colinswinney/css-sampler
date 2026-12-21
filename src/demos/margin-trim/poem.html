@@ -1,0 +1,29 @@
+<style>
+  :root {
+    --trim: block;
+    --stanza: 1.5rem;
+  }
+
+  /* The double border is the mat around the poem. Without the trim, the stanza margins widen the mat at the top and bottom only. */
+  .mat {
+    inline-size: min(100%, 22rem);
+    margin: 0;
+    margin-trim: var(--trim);
+    padding: 1.5rem;
+    border: 6px double light-dark(#5c3d1e, #d9b98f);
+    background: light-dark(#fffaf0, #2d2e36);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .mat p {
+    margin-block: var(--stanza);
+  }
+</style>
+
+<div class="mat">
+  <p>The kettle hums,<br>the window steams,<br>the cat is out of sight.</p>
+  <p>The tea goes cold<br>beside the page<br>I meant to start tonight.</p>
+</div>

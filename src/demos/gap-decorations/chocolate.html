@@ -1,0 +1,43 @@
+<style>
+  :root {
+    --style: groove;
+    --columns: 4;
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), min(3.5rem, (100vw - 3.5rem - (var(--columns) - 1) * 0.625rem) / var(--columns)));
+    grid-auto-rows: min(3rem, 12vw);
+    gap: 0.625rem;
+    padding: 0.625rem;
+    border-radius: 0.5rem;
+    background: light-dark(#5a2f14, #b07a4f);
+    rule: 0.625rem var(--style) light-dark(#e3a46e, #3d2210);
+  }
+
+  /* Each square is a little lighter at the top, like a mold. */
+  .bar span {
+    border-radius: 0.25rem;
+    background: linear-gradient(light-dark(#7d4823, #d9a77a), light-dark(#5a2f14, #b07a4f));
+  }
+
+  .wrap {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  .wrap p {
+    margin: 0;
+    font-weight: 600;
+  }
+</style>
+
+<div class="wrap">
+  <div class="bar" role="img" aria-label="A chocolate bar of 12 squares">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <p>12 squares</p>
+</div>

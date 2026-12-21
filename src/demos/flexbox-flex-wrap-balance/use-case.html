@@ -1,0 +1,79 @@
+<style>
+  :root {
+    --wrap: balance;
+    --width: 30rem;
+  }
+
+  .filters {
+    inline-size: min(100%, var(--width));
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: light-dark(#ffffff, #2d2e36);
+  }
+
+  legend {
+    float: left;
+    margin-block-end: 0.75rem;
+    padding: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .pills {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* A browser without balance would drop a var() value to nowrap, so only supporting browsers read the select. */
+  @supports (flex-wrap: balance) {
+    .pills {
+      flex-wrap: var(--wrap);
+    }
+  }
+
+  .pills label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.75rem 1rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pills input {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    margin: 0;
+    accent-color: light-dark(#1747a6, #9cc0ff);
+  }
+
+  .pills label:has(:checked) {
+    border-color: light-dark(#1747a6, #9cc0ff);
+    background: light-dark(#e3ebfc, #26324d);
+  }
+
+  .pills label:has(:focus-visible) {
+    outline: 3px solid light-dark(#1747a6, #9cc0ff);
+    outline-offset: 2px;
+  }
+</style>
+
+<fieldset class="filters">
+  <legend>Filter by topic</legend>
+  <div class="pills">
+    <label><input type="checkbox" checked> Layout</label>
+    <label><input type="checkbox"> Color</label>
+    <label><input type="checkbox"> Typography</label>
+    <label><input type="checkbox" checked> Animation</label>
+    <label><input type="checkbox"> Forms</label>
+    <label><input type="checkbox"> Accessibility</label>
+    <label><input type="checkbox"> Images</label>
+  </div>
+</fieldset>

@@ -1,0 +1,44 @@
+<style>
+  :root {
+    --trim: block;
+    --margin: 1rem;
+  }
+
+  .stage {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: min(100%, 26rem);
+  }
+
+  /* Stripes fill the content box, so they show only where a margin leaves space. The padding stays plain. */
+  .box {
+    margin-trim: var(--trim);
+    padding: 1rem;
+    border: 2px solid light-dark(#45464f, #c9c7c0);
+    border-radius: 0.75rem;
+    background:
+      repeating-linear-gradient(45deg, light-dark(#85878f, #8e909b) 0 2px, transparent 2px 9px) content-box,
+      light-dark(#ffffff, #2d2e36);
+  }
+
+  .box p {
+    margin-block: var(--margin);
+    padding: 0.5rem 0.75rem;
+    background: light-dark(#e3ebfc, #26324d);
+  }
+
+  .key {
+    margin: 0;
+    color: light-dark(#45464f, #c9c7c0);
+    font-size: 0.9rem;
+  }
+</style>
+
+<div class="stage">
+  <div class="box">
+    <p>First paragraph</p>
+    <p>Second paragraph</p>
+    <p>Third paragraph</p>
+  </div>
+  <p class="key">The stripes show the margins. The plain band inside the border is the padding.</p>
+</div>

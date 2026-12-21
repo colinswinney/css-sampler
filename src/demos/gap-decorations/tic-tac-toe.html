@@ -1,0 +1,101 @@
+<style>
+  :root {
+    --inset: 0.5rem;
+    --break: intersection;
+    --visibility: between;
+  }
+
+  /* A negative inset can push the lines past the board, so the stage leaves room for them. */
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+  }
+
+  .board {
+    display: grid;
+    --cell: min(4.5rem, 18vw);
+    /* Rules draw only in gaps. An empty 0 track on each side makes a gap at every edge. */
+    grid-template-columns: 0 repeat(3, var(--cell)) 0;
+    grid-template-rows: 0 repeat(3, var(--cell)) 0;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    rule: 0.375rem solid light-dark(#1d1e24, #f4f2ec);
+    rule-break: var(--break);
+    rule-inset: var(--inset);
+    rule-visibility-items: var(--visibility);
+  }
+
+  /* Auto-placement would fill the edge tracks, so each cell gets its row and column. */
+  .board li:nth-child(-n + 3) {
+    grid-row: 2;
+  }
+
+  .board li:nth-child(n + 4) {
+    grid-row: 3;
+  }
+
+  .board li:nth-child(n + 7) {
+    grid-row: 4;
+  }
+
+  .board li:nth-child(3n + 1) {
+    grid-column: 2;
+  }
+
+  .board li:nth-child(3n + 2) {
+    grid-column: 3;
+  }
+
+  .board li:nth-child(3n) {
+    grid-column: 4;
+  }
+
+  .board li {
+    display: grid;
+    place-items: center;
+    font-size: min(2.75rem, 11vw);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .x {
+    color: light-dark(#8f0f33, #ffb3c6);
+  }
+
+  .o {
+    color: light-dark(#0b5a46, #8ee6c9);
+  }
+
+  .stage p {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<div class="stage">
+  <ol class="board" role="list" aria-label="Board, row by row">
+    <li class="x">X</li>
+    <li class="o">O</li>
+    <li><span class="sr">Empty</span></li>
+    <li class="o">O</li>
+    <li class="x">X</li>
+    <li><span class="sr">Empty</span></li>
+    <li><span class="sr">Empty</span></li>
+    <li class="o">O</li>
+    <li class="x">X</li>
+  </ol>
+  <p>X wins on the diagonal.</p>
+</div>

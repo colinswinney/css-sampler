@@ -1,0 +1,45 @@
+<style>
+  :root {
+    --style: solid;
+    --width: 4px;
+    --break: normal;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    inline-size: min(100%, 24rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    column-rule: var(--width) var(--style) light-dark(#1747a6, #9cc0ff);
+    row-rule: var(--width) var(--style) light-dark(#1747a6, #9cc0ff);
+    rule-break: var(--break);
+  }
+
+  .tiles li {
+    display: grid;
+    place-items: center;
+    min-block-size: 3.5rem;
+    border-radius: 0.5rem;
+    background: light-dark(#ffffff, #2d2e36);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .tiles .wide {
+    grid-column: span 2;
+  }
+</style>
+
+<ol class="tiles" role="list" aria-label="Tiles">
+  <li class="wide">1, two columns wide</li>
+  <li>2</li>
+  <li>3</li>
+  <li>4</li>
+  <li>5</li>
+  <li>6</li>
+  <li>7</li>
+  <li>8</li>
+</ol>
