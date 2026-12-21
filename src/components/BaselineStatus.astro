@@ -21,10 +21,18 @@ const { id } = Astro.props;
   };
 
   // The widget has no slot and fetches webstatus.dev at runtime. When that fails, it shows "Unknown availability", so the build-time badge takes its place.
+  // The widget draws its browser icons at a fixed 21px in its shadow DOM and offers no part or custom property to size them.
+  // zoom scales each browser and its support mark together, because two of the marks have no viewBox to scale by.
+  const iconSize = new CSSStyleSheet();
+  iconSize.replaceSync(`
+    .baseline-status-browsers { zoom: 1.3; max-width: none; flex-wrap: wrap; gap: 6px 14px; }
+  `);
+
   document.querySelectorAll<Widget>('baseline-status').forEach(async (widget) => {
     const fallBack = () => widget.replaceWith(...widget.childNodes);
     // The first update starts the fetch. Before it, taskComplete resolves at once with no data.
     await widget.updateComplete;
+    widget.shadowRoot?.adoptedStyleSheets.push(iconSize);
     widget.fetchData.taskComplete.then((feature) => feature?.baseline || fallBack(), fallBack);
   });
 </script>
