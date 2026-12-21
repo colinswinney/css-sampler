@@ -404,7 +404,7 @@ pre:is(.astro-code, .shiki) {
   pointer-events: none;
 }
 
-/* The new theme grows from the toggle in a circle, big enough to reach the farthest corner of the screen. */
+/* The new theme grows from the toggle as its sun or moon icon. At the end the reveal reaches the farthest corner of the screen. */
 :root[data-transition='theme'] {
   --reveal-r: hypot(max(var(--reveal-x), 100vw - var(--reveal-x)), max(var(--reveal-y), 100vh - var(--reveal-y)));
 }
@@ -429,8 +429,39 @@ pre:is(.astro-code, .shiki) {
   }
 
   :root[data-transition='theme']::view-transition-new(root) {
-    animation: 0.6s cubic-bezier(0.65, 0, 0.35, 1) both theme-reveal;
+    animation: 0.8s cubic-bezier(0.65, 0, 0.35, 1) both theme-reveal;
     mix-blend-mode: normal;
+    mask-repeat: no-repeat;
+  }
+
+  /* The sun icon has gaps between its rays, so a disk fills them in the second half. */
+  :root[data-transition='theme'][data-reveal='sun']::view-transition-new(root) {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Cpath d='M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --icon-size: calc(22px + var(--reveal-p) * var(--reveal-r) * 2.2);
+    --fill: calc(var(--reveal-r) * clamp(0, (var(--reveal-p) - 0.3) / 0.7, 1));
+    mask-image: var(--icon), radial-gradient(circle at var(--reveal-x) var(--reveal-y), #000 var(--fill), transparent calc(var(--fill) + 1px));
+    mask-size: var(--icon-size) var(--icon-size), 100% 100%;
+    mask-position:
+      calc(var(--reveal-x) - var(--icon-size) / 2) calc(var(--reveal-y) - var(--icon-size) / 2),
+      0 0;
+    mask-composite: add;
+  }
+
+  /* The moon icon is one circle minus another. The numbers place both circles as in the icon's 24-unit box. */
+  :root[data-transition='theme'][data-reveal='moon']::view-transition-new(root) {
+    --icon-size: calc(22px + var(--reveal-p) * var(--reveal-r) * 3.3);
+    --moon-r: calc(var(--icon-size) * 0.354);
+    --moon-x: calc(var(--reveal-x) + var(--icon-size) * 0.0267);
+    --moon-y: calc(var(--reveal-y) - var(--icon-size) * 0.0267);
+    --slide: calc(var(--icon-size) * 0.1925 * (1 + 1.7 * var(--reveal-p)));
+    mask-image:
+      radial-gradient(circle at var(--moon-x) var(--moon-y), #000 var(--moon-r), transparent calc(var(--moon-r) + 1px)),
+      radial-gradient(
+        circle at calc(var(--moon-x) + var(--slide)) calc(var(--moon-y) - var(--slide)),
+        #000 var(--moon-r),
+        transparent calc(var(--moon-r) + 1px)
+      );
+    mask-composite: subtract;
   }
 
   /* A feature card grows into the feature page's header. Both snapshots keep their own size and the box clips them, so neither stretches. */
@@ -465,12 +496,18 @@ pre:is(.astro-code, .shiki) {
   }
 }
 
+@property --reveal-p {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
 @keyframes theme-reveal {
   from {
-    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+    --reveal-p: 0;
   }
   to {
-    clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y));
+    --reveal-p: 1;
   }
 }
 

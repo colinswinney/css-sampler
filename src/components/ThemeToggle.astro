@@ -21,7 +21,7 @@
 </script>
 
 <script>
-  import { toggleColorScheme } from '../scripts/color-scheme';
+  import { pageScheme, toggleColorScheme } from '../scripts/color-scheme';
   import { runTransition } from '../scripts/view-transition';
 
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
@@ -30,6 +30,7 @@
     const root = document.documentElement;
     root.style.setProperty('--reveal-x', `${box.left + box.width / 2}px`);
     root.style.setProperty('--reveal-y', `${box.top + box.height / 2}px`);
+    root.dataset.reveal = pageScheme() === 'dark' ? 'sun' : 'moon';
     runTransition('theme', toggleColorScheme);
   });
 </script>
