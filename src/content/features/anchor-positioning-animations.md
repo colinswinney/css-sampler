@@ -103,7 +103,7 @@ A sliding highlight is only a picture. Use real controls and states underneath i
 
 ### Plan for other browsers
 
-Chrome and Edge 125 and Safari 26 transition `anchor()` and `anchor-size()` values. This page checks Chrome 157 and Playwright's WebKit 27.2 build. Firefox has supported anchor positioning since 147. In Firefox 159, the new values apply at once, so the element jumps. That fallback needs no code. The layout is right, with no slide.
+Chrome and Edge 125 and Safari 26 transition `anchor()` and `anchor-size()` values. This page checks Chrome 159 and Playwright's WebKit 27.2 build. Firefox has supported anchor positioning since 147. In Firefox 159, the new values apply at once, so the element jumps. That fallback needs no code. The layout is right, with no slide.
 
 A browser without anchor positioning drops the anchored declarations. Put them inside `@supports`, and give the element a plain style outside it, such as an underline on the current link:
 

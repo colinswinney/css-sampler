@@ -56,8 +56,15 @@
   @supports selector(::scroll-marker) {
     .track {
       anchor-name: --track;
-      scroll-marker-group: var(--group) tabs;
+      scroll-marker-group: var(--group);
       scrollbar-width: none;
+    }
+
+    /* Chrome 135 shipped the group without the tabs keyword. A var() line can't fall back to an earlier line, so the keyword waits for support. */
+    @supports (scroll-marker-group: after tabs) {
+      .track {
+        scroll-marker-group: var(--group) tabs;
+      }
     }
 
     /* The browser gives every marker group size containment, so it needs its own height. */

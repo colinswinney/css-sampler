@@ -95,7 +95,7 @@ Now the padding starts at the top of the capital letters and at the baseline, so
 
 `cap alphabetic` suits most text in Latin script. Always give both edges, even when you trim only one side. `text-box: normal` turns trimming off.
 
-Safari 27.2 and Firefox 159 also accept the `ideographic` and `ideographic-ink` edges for Chinese, Japanese and Korean text. Chrome 157 doesn't.
+Safari 27.2 and Firefox 159 also accept the `ideographic` and `ideographic-ink` edges for Chinese, Japanese and Korean text. Chrome 159 doesn't.
 
 ### Only the first and last lines
 

@@ -89,7 +89,7 @@ li {
 
 `balance` keeps the same number of lines as `wrap`, but moves words so the lines are about the same length. A heading that would end with one word on its own gets an even shape instead.
 
-Balancing costs more work than normal wrapping, so browsers limit it. Chrome 157 balances only blocks of 6 lines or fewer. A longer block wraps as normal. Firefox 159 and Safari 27.2 still balance a block of 7 lines. Don't set `balance` on every element. Keep it for short text.
+Balancing costs more work than normal wrapping, so browsers limit it. Chrome 159 balances only blocks of 6 lines or fewer. A longer block wraps as normal. Firefox 159 and Safari 27.2 still balance a block of 7 lines. Don't set `balance` on every element. Keep it for short text.
 
 ### pretty: no lonely last word
 

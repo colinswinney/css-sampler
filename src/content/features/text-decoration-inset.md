@@ -43,7 +43,7 @@ demos:
   - slug: syllables
     title: Syllables
     kind: creative
-    description: "Each syllable is its own `span` with its own underline, and there is no space between the spans. With `text-decoration-inset: 0`, the underlines meet and look like one line. `auto` pulls in both ends of each underline a little, so a small gap shows where one syllable stops and the next one starts. All three browsers do this. A length works differently in Chrome. Firefox 159 and Safari 27.2 pull in both ends of each syllable's underline, so a bigger length makes wider gaps. This matches the spec, because each `span` is its own decorating box. Chrome 157 insets only the start of the first syllable and the end of the last one, as long as the underlines all look the same. In Chrome, the syllables stay joined for every length. Switch `display` to `inline-block` to fix this in Chrome. Each syllable is then a box of its own on the line, so Chrome insets both of its ends, as Firefox and Safari do. An `inline-block` costs something, though. Chrome reads each one as a separate word, so a screen reader would say \"dic tion ar y\". A hidden copy of each whole word gives screen readers \"dictionary\", and the visible syllables have `aria-hidden=\"true\"`. Change the text size too."
+    description: "Each syllable is its own `span` with its own underline, and there is no space between the spans. With `text-decoration-inset: 0`, the underlines meet and look like one line. `auto` pulls in both ends of each underline a little, so a small gap shows where one syllable stops and the next one starts. All three browsers do this. A length works differently in Chrome. Firefox 159 and Safari 27.2 pull in both ends of each syllable's underline, so a bigger length makes wider gaps. This matches the spec, because each `span` is its own decorating box. Chrome 159 insets only the start of the first syllable and the end of the last one, as long as the underlines all look the same. In Chrome, the syllables stay joined for every length. Switch `display` to `inline-block` to fix this in Chrome. Each syllable is then a box of its own on the line, so Chrome insets both of its ends, as Firefox and Safari do. An `inline-block` costs something, though. Chrome reads each one as a separate word, so a screen reader would say \"dic tion ar y\". A hidden copy of each whole word gives screen readers \"dictionary\", and the visible syllables have `aria-hidden=\"true\"`. Change the text size too."
     fallback: "The underlines of the syllables meet, so each word has one unbroken line. The inset select does nothing, so the display select changes nothing you can see. The text size control still works."
     height: 359
     controls:
@@ -90,7 +90,7 @@ The property works on underlines, overlines and lines through the text. Start an
 
 Two underlined elements with no space between them get one long line. You can't tell where one ends and the next begins. `auto` pulls in each end a little, so a small gap opens between them. The syllables demo shows it.
 
-A length behaves differently here. Firefox 159 and Safari 27.2 apply it to each element, so it opens a gap too. Chrome 157 joins the lines of side by side elements when their color, style and thickness match. It then applies a length only to the two outer ends. Use `auto` when you want the gap in every browser.
+A length behaves differently here. Firefox 159 and Safari 27.2 apply it to each element, so it opens a gap too. Chrome 159 joins the lines of side by side elements when their color, style and thickness match. It then applies a length only to the two outer ends. Use `auto` when you want the gap in every browser.
 
 ### Text that wraps
 
@@ -98,8 +98,8 @@ When an underlined element breaks over two lines, the start inset moves only the
 
 ### Lengths, not percentages
 
-Use lengths such as `em` or `px`. Chrome 157 and Safari 27.2 also accept a percentage of the text's width, but Firefox 159 drops the whole declaration.
+Use lengths such as `em` or `px`. Chrome 159 and Safari 27.2 also accept a percentage of the text's width, but Firefox 159 drops the whole declaration.
 
 ### Plan for other browsers
 
-Chrome 157, Firefox 159 and Safari 27.2 all draw the insets. web-features doesn't list Safari yet. A browser without the property draws the line from end to end, as before. Every demo on this page still reads well like that, so you can use the property today with no fallback.
+Chrome 159, Firefox 159 and Safari 27.2 all draw the insets. web-features doesn't list Safari yet. A browser without the property draws the line from end to end, as before. Every demo on this page still reads well like that, so you can use the property today with no fallback.

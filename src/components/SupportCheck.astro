@@ -147,9 +147,11 @@ const js =
   }
 
   /* The page behind a modal dialog can't be used, so it doesn't scroll either. The gutter keeps the page from shifting where scrollbars take space. */
+  /* The backdrop stops short of the kept gutter, so the root paints the gutter in the backdrop's 55% black over the page. */
   :global(html:has(.support-info:modal)) {
     overflow: hidden;
     scrollbar-gutter: stable;
+    background: color-mix(in srgb, var(--page-bg), #000 55%);
   }
 
   .yes,

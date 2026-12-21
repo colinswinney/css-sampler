@@ -104,7 +104,7 @@ Each value only works on its own kind of layout. `grid-rows` on a flex container
 
 ### What changes, and what doesn't
 
-The new order applies to the Tab key and to screen readers. In Chrome, the accessibility tree lists the items in the new order too. In Chrome 157, a live change to `reading-flow` moves the Tab order at once. The accessibility tree keeps the old order until the page reloads, so try the demo controls with the keyboard. The order of the HTML stays the same, so a script that walks the DOM still sees the old order. Only the container's own children move. Focusable elements inside one child stay together, in their HTML order.
+The new order applies to the Tab key and to screen readers. In Chrome, the accessibility tree lists the items in the new order too. In Chrome 159, a live change to `reading-flow` moves the Tab order at once. The accessibility tree keeps the old order until the page reloads, so try the demo controls with the keyboard. The order of the HTML stays the same, so a script that walks the DOM still sees the old order. Only the container's own children move. Focusable elements inside one child stay together, in their HTML order.
 
 ### Fix the HTML first
 

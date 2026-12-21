@@ -95,9 +95,9 @@ With one shape, `border-width` sets how thick the border is. With two shapes, th
 
 Each shape can take a box after it, such as `circle() padding-box`. The box sets what the percentages are measured against. The default is the border box.
 
-### Things Chrome 157 doesn't do yet
+### Things Chrome 159 doesn't do yet
 
-These are from tests in Chrome for Testing 157, and the spec may still change:
+These are from tests in Chrome for Testing 159, and the spec may still change:
 
 - The border is always solid, in one color and one width. `dashed` draws a solid line. Only the top color and width count.
 - `border-image` is not drawn.
@@ -107,7 +107,7 @@ These are from tests in Chrome for Testing 157, and the spec may still change:
 
 ### Animation
 
-`border-shape` can animate. Chrome 157 blends two shapes of the same kind, such as two circles, or two polygons with the same number of points.
+`border-shape` can animate. Chrome 159 blends two shapes of the same kind, such as two circles, or two polygons with the same number of points.
 
 ### Compared with clip-path and corner-shape
 

@@ -49,6 +49,8 @@
   @supports selector(::column) {
     .pages {
       counter-reset: page;
+      /* Chrome 135 shipped the group without the tabs keyword, so it keeps the plain group from the first line. */
+      scroll-marker-group: after;
       scroll-marker-group: after tabs;
       scrollbar-width: none;
     }

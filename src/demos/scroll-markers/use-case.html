@@ -69,6 +69,8 @@
   @supports selector(::scroll-marker) {
     .track {
       anchor-name: --gallery;
+      /* Chrome 135 shipped the group without the tabs keyword, so it keeps the plain group from the first line. */
+      scroll-marker-group: after;
       scroll-marker-group: after tabs;
       scrollbar-width: none;
     }

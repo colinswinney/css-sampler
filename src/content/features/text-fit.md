@@ -97,7 +97,7 @@ The browser scales the text, not the box or the property. The computed `font-siz
 
 `text-fit` fills the content box. It needs a width that doesn't depend on the text. A box with `width: fit-content`, or a flex item sized by its content, is already as wide as its text, so nothing scales.
 
-`shrink` only matters for text that would run past the edge. Wrapped text breaks onto a new line instead, so `shrink` usually goes with `white-space: nowrap`. In Chrome 157, `text-overflow: ellipsis` stops `shrink` from painting the smaller text: the text keeps its full size and the ellipsis shrinks. Use `overflow: clip` instead.
+`shrink` only matters for text that would run past the edge. Wrapped text breaks onto a new line instead, so `shrink` usually goes with `white-space: nowrap`. In Chrome 159, `text-overflow: ellipsis` stops `shrink` from painting the smaller text: the text keeps its full size and the ellipsis shrinks. Use `overflow: clip` instead.
 
 ### Always set a limit
 
@@ -107,6 +107,6 @@ Set the base `font-size` to the size that works without `text-fit`. That base is
 
 ### Plan for other browsers
 
-web-features lists Chrome and Edge 150 as the first versions with `text-fit`. Every value on this page works in Chrome 157. Firefox 159 and Safari 27.2 don't support it. They drop the declaration, so text keeps its base size. Nothing breaks, so you don't need an `@supports` check, but choose a base size and a wrap or clip that reads well on its own.
+web-features lists Chrome and Edge 150 as the first versions with `text-fit`. Every value on this page works in Chrome 159. Firefox 159 and Safari 27.2 don't support it. They drop the declaration, so text keeps its base size. Nothing breaks, so you don't need an `@supports` check, but choose a base size and a wrap or clip that reads well on its own.
 
 For forced lines, a short script can measure each line and set a scale in other browsers. For text that wraps on its own, nothing can know the line breaks before layout, so let it wrap at a size that scales with the container, such as `clamp(1.5rem, 1rem + 4cqi, 3rem)`.

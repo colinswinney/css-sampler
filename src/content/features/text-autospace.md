@@ -14,7 +14,7 @@ demos:
     title: Space between scripts
     kind: basics
     description: "Both panels hold the same Japanese sentence, with HTML, CSS and two numbers in it. The top panel has `no-autospace`, so the Latin letters and digits touch the Japanese characters. The bottom panel uses the value you pick. `normal` adds a small space wherever the two scripts meet. `ideograph-alpha` adds it only next to letters, and `ideograph-numeric` only next to digits. No space appears after the comma, because the comma already carries its own space. On a wide screen, each panel fits the sentence on one line, so the bottom line ends further right by the width of the gaps. On a narrow screen, the sentence wraps, and the gaps can move a word to the next line. Change the text size, and the panels grow with it."
-    fallback: "Chrome 157 supports only `normal` and `no-autospace`. There, `normal` works, but with `ideograph-alpha` or `ideograph-numeric` the two panels match. A browser without `text-autospace` shows both panels the same with every value. The text size control works everywhere."
+    fallback: "Chrome 159 supports only `normal` and `no-autospace`. There, `normal` works, but with `ideograph-alpha` or `ideograph-numeric` the two panels match. A browser without `text-autospace` shows both panels the same with every value. The text size control works everywhere."
     height: 301
     controls:
       - { type: select, prop: --space, label: text-autospace, options: [normal, ideograph-alpha, ideograph-numeric, no-autospace], value: normal }
@@ -22,7 +22,7 @@ demos:
   - slug: use-case
     title: A Japanese tech article
     kind: use-case
-    description: "A Japanese article about CSS is full of English words, numbers and `code` elements. Writers often type spaces around them by hand, but a full space is too wide, and nobody types them the same way every time. Here the HTML has no spaces. `text-autospace: normal` on the article adds a narrow one wherever Japanese meets a Latin word or a digit. Chrome 157 also adds one on both sides of each `code` element. Firefox 159 and Safari 27.2 add one only after a `code` element, not before it. Switch to `no-autospace` to compare, or narrow the column."
+    description: "A Japanese article about CSS is full of English words, numbers and `code` elements. Writers often type spaces around them by hand, but a full space is too wide, and nobody types them the same way every time. Here the HTML has no spaces. `text-autospace: normal` on the article adds a narrow one wherever Japanese meets a Latin word or a digit. Chrome 159 also adds one on both sides of each `code` element. Firefox 159 and Safari 27.2 add one only after a `code` element, not before it. Switch to `no-autospace` to compare, or narrow the column."
     fallback: "The Latin words, digits and code touch the Japanese characters next to them, as with `no-autospace`. The text still reads, only tighter. The column width still works."
     height: 285
     controls:
@@ -32,7 +32,7 @@ demos:
     title: Station departures board
     kind: creative
     description: "A board at a Japanese station lists times, train numbers and platforms. Each one joins digits to a Japanese character, as in 23号, train 23. `ideograph-numeric` adds a space only where a digit meets a Japanese character, so the numbers stand apart. `ideograph-alpha` adds it only next to letters, so only the test train, N700S系, changes. `normal` does both. Change the text size."
-    fallback: "Chrome 157 supports only `normal` and `no-autospace`. There, `normal` spaces out the digits and letters, but `ideograph-numeric` and `ideograph-alpha` look the same as `no-autospace`. A browser without `text-autospace` shows the digits touching the Japanese characters with every value."
+    fallback: "Chrome 159 supports only `normal` and `no-autospace`. There, `normal` spaces out the digits and letters, but `ideograph-numeric` and `ideograph-alpha` look the same as `no-autospace`. A browser without `text-autospace` shows the digits touching the Japanese characters with every value."
     height: 331
     controls:
       - { type: select, prop: --space, label: text-autospace, options: [ideograph-numeric, ideograph-alpha, normal, no-autospace], value: ideograph-numeric }
@@ -41,7 +41,7 @@ demos:
     title: A vertical book page
     kind: creative
     description: "This page uses `writing-mode: vertical-rl`, like a Japanese book. The lines run top to bottom, and the Latin letters and digits turn on their side. `text-autospace` works in vertical text too. With `normal`, a small space opens above and below CSS, LED and each digit. Pick `ideograph-alpha` or `ideograph-numeric` to space only the letters or only the digits. Change the text size."
-    fallback: "Chrome 157 supports only `normal` and `no-autospace`, so `ideograph-alpha` and `ideograph-numeric` look the same as `no-autospace` there. A browser without `text-autospace` shows the letters and digits touching the Japanese characters with every value. The page still reads top to bottom."
+    fallback: "Chrome 159 supports only `normal` and `no-autospace`, so `ideograph-alpha` and `ideograph-numeric` look the same as `no-autospace` there. A browser without `text-autospace` shows the letters and digits touching the Japanese characters with every value. The page still reads top to bottom."
     height: 360
     controls:
       - { type: select, prop: --space, label: text-autospace, options: [normal, ideograph-alpha, ideograph-numeric, no-autospace], value: normal }
@@ -50,7 +50,7 @@ demos:
     title: Chat in two languages
     kind: creative
     description: "Many people mix English words into Chinese chat. One message here has typed spaces around office, and the others have none. `text-autospace: normal` adds a narrow space to the messages without spaces. It adds nothing where a space is already typed, so the message with typed spaces stays wider. Switch to `no-autospace`, and the English words touch the Chinese characters. Change the text size."
-    fallback: "Chrome 157 supports only `normal` and `no-autospace`, so `ideograph-alpha` and `ideograph-numeric` look the same as `no-autospace` there. A browser without `text-autospace` shows the English words touching the Chinese characters with every value. Only the message with typed spaces has gaps."
+    fallback: "Chrome 159 supports only `normal` and `no-autospace`, so `ideograph-alpha` and `ideograph-numeric` look the same as `no-autospace` there. A browser without `text-autospace` shows the English words touching the Chinese characters with every value. Only the message with typed spaces has gaps."
     height: 288
     controls:
       - { type: select, prop: --space, label: text-autospace, options: [normal, ideograph-alpha, ideograph-numeric, no-autospace], value: normal }
@@ -87,16 +87,16 @@ The property inherits, so you can set it once on `html` or on an article. It nev
 
 ### Off by default
 
-In Chrome 157, Firefox 159 and Safari 27.2, text gets no extra space until you ask for it. Turn it on with `normal`.
+In Chrome 159, Firefox 159 and Safari 27.2, text gets no extra space until you ask for it. Turn it on with `normal`.
 
 ### Elements inside the text
 
 The space also belongs between a Japanese character and an inline element, such as `code` or `a`. Browsers differ here:
 
-- Chrome 157 adds the space on both sides of the element.
+- Chrome 159 adds the space on both sides of the element.
 - Safari 27.2 adds it after the element, but not before it.
 - Firefox 159 adds it at both edges of a plain element, such as `span`. Its built-in styles set `no-autospace` on `code`, `kbd`, `samp` and `pre`, so it adds no space at the start of those.
 
 ### Plan for other browsers
 
-Chrome 157 supports only `normal` and `no-autospace`. Firefox 159 and Safari 27.2 also support `ideograph-alpha`, `ideograph-numeric`, `auto` and `insert`. No tested browser supports `punctuation` or `replace` yet. The badge says limited availability, because web-features 3.49.0 counts every value. Chrome lacks four of them, so the badge lists no Chrome version. It lists Safari 27, the first Safari with `insert`. The property itself, with `normal` and `no-autospace`, has been Baseline newly available since November 2025. Chrome and Edge 140, Firefox 145 and Safari 18.4 support it. The support check on this page tests `normal`, so Chrome 157 shows the "yes" message. In Chrome, the `ideograph-` values act like `no-autospace`. The departures board starts on `ideograph-numeric`, so in Chrome it shows no space until you pick `normal`. A browser without the property shows the text with no extra space. That is how the web has always looked, so it is safe to add `text-autospace: normal` now.
+Chrome 159 supports only `normal` and `no-autospace`. Firefox 159 and Safari 27.2 also support `ideograph-alpha`, `ideograph-numeric`, `auto` and `insert`. No tested browser supports `punctuation` or `replace` yet. The badge says limited availability, because web-features 3.49.0 counts every value. Chrome lacks four of them, so the badge lists no Chrome version. It lists Safari 27, the first Safari with `insert`. The property itself, with `normal` and `no-autospace`, has been Baseline newly available since November 2025. Chrome and Edge 140, Firefox 145 and Safari 18.4 support it. The support check on this page tests `normal`, so Chrome 159 shows the "yes" message. In Chrome, the `ideograph-` values act like `no-autospace`. The departures board starts on `ideograph-numeric`, so in Chrome it shows no space until you pick `normal`. A browser without the property shows the text with no extra space. That is how the web has always looked, so it is safe to add `text-autospace: normal` now.

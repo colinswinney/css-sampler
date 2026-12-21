@@ -95,7 +95,7 @@ Only a few properties work inside `::highlight()`:
 - `text-shadow`
 - `-webkit-text-stroke-color`, `-webkit-text-fill-color` and `-webkit-text-stroke-width`
 
-Padding, borders, font changes and background images do nothing. A highlight never changes layout, so the text doesn't move when it appears. Custom properties work: every demo on this page sets a highlight color or line with `var()`, in Chrome 157, Firefox 159 and Safari 27.2.
+Padding, borders, font changes and background images do nothing. A highlight never changes layout, so the text doesn't move when it appears. Custom properties work: every demo on this page sets a highlight color or line with `var()`, in Chrome 159, Firefox 159 and Safari 27.2.
 
 ### Overlaps and priority
 

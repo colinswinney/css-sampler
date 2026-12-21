@@ -74,6 +74,8 @@
 
     .track {
       anchor-name: --track;
+      /* Chrome 135 shipped the group without the tabs keyword, so it keeps the plain group from the first line. */
+      scroll-marker-group: before;
       scroll-marker-group: before tabs;
       scrollbar-width: none;
     }

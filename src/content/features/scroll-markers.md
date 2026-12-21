@@ -65,6 +65,7 @@ A carousel used to need a script for its dots, its arrows, and the code that kee
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-marker-group: after;
   scroll-marker-group: after tabs;
 }
 ```
@@ -80,6 +81,8 @@ A carousel used to need a script for its dots, its arrows, and the code that kee
 ### Tabs or links
 
 With `tabs`, the markers form a tablist. There is one tab stop, the arrow keys move between markers, and the current marker is the selected tab. That matches the tabbed carousel pattern. With `links`, the default, each marker is a link and gets its own tab stop.
+
+Chrome added the `tabs` and `links` keywords in version 154. Chrome 135 to 153 drop any declaration that uses them, and the markers disappear. Put a plain `scroll-marker-group: after;` on the line before. Those versions keep it, and their markers already work as tabs. A value with `var()` can't fall back to an earlier line, so put the `tabs` line inside `@supports (scroll-marker-group: after tabs)`.
 
 ### Markers from links
 

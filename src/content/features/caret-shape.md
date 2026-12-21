@@ -17,7 +17,7 @@ demos:
   - slug: basics
     title: Three caret shapes
     kind: basics
-    description: "Pick a shape, then click the field. Or press Tab to move from the controls into the field, then press an arrow key, because Tab selects the text. The caret only shows while the field has focus. `bar` is a thin line between two letters. `block` covers the letter after the caret, and `underscore` sits under it. `auto` lets the browser choose, and Chrome 157 draws a bar. Both new shapes are as wide as the next letter, so they grow with the text size."
+    description: "Pick a shape, then click the field. Or press Tab to move from the controls into the field, then press an arrow key, because Tab selects the text. The caret only shows while the field has focus. `bar` is a thin line between two letters. `block` covers the letter after the caret, and `underscore` sits under it. `auto` lets the browser choose, and Chrome 159 draws a bar. Both new shapes are as wide as the next letter, so they grow with the text size."
     fallback: "The caret is the browser's thin bar with every shape. Firefox 159, Safari 27.2 and Chrome and Edge before 144 show this. The text size works everywhere."
     height: 132
     controls:
@@ -73,7 +73,7 @@ The caret is the blinking mark in a text field that shows where the next letter 
 }
 ```
 
-- `auto` is the default. The browser picks the shape. Chrome 157 draws a bar.
+- `auto` is the default. The browser picks the shape. Chrome 159 draws a bar.
 - `bar` is a thin line between two letters.
 - `block` is a box that covers the next letter.
 - `underscore` is a line under the next letter.
@@ -90,7 +90,7 @@ A caret only shows in the field that has focus. So the demos on this page look t
 
 ### Color and contrast
 
-`caret-color` sets the color of every shape. Chrome paints a block caret behind the letter it covers. That letter keeps its own color, so a caret in the text color hides it. Without a `caret-color`, Chrome 157 draws the block in the text color at half opacity, so the letter shows through.
+`caret-color` sets the color of every shape. Chrome paints a block caret behind the letter it covers. That letter keeps its own color, so a caret in the text color hides it. Without a `caret-color`, Chrome 159 draws the block in the text color at half opacity, so the letter shows through.
 
 That gives the block caret two contrast jobs. It must stand out from the field, by at least 3:1. The letter on top of it must stay readable. No color can give both 3:1 against the field and 7:1 behind the letter. A caret shade between the text and the field splits their contrast: the two ratios multiply to the ratio between text and field. The text and the field here are about 16.7:1 apart, and 3 × 7 is 21, so no shade meets both. The demos on this page use a mid blue that gives the caret more than 3:1 against the field and the letter more than 4.5:1. The caret also blinks, so the letter shows in its full colors half the time.
 

@@ -102,7 +102,7 @@ The browser can blend two `shape()` values when they have the same commands in t
 
 ### In offset-path
 
-In `offset-path`, percentages are of the containing block. In Chrome 157 and Firefox 159, `offset-distance: 100%` on a `shape()` wraps back to the start, as on a closed path, even without `close`. Safari 27.2 stops at the end of the path. Keep distances below 100% when the path is open.
+In `offset-path`, percentages are of the containing block. In Chrome 159 and Firefox 159, `offset-distance: 100%` on a `shape()` wraps back to the start, as on a closed path, even without `close`. Safari 27.2 stops at the end of the path. Keep distances below 100% when the path is open.
 
 ### Plan for other browsers
 

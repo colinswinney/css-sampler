@@ -26,7 +26,7 @@ demos:
     title: Read more
     kind: use-case
     description: "The first paragraph of the review sits before the `details` element, so it is always visible. Only the rest is inside. Its `::details-content` box clips to a height of `0` when closed, and `interpolate-size` lets it slide to `auto` when open. Change the open time, then open the review."
-    fallback: "Opening the review shows the rest at once, so Open time changes nothing. Firefox 159 supports `::details-content` but has no `interpolate-size`, so it opens at once too. Chrome 157 and Playwright's WebKit 27.2 build slide it open."
+    fallback: "Opening the review shows the rest at once, so Open time changes nothing. Firefox 159 supports `::details-content` but has no `interpolate-size`, so it opens at once too. Chrome 159 and Playwright's WebKit 27.2 build slide it open."
     height: 432
     controls:
       - { type: range, prop: --open-time, label: Open time, min: 100, max: 1500, step: 100, value: 500, unit: ms }
@@ -120,7 +120,7 @@ Chrome and Edge support `interpolate-size`. Playwright's WebKit 27.2 build slide
 
 The details element can be a grid or a flex container, and `::details-content` is one of its items. The envelope and window demos put the summary and the content in the same grid cell.
 
-Pick grid over flex when the height slides to `auto`. In Chrome 157 and Playwright's WebKit 27.2 build, a details element with `display: flex` and `flex-direction: column` jumps to its full height instead.
+Pick grid over flex when the height slides to `auto`. In Chrome 159 and Playwright's WebKit 27.2 build, a details element with `display: flex` and `flex-direction: column` jumps to its full height instead.
 
 ### Plan for other browsers
 
