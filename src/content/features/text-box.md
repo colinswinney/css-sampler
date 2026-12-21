@@ -123,4 +123,4 @@ The first line's capitals start at the cover's top edge, and the last line's bas
 
 ### Plan for other browsers
 
-Chrome and Edge 133, Safari 18.2 and Firefox 154 support `text-box`, `text-box-trim` and `text-box-edge`. The badge still says limited, because web-features 3.47.0 doesn't list Firefox for the edge keywords, such as `cap` and `alphabetic`. Firefox 159 accepts them and trims as Chrome and Safari do. A browser without support drops the declaration, and the text keeps its usual space. Buttons get a little taller and gaps get a little bigger, but nothing breaks. Most designs need no fallback.
+Chrome and Edge 133, Safari 18.2 and Firefox 154 support `text-box`, `text-box-trim` and `text-box-edge`. The badge still says limited, because web-features 3.49.0 doesn't list Firefox for the edge keywords, such as `cap` and `alphabetic`. Firefox 159 accepts them and trims as Chrome and Safari do. A browser without support drops the declaration, and the text keeps its usual space. Buttons get a little taller and gaps get a little bigger, but nothing breaks. Most designs need no fallback.
