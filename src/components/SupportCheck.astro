@@ -19,30 +19,137 @@ const rule = condition && (condition.startsWith('@') ? condition : `@supports ${
 const css = [rule && `${rule} { ${show(strong)} }`, script && show(`${strong}.is-supported`)]
   .filter(Boolean)
   .join('\n');
+// The dialog names the kind of check this page runs, so it stays true for script and at-rule checks.
+const atRule = condition?.startsWith('@') ? condition.split(/[\s(]/)[0] : undefined;
 const js =
   script &&
   `if (${script}) for (const el of document.querySelectorAll(${JSON.stringify(scope)})) el.classList.add('is-supported');`;
 ---
 
-<p class="support-check" data-support-check={id}>
-  <span class="yes">
-    <SupportIcon kind="yes" />
-    {supportText.yes}
-  </span>
-  <span class="no">
-    <SupportIcon kind="no" />
-    {supportText.no}
-  </span>
-</p>
+<div class="support-line">
+  <p class="support-check" data-support-check={id}>
+    <span class="yes">
+      <SupportIcon kind="yes" />
+      {supportText.yes}
+    </span>
+    <span class="no">
+      <SupportIcon kind="no" />
+      {supportText.no}
+    </span>
+  </p>
+  <button class="info-toggle button" type="button" aria-controls="support-info" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.5" />
+      <path d="M12 11v6" />
+      <circle class="dot" cx="12" cy="7.5" r="1.4" />
+    </svg>
+    <span class="visually-hidden">Why this can differ from the Baseline badge</span>
+  </button>
+  <dialog class="support-info" id="support-info" aria-labelledby="support-info-title" closedby="any">
+    <h2 class="info-title" id="support-info-title" tabindex="-1" autofocus>Why this can differ from the Baseline badge</h2>
+    <p>
+      The badge uses web-features data. It counts every value of a feature, so one value a browser lacks makes it say limited
+      availability.
+    </p>
+    {
+      script ? (
+        <p>This line runs a short script in your own browser to test one part of the feature.</p>
+      ) : atRule ? (
+        <p>This line asks your own browser whether it accepts the CSS, with an <code>{atRule}</code> rule.</p>
+      ) : (
+        <p>This line asks your own browser whether it accepts the CSS, with <code>@supports</code>.</p>
+      )
+    }
+    <p>One check can't cover everything. So your browser can pass it and still lack some values, or draw some parts differently. The demo notes describe the gaps we found while testing.</p>
+    <form method="dialog">
+      <button class="button" type="submit">Close</button>
+    </form>
+  </dialog>
+</div>
 <style is:inline set:html={css}></style>
 {js && <script is:inline set:html={js}></script>}
 
+<script>
+  // A modal dialog opens only through showModal(). Invoker commands could open it from HTML, but they aren't Baseline widely available yet.
+  const toggle = document.querySelector<HTMLButtonElement>('.info-toggle');
+  const dialog = document.querySelector<HTMLDialogElement>('#support-info');
+  if (toggle && dialog) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => dialog.showModal());
+  }
+</script>
+
 <style>
+  .support-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   .support-check {
     margin: 0;
     font-weight: 600;
     /* A scroll-state query matches only inside a scroll-state container. */
     container-type: scroll-state;
+  }
+
+  .info-toggle {
+    flex: none;
+    inline-size: 2.75rem;
+    padding: 0;
+  }
+
+  .info-toggle svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .info-toggle .dot {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .support-info {
+    inline-size: min(30rem, 100vw - 2rem);
+    max-block-size: calc(100dvh - 2rem);
+    padding: 1.25rem 1.5rem;
+    border: 2px solid var(--ink);
+    border-radius: 0.5rem;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.5;
+    overscroll-behavior: contain;
+  }
+
+  .support-info::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+
+  .support-info p {
+    margin: 0 0 0.75rem;
+  }
+
+  .info-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .support-info form {
+    display: flex;
+    justify-content: end;
+    margin-block-start: 1rem;
+  }
+
+  /* The page behind a modal dialog can't be used, so it doesn't scroll either. The gutter keeps the page from shifting where scrollbars take space. */
+  :global(html:has(.support-info:modal)) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
   }
 
   .yes,
