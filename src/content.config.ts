@@ -23,9 +23,13 @@ const control = z.discriminatedUnion('type', [
     type: z.literal('select'),
     prop: z.string().startsWith('--'),
     label: z.string(),
-    options: z.array(z.string()).min(2),
+    // A label lets an option name what it shows in both themes, such as "gold or neon", while the CSS keeps one value.
+    options: z.array(z.union([
+      z.string().transform((value) => ({ value, label: value })),
+      z.object({ value: z.string(), label: z.string() }),
+    ])).min(2),
     value: z.string(),
-  }).refine((c) => c.options.includes(c.value), { message: 'A select value must be one of its options.' }),
+  }).refine((c) => c.options.some((option) => option.value === c.value), { message: 'A select value must be one of its options.' }),
 ]);
 
 // Text in backticks renders as <code>, so an unpaired backtick would turn the rest of the sentence into code.

@@ -51,7 +51,7 @@ const firstSelect = annotateSelect ? controls.findIndex((control) => control.typ
           <label for={inputId}>{control.label}</label>
           <select class="select" id={inputId} data-prop={control.prop}>
             {control.options.map((option) => (
-              <option selected={option === control.value}>{option}</option>
+              <option value={option.value} selected={option.value === control.value}>{option.label}</option>
             ))}
           </select>
         </div>
