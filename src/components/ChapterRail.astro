@@ -382,4 +382,44 @@ const { chapters } = Astro.props;
       transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
     }
   }
+
+  /* Forced colors drop shadows and repaint fills in the page color, which hides the current chapter, the ticks and the rail's edge. */
+  @media (forced-colors: active) {
+    a {
+      border: 2px solid Canvas;
+    }
+
+    a[aria-current='true'] {
+      border-color: Highlight;
+    }
+
+    /* Forced colors keep a background's alpha, so the page would show through the strip. */
+    @media (max-width: 63.999rem) {
+      .chapters {
+        background: Canvas;
+      }
+    }
+
+    @media (min-width: 64rem) {
+      ol {
+        background: Canvas;
+        outline: 1px solid CanvasText;
+      }
+
+      a::after,
+      li:has(~ li [aria-current='true']) a::after {
+        forced-color-adjust: none;
+        background: CanvasText;
+        opacity: 1;
+      }
+
+      a[aria-current='true']::after {
+        background: Highlight;
+      }
+
+      .title {
+        border: 1px solid CanvasText;
+      }
+    }
+  }
 </style>
