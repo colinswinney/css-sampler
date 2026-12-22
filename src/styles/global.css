@@ -429,7 +429,7 @@ pre:is(.astro-code, .shiki) {
   }
 
   :root[data-transition='theme']::view-transition-new(root) {
-    animation: 0.8s cubic-bezier(0.65, 0, 0.35, 1) both theme-reveal;
+    animation: 0.5s cubic-bezier(0.65, 0, 0.35, 1) both theme-reveal;
     mix-blend-mode: normal;
     mask-repeat: no-repeat;
   }
